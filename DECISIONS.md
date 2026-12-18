@@ -33,6 +33,7 @@ Status: ✅ təsdiqlənib · 🟡 təklif, istifadəçi təsdiqi gözlənilir ·
 | D-26 | 2026-12-18 | Claude layihəni avtonom qurur: kod, DB, Cloudflare, bot, workflow-lar, testlər, xəta düzəlişi, commit/push, deploy, sənədlər. İstifadəçi yalnız hesab, API key, biznes qərarı və əlavə xərc təsdiqi verir. Pulsuz development üçün təsdiq istənmir. İdarəetmə interfeysi Telegram-dır. | ✅ |
 | D-27 | 2026-12-18 | Git: Claude birbaşa `main`-ə push edir, hər push CI-dan (testlər) keçməlidir. CI qırmızıdırsa Claude dərhal düzəldir. | ✅ |
 | D-28 | 2026-12-18 | Daxili açarlar (Runner HMAC, Telegram webhook secret) `CLOUDFLARE_API_TOKEN`-dən törədilir, istifadəçi ayrıca açar yaratmır. | ✅ |
+| D-29 | 2026-12-18 | İstifadəçinin bütün yaradıcı məlumatları daimi kanondur: `series/akif-usta/canon/`. Claude onu avtonom yeniləyir, hər ssenari/promptdan əvvəl oxuyur, APPROVED kanonu icazəsiz dəyişmir. | ✅ |
 | P-01 | 2026-12-18 | Control Worker TypeScript-də (Telegram webhook, Gateway, Cost/Credit Controller, D1-in yeganə yazıçısı); Job Runner Python-da (Actions). | ✅ texniki qərar (D-26) |
 | P-02 | 2026-12-18 | R2-də ayrıca `akif-usta` bucket (əsas kanalın bucket-indən ayrı). | ✅ texniki default (D-26), istifadəçi dəyişə bilər |
 | P-03 | 2026-12-18 | Təsdiqdən sonra seçilməyən dublar R2-dən 14 gün sonra silinir. | ✅ texniki default (D-26), istifadəçi dəyişə bilər |

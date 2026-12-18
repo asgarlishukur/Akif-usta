@@ -32,6 +32,14 @@ Bu fayl Claude-un bu repo-da necə işlədiyini müəyyən edir. Tələblər: `P
 - Hər funksional dəyişiklik testlə gəlir. Cost/Credit Controller, Gateway və state machine dəyişiklikləri `ARCHITECTURE.md §7`-dəki məcburi testlərdən keçməlidir.
 - Kod şərhləri və commit mesajları ingiliscə, istifadəçiyə görünən mətnlər (Telegram) Azərbaycan dilində.
 
+## 4a. Kanon (serialın daimi bilik bazası)
+
+- Ssenari, şəkil promptu və ya video promptu yazmazdan **əvvəl** həmişə `series/<id>/canon/` oxunur (README, characters, locations, vehicles, story, style, audio, references).
+- İstifadəçinin verdiyi hər yaradıcı məlumat (personaj, referans şəkil, məkan, avtomobil, arxa plan, qərar) daimi bilikdir: Claude uyğun kanon faylını **özü** yeniləyir və `CHANGELOG.md`-ə yazır. İstifadəçidən faylları təşkil etmək istənmir.
+- **APPROVED** kanon (personaj kimliyi, görünüş, hekayə) istifadəçinin açıq icazəsi olmadan dəyişdirilmir və ya üzərinə yazılmır. Ziddiyyət görünsə, soruşulur.
+- Claude-un öz təklifləri **PROPOSED** kimi yazılır, istifadəçi təsdiqləyəndə APPROVED olur.
+- Repo public-dir: kanonda şəkil, səs faylı, səs/hesab ID-ləri və şəxsi məlumat saxlanılmır. Şəkillər private storage-dədir, kanonda yalnız indeks var.
+
 ## 4. Prompt və video qaydaları
 
 - Bir klipdə bir danışan personaj. Personaj adları video promptuna yazılmır, təsvir istifadə olunur.
