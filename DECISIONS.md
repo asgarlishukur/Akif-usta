@@ -1,0 +1,44 @@
+# DECISIONS: AKİF USTA
+
+Təsdiqlənmiş qərarlar. Yeni qərar köhnəsini əvəz edəndə köhnəsi silinmir, "əvəz olunub" qeydi alır.
+Status: ✅ təsdiqlənib · 🟡 təklif, istifadəçi təsdiqi gözlənilir · ⛔ əvəz olunub
+
+| ID | Tarix | Qərar | Status |
+|---|---|---|---|
+| D-01 | 2026-12-17 | Addendum V2 master spec-in ayrılmaz hissəsidir; ziddiyyətdə V2 üstündür. Sonrakı qərarlar V2-dən də üstündür. | ✅ |
+| D-02 | 2026-12-17 | Layihə adı "Akif Usta Studio". | ⛔ D-03 ilə əvəz olunub |
+| D-03 | 2026-12-18 | Layihə adı sadəcə **AKİF USTA**. Repo `akif-usta`. | ✅ |
+| D-04 | 2026-12-18 | Tamamilə yeni Telegram bot, görünən adı **"Akif Usta"**. | ✅ |
+| D-05 | 2026-12-18 | Büdcə: aylıq plan 250 AZN, sərt maksimum 300 AZN, Flow abunəliyi ~170 AZN sabit, aylıq dəyişən 80 AZN, həftəlik dəyişən 20 AZN, 80 saniyəlik hissə 2,50 AZN. Hamısı konfiqurasiya edilə bilər. | ✅ |
+| D-06 | 2026-12-18 | 250 AZN-ə qədər mərhələ limitləri daxilində avtomatik; 250-300 AZN yalnız manual təsdiqlə; 300 AZN heç bir təsdiqlə keçilmir. Mərhələ üzrə 130% qaydası ayrıca qüvvədədir, limitdən **əvvəl** dayanılır. | ✅ |
+| D-07 | 2026-12-18 | Adaptive Crop: 16:9 master-dən səhnəyə uyğun 9:16 / 4:5 / 10:9 / 16:9, təkrar AI generasiyası yoxdur. | ✅ |
+| D-08 | 2026-12-18 | Cloudflare D1 qəbul edildi, şərtlə: transaction, atomic rezerv, concurrency və checkpoint testlərlə sübut edilməlidir. | ✅ |
+| D-09 | 2026-12-18 | Repo private. | ⛔ D-25 ilə əvəz olunub |
+| D-10 | 2026-12-18 | Video generasiyası **həmişə manual Google Flow**. Kart/API aktiv olsa belə istifadəçinin ayrıca qərarı olmadan ödənişli video API-yə keçilmir. | ✅ |
+| D-11 | 2026-12-18 | "Pulsuz" mərhələlər yalnız development və mock testlərə aiddir. Real API testlərinin xərci əvvəlcədən göstərilir. | ✅ |
+| D-12 | 2026-12-18 | Ən vacib 3 prioritet: xərc nəzarəti; əlavə xərcsiz resume; insan çəkilişi kimi təbii və axıcı video. | ✅ |
+| D-13 | 2026-12-18 | Flow planı: Google AI Ultra $100, 10 000 kredit/ay (~170 AZN; Azərbaycan qiyməti istifadəçi tərəfindən yoxlanılır). | ✅ |
+| D-14 | 2026-12-18 | Flow üçün ayrıca **Credit Controller**. AZN büdcəsi və kredit büdcəsi fərqli göstəricilərdir. | ✅ |
+| D-15 | 2026-12-18 | Rəsmi kredit qiymətləri: Veo 3.1 Lite 720p = 5 kr/8 san (Ultra); Omni Flash 1.2 360p = 1 kr/san, 720p = 3 kr/san; 360p→1080p upscale (≤10 san) = 0. 4 həftə = 480 generasiya (320 + 50%). | ✅ |
+| D-16 | 2026-12-18 | İlkin keyfiyyət testi: Veo Lite 720p vs Omni 360p + 1080p upscale. Model seçimi kadr üzrə konfiqurasiya edilir (sadə → ucuz, dialoq/emosional → keyfiyyətli). | ✅ |
+| D-17 | 2026-12-18 | Cost Controller, Credit Controller, checkpoint, idempotency, resume ilk development mərhələsindən arxitekturaya daxildir. | ✅ |
+| D-18 | 2026-12-18 | Əsas keyfiyyət kriteriyaları: Adaptive Crop, personajların vizual sabitliyi, insan çəkilişinə bənzər axıcılıq. | ✅ |
+| D-19 | 2026-12-18 | Production kodu Phase 0 planı və yekun sənədlər təsdiqlənənə qədər yazılmır. | ✅ |
+| D-20 | 2026-12-17 | Stil v2: Akif (boz kepka, boz saqqal, çəhrayı-qırmızı iş dəsmalı, eynək/qələm/saat yoxdur), Seymur (buruq saç, böyük qulaqlar, göy kombinezon, ağ futbolka). Dükan dolu və canlı, fon bulanıq. | ✅ |
+| D-21 | 2026-12-17 | Bir klipdə bir danışan; personaj adları video promptuna yazılmır. | ✅ (testlərdən) |
+| D-22 | 2026-12-17 | Hər ödənişli generasiyadan sonra xərclənən məbləğ istifadəçiyə bildirilir. | ✅ |
+| D-23 | 2026-12-15 | Nəşr: həftədə 6 Shorts + bazar günü uzun video (Shorts + bonus, 8+ dəq). V2-də 2 eksklüziv hissə əlavə olunub. | ✅ |
+| D-24 | 2026-12-17 | YouTube AI disclosure (`containsSyntheticMedia`) gizlədilmir; `clear_ai_flag.py` köçürülmür. | ✅ (V2 §8-dən) |
+| D-25 | 2026-12-18 | Repo `asgarlishukur/Akif-usta` **public** qalır: GitHub Actions standart runner-ləri limitsiz pulsuzdur. Şərtlər: açarlar yalnız GitHub/Worker Secrets-də; şəkil və videolar yalnız private R2-də; public loglara şəxsi məlumat, link və xərc detalı yazılmır (bunlar yalnız Telegram-a). | ✅ |
+| D-26 | 2026-12-18 | Claude layihəni avtonom qurur: kod, DB, Cloudflare, bot, workflow-lar, testlər, xəta düzəlişi, commit/push, deploy, sənədlər. İstifadəçi yalnız hesab, API key, biznes qərarı və əlavə xərc təsdiqi verir. Pulsuz development üçün təsdiq istənmir. İdarəetmə interfeysi Telegram-dır. | ✅ |
+| D-27 | 2026-12-18 | Git: Claude birbaşa `main`-ə push edir, hər push CI-dan (testlər) keçməlidir. CI qırmızıdırsa Claude dərhal düzəldir. | ✅ |
+| D-28 | 2026-12-18 | Daxili açarlar (Runner HMAC, Telegram webhook secret) `CLOUDFLARE_API_TOKEN`-dən törədilir, istifadəçi ayrıca açar yaratmır. | ✅ |
+| P-01 | 2026-12-18 | Control Worker TypeScript-də (Telegram webhook, Gateway, Cost/Credit Controller, D1-in yeganə yazıçısı); Job Runner Python-da (Actions). | ✅ texniki qərar (D-26) |
+| P-02 | 2026-12-18 | R2-də ayrıca `akif-usta` bucket (əsas kanalın bucket-indən ayrı). | ✅ texniki default (D-26), istifadəçi dəyişə bilər |
+| P-03 | 2026-12-18 | Təsdiqdən sonra seçilməyən dublar R2-dən 14 gün sonra silinir. | ✅ texniki default (D-26), istifadəçi dəyişə bilər |
+| P-04 | 2026-12-18 | Gündəlik pulsuz Flow kreditləri büdcəyə daxil edilmir, bonus kimi izlənir. | ✅ texniki default (D-26), istifadəçi dəyişə bilər |
+| P-05 | 2026-12-18 | AZN/USD kursu konfiqda sabit (1,70), ayda bir yoxlanılır. | ✅ texniki default (D-26), istifadəçi dəyişə bilər |
+
+## Gözlənilən
+
+- Köhnə Master Specification: gələndə hər tələb PROJECT_SPEC.md ilə tutuşdurulacaq, fərqlər burada `D-xx` kimi qeyd olunacaq.

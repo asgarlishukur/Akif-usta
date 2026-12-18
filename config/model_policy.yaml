@@ -1,0 +1,8 @@
+# Model per shot class (R-52). Defaults are set after the Phase 2Q quality test.
+video_api_enabled: false   # R-50: video stays manual in Google Flow
+default: {model: omni-flash-1.2, resolution: 360p, upscale: 1080p, seconds: 8}
+classes:
+  simple:    {model: veo-3.1-lite, resolution: 720p, seconds: 8}
+  dialog:    {model: omni-flash-1.2, resolution: 360p, upscale: 1080p, seconds: 8}
+  emotional: {model: omni-flash-1.2, resolution: 360p, upscale: 1080p, seconds: 8}
+  action:    {model: omni-flash-1.2, resolution: 360p, upscale: 1080p, seconds: 8}

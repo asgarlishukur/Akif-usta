@@ -1,0 +1,11 @@
+node_modules/
+.wrangler/
+__pycache__/
+*.pyc
+.venv/
+.env
+.dev.vars
+data/
+*.mp4
+*.mov
+*.wav

@@ -1,0 +1,3 @@
+youtube: {privacy: private, auto_public: false, contains_synthetic_media: true}
+tiktok: {mode: draft}          # draft (inbox) or private (SELF_ONLY)
+instagram: {mode: telegram}    # files + caption sent to Telegram, posting is manual

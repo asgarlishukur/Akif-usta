@@ -1,0 +1,195 @@
+# PROJECT_SPEC: AKİF USTA
+
+Versiya: **3.0 (yekun qaralama)** · 2026-12-18
+Bu sənəd bütün funksional və biznes tələblərinin **yeganə** mənbəyidir.
+Mənbələr, üstünlük sırası ilə: (1) istifadəçinin sonrakı təsdiqlənmiş qərarları (DECISIONS.md), (2) Master Specification Addendum V2, (3) köhnə Master Specification.
+
+> ⚠️ Köhnə Master Specification mətni hələ bu sənədə daxil edilməyib, çünki fayl hələ gəlməyib. Gələndə hər tələb bu sənədlə tutuşdurulacaq:
+> olmayanlar əlavə ediləcək, ziddiyyətlərdə yuxarıdakı sıra tətbiq olunacaq. Fərqlər DECISIONS.md-də qeyd ediləcək. Heç bir tələb silinməyəcək.
+
+Tələb ID-ləri (`R-xx`) kodda, testlərdə və acceptance yoxlamasında istinad üçündür.
+
+---
+
+## 1. Məhsul
+
+- **R-01** Layihənin adı **AKİF USTA**. GitHub repo: `asgarlishukur/Akif-usta` (public, D-25). Telegram: yeni bot, görünən adı **"Akif Usta"**.
+- **R-02** Məqsəd: Azərbaycan dilində komediya serialı. Məkan sabit avtomobil təmiri dükanıdır. Video insan tərəfindən çəkilmiş və montaj edilmiş seriala bənzəməlidir.
+- **R-03** Sistem multi-serialdır: serial məlumatları koddan ayrı saxlanılır, gələcəkdə başqa serial əlavə edilə bilər. Birinci serial: `akif-usta`.
+- **R-04** Personajlar orijinaldır. Referans kanalın aktyorları, adları və vizualı kopyalanmır.
+
+## 2. Prioritetlər
+
+- **R-05** Ən vacib üç prioritet: (1) xərc nəzarəti, (2) prosesin dayandığı yerdən əlavə xərcsiz davam etməsi, (3) videonun insan çəkilişi kimi təbii və axıcı görünməsi.
+- **R-06** Ümumi sıra: xərc nəzarəti → lazımsız təkrar generasiyanın qarşısı → personaj və avtomobillərin vizual sabitliyi → insan çəkilişinə bənzər axıcılıq → insan təsdiqi və nəzarəti → resume → sadə və etibarlı arxitektura → maksimum avtomatlaşdırma → genişlənmə.
+- **R-07** Avtomatlaşdırma heç vaxt xərc nəzarətindən və keyfiyyətdən üstün tutulmur.
+- **R-08** Əsas keyfiyyət kriteriyaları: Adaptive Crop, personajların vizual sabitliyi, insan çəkilişinə bənzər axıcılıq.
+
+## 3. Serial: Akif Usta (təsdiqlənmiş məzmun)
+
+- **R-10** Əsas personajlar (Stil v2): **Akif Usta** (54 yaş, kök, mehriban; boz kepka, boz saqqal, boynunda çəhrayı-qırmızı iş dəsmalı), **Seymur** (19-20 yaş, uzun və arıq köməkçi; buruq saç, böyük qulaqlar, göy kombinezon, ağ futbolka), pişik **Şupçelnik** (çox kök sarı-zolaqlı pişik, sol qulağı cırıq).
+- **R-11** Vizual üslub: dünya və dükan real görünür, dolu və canlıdır, fon bulanıqdır (boş və ya rəsm kimi görünməməlidir). Personajlar sadə karikatur başlıdır.
+- **R-12** Təsdiqlənmiş referanslar Asset Library-də saxlanılır: Akif v2 sheet, Seymur v2 sheet, Şupçelnik sheet, dükan kadrları.
+- **R-13** Claude istifadəçinin təsdiqi olmadan serialın əsas dünyasına yeni daimi personaj əlavə etmir.
+
+## 4. Nəşr formatı
+
+- **R-15** Həftəlik paket: 6 Shorts (hər biri ~80 san-a qədər), 2 eksklüziv hissə, bunlardan montaj edilən bazar günü full episode (+ bonus səhnə; mid-roll üçün hədəf 8 dəq-dən çox).
+- **R-16** Bütün əsas səhnələr **16:9 master** formatında hazırlanır. Full episode 16:9 master-dən montaj edilir.
+- **R-17** Shorts, TikTok və Instagram Reels üçün 9:16 versiya həmin master-dən Adaptive Crop ilə hazırlanır. Eyni səhnə iki format üçün iki dəfə generasiya edilmir.
+- **R-18** Bütün platformalar üçün eyni təsdiqlənmiş master material istifadə olunur.
+
+## 5. İstehsal axını və insan təsdiqləri
+
+- **R-20** Axın: Weekly Production Brief → Production Plan → **təsdiq** → yeni personaj/avtomobil/obyekt reference sheet-ləri → **təsdiq** → ssenari → **təsdiq** → cinematic shot plan → kadr şəkilləri → **təsdiq** → video klipləri (manual Flow) → **təsdiq** → səslər → 16:9 montaj → **təsdiq** → 9:16 Adaptive Crop + preview → **təsdiq** → başlıq, description, thumbnail → **təsdiq** → final → **təsdiq** → YouTube private upload, TikTok/Instagram paketləri.
+- **R-21** Hər təsdiq nöqtəsi Telegram-da düymələrlə edilir (təsdiq / yenidən et / gözlət). Təsdiqlənmiş asset-lər sonradan dəyişdirilmir.
+
+## 6. Weekly Production Brief
+
+- **R-25** Hər həftə istifadəçi ChatGPT ilə manual müzakirə edib Weekly Production Brief göndərir. Brief bu sahələri əhatə edir:
+  Season ID; Week ID; əsas həftəlik mövzu; full episode-un adı; əsas konflikt; süjetin başlanğıcı, inkişafı və sonu; 6 Shorts-un mövzusu; 2 eksklüziv hissənin mövzusu;
+  hər hissənin əsas komediya situasiyası; mövcud personajlar; yeni personajlar və detalları; mövcud avtomobillər; yeni avtomobillər və detalları; yeni obyektlər; məkanlar;
+  vizual stil; rejissorluq göstərişləri; referans videolar; xüsusi dialoqlar; istifadə edilməməli zarafatlar; həftəlik büdcə; hər hissənin planlaşdırılmış büdcəsi; xüsusi məhdudiyyətlər.
+- **R-26** Claude bu brief əsasında vahid Production Plan hazırlayır (hissələr, səhnələr, kadr sayı, planlaşdırılmış AZN xərci və Flow krediti).
+- **R-27** Yeni personaj və avtomobil məlumatları Production Plan təsdiqlənmədən generasiya mərhələsinə keçmir.
+- **R-28** Brief üçün sabit şablon verilir (ChatGPT Project instructions-a qoymaq üçün), sistem onu schema ilə yoxlayır və çatışmayan sahələri Telegram-da soruşur.
+
+## 7. Yeni personajlar, avtomobillər, obyektlər
+
+- **R-30** Yeni personaj üçün: ad, yaş, boy, bədən quruluşu, üz xüsusiyyətləri, saç, saqqal, geyim, aksesuarlar, xarakter, danışıq üslubu, səs xüsusiyyətləri, serialdakı rolu, daimi/müvəqqəti, digər personajlarla münasibəti.
+- **R-31** Yeni avtomobil üçün: marka, model, model ili/nəsli, rəng, kuzov tipi, salon xüsusiyyətləri, disklər, təkərlər, ümumi vəziyyət, zədələr, çirk səviyyəsi, fərqləndirici xüsusiyyətlər, sahibi, qaraja gətirilmə səbəbi, ssenaridəki texniki problem, təmir zamanı vəziyyətinin necə dəyişəcəyi.
+- **R-32** Yeni obyekt üçün: ad, ölçü, material, rəng, vizual vəziyyət, ssenaridəki funksiyası.
+- **R-33** Vacib məlumat çatışmırsa Claude onu özbaşına doldurmur: əvvəlcə təklif göndərir və təsdiq alır.
+- **R-34** Lazım olduqda yeni personaj/avtomobil üçün reference sheet hazırlanır və istifadəçi tərəfindən təsdiqlənir. Təsdiqlənmiş referanslar Asset Library-də saxlanılır.
+- **R-35** Həmin personaj/avtomobil iştirak edən **hər** kadrda uyğun təsdiqlənmiş referanslar generasiya alətinə faktiki göndərilir (manual Flow-da: paketdə hansı şəkillərin yüklənəcəyi göstərilir).
+- **R-36** Avtomobilin markası, modeli, rəngi və görünüşü səhnədən səhnəyə səbəbsiz dəyişmir.
+
+## 8. Human-like Cinematic Flow
+
+- **R-40** Əsas keyfiyyət məqsədi: video insan tərəfindən çəkilmiş və montaj edilmiş komediya serialına bənzəməlidir. AI səhnələri "hərəkət edən şəkil" kimi görünməməlidir.
+- **R-41** İstifadəçinin referans videoları əsas rejissorluq və montaj nümunəsidir.
+- **R-42** Claude hər bölüm üçün ayrıca **cinematic shot plan** hazırlayır. Planda bunlar nəzərə alınır: təbii kamera davranışı, realistik fokus dəyişiklikləri, məntiqli kamera bucaqları, baxış istiqamətləri, 180-degree rule, shot-reverse-shot, match on action, eyeline match, reaction shots, insert shots, dialoqdan əvvəl və sonra təbii pauzalar, komediya timing, bədən dili, personajların bir-birinə reaksiyası, təbii əl hərəkətləri, məkanın davamlılığı, əşyaların uyğunluğu, işığın davamlılığı, audio continuity, J-cut və L-cut, təbii ambient səs, səhnəyə uyğun SFX.
+- **R-43** Kliplər 8 saniyə generasiya oluna bilər, amma final montajda tam istifadə məcburi deyil. Kadr uzunluğu süjet və komediya ritminə görə dəyişir.
+- **R-44** Lazımsız zoom, süni kamera silkələnməsi və səbəbsiz keçid yoxdur.
+- **R-45** Danışan personajın həmişə göstərilməsi məcburi deyil: reaksiyalar və vacib detallar göstərilə bilər.
+- **R-46** Continuity məlumatları hər kadr üçün saxlanılır və növbəti kadrın promptuna ötürülür: personajların mövqeləri, baxış istiqamətləri, əllərindəki əşyalar, avtomobilin vəziyyəti və yeri, qarajdakı əşyaların mövqeləri, geyim, işığın istiqaməti, səhnənin əvvəl və son vəziyyəti.
+- **R-47** Texniki qayda (testlərdən): bir klipdə yalnız bir danışan personaj olur, çünki çox danışanlı kadrda ağız sinxronu pozulur. Personaj adları video promptuna yazılmır (model onları ekrana yazı kimi çıxarır), təsvir istifadə olunur.
+- **R-48** Əsas məqsəd vizual effekt çoxluğu deyil, inandırıcı və axıcı hekayədir.
+
+## 9. Video generasiyası (manual Google Flow)
+
+- **R-50** Video klipləri həmişə istifadəçi tərəfindən **Google Flow-da manual** yaradılır. Kart və ya API aktiv olsa belə, sistem ödənişli video API-yə özü keçmir. API yalnız istifadəçinin ayrıca qərarı ilə açılır (konfiq `video_api_enabled: false` default).
+- **R-51** Sistem hər kadr üçün **Flow paketi** hazırlayır: prompt, yüklənəcək referans şəkillər, model, rezolyusiya, müddət, gözlənilən kredit, safe-area qeydi. İstifadəçi hazır klipi Telegram-a göndərir və istifadə olunan krediti təsdiqləyir.
+- **R-52** Model seçimi konfiqurasiya olunur və kadr üzrədir: bütün səhnələr eyni modellə generasiya edilməyə məcbur deyil. Sadə səhnələrdə ucuz, mürəkkəb dialoq və emosional səhnələrdə keyfiyyətli model (`shot_class`: simple, dialog, emotional, action).
+- **R-53** Adaptive Crop səbəbindən master keyfiyyəti xüsusilə vacibdir. İlk olaraq Veo 3.1 Lite 720p ilə Omni Flash 1.2 360p + 1080p upscale arasında keyfiyyət testi aparılır, default model siyasəti nəticəyə görə seçilir.
+- **R-54** Bütün image/video promptlarında: əsas personajlar mərkəzi safe area-da; vacib üzlər və əşyalar kənarda deyil; baş və əllər crop zamanı itməməlidir; sol və sağ kənardakı dekor süjet üçün kritik deyil; kamera planı həm landscape, həm portrait üçün düşünülür.
+
+## 10. Xərc nəzarəti (AZN): Cost Controller
+
+- **R-60** Xərc nəzarəti layihənin ən vacib biznes tələbidir. Bütün ödənişli əməliyyatlar mərkəzləşdirilmiş Cost Controller-dən keçir. Heç bir provider büdcə yoxlanmadan ödənişli əməliyyat başlatmır.
+- **R-61** Büdcə səviyyələri: API request, scene, production step, Shorts, full episode, həftəlik istehsal, aylıq istehsal, layihə.
+- **R-62** Hər mərhələnin planlaşdırılmış xərci əvvəlcədən hesablanır. Mərhələ üzrə default maksimum avtomatik xərc planın **130%-i**dir.
+  Nümunə: plan 2,00 AZN → maksimum 2,60; faktiki 2,20; növbəti əməliyyat 0,50 → **bloklanır** (2,70 > 2,60).
+- **R-63** Sistem limit keçildikdən sonra yox, **keçilməzdən əvvəl** dayanır. Ödənişli request-dən əvvəl hesablanır: təsdiqlənmiş faktiki xərc, davam edən request-lərin rezervi, növbəti request-in maksimum gözlənilən xərci, mərhələnin, bölümün və ayın maksimum büdcəsi.
+- **R-64** Paralel request-lərdə race condition ilə büdcə aşılmamalıdır: atomic reservation (transaction/locking).
+- **R-65** Request bitəndə rezerv faktiki xərclə əvəzlənir. Faktiki xərc dəqiq bilinmirsə konservativ maksimum saxlanılır. Provider sonradan hesablayırsa reconciliation ilə yenilənir.
+- **R-66** Planlaşdırılmış xərc 0 olan mərhələdə ödənişli əməliyyat avtomatik icazəli sayılmır.
+- **R-67** Büdcə rəqəmləri (hamısı konfiqurasiya edilə bilər):
+
+| Parametr | Dəyər |
+|---|---|
+| Aylıq planlaşdırılmış ümumi büdcə | 250 AZN |
+| Aylıq **sərt** maksimum | 300 AZN |
+| Google Flow abunəliyi (Google AI Ultra $100), sabit | ~170 AZN/ay (Azərbaycan qiyməti istifadəçi tərəfindən yoxlanılır) |
+| Aylıq dəyişən xərc | 80 AZN |
+| Həftəlik dəyişən xərc | 20 AZN |
+| Hər 80 saniyəlik hissənin dəyişən xərci | 2,50 AZN |
+| Mərhələ üzrə maksimum avtomatik xərc | planın 130%-i |
+
+- **R-68** Limit qaydası: aylıq ümumi xərc **250 AZN-ə qədər** mərhələ limitləri daxilində avtomatikdir; **250-300 AZN** yalnız manual təsdiqlə; **300 AZN sərt maksimumdur**, heç bir manual təsdiq onu keçə bilməz (yalnız istifadəçinin konfiq dəyişikliyi ilə, audit log-a yazılaraq). Mərhələ üzrə 130% qaydası ayrıca qüvvədədir.
+- **R-69** Limitlərin üstünlük sırası: 300 sərt > 250 plan > aylıq dəyişən 80 > həftəlik 20 > hissə 2,50 > mərhələ 130% > request. 5 həftəli ayda aylıq 80 AZN həftəlik cəmdən üstündür.
+- **R-70** Dəyişən xərcə daxildir: səs (ElevenLabs), LLM (plan, ssenari, shot plan, başlıqlar), lazım olsa thumbnail generasiyası, pulsuz limitdən artıq infrastruktur. Full episode montajı hissələrdən edildiyi üçün əlavə generasiya xərci yaratmır.
+- **R-71** Valyuta: büdcələr AZN ilə idarə olunur və göstərilir. Provider-lər USD ilə hesablayırsa, ledger USD saxlayır, AZN-ə konfiqdakı kursla çevrilir.
+
+## 11. Flow kreditləri: Credit Controller
+
+- **R-75** Flow kreditləri AZN-dən **ayrı göstəricidir**: ayrı ledger, ayrı limitlər, status mesajında ayrı sətirlər. Abunə haqqı AZN ledger-ində sabit xərcdir.
+- **R-76** Plan: 10 000 kredit/ay (Ultra $100). Gündəlik pulsuz kreditlər büdcəyə daxil edilmir, bonus kimi izlənir.
+- **R-77** Rəsmi qiymətlər (konfiqda versiyalanır): Veo 3.1 Lite 720p (Ultra): 5 kredit / 8 san generasiya; Omni Flash 1.2 360p: 1 kredit/san; 720p: 3 kredit/san; Omni 360p → 1080p upscale (≤10 san): 0 kredit.
+- **R-78** 4 həftəlik plan: 320 klip × 8 san + 50% ehtiyat = 480 generasiya. Veo Lite 720p = 2 400 kredit; Omni 360p = 3 840; Omni 720p = 11 520 (limiti keçir, hər yerdə istifadə olunmur).
+- **R-79** Kredit büdcəsi səviyyələri: ay, həftə, hissə, kadr. 130% qaydası kreditlərə də tətbiq olunur. Limit keçiləcəksə proses `PAUSED_CREDIT_APPROVAL` statusunda dayanır və Telegram-da təsdiq istənir.
+- **R-80** Manual generasiya olduğu üçün faktiki istifadə istifadəçinin daxil etdiyi məlumat və ya qiymət cədvəli əsasında yazılır. Vaxtaşırı istifadəçi Flow-dakı balansı yazır, sistem fərqi reconcile edir.
+
+## 12. Budget/Credit Exceeded Approval
+
+- **R-85** Limit keçiləcəksə proses `PAUSED_BUDGET_APPROVAL` (AZN) və ya `PAUSED_CREDIT_APPROVAL` (kredit) statusuna keçir.
+- **R-86** Telegram kartında: hansı mərhələ dayandırılıb; hansı səhnə/request problem yaradıb; planlaşdırılmış xərc; faktiki xərc; rezerv edilmiş xərc; növbəti əməliyyatın gözlənilən xərci; maksimum icazəli xərc; limitin neçə faiz aşılacağı; xərc artımının səbəbi; daha ucuz alternativlər; davam etmək üçün lazım olan əlavə büdcə.
+- **R-87** Düymələr: Bu əməliyyata icazə ver · Mərhələnin büdcəsini artır · Daha ucuz model seç · Uğursuz səhnəni gözlət · Prosesi dayandır.
+- **R-88** Manual approval yalnız təsdiqlənmiş əməliyyat və ya yeni müəyyən edilmiş büdcə üçün qüvvədədir. Bir approval gələcək limitləri ləğv etmir. Bütün manual override-lar audit log-da saxlanılır.
+
+## 13. Checkpoint, idempotency, resume
+
+- **R-90** Kiçik xəta heç vaxt bütün workflow-u sıfırdan başlatmır. Hər uğurlu əməliyyatdan sonra checkpoint saxlanılır (məs. ssenari hazırlandı, ssenari təsdiqləndi, storyboard hazırlandı, Scene 01 şəkli, Scene 02 şəkli, Scene 03 uğursuz → yalnız Scene 03 davam etdirilir).
+- **R-91** Bütün uğurlu nəticələr dərhal persistent storage-də saxlanılır.
+- **R-92** Hər job üçün unikal operation ID və idempotency key. Əməliyyatdan əvvəl yoxlanılır: əvvəllər icra olunubmu; nəticə storage-də varmı; təsdiqlənibmi; eyni əməliyyat hazırda davam edirmi; yenidən generasiya üçün istifadəçi icazəsi varmı.
+- **R-93** GitHub Actions runner dayansa, növbəti runner vəziyyəti database-dən oxuyub son uğurlu checkpoint-dən davam edir.
+- **R-94** Request göndərilib, amma nəticə alınmadan bağlantı kəsilibsə, eyni ödənişli request dərhal təkrarlanmır. Provider dəstəkləyirsə status yoxlanılır. Nəticə və xərc qeyri-müəyyəndirsə `NEEDS_RECONCILIATION`.
+- **R-95** Telegram-da Resume düyməsi yalnız tamamlanmamış mərhələni davam etdirir. Təsdiqlənmiş asset-lər dəyişdirilmir.
+- **R-96** Upstream material dəyişəndə yalnız ondan asılı downstream nəticələr yenidən hazırlanır.
+- **R-97** Cost Controller, Credit Controller, checkpoint, idempotency və resume **ilk development mərhələsindən** arxitekturanın hissəsidir, sonradan əlavə edilmir.
+
+## 14. Telegram Production Status
+
+- **R-100** Hər yeni bölüm və ya Shorts istehsalına başlananda bir əsas Production Status Message yaradılır və avtomatik pin edilir. `message_id` və `chat_id` database-də saxlanılır.
+- **R-101** Ümumi status üçün yeni mesaj göndərilmir: mövcud mesaj `editMessageText` ilə yenilənir.
+- **R-102** Mesajda: serialın adı, Season ID, Episode ID, bölümün adı, başlama tarixi və saatı, hədəf müddət, planlaşdırılmış və tamamlanmış səhnə sayı, ümumi progress, cari, tamamlanmış, gözləyən və insan təsdiqi tələb edən mərhələlər, uğursuz əməliyyatlar, hər mərhələnin planlaşdırılmış və faktiki xərci, ümumi planlaşdırılmış və faktiki xərc, qalan büdcə, **Flow kreditləri (plan/faktiki/qalan)**, publish statusları, son yenilənmə vaxtı.
+- **R-103** İkonlar: ✅ tamamlandı · 🔄 davam edir · ⏳ manual əməliyyat gözlənilir · ⚠️ xərc/kredit limiti · ❌ xəta · ⚪ başlamayıb · ⏸️ dayandırılıb.
+- **R-104** Şəkil, video və approval sorğuları ayrıca mesajlarla göndərilə bilər, əsas status isə həmişə bir daimi mesajdadır.
+- **R-105** Telegram yenilənməsi uğursuz olsa workflow dayanmır: status DB-də saxlanılır və növbəti uğurlu əməliyyatda sinxronlaşdırılır.
+- **R-106** Bölüm tamamlananda status mesajı yekun hesabatı göstərir.
+- **R-107** Telegram interfeysi Azərbaycan dilindədir. Bot yalnız sahibin chat-ına cavab verir.
+
+## 15. Adaptive Crop (16:9 → vertical)
+
+- **R-110** Rejimlər: **A FULL_VERTICAL_CROP** 9:16 (bir personaj, close-up, reaction) · **B FOUR_BY_FIVE** 4:5 (iki personajın yaxın dialoqu, medium) · **C TEN_BY_NINE** 10:9 (bir neçə personaj, geniş komediya situasiyası) · **D FULL_LANDSCAPE** 16:9 bütöv (establishing, geniş məkan, kəsilə bilməyən obyektlər).
+- **R-111** Shorts bütün səhnələr üçün eyni crop nisbətinə məcbur edilmir. Bütün rejimlər 1080×1920 vertical canvas-da render edilir.
+- **R-112** Boş sahələrdə yalnız: sadə tünd fon, orijinalın blur versiyası, minimal serial adı, subtitrlər. Görüntünü ağırlaşdıran dekor yoxdur.
+- **R-113** Reframing nəzərə alır: face tracking, subject tracking, active speaker, vacib obyekt tracking, personajların kadrda hərəkəti, crop pəncərəsinin mövqeyi, hamar crop hərəkəti, platform safe area.
+- **R-114** Avtomatik crop üzü, vacib əşyanı və ya əsas komediya hərəkətini itirirsə, alternativ (daha geniş) aspect ratio seçilir. Səbəbsiz sürətli crop hərəkəti yoxdur, səhnə daxilində crop mümkün qədər stabildir.
+- **R-115** Hər səhnə üçün metadata: master aspect ratio, seçilmiş vertical rejim, crop koordinatları, crop keyframe-ləri, safe area, vacib subyektlər, vacib obyektlər, subtitr mövqeyi.
+- **R-116** İstifadəçi crop preview-nu Telegram-da görüb təsdiqləyir. Crop düzəlişi yeni AI generasiyası tələb etmir, yalnız FFmpeg re-render.
+
+## 16. Başlıq və description
+
+- **R-120** Hər video üçün Azərbaycan dilində 3-4 alternativ qısa başlıq: təbii, insan yazısı kimi, aydın, maraq oyadan, süjetə uyğun; əsas zarafatı açmır; clickbait naminə yalan yoxdur.
+- **R-121** 3-4 cümləlik təbii description: maraqlı giriş, əsas konflikt, maraq yaradır, lazım olsa təbii sualla bitir; reklam mətni kimi deyil; lazımsız emoji yox; az hashtag; hər videoda eyni şablon təkrarlanmır.
+- **R-122** "AI", "süni intellekt", "AI-generated" sözləri başlıq və description-da yalnız həqiqətən lazım olanda. Texnologiya marketinq mövzusu deyil.
+- **R-123** Platformanın məcburi sintetik kontent açıqlamaları yerinə yetirilir (YouTube: `containsSyntheticMedia`), gizlədilmir və yanlış məlumat verilmir.
+
+## 17. Thumbnail
+
+- **R-125** Maksimum sadə: bir əsas fokus; 1-2 personaj; aydın komik üz ifadəsi; sadə fon; təbii kontrast; lazımsız dekor, çoxlu ikon, parlaq effekt və böyük mətn yoxdur; ox və dairə yalnız həqiqətən lazım olanda; mətn varsa 2-4 söz; mətnsiz də işləyən kompozisiya; mobildə aydın.
+- **R-126** Mümkün olduqda təsdiqlənmiş kadrlardan və ya video frame-lərdən hazırlanır. Əlavə generasiya yalnız material kifayət etmədikdə, ayrıca xərc limiti ilə.
+- **R-127** Thumbnail-lər eyni görünmür: serial identikliyi qorunur, amma mövqe, ifadə, bucaq və əsas obyekt dəyişir.
+
+## 18. Publishing
+
+- **R-130** YouTube API audit və public icazələr tamamlanana qədər bütün videolar **PRIVATE** yüklənir.
+- **R-131** Axın: final hazırlanır → istifadəçi Telegram-da təsdiqləyir → YouTube-a private upload → title, description, tags, thumbnail → upload statusu yoxlanılır → video ID DB-də → Telegram-a YouTube Studio linki → istifadəçi əl ilə public edir və ya schedule təyin edir.
+- **R-132** Statuslar fərqləndirilir: UPLOADED_PRIVATE, WAITING_FOR_MANUAL_PUBLICATION, PUBLISHED_PUBLIC, SCHEDULED, PUBLISH_FAILED. Private upload public paylaşım kimi qeyd edilmir.
+- **R-133** Sistem istifadəçinin icazəsi olmadan privacy-ni public etmir. Avtomatik public publishing gələcəkdə yalnız ayrıca konfiqla (`auto_public: false` default).
+- **R-134** TikTok: public API təsdiqlənməyibsə platformanın rəsmi draft/private (SELF_ONLY) mexanizmi; yoxdursa video faylı Telegram-a.
+- **R-135** Instagram: hazır 9:16 video, caption və hashtaglar Telegram-a göndərilir, paylaşım manualdır.
+- **R-136** Platforma məhdudiyyətlərini keçmək üçün qeyri-rəsmi avtomatlaşdırma yoxdur.
+
+## 19. İnfrastruktur xərci
+
+- **R-140** Əsas prioritet minimum əməliyyat xərcidir. Repo public-dir ki, GitHub Actions limitsiz pulsuz olsun (D-25).
+- **R-141** Heç bir xidmətdə avtomatik ödəniş yaranmamalıdır. Public repo-da sirlər yalnız Secrets-də, media yalnız private R2-də, loglarda şəxsi məlumat və xərc yoxdur.
+- **R-142** Cloudflare (Worker, D1, R2) pulsuz limitləri izlənir, 80%-də xəbərdarlıq.
+
+## 20. Final acceptance criteria
+
+- **R-150** Bölüm yalnız bunlar ödənəndə tamamlanmış sayılır: bütün tələb olunan səhnələr var; hamısı təsdiqlənib; personaj və avtomobil continuity qorunub; video insan çəkilişinə mümkün qədər yaxındır; montaj axıcıdır;
+  dialoq və subtitrlər düzgündür; 16:9 master hazırdır; tələb olunan 9:16 versiya hazırdır; crop-da əsas personajlar və hərəkətlər itməyib; thumbnail sadədir və təsdiqlənib; başlıq və description təsdiqlənib;
+  xərclər (AZN və Flow kreditləri) hesablanıb; limit pozulmayıb və ya manual approval var; final istifadəçi tərəfindən təsdiqlənib; YouTube private upload tamamlanıb və ya hazırdır; Instagram və TikTok faylları təqdim edilib; Telegram status mesajı yekun vəziyyəti göstərir.

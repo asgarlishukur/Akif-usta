@@ -1,0 +1,18 @@
+id: akif-usta
+name: "AKİF USTA"
+language: az
+characters:
+  akif:   {status: approved, permanent: true, ref: reference/akif-sheet-v2.png,
+           look: "54, short and stout, kind; grey flat cap, grey beard, pink-red work rag over the neck"}
+  seymur: {status: approved, permanent: true, ref: reference/seymur-sheet-v2.png,
+           look: "19-20, tall and skinny apprentice; curly hair, big ears, blue overalls, white t-shirt"}
+  supcelnik: {status: approved, permanent: true, ref: reference/supcelnik-final.png,
+           look: "very fat ginger tabby tomcat, cream belly, torn left ear, bored boss face"}
+locations:
+  shop: {status: approved, refs: [reference/kadrlar-v2/k02.png, reference/kadrlar-v2/k04.png, reference/kadrlar-v2/k11.png, reference/kadrlar-v2/k21.png]}
+style: "Real-looking, busy, lived-in workshop with blurred background; characters simple with slightly caricatured heads. Never empty or painted-looking."
+prompt_rules:
+  - one speaking character per clip
+  - never write character names in video prompts, describe them
+  - keep faces, hands and key objects inside the centered safe area (vertical crop)
+# Reference images live in private storage (R2), never in this public repository.

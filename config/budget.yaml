@@ -1,0 +1,11 @@
+# All budget rules (PROJECT_SPEC R-67..R-69). Changing a value here = audited config change.
+currency: AZN
+usd_to_azn: 1.70            # fixed rate, review monthly
+month_auto: 250             # automatic spending up to this monthly total
+month_hard: 300             # never exceeded, not even with manual approval
+fixed:
+  flow_subscription: 170    # Google AI Ultra $100 plan (approx.)
+month_variable: 80
+week_variable: 20
+piece_variable: 2.50        # per 80-second piece
+step_ratio: 1.30            # step auto limit = planned * 1.30

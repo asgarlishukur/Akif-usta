@@ -1,0 +1,9 @@
+# Flow credits (Credit Controller, R-75..R-80). Separate from AZN.
+plan: google_ai_ultra_100
+credits_month: 10000
+credit_ratio: 1.30
+count_daily_free_credits: false   # tracked as bonus only
+prices:                            # official Flow credit prices, checked 2026-12-18
+  veo-3.1-lite:     {per_generation: 5, durations: [4, 6, 8], resolution: 720p}
+  omni-flash-1.2:   {per_second: {360p: 1, 720p: 3}, max_seconds: 10}
+  omni-upscale:     {per_second: 0, max_seconds: 10, to: [720p, 1080p]}
