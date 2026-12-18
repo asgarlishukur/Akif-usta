@@ -23,3 +23,4 @@ Nəhayət məcbur olub düşür və təkərin üstündə isinmək üçün yatan 
 |---|---|---|
 | Təzə detal | Ssenari hazır (25 plan, istifadəçi baxışı gözlənilir) | Maşın podyomnikdə, Akif altında ayaq üstə işləyir; sonda müştəri Rauf köhnə nasosunu istəyib maşınla gedir, Akif əsl təzə detal taxır. |
 | Həftə 1 planı | PROPOSED | 6 Shorts: Təzə detal; İvan/Andrey/Saşa; Ramiz su döyüşü; Tofiq eşitmir; Patron Şupçelnik; Qulu müəllim gəlir. Uzun video + "Yağışlı axşam" (pişik mənşəyi) + "İcarəyə verilir" (cliffhanger). |
+| Üç gün (Ep 1, Higgsfield) | PROPOSED (2026-12-18, istifadəçi təsdiqi gözlənilir) | Akif telefonla müştəriyə "az-az üç gün" deyir; Seymur maşını işə salıb "hazırdı" deyir, sonra "dükanda bircə maşın var axı". Şupçelnik hakim kimi baxır. Akif: "...İki gün." ~50 san, yalnız dükan içi. |
