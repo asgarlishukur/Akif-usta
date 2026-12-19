@@ -1,0 +1,48 @@
+# Selective regeneration (PROJECT_SPEC R-160..R-199). Capabilities are facts we have VERIFIED, not hopes.
+# status: VERIFIED | UNVERIFIED (may exist, never used automatically) | UNAVAILABLE
+# price: number (AZN or credits per unit) or null = UNKNOWN -> needs owner approval with an explicit ceiling.
+# Changing this file = audited config change. Nothing here enables a paid service.
+mode_b_enabled: false            # audio-first production (R-190). Never switched on by code.
+capabilities:
+  local_ffmpeg:                  # free, runs inside the GitHub Actions runner
+    status: VERIFIED
+    paid: false
+    ops: [extract_audio, trim, mix, normalize, remux_copy_video, gain, denoise, crossfade, atempo_small, room_tone_fill, frame_hash]
+  upload_recording:              # owner sends a replacement recording in Telegram
+    status: VERIFIED
+    paid: false
+  separation_demucs:             # open-source (MIT) dialogue isolation; heavy, CPU-only on Actions; not installed yet
+    status: UNVERIFIED
+    paid: false
+  higgsfield_video:              # manual generation by the owner (D-30). Observed benchmark, not a price list.
+    status: VERIFIED
+    paid: true
+    unit: CREDIT
+    model: muse-video-2.0
+    observed: {seconds: 10, aspect: "9:16", resolution: 720p, credits: 10, date: 2026-12-19}
+  higgsfield_audio_only:         # not seen in the Higgsfield UI/Agent session
+    status: UNVERIFIED
+    paid: true
+    price: null
+  higgsfield_speaker_replace:
+    status: UNVERIFIED
+    paid: true
+    price: null
+  higgsfield_local_edit:
+    status: UNVERIFIED
+    paid: true
+    price: null
+  audio_tts:                     # no audio provider is connected (ElevenLabs not approved for this flow)
+    status: UNAVAILABLE
+    paid: true
+    price: null
+  lipsync_local:                 # localized lip-sync (e.g. sync/kling lipsync): not approved
+    status: UNAVAILABLE
+    paid: true
+    price: null
+limits:
+  max_tempo_change: 0.06         # +-6 % atempo is the most we stretch speech (no audible stretching)
+  timing_tolerance_ms: 120       # start/end drift allowed before lip-sync is considered broken
+  duration_fit_ms: 250           # replacement may differ by this much before timing correction
+  crossfade_ms: 40
+  loudness_match_db: 1.5

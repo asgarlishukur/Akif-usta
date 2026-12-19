@@ -193,3 +193,51 @@ Tələb ID-ləri (`R-xx`) kodda, testlərdə və acceptance yoxlamasında istina
 - **R-150** Bölüm yalnız bunlar ödənəndə tamamlanmış sayılır: bütün tələb olunan səhnələr var; hamısı təsdiqlənib; personaj və avtomobil continuity qorunub; video insan çəkilişinə mümkün qədər yaxındır; montaj axıcıdır;
   dialoq və subtitrlər düzgündür; 16:9 master hazırdır; tələb olunan 9:16 versiya hazırdır; crop-da əsas personajlar və hərəkətlər itməyib; thumbnail sadədir və təsdiqlənib; başlıq və description təsdiqlənib;
   xərclər (AZN və Flow kreditləri) hesablanıb; limit pozulmayıb və ya manual approval var; final istifadəçi tərəfindən təsdiqlənib; YouTube private upload tamamlanıb və ya hazırdır; Instagram və TikTok faylları təqdim edilib; Telegram status mesajı yekun vəziyyəti göstərir.
+
+## 21. Personaj kimliyi, seçici bərpa və dağıdıcı olmayan redaktə (2026-12-19, D-34…D-37)
+
+### 21.1 Daimi personajlar
+- **R-160** Dörd daimi personaj var: `AKIF_USTA`, `SEYMUR`, `SHUPCHELNIK`, `ALEXANDER_DMITRIEV`. Təsdiqlənmiş vizual kimlik, bədən nisbətləri, xarakter və səs xüsusiyyətləri epizoddan epizoda qorunur. Reyestr: `series/akif-usta/characters.yaml` (kanon: `canon/characters.md`).
+- **R-161** Akif Usta: boy 167 sm, qısa, enli çiyinli, dolu bədən; təbii baş-boyun duruşu; təsdiqlənmiş üz geometriyası və səs kimliyi. Seymur: boy 179 sm, Akifdən **dəqiq 12 sm** uzun, həddən artıq arıq, uzun əl-ayaq, dar çiyinlər; üz kimliyinin "sürüşməsi" yoxdur. Şupçelnik: təsdiqlənmiş pişik görünüşü və xasiyyəti, yalnız təbii pişik səsləri. Aleksandr (əsl adı Aleksandr Dmitriev; yerlilər onu səhv adlarla çağırır: İvan, Andrey, Saşa, "Bryukin Dramovich"): təsdiqlənmiş görünüş, xarakter və danışıq.
+- **R-162** Çatışmayan daimi səs/görüntü referansları uydurulmur: təsdiqlənənə qədər `PENDING` qalır. Referansı `PENDING` olan personajın səsi süni yolla yaradılmır.
+
+### 21.2 Müvəqqəti personajlar
+- **R-163** Müştəri, qonaq, kuryer və s. daimi qeydiyyat tələb etmir, ssenariyə görə dinamik yaradılır (yaş, cins, görünüş, bədən, geyim, saç, səs tembri, xarakter, peşə dəyişə bilər). Onlar **epizod üzrə** kimlik referansı alır və epizod boyu eyni üz, geyim, səs və görünüşü saxlayır. Eyni müştərinin əlaqəsiz epizodlarda təkrarı xəbərdarlıqla bildirilir. Müvəqqəti personaj yalnız istifadəçinin açıq təsdiqi ilə daimi olur.
+- **R-164** Danışıq təbii, axıcı Azərbaycan dilidir (ssenari başqa dil tələb etmirsə); türk tələffüzü, robot səsi və lazımsız daimi personaj yaratmaq yoxdur.
+
+### 21.3 Seçici bərpa (selective regeneration)
+- **R-165** Səhnənin bir komponenti pisdirsə, bütün səhnə **avtomatik yenidən yaradılmır**. Ayrıca düzəldilə bilən komponentlər: personaj səsi, danışıq ifadəsi, tələffüz, danışıq sürəti, səsdə emosiya, səs səviyyəsi, fon küyü, səs effektləri, lip-sync, görüntü, personaj kimliyi, kamera hərəkəti, səhnə müddəti, tam səhnə bərpası.
+- **R-166** Təsdiqlənmiş komponentlər texniki imkan daxilində saxlanılır. Təsdiqlənmiş video bir personajın səsi pis olduğuna görə əvəz edilmir: video bərpası səs problemi üçün yalnız istifadəçinin açıq seçimi ilə edilir.
+- **R-167** Yalnız səs düzəlişi: orijinal video, digər personajların səsi, fon səsi və effektlər saxlanılır; yalnız hədəf replikanın vaxt pəncərəsi dəyişir; yeni replika orijinal başlanğıc vaxtına, müddətinə, səviyyəsinə uyğunlaşdırılır, kənarlarda qısa crossfade; nəticədə audio-vizual sinxron yoxlanılır.
+- **R-168** Yalnız səs dəyişəndə video yenidən kodlanmır (FFmpeg stream copy). Pulsuz lokal FFmpeg əməliyyatları ödənişli generasiyadan üstündür.
+- **R-169** Fərdi danışan track-ları olduğu fərz edilmir. Yalnız qarışıq track varsa: replikanın pəncərəsi səssizləşdirilir və eyni yazının sakit hissəsindən götürülən room tone ilə doldurulur (keyfiyyət riski kimi göstərilir); açıq mənbəli ayırma aləti (Demucs, MIT) qiymətləndirilib, quraşdırılıb yoxlanana qədər istifadə olunmur. Replikalar üst-üstə düşürsə, mənbə səs yoxdursa və ya təmiz əvəz mümkün deyilsə, sistem səbəbi izah edir və alternativ təklif edir. Təsdiqlənmiş səs heç vaxt səssizcə pisləşdirilmir (pəncərədən kənar nümunələr bit-bərabər yoxlanılır).
+
+### 21.4 Lip-sync
+- **R-170** Əvəz səsi qəbul edilməzdən əvvəl yoxlanılır: danışığın başlanğıc və son vaxtı, müddət, təbii pauzalar, ritm, personaj üzrə sinxron.
+- **R-171** Düzəliş ardıcıllığı: (1) yeni səsin ifadəsini təbii uyğunlaşdırmaq; (2) kiçik vaxt düzəlişi (ən çox ±6% temp, səsi "uzatmaq" yoxdur); (3) təsdiqlə yeni yalnız-səs dublu; (4) dəstəklənirsə lokal lip-sync; (5) yalnız təsirlənən kadrın bərpası; (6) son çarə kimi tam səhnə.
+- **R-172** Qeyri-təbii səs uzatma və nəzərə çarpan vizual təhrif yoxdur. Hər ödənişli lip-sync əməliyyatı açıq təsdiq tələb edir.
+
+### 21.5 Telegram
+- **R-173** Hər səhnə kartında: preview, istehsal statusu, faktiki xərc və düymələr: ✅ Təsdiq · 🎙 Səsi dəyiş · 🗣 Tələffüz · 👄 Lip-sync · 🎭 Emosiya · 🔊 Səs · 🖼 Görüntü · ⏱ Vaxt · 🔄 Səhnəni yenidən · ✏️ Öz düzəlişim · ↩️ Əvvəlki versiya · ⏸ Pauza.
+- **R-174** "Səsi dəyiş" yalnız seçilmiş səhnədəki personajları göstərir (+ "Digər"), sonra variantlar: kimlik qalsın/ifadə yenidən; tələffüz daha təbii; daha sürətli; daha yavaş; emosiya artsın; emosiya azalsın; müvəqqəti personajın səsini dəyiş; öz yazını göndər; öz göstərişin. Daimi personajın səs kimliyi yalnız ayrıca "icazə verirəm" düyməsi ilə (audit log-a yazılır) dəyişdirilə bilər.
+- **R-175** Təbii dildə düzəlişlər Azərbaycan, ingilis və rus dillərində başa düşülür (məs. "Seymurun səsini dəyiş, görüntüyə toxunma", "Sadəcə son 2 saniyəni qısalt", "Əvvəlki versiyaya qayıt"). Başa düşülməyən istək təxmin edilmir: xüsusi istək kimi saxlanılır və düymələr təklif olunur.
+- **R-176** Bot yalnız sahibin chat-ına cavab verir; Telegram xətası workflow-u dayandırmır (outbox).
+
+### 21.6 Xərc
+- **R-177** Hər düzəlişdən əvvəl göstərilir: səhnənin indiki xərci, düzəlişin təxmini xərci, tam bərpanın təxmini xərci, qənaət, qalan kredit, aylıq qalan büdcə, ödənişli xarici xidmət lazımdırmı.
+- **R-178** Ən ucuz texniki qəbul edilən üsul seçilir; pulsuz lokal üsullar əvvəl. Xidmətin pulsuz olduğu yoxlanmadan fərz edilmir. Qiyməti bilinməyən üsul `UNKNOWN` göstərilir və icradan əvvəl istifadəçi maksimum məbləği təsdiqləyir.
+- **R-179** Bütün büdcə qaydaları qüvvədədir: aylıq 250-300 AZN hədəf, 300 AZN sərt limit, 130% dayanma qaydası, avtomatik ödənişli təkrar yoxdur, eyni ödənişli sorğunun dublikatı yoxdur, uğursuz iş avtomatik yeni ödənişli generasiya yaratmır, hər ödənişli əməliyyat açıq təsdiqlə.
+
+### 21.7 Higgsfield
+- **R-180** Uğurlu istehsal testi (müşahidə, qiymət qaydası deyil): Higgsfield · Muse Video 2.0 · Generate · 9:16 · 10 san · 720p · 3 vizual + 2 audio referans · 10 kredit / 10 saniyəlik uğurlu generasiya.
+- **R-181** Higgsfield-in yalnız-səs generasiyası, ayrıca danışan əvəzi, API, daimi səs klonu və lokal video redaktəsi yoxlanılana qədər **dəstəklənmir** sayılır (`UNVERIFIED`). Provider-dən asılı olmayan interfeyslər var: audio provider sonradan pipeline-ı yenidən yazmadan əlavə olunur. Higgsfield əsas video provider olaraq qalır. Ödənişli xidmət təsdiqsiz qoşulmur.
+
+### 21.8 Versiyalar və asset-lərin qorunması
+- **R-182** Səhnə səviyyəsində versiyalar: `EP01_SC03_V01` (orijinal), `_V02` (məs. Seymurun səsi), `_V03` (lip-sync) ... Hər versiyada: orijinal video, orijinal səs, dialoq mətni, personaj-replika xəritəsi, replika vaxtları, əvəz səsi, düzəliş tarixçəsi, generasiya parametrləri, provider və model, kredit sərfi, təsdiq statusu, aktiv versiya, əvvəlki versiyalar.
+- **R-183** İstənilən mövcud əvvəlki versiyaya yeni generasiya xərci olmadan qayıtmaq olar (yalnız aktiv göstərici dəyişir).
+- **R-184** Orijinal təsdiqlənmiş asset-lər heç vaxt üzərinə yazılmır və silinmir (DB trigger-ləri ilə qorunur). Yalnız səs düzəlişi yeni videonun surətini yaratmır: yeni versiya valideyn videosuna istinad edir.
+- **R-185** Metadata mövcud D1 arxitekturasında, media fayllar təsdiqlənmiş storage-də (private R2, sha256 adı). Böyük media DB-də və Git-də saxlanılmır.
+
+### 21.9 Gələcək: audio-first
+- **R-190** İki istehsal rejimi: **Mode A** (indiki, üstün): birbaşa səs+video generasiyası, lazım olanda seçici düzəliş. **Mode B** (gələcək, opsional): hər personajın replikası ayrıca yaradılıb təsdiqlənir, sonra video ona sinxron edilir; Akif, Seymur, Aleksandr, müvəqqəti personajlar, fon, effektlər, musiqi üçün ayrıca track-lar.
+- **R-191** Mode B avtomatik aktivləşdirilmir (`mode_b_enabled: false`). Keçid tövsiyəsindən əvvəl keyfiyyət, xərc, texniki imkan və provider imkanları müqayisə edilir. ElevenLabs və ya başqa ödənişli asılılıq yalnız zəruri olduqda və açıq təsdiqlə.

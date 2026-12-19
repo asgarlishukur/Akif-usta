@@ -78,6 +78,12 @@ Pilota qədər real testlər: təxminən **1-3 AZN** + Flow kreditləri (abunə 
 ## Phase 9: Pilot və acceptance
 - 1 Shorts tam yol, acceptance gate (R-150). Real xərclərlə `pricing.yaml`, `credits.yaml` və plan əmsallarının düzəldilməsi. Sonra 1 həftəlik paket.
 
+## Phase 4S: Seçici bərpa və personaj kimliyi (2026-12-19, PROJECT_SPEC §21)
+- ✅ Hazır (pulsuz, testlə): D1 sxemi (versiyalar, replikalar, track-lar, düzəlişlər, personajlar), düzəliş planlayıcısı (xərc müqayisəsi), Gateway inteqrasiyası, Telegram kartı + menyular + AZ/EN/RU mətn anlama, FFmpeg yalnız-səs əvəzi + lip-sync yoxlaması, versiyaya qayıtma, kəsilmiş işlərin bərpası, provider interfeysləri və mock-lar.
+- ⏳ Hesab/açar lazımdır: Telegram bot token + `OWNER_CHAT_ID`, Cloudflare açarları (deploy), R2 storage adapteri, runner workflow-u (Telegram faylının endirilməsi daxil).
+- ⏳ Provider-dən asılı: audio generasiya provider-i (seçim + təsdiq), lokal lip-sync, Higgsfield yalnız-səs/danışan əvəzi (yoxlanmalı), Demucs keyfiyyət testi, Mode B.
+- Real test xərci: 0 AZN (bütün testlər lokal fixture-larla). İlk real yoxlama: sahibin öz səs yazısı ilə bir replikanın əvəzi, pulsuz.
+
 ## Kritik yol
 Phase 0 → 1 → 2 → (2Q paralel) → 3 → 4 → 5 → 6 → 7 → 8 → 9.
 Bloklar: Flow abunəliyi (Google ödənişi işləməlidir) yalnız 2Q və 4-dən sonra lazımdır; Phase 0-3 ondan asılı deyil.

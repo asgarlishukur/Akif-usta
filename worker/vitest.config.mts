@@ -10,7 +10,7 @@ export default defineConfig(async () => {
         main: "./src/index.ts",
         wrangler: { configPath: "./wrangler.toml" },
         miniflare: {
-          bindings: { TEST_MIGRATIONS: migrations, RUNNER_HMAC_KEY: "test-key", TELEGRAM_WEBHOOK_SECRET: "tg-secret" },
+          bindings: { TEST_MIGRATIONS: migrations, RUNNER_HMAC_KEY: "test-key", TELEGRAM_WEBHOOK_SECRET: "tg-secret", OWNER_CHAT_ID: "777" },
         },
       }),
     ],

@@ -47,3 +47,12 @@ Status: ✅ təsdiqlənib · 🟡 təklif, istifadəçi təsdiqi gözlənilir ·
 ## Gözlənilən
 
 - Köhnə Master Specification: gələndə hər tələb PROJECT_SPEC.md ilə tutuşdurulacaq, fərqlər burada `D-xx` kimi qeyd olunacaq.
+
+## 2026-12-19: seçici bərpa və personaj kimliyi
+
+| ID | Tarix | Qərar | Status |
+|---|---|---|---|
+| D-34 | 2026-12-19 | Dörd daimi personaj: AKIF_USTA (167 sm), SEYMUR (179 sm, Akifdən dəqiq 12 sm uzun), SHUPCHELNIK, ALEXANDER_DMITRIEV. Müştərilər və digər fon personajları epizod üzrə müvəqqətidir; daimi olmaq yalnız istifadəçinin açıq təsdiqi ilə. Çatışmayan səs/görüntü referansları `PENDING`. | ✅ |
+| D-35 | 2026-12-19 | Aleksandrın əsl adı **Aleksandr Dmitriev**; "Bryukin Dramovich" yerlilərin onu səhv çağırdığı adlardandır (İvan, Andrey, Saşa zarafatının davamı). İstifadəçi "əsl ad + ləqəb" variantını seçdi; hansının əsl ad olduğu Claude-un şərhidir, istifadəçi tərsini istəsə dəyişir. | ✅ |
+| D-36 | 2026-12-19 | Seçici bərpa və dağıdıcı olmayan redaktə (PROJECT_SPEC §21): heç vaxt avtomatik tam bərpa yoxdur, pulsuz lokal FFmpeg üsulu əvvəl, video yalnız səs problemi üçün əvəz edilmir, səhnə versiyaları (`EP01_SC03_V0n`) və pulsuz geri qayıtma. | ✅ |
+| D-37 | 2026-12-19 | Higgsfield Muse Video 2.0 testi (9:16, 10 san, 720p, 3 vizual + 2 audio referans, 10 kredit) müşahidə olunan benchmark kimi qəbul edildi, qiymət qaydası deyil. Higgsfield-in yalnız-səs, danışan əvəzi, API, səs klonu, lokal redaktə imkanları yoxlanılana qədər `UNVERIFIED`. Mode B (audio-first) hazırlanıb, söndürülüb. | ✅ |

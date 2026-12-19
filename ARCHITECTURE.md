@@ -200,3 +200,63 @@ reconcile()         : provider hesabı / istifadəçinin Flow balansı → fərq
 | `notify.py` | Telegram chat id məntiqi (genişlənəcək) |
 | `audio.py`, `subtitles.py`, `text_norm.py`, `lexicon.az.yaml` | səs və Azərbaycan dili subtitrləri |
 | `costs.py`, `state.py` | yalnız ideya; D1 əsaslı yeni kodla əvəz olunur |
+
+## 15. Seçici bərpa və səhnə versiyaları (PROJECT_SPEC §21, D-34…D-37)
+
+### 15.1 Cədvəllər (migrasiya `0002_selective_regen.sql`)
+| Cədvəl | Nə saxlayır |
+|---|---|
+| `characters` | Daimi (kanondan sinxron) və epizod üzrə müvəqqəti personajlar: kimlik, ləqəblər (Telegram üçün), vizual/səs referans statusu (`APPROVED`/`PENDING`), `identity_hash` (müştəri təkrarı yoxlaması), `promoted_to`. |
+| `scene_versions` | `EP01_SC03_V0n`: valideyn, düzəliş, video/səs asset id-ləri, müddət, rejim (A/B), provider, model, parametrlər, kredit, AZN, status. Media göstəriciləri dəyişməzdir, versiyalar silinmir (trigger). |
+| `scene_active` | Səhnənin aktiv versiyası. Geri qayıtma = göstəricinin dəyişməsi (xərc 0). |
+| `version_tracks` | Müstəqil audio track-lar: `mixed`, `dialogue:<personaj>`, `ambience`, `sfx`, `music` (Mode B və ya ayırma). |
+| `dialogue_segments` | Replika mətni, personaj, başlanğıc/son ms, emosiya, dil, mənbə (`native`/`replacement`/`upload`). |
+| `corrections` | Düzəliş sorğusu: növ, hədəf personaj və replikalar, plan (bütün üsullar + xərc müqayisəsi), seçilmiş üsul, qiymət statusu, vəziyyət, Gateway `op_id`. |
+| `tg_tokens`, `tg_outbox`, `tg_chat_state` | Qısa `callback_data` tokenləri, göndərilməmiş Telegram mesajları, chat konteksti. |
+- `assets` üzərində trigger: `APPROVED` asset-in `sha256/r2_key/kind`-i dəyişdirilmir və silinmir.
+
+### 15.2 Axın
+```
+səhnə kartı (Telegram) ──düymə/mətn──► Worker: requestCorrection
+   planner: üsullar ucuzdan bahaya → mümkün deyilsə səbəb → büdcə ön yoxlaması
+   ├─ pulsuz (FFmpeg)          → READY
+   ├─ ödənişli, qiymət məlum   → AWAITING_APPROVAL → sahib təsdiqləyir → READY (+ bir dəfəlik override, sərt limit qalır)
+   ├─ ödənişli, qiymət NAMƏLUM → AWAITING_APPROVAL → sahib maksimum məbləğ yazır → READY
+   └─ mümkün deyil             → BLOCKED (səbəb + alternativ düymələr)
+Runner: claim (lease) → [ödənişlidirsə Gateway begin("corr:<id>")] → FFmpeg → R2 → complete → yeni DRAFT versiya → səhnə kartı
+Sahib: ✅ → versiya APPROVED + aktiv · ↩️ → əvvəlki versiya aktiv (pulsuz)
+```
+- Dublikat qoruması: eyni versiya + növ + personaj + parametr üçün açıq düzəliş təkrar yaradılmır; ödənişli hissə Gateway-də `corr:<id>` idempotency açarı ilə bir dəfə icra olunur.
+- Kəsilmiş iş: `recoverCorrections` → ödənişli sorğu çıxmayıbsa `READY`; `SUBMITTING`/qeyri-müəyyəndirsə `NEEDS_RECONCILIATION` (avtomatik təkrar yox).
+- Səs problemi üçün video bərpası **heç vaxt avtomatik seçilmir** (`fallback`), yalnız sahib həmin düyməni basanda.
+
+### 15.3 Yalnız-səs əvəzi (runner `akif/regen/`)
+1. Orijinal səs çıxarılır (və ya saxlanılan mixed track). Hədəf replikanın pəncərəsində orijinal danışığın başlanğıc/son anı ölçülür (`silencedetect`).
+2. Yeni dubl: kənar səssizlik kəsilir; qısadırsa pauza ilə tamamlanır; uzundursa yalnız ±6% temp (söz kəsilmir), artıq fərq → `timing_mismatch` (yeni dubl lazımdır).
+3. Səviyyə orijinal replikaya uyğunlaşdırılır (`volumedetect`).
+4. Pəncərə: orijinal 40 ms fade ilə səssizləşir, yeni dubl + eyni yazının sakit hissəsindən room tone qoyulur (və ya Mode B/ayırma varsa təmiz fon track-ı). Pəncərədən kənar nümunələr **bit-bərabər** saxlanılır və yoxlanılır.
+5. Lip-sync yoxlaması: başlanğıc/son fərqi ≤ 120 ms. Keçməsə növbəti addımlar R-171 sırası ilə təklif olunur.
+6. Remux: `-c:v copy` (video yenidən kodlanmır); video stream hash-i orijinalla müqayisə olunur. Yoxlama uğursuzdursa nəticə rədd edilir (səssiz pisləşmə yoxdur).
+- Pulsuz və hazır: `replace_segment_upload` (sahibin yazısı), `segment_tempo`, `timing_shift`, `gain`, `denoise`, `trim` (dəqiq kəsmə üçün video yenidən kodlanır), versiyaya qayıtma.
+- Provider-dən asılı (hələ icra olunmur, `BLOCKED: provider_missing`): `replace_segment_tts`, `higgsfield_audio_only`, `lipsync_local`, `local_video_edit`, `shot_regen`/`full_regen` (Higgsfield-də sahib tərəfindən manual).
+
+### 15.4 Provider interfeysləri
+- `AudioProvider` (`estimate()` maksimum qiymət və ya `None` = NAMƏLUM; `synthesize()`), `Separator` (`available()`, `separate()`), `Registry` (status yalnız `config/regen.yaml`-dan). `MockAudioProvider` yalnız testlərdə (`simulated`, istehsalda rədd edilir).
+- Yeni provider: `regen.yaml`-da status və qiymət + adapter + testlər; status `VERIFIED` olmadan avtomatik istifadə edilmir.
+
+### 15.5 Səs ayırma alətinin qiymətləndirilməsi
+| Alət | Lisenziya | Qiymət | Qeyd |
+|---|---|---|---|
+| Demucs (htdemucs) | MIT | pulsuz | Ən yaxşı açıq keyfiyyət; PyTorch ~1-2 GB, Actions CPU-da 10 san klip ~0,5-2 dəq (təxmin). Status `UNVERIFIED`: real səhnədə dinləmə testindən sonra `VERIFIED` edilə bilər. |
+| Spleeter | MIT | pulsuz | Köhnə, keyfiyyəti aşağı; TensorFlow. Tövsiyə olunmur. |
+| FFmpeg room-tone doldurma | LGPL/GPL | pulsuz | İndiki üsul: ayırma yoxdur, pəncərə dəyişdirilir. Fon musiqisi pəncərədə kəsilə bilər: preview mütləq dinlənir. |
+
+### 15.6 Mode A və Mode B
+| | Mode A (indiki) | Mode B (gələcək) |
+|---|---|---|
+| Axın | Higgsfield səs+video birlikdə | Əvvəl hər replika ayrıca, sonra səsə sinxron video |
+| Səs düzəlişi | Qarışıq track: room-tone və ya ayırma | Hər personaj ayrıca track: təmiz əvəz |
+| Lazım olan | Mövcud Higgsfield (yoxlanılıb) | Audio provider + səsə sinxron video (Higgsfield-də yoxlanılmayıb) |
+| Xərc | ~10 kr / 10 san (müşahidə) | Audio provider xərci + video; hələ NAMƏLUM |
+| Status | Aktiv | `mode_b_enabled: false`, Worker Mode B versiyasını rədd edir |
+Tövsiyə: Mode A qalır. Mode B yalnız Higgsfield-in səsə sinxron video imkanı və uyğun audio provider yoxlanandan sonra müqayisə testi ilə.
