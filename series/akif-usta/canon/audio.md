@@ -10,3 +10,7 @@
 - Situasiya fon musiqisi (tema mahnısı deyil), bütün video boyu, danışıqdan ~6-13 dB aşağı, boşluqlarda qalxır; səhnə dönüşlərində swell.
 - Üslub: saz/ud/akkordeon tonlu qısa əhval-ruhiyyə kuları (söhbət, əsəbi, pıçıltı/plan, xoşbəxt, ürəyəyatan), 2 san crossfade.
 - Miks: səslər loudnorm -16 LUFS; musiqi -3 dB + sidechaincompress (threshold 0.05, ratio 3); səssiz kadrlarda brown-noise room tone.
+
+## Səs referansları və düzəlişlər (2026-12-19, D-34, D-36)
+- Daimi personajların səs referansları **PENDING**: Higgsfield üçün təsdiqlənmiş audio referans kanonda yoxdur (Muse Video 2.0 testində 2 audio referans istifadə olunub, hansılar olduğu kanona yazılmayıb).
+- Səhnənin səsi pis olsa bütün səhnə yenidən yaradılmır: yalnız həmin replika dəyişdirilir, video və digər səslər saxlanılır (PROJECT_SPEC §21).

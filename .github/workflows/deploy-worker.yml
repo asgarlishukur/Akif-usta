@@ -53,6 +53,9 @@ jobs:
           import re, sys
           p = "wrangler.toml"; s = open(p).read()
           s = re.sub(r"BUDGET_JSON = '.*'", "BUDGET_JSON = '" + sys.argv[1] + "'", s)
+          import json, yaml
+          rj = json.dumps(yaml.safe_load(open("../config/regen.yaml")), separators=(",", ":"), default=str)
+          s = re.sub(r"REGEN_JSON = '.*'", lambda m: "REGEN_JSON = '" + rj + "'", s)
           open(p, "w").write(s)
           PY
       - name: Migrate + deploy

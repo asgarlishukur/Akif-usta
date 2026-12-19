@@ -20,6 +20,20 @@ describe("internal API", () => {
   });
 });
 
+describe("selective regeneration API", () => {
+  it("refuses audio-first (Mode B) versions while mode_b_enabled is false", async () => {
+    const r = await call("/api/versions/create", { scene_id: "EP09_SCB", mode: "B" });
+    expect(r.status).toBe(400);
+    expect(((await r.json()) as any).error).toContain("mode B");
+  });
+  it("REGEN_JSON in wrangler.toml never enables Mode B or a paid audio provider", async () => {
+    const { env } = await import("cloudflare:test");
+    const c = JSON.parse((env as any).REGEN_JSON);
+    expect(c.mode_b_enabled).toBe(false);
+    for (const k of ["audio_tts", "lipsync_local", "higgsfield_audio_only", "higgsfield_speaker_replace", "higgsfield_local_edit"]) expect(c.capabilities[k].status).not.toBe("VERIFIED");
+  });
+});
+
 describe("signature compatibility with the Python runner", () => {
   it("matches the shared test vector", async () => {
     expect(await sign("k", "1700000000", '{"a":1}')).toBe("1b6ad1bc9bf48c52ce01939866d5877c6cc4e87ddad27e16673cb8c4964394a3");

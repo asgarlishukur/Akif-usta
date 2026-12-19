@@ -1,7 +1,11 @@
 # Personajlar
 
-## Akif Usta — APPROVED
+> Texniki reyestr (kodlar, boylar, referans statusları): `../characters.yaml`. Daimi personajlar (D-34): AKIF_USTA, SEYMUR, SHUPCHELNIK, ALEXANDER_DMITRIEV.
+> Səs referansları: dördü üçün də **PENDING** (istifadəçi təsdiqləyənə qədər uydurulmur).
+
+## Akif Usta — APPROVED (kod: AKIF_USTA)
 - **Rol:** dükan sahibi, usta. 54 yaş.
+- **Boy və bədən (istifadəçi, 2026-12-19):** 167 sm; qısa, dolu, enli çiyinli; təbii baş-boyun duruşu. Təsdiqlənmiş üz geometriyası və səs kimliyi qorunur.
 - **Görünüş (Stil v2, 2026-12-17):** kök, mehriban "ayıcıq dayı"; boz kepka (flat cap), səliqəli boz saqqal, qırmızı yanaqlar, qəhvəyi gözlər, açıq zeytun dəri, tünd qaşlar.
   Boynunda **nazik köhnə pambıq çəhrayı-qırmızı iş dəsmalı**: boynun arxasından asılır, düz ucları sinəyə düşür, toxunma (knitted) deyil, düyün yoxdur.
   Açıq boz, bir az kirli, yaxası açıq iş köynəyi, qolları çirməli; tünd boz köhnə enli büzməli şalvar; qara bağcıqlı tufli.
@@ -10,8 +14,9 @@
 - **Danışıq:** Bakı danışıq dili, ədəbi deyil ("gələcəm", "gələcəyəm" yox), emosional nidalar ("ayə sus", "səs salma", "vay dədə"). "Seymuuur!" çağırışı.
 - **Səs:** qalın, bir az xırıltılı (ElevenLabs saxlanmış səs "Akif Usta"; istifadəçi sonra dəyişə bilər).
 
-## Seymur — APPROVED
+## Seymur — APPROVED (kod: SEYMUR)
 - **Rol:** Akifin şagirdi ("uçenik"). 19-20 yaş.
+- **Boy və bədən (istifadəçi, 2026-12-19):** 179 sm, Akifdən **dəqiq 12 sm** uzun; həddən artıq arıq, uzun əl-ayaq, dar çiyinlər. Orijinal üz geometriyası və səs kimliyi qorunur, üz "sürüşməsi" olmamalıdır.
 - **Görünüş (Stil v2):** uzun boylu, arıq (istifadəçi arıq saxlamağı seçib); buruq qara saç, böyük qulaqlar, iri sadəlövh gözlər, təəccüblü qaşlar.
   Təmiz ağ futbolka, tünd göy kombinezon. Usta kirli, şagird təmizdir (kontrast).
 - **Arxa plan:** Neftçaladandır, atası rəhmətə gedib, Bakıya gəlib; Akif onu yanına götürüb.
@@ -19,17 +24,20 @@
 - **Danışıq:** Neftçala (cənub) ləhcəsi, sakit, enerjisi az, bir az tez danışır.
 - **Səs:** klonlanmış səs (eleven_v3, stability 0.5, ləhcə + sakit teqləri, +1 ton). Səs ID-ləri private konfiqdadır.
 
-## Şupçelnik — APPROVED
+## Şupçelnik — APPROVED (kod: SHUPCHELNIK)
 - **Rol:** dükanın pişiyi, "patron".
 - **Görünüş:** çox kök sarı-zolaqlı (ginger tabby) erkək pişik, krem qarın, sol qulağı cırıq, burnunda yağ ləkəsi, darıxmış "boss" sifəti.
 - **Ad:** istifadəçi tərəfindən sabitlənib. Mənşəyi: `story.md`.
+- **Səs:** yalnız təbii pişik səsləri (miyovuldama, mırıltı), heç vaxt söz demir. Xasiyyəti (tənbəl "patron") qorunur.
 
-## Aleksandr Bryukin Dramovich — APPROVED (ad, rol, görünüş)
+## Aleksandr Dmitriev — APPROVED (ad, rol, görünüş; kod: ALEXANDER_DMITRIEV)
+- **Ad (istifadəçi seçimi 2026-12-19, D-35):** əsl adı **Aleksandr Dmitriev**. "Bryukin Dramovich" yerlilərin onu səhv çağırdığı adlardandır (əvvəlki kanonda tam ad kimi yazılmışdı).
 - **Rol:** sexdəki stolovayanın ("Stalova PolnuBak") sahibi, rusdilli qonşu.
 - **Görünüş:** sağlam, arıq, uzun boylu, sarışın; ağ geyim və ağ papaq, səliqəli amma köhnəlmiş.
 - **Danışıq:** yarı rusca, yarı azərbaycanca qırıq dil. "Ehh, siz azərbaycanlılar həmişə belesiz".
 - **Satır:** borş, Kiyev kotleti, Stolichny salatı və s.
-- **Daimi zarafat:** yerlilər adını heç vaxt düz demir: İvan, Andrey, Saşa...
+- **Daimi zarafat:** yerlilər adını heç vaxt düz demir: İvan, Andrey, Saşa, "Bryukin Dramovich"...
+- **Referans:** təsdiqlənmiş reference sheet hələ yoxdur (PENDING).
 - Nisyə dəftəri zarafatı (Akif ən çox borcludur) ona keçə bilər (PROPOSED).
 
 ## Qulu müəllim — PROPOSED
@@ -44,7 +52,11 @@
 | Kansaner | Elçin | həmişə üşüyür |
 | Moyka "Ramiz tər-təmiz" | Ramiz | təmizlik dəlisi, Seymurla su döyüşü |
 
-## Müştərilər
+## Müştərilər və müvəqqəti personajlar (D-34)
+- Müştəri, qonaq, kuryer və s. **epizod üzrə** yaradılır, daimi qeydiyyat tələb etmir. Yaş, cins, görünüş, bədən, geyim, saç, səs tembri, xarakter, peşə ssenariyə görə dəyişir.
+- Epizod boyu eyni üz, geyim, səs və görünüş. Əlaqəsiz epizodlarda eyni müştəri lazımsız təkrarlanmır.
+- Danışıq təbii Azərbaycan dilidir (ssenari başqa dil istəməsə), türk tələffüzü və robot səsi yoxdur.
+- Müvəqqəti personaj yalnız istifadəçinin açıq təsdiqi ilə daimi olur.
 - **Rauf — PROPOSED:** ~40 yaş, arıq, bığlı, tünd göy pencək. "Təzə detal" epizodunda; avtomobili `vehicles.md`-də.
 
 ## Yeni personaj qaydası

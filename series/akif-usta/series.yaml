@@ -1,13 +1,16 @@
 id: akif-usta
 name: "AKİF USTA"
 language: az
+character_registry: characters.yaml   # full permanent registry incl. heights and voice/visual reference status
 characters:
   akif:   {status: approved, permanent: true, ref: reference/akif-sheet-v2.png,
-           look: "54, short and stout, kind; grey flat cap, grey beard, pink-red work rag over the neck"}
+           look: "54, 167 cm, short, stocky, broad-shouldered, kind; grey flat cap, grey beard, pink-red work rag over the neck"}
   seymur: {status: approved, permanent: true, ref: reference/seymur-sheet-v2.png,
-           look: "19-20, tall and skinny apprentice; curly hair, big ears, blue overalls, white t-shirt"}
+           look: "19-20, 179 cm (12 cm taller than the master), extremely skinny, long limbs; curly hair, big ears, blue overalls, white t-shirt"}
   supcelnik: {status: approved, permanent: true, ref: reference/supcelnik-final.png,
            look: "very fat ginger tabby tomcat, cream belly, torn left ear, bored boss face"}
+  alexander_dmitriev: {status: approved, permanent: true, ref: null,
+           look: "tall slim blond man, white cook's outfit and cap"}
 locations:
   shop: {status: approved, refs: [reference/kadrlar-v2/k02.png, reference/kadrlar-v2/k04.png, reference/kadrlar-v2/k11.png, reference/kadrlar-v2/k21.png]}
 style: "Real-looking, busy, lived-in workshop with blurred background; characters simple with slightly caricatured heads. Never empty or painted-looking."

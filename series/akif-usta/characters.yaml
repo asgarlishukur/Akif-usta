@@ -1,0 +1,66 @@
+# Permanent character registry (canon data; human-readable canon is canon/characters.md).
+# Codes are stable ids used by the pipeline. Names never go into video prompts: `prompt_description` does.
+# Voice/visual reference status: APPROVED only when the owner approved that exact reference; otherwise PENDING.
+# Reference files live in private storage; this public file holds only their index codes.
+series: akif-usta
+language_rule: "Natural, fluent Baku colloquial Azerbaijani. No Turkish words or Turkish pronunciation. No robotic speech."
+permanent:
+  - code: AKIF_USTA
+    display_name: "Akif Usta"
+    aliases: ["akif", "akif usta", "usta", "акиф", "акиф уста"]
+    canon_status: APPROVED
+    identity:
+      height_cm: 167
+      build: "short, stocky, broad-shouldered, round belly; natural head and neck alignment"
+      age: 54
+      look: "grey flat cap, neat grey beard, red cheeks, brown eyes, light olive skin, dark brows; thin old pink-red cotton work rag hanging around the neck (no knot); light grey slightly dirty open-collar work shirt, sleeves rolled; dark grey old wide pleated trousers; black laced shoes"
+      personality: "kind and soft inside, a little rough from the work, quick-witted, small harmless tricks"
+      speech: "Baku colloquial, emotional interjections; deep, slightly raspy voice"
+    prompt_description: "a short, stocky, broad-shouldered 54-year-old mechanic with a grey flat cap, a neat grey beard and a pink-red work rag around his neck"
+    visual_refs: {status: APPROVED, codes: ["reference/akif-sheet-v2.png"]}
+    voice_refs: {status: PENDING, note: "No Higgsfield audio reference approved in canon yet (an ElevenLabs timbre exists from 2026-12-15 tests)."}
+  - code: SEYMUR
+    display_name: "Seymur"
+    aliases: ["seymur", "seymurun", "сеймур"]
+    canon_status: APPROVED
+    identity:
+      height_cm: 179
+      height_rule: "exactly 12 cm taller than AKIF_USTA"
+      build: "extremely skinny, long limbs, narrow shoulders"
+      age: "19-20"
+      look: "curly black hair, big ears, big naive eyes, surprised brows; clean white t-shirt, dark blue overalls"
+      personality: "naive and pure-hearted; accidentally exposes the master's tricks"
+      speech: "calm, low energy, a little fast; Neftchala (southern) accent"
+    prompt_description: "a very tall, extremely skinny young apprentice with long limbs, narrow shoulders, curly black hair and big ears, in a white t-shirt and dark blue overalls"
+    visual_refs: {status: APPROVED, codes: ["reference/seymur-sheet-v2.png"]}
+    voice_refs: {status: PENDING, note: "Voice choice from 2026-12-15 tests was never finalised; no approved reference."}
+  - code: SHUPCHELNIK
+    display_name: "Şupçelnik"
+    aliases: ["şupçelnik", "supcelnik", "pişik", "cat", "кот", "шупчельник"]
+    canon_status: APPROVED
+    identity:
+      species: "cat"
+      build: "very fat ginger tabby tomcat, cream belly"
+      look: "torn left ear, oil smudge on the nose, bored 'boss' face"
+      personality: "the shop's lazy boss; independent character"
+      vocalization: "natural cat sounds only (meows, purrs, grumbles); never speaks words"
+    prompt_description: "a very fat ginger tabby tomcat with a cream belly, a torn left ear, an oil smudge on his nose and a bored boss face"
+    visual_refs: {status: APPROVED, codes: ["reference/supcelnik-final.png"]}
+    voice_refs: {status: PENDING, note: "No approved cat vocalization reference."}
+  - code: ALEXANDER_DMITRIEV
+    display_name: "Aleksandr"
+    aliases: ["aleksandr", "alexander", "dmitriev", "saşa", "sasha", "ivan", "andrey", "bryukin", "dramovich", "александр", "саша", "дмитриев"]
+    canon_status: APPROVED
+    identity:
+      real_name: "Aleksandr Dmitriev"
+      wrong_names_used_by_locals: ["İvan", "Andrey", "Saşa", "Bryukin Dramovich"]
+      build: "healthy, slim, tall"
+      look: "blond; white cook's clothes and white cap, neat but worn"
+      role: "owner of the canteen 'Stalova PolnuBak' in the workshop complex"
+      personality: "friendly Russian-speaking neighbour, a bit tired of the locals"
+      speech: "half Russian, half broken Azerbaijani"
+    prompt_description: "a tall, slim blond man in a white cook's outfit and white cap"
+    visual_refs: {status: PENDING, note: "No approved reference sheet yet (yard frame k10 not approved)."}
+    voice_refs: {status: PENDING}
+temporary_characters:
+  rule: "Customers, visitors, drivers and other background people are episode-scoped. Same face, clothes and voice for the whole episode. Promotion to permanent only with the owner's explicit approval."
