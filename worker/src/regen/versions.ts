@@ -99,7 +99,7 @@ export async function approveVersion(db: D1Database, id: string, actor: string) 
 
 export async function rejectVersion(db: D1Database, id: string, actor: string) {
   const r = await db.prepare("UPDATE scene_versions SET status='REJECTED' WHERE id=? AND status='DRAFT'").bind(id).run();
-  if (r.meta.changes !== 1) return { ok: false, reason: "not_draft" };
+  if (r.meta.changes === 0) return { ok: false, reason: "not_draft" };
   await db.batch([
     db.prepare("UPDATE corrections SET state='CANCELLED' WHERE result_version_id=? AND state='REVIEW'").bind(id),
     db.prepare("INSERT INTO audit_log (actor, action, after_json) VALUES (?, 'version:reject', ?)").bind(actor, JSON.stringify({ id })),

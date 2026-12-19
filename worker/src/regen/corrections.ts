@@ -141,8 +141,8 @@ export async function authorizeIdentity(db: D1Database, cfg: BudgetConfig, regen
 
 export async function cancelCorrection(db: D1Database, id: string, actor: string) {
   const r = await db.prepare("UPDATE corrections SET state='CANCELLED', updated_at=strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE id=? AND state IN ('AWAITING_APPROVAL','READY','BLOCKED')").bind(id).run();
-  if (r.meta.changes === 1) await db.prepare("INSERT INTO audit_log (actor, action, after_json) VALUES (?, 'correction:cancel', ?)").bind(actor, JSON.stringify({ id })).run();
-  return { ok: r.meta.changes === 1 };
+  if (r.meta.changes > 0) await db.prepare("INSERT INTO audit_log (actor, action, after_json) VALUES (?, 'correction:cancel', ?)").bind(actor, JSON.stringify({ id })).run();
+  return { ok: r.meta.changes > 0 };
 }
 
 const nowSec = () => Math.floor(Date.now() / 1000);
@@ -153,7 +153,7 @@ export async function claimCorrection(db: D1Database, id: string, lease_sec = 90
       WHERE id=? AND state='READY'`).bind(nowSec() + lease_sec, id).run();
   const c = await getCorrection(db, id);
   if (!c) throw new Error("unknown correction");
-  if (r.meta.changes !== 1) return { action: c.state === "RUNNING" ? "wait" : "skip", state: c.state };
+  if (r.meta.changes === 0) return { action: c.state === "RUNNING" ? "wait" : "skip", state: c.state };
   const base = await getVersion(db, c.base_version_id);
   return {
     action: "run", correction: { ...c, plan: JSON.parse(c.plan_json), params: JSON.parse(c.params_json), segment_idx: JSON.parse(c.segment_idx_json) },

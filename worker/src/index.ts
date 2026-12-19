@@ -7,7 +7,11 @@ import { loadRegen } from "./regen/config";
 import * as ver from "./regen/versions";
 import * as chars from "./regen/characters";
 import * as corr from "./regen/corrections";
-import { handleUpdate, sendSceneCard } from "./telegram/bot";
+import { handleUpdate, sendBudgetCard, sendSceneCard } from "./telegram/bot";
+import { syncDirty, syncStatus } from "./control/status";
+import * as prod from "./control/production";
+import { reservePackage } from "./control/intake";
+import * as pub from "./control/publish";
 import { flushOutbox } from "./telegram/send";
 
 export interface Env {
@@ -84,6 +88,20 @@ const api: Record<string, Handler> = {
   // Telegram (runner-triggered cards; the bot itself lives behind the webhook)
   "/api/telegram/scene-card": (env, b) => sendSceneCard(env, b.version_id, { preview_url: b.preview_url ?? null }),
   "/api/telegram/flush": (env) => flushOutbox(env),
+  "/api/telegram/status": (env, b) => syncStatus(env, loadBudget(env.BUDGET_JSON), b.production_id, b.month ?? new Date().toISOString().slice(0, 7)),
+  "/api/telegram/status-dirty": (env, b) => syncDirty(env, loadBudget(env.BUDGET_JSON), b.month ?? new Date().toISOString().slice(0, 7)),
+  "/api/telegram/budget-card": (env, b) => sendBudgetCard(env, b.token),
+
+  // Production control (R-241)
+  "/api/production/fail-step": async (env, b) => { await prod.failStep(env.DB, b.production_id, b.step_id, String(b.error ?? "")); return { ok: true }; },
+  "/api/production/pause": (env, b) => prod.pauseProduction(env.DB, b.production_id, b.reason ?? "PAUSED_HUMAN", "runner"),
+  "/api/production/package-reserve": (env, b) => reservePackage(env.DB, loadBudget(env.BUDGET_JSON), b),
+
+  // Publishing (mock until YouTube is connected, R-295)
+  "/api/publish/create": (env, b) => pub.createJob(env.DB, b),
+  "/api/publish/claim": (env, b) => pub.claimJob(env.DB, b.id),
+  "/api/publish/session": (env, b) => pub.saveSession(env.DB, b.id, b.upload_session),
+  "/api/publish/result": (env, b) => pub.finishJob(env.DB, b.id, b),
 };
 
 export default {

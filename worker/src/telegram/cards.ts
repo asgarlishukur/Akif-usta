@@ -5,9 +5,30 @@ import type { Plan, MethodOption } from "../regen/planner";
 export interface Button { text: string; callback_data: string }
 export type Keyboard = Button[][];
 
+// Actions that change something: one press only (R-244). Menus can be pressed again.
+export const ONCE_ACTIONS = new Set(["approve", "capprove", "ccancel", "cauth", "calt", "regen", "prev", "prevok", "pause",
+  "presume", "pcancel", "pretry", "ppause", "cred", "bapprove", "breject"]);
+
+/** The state a button belongs to: when it changes, the button stops working (R-243). */
+export function stateKeyFor(p: Record<string, unknown>): string | null {
+  if (typeof p.k === "string") return `corr:${p.k}`;
+  if (typeof p.tok === "string") return `appr:${p.tok}`;
+  if (typeof p.v === "string") return `scene:${p.v.replace(/_V\d+$/, "")}`;
+  if (typeof p.p === "string") return `prod:${p.p}`;
+  return null;
+}
+
+export async function stateVer(db: D1Database, key: string): Promise<number> {
+  const r = await db.prepare("SELECT ver FROM state_versions WHERE key=?").bind(key).first<{ ver: number }>();
+  return r?.ver ?? 0;
+}
+
 export async function btn(db: D1Database, text: string, payload: Record<string, unknown>): Promise<Button> {
   const token = newToken();
-  await db.prepare("INSERT INTO tg_tokens (token, payload_json) VALUES (?, ?)").bind(token, JSON.stringify(payload)).run();
+  const key = stateKeyFor(payload);
+  const ver = key ? await stateVer(db, key) : null;
+  await db.prepare("INSERT INTO tg_tokens (token, payload_json, state_key, state_ver, once) VALUES (?, ?, ?, ?, ?)")
+    .bind(token, JSON.stringify(payload), key, ver, ONCE_ACTIONS.has(String(payload.a)) ? 1 : 0).run();
   return { text, callback_data: `t:${token}` };   // 14 bytes, far below the 64-byte limit
 }
 
@@ -90,6 +111,7 @@ export async function sceneKeyboard(db: D1Database, version_id: string): Promise
     [await b("🔊 Səs", "audio"), await b("🖼 Görüntü", "visual"), await b("⏱ Vaxt", "timing")],
     [await b("🔄 Səhnəni yenidən", "regen"), await b("✏️ Öz düzəlişim", "custom")],
     [await b("↩️ Əvvəlki versiya", "prev"), await b("⏸ Pauza", "pause")],
+    [await b("🔍 Əvvəl/Sonra", "cmp"), await b("📥 Klip yüklə", "clipup"), await b("↩️ Son təsdiqlənmiş", "prevok")],
   ];
 }
 

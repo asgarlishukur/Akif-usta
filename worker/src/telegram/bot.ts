@@ -9,6 +9,11 @@ import type { CorrectionKind, Plan } from "../regen/planner";
 import { btn, correctionKeyboard, planText, sceneCardText, sceneKeyboard, VOICE_OPTIONS, type Keyboard } from "./cards";
 import { deliver, type TgCall } from "./send";
 import { parseIntent, type CharacterRef } from "./nlp";
+import { decide } from "../approvals";
+import * as prod from "../control/production";
+import { syncStatus } from "../control/status";
+import { receiveClip, recordCredits, TOO_BIG_HELP_AZ, type ClipFile, type CreditKind } from "../control/intake";
+import { stateVer } from "./cards";
 
 export interface BotEnv {
   DB: D1Database;
@@ -90,23 +95,147 @@ const SIMPLE_VOPT: Record<string, { kind: CorrectionKind; params: Record<string,
   identity: { kind: "VOICE", params: { identity_change: true } },
 };
 
+async function refreshStatus(env: BotEnv, production_id: string | null | undefined) {
+  if (production_id) await syncStatus(env, loadBudget(env.BUDGET_JSON), production_id, month());
+}
+
 async function pause(env: BotEnv, v: string): Promise<TgCall[]> {
   const ver = await getVersion(env.DB, v);
   if (ver?.production_id) {
-    await env.DB.batch([
-      env.DB.prepare("UPDATE productions SET state='PAUSED_HUMAN' WHERE id=?").bind(ver.production_id),
-      env.DB.prepare("INSERT INTO audit_log (actor, action, after_json) VALUES ('owner', 'production:pause', ?)").bind(JSON.stringify({ id: ver.production_id })),
-    ]);
+    await prod.pauseProduction(env.DB, ver.production_id);
+    await refreshStatus(env, ver.production_id);
   }
-  return [msg("⏸ İstehsal dayandırıldı. Davam üçün Resume.")];
+  return [msg("⏸ İstehsal dayandırıldı. Davam üçün status mesajında ▶️ Davam.")];
 }
+
+const RESUME_AZ: Record<string, string> = {
+  budget_approval_pending: "Əvvəlcə gözləyən büdcə təsdiqinə cavab verin.", unknown_production: "İstehsal tapılmadı.",
+};
+const RETRY_AZ: Record<string, string> = {
+  no_failed_step: "Uğursuz addım yoxdur.", paid_outcome_unknown: "Ödənişli sorğunun nəticəsi bəlli deyil: avtomatik təkrar olunmur. Əvvəl Higgsfield-də yoxlayın.",
+  paid_retry_needs_approval: "Bu addım ödənişlidir: təkrar üçün ayrıca təsdiq lazımdır (xərc əvvəl göstəriləcək).",
+};
+
+const PROD_ACTIONS = new Set(["ppause", "presume", "pretry", "pcancelq", "pcancel", "pscenes", "perr", "phist"]);
+
+async function productionAction(env: BotEnv, chat: string, p: any): Promise<TgCall[]> {
+  const id: string = p.p;
+  switch (p.a) {
+    case "ppause": { await prod.pauseProduction(env.DB, id); await refreshStatus(env, id); return []; }
+    case "presume": {
+      const r = await prod.resumeProduction(env.DB, id);
+      await refreshStatus(env, id);
+      return r.ok ? [] : [msg(`▶️ Davam etmək olmadı. ${RESUME_AZ[r.reason!] ?? r.reason}`)];
+    }
+    case "pretry": {
+      const r = await prod.retryStep(env.DB, id, p.s ?? null);
+      await refreshStatus(env, id);
+      return [msg(r.ok ? `🔁 Addım yenidən növbədədir: ${r.step}` : `🔁 ${RETRY_AZ[r.reason!] ?? r.reason}`)];
+    }
+    case "pcancelq": return [msg("✖️ İstehsal ləğv edilsin? Ödənişə çatmamış rezervlər buraxılacaq, fayllar silinmir.",
+      [[await btn(env.DB, "Bəli, ləğv et", { a: "pcancel", p: id }), await btn(env.DB, "Xeyr", { a: "noop" })]])];
+    case "pcancel": {
+      const r = await prod.cancelProduction(env.DB, id);
+      await refreshStatus(env, id);
+      return [msg(`✖️ Ləğv edildi. Buraxılan rezerv: ${r.released ?? 0}.${r.open_paid_ops ? ` Nəticəsi bəlli olmayan ödənişli sorğu: ${r.open_paid_ops} (yoxlanmalıdır).` : ""}`)];
+    }
+    case "pscenes": {
+      const rows = (await env.DB.prepare(`SELECT s.id, a.version_id, v.status FROM scenes s LEFT JOIN scene_active a ON a.scene_id=s.id
+        LEFT JOIN scene_versions v ON v.id=a.version_id WHERE s.production_id=? ORDER BY s.idx`).bind(id).all<any>()).results;
+      if (!rows.length) return [msg("Səhnə yoxdur.")];
+      const kb: Keyboard = [];
+      for (const r of rows.slice(0, 24)) {
+        const icon = r.status === "APPROVED" ? "✅" : r.version_id ? "🔄" : "⚪";
+        kb.push([r.version_id ? await btn(env.DB, `${icon} ${r.id}`, { a: "open", v: r.version_id }) : await btn(env.DB, `${icon} ${r.id} · 📥 klip`, { a: "clipup", s: r.id, p: id })]);
+      }
+      return [msg("🎬 Səhnəni seçin (aç, düzəlt və ya yenidən generasiya):", kb)];
+    }
+    case "perr": {
+      const e = await prod.errors(env.DB, id);
+      const L = ["⚠️ Xətalar"];
+      for (const s of e.steps) L.push(`• Addım ${s.name}: ${s.error ?? "?"}`);
+      for (const o of e.ops) L.push(`• ${o.kind}: ${o.state}${o.error ? ` (${String(o.error).slice(0, 80)})` : ""}`);
+      for (const c of e.corrections) L.push(`• Düzəliş ${KIND_AZ[c.kind] ?? c.kind}: ${c.block_reason ?? "uğursuz"}`);
+      if (L.length === 1) L.push("Xəta yoxdur.");
+      return [msg(L.join("\n"))];
+    }
+    case "phist": {
+      const h = await prod.history(env.DB, id);
+      return [msg(["📜 Son hadisələr", ...h.map(x => `${x.ts.slice(5, 16).replace("T", " ")} ${x.text}`)].join("\n") || "Tarixçə boşdur.")];
+    }
+  }
+  return [msg("Naməlum əmr.")];
+}
+
+async function creditButtons(env: BotEnv, receipt: string): Promise<Keyboard> {
+  const b = (t: string, n: number | null, k: CreditKind) => btn(env.DB, t, { a: n == null ? "credx" : "cred", r: receipt, n, kind: k });
+  return [
+    [await b("10 kredit", 10, "paid"), await b("20 kredit", 20, "paid"), await b("Başqa", null, "paid")],
+    [await b("Promo/pulsuz", 0, "promo"), await b("❌ Uğursuz oldu (10 kr)", 10, "failed_paid")],
+  ];
+}
+
+const FLAG_AZ: Record<string, string> = {
+  unexpected_credit_consumption: "gözləniləndən çox kredit sərf olunub (130% qaydası)",
+  monthly_credit_limit_exceeded: "aylıq kredit limiti keçildi",
+  no_approved_package_budget: "bu səhnə üçün əvvəlcədən təsdiqlənmiş paket büdcəsi yox idi",
+};
+
+async function creditsReply(env: BotEnv, receipt: string, n: number, kind: CreditKind): Promise<TgCall[]> {
+  const r = await recordCredits(env.DB, loadBudget(env.BUDGET_JSON), receipt, n, kind, month());
+  if (!r.ok) return [msg(`Kredit qeyd olunmadı: ${r.reason}`)];
+  if (r.already) return [msg(`ℹ️ Bu klip üçün kredit artıq qeyd olunub: ${r.credits}. Təkrar yazılmadı.`)];
+  const rc = await env.DB.prepare("SELECT production_id FROM footage_receipts WHERE id=?").bind(receipt).first<any>();
+  await refreshStatus(env, rc?.production_id);
+  const L = [`💳 Qeyd olundu: ${n} ${kind === "promo" ? "promo kredit (büdcəyə düşmür)" : "kredit"}${kind === "failed_paid" ? " · uğursuz generasiya" : ""}.`];
+  const flags = r.flags ?? [];
+  if (flags.length) L.push(...flags.map(f => `⚠️ ${FLAG_AZ[f] ?? f}`));
+  if (flags.some(f => f !== "no_approved_package_budget")) L.push("⏸ İstehsal dayandırıldı: davam üçün status mesajında ▶️ Davam (sizin qərarınız).");
+  return [msg(L.join("\n"))];
+}
+
+export async function sendBudgetCard(env: BotEnv, token: string) {
+  if (!env.OWNER_CHAT_ID) return { ok: false, reason: "no_owner_chat" };
+  const a = await env.DB.prepare("SELECT * FROM approvals WHERE token=?").bind(token).first<any>();
+  if (!a || a.state !== "PENDING") return { ok: false, reason: "not_pending" };
+  const d = JSON.parse(a.details_json || "{}");
+  const hard = (d.violations || []).some((v: any) => v.hard);
+  const unit = a.unit === "CREDIT" ? "kredit" : "AZN";
+  const L = [`⚠️ Limit: ${d.kind ?? "əməliyyat"}${d.scene_id ? ` · ${d.scene_id}` : ""}`];
+  for (const v of d.violations || []) L.push(`• ${v.scope}: istifadə ${n2(v.used)} + bu ${n2(v.next)} > limit ${n2(v.limit)} ${unit}${v.hard ? " (SƏRT)" : ""}`);
+  const kb: Keyboard = [];
+  if (hard) L.push("Sərt limit heç bir təsdiqlə keçilmir. Əməliyyat dayandırıldı.");
+  else kb.push([await btn(env.DB, "✅ Bir dəfə icazə ver", { a: "bapprove", tok: token }), await btn(env.DB, "❌ Dayandır", { a: "breject", tok: token })]);
+  if (hard) kb.push([await btn(env.DB, "Başa düşdüm", { a: "breject", tok: token })]);
+  await deliver(env, env.OWNER_CHAT_ID, [msg(L.join("\n"), kb)]);
+  return { ok: true };
+}
+const n2 = (x: number) => String(Math.round(x * 100) / 100).replace(".", ",");
 
 async function onCallback(env: BotEnv, chat: string, data: string): Promise<TgCall[]> {
   const tok = data.startsWith("t:") ? data.slice(2) : "";
   // Buttons expire after 14 days (an old card must not act on a newer state by surprise).
-  const row = await env.DB.prepare("SELECT payload_json FROM tg_tokens WHERE token=? AND created_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-14 days')").bind(tok).first<{ payload_json: string }>();
+  const row = await env.DB.prepare("SELECT payload_json, state_key, state_ver, once, used_at FROM tg_tokens WHERE token=? AND created_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-14 days')").bind(tok).first<any>();
   if (!row) return [msg("Bu düymənin vaxtı keçib. Səhnə kartını yenidən açın.")];
   const p = JSON.parse(row.payload_json);
+  // R-243: the state behind this button changed since it was drawn -> the button is dead immediately.
+  if (row.state_key && row.state_ver != null && (await stateVer(env.DB, row.state_key)) !== row.state_ver) {
+    await deliver(env, chat, [msg("♻️ Bu kart köhnəlib: vəziyyət artıq dəyişib, heç nə edilmədi.")]);
+    const out: TgCall[] = [];
+    if (typeof p.v === "string" && (await getVersion(env.DB, p.v))) {
+      const act = await env.DB.prepare("SELECT version_id FROM scene_active WHERE scene_id=?").bind(String(p.v).replace(/_V\d+$/, "")).first<any>();
+      if (act) await sendSceneCard(env, act.version_id);
+    }
+    if (typeof p.p === "string") await refreshStatus(env, p.p);
+    return out;
+  }
+  // R-244: one press only for actions that change something (double tap, Telegram retry, two devices).
+  if (row.once) {
+    const r = await env.DB.prepare("UPDATE tg_tokens SET used_at=strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE token=? AND used_at IS NULL").bind(tok).run();
+    if (r.meta.changes === 0) return [msg("ℹ️ Bu əməliyyat artıq icra olunub, təkrar edilmədi.")];
+  }
+  if (p.a === "noop") return [];
+  if (PROD_ACTIONS.has(p.a)) return productionAction(env, chat, p);
   const v: string = p.v;
   const st = await getState(env.DB, chat);
   if (v) await setState(env.DB, chat, { ...st, v, await: null });
@@ -114,6 +243,7 @@ async function onCallback(env: BotEnv, chat: string, data: string): Promise<TgCa
   switch (p.a) {
     case "approve": {
       const r = await approveVersion(env.DB, v, "owner");
+      if (r.ok) await refreshStatus(env, (await getVersion(env.DB, v))?.production_id);
       return [msg(r.ok ? `✅ ${v} təsdiqləndi və aktiv versiyadır.` : `Təsdiq olmadı: ${r.reason}`)];
     }
     case "voice": return characterPicker(env, v, { a: "vchar" }, "🎙 Hansı personajın səsi?");
@@ -167,6 +297,39 @@ async function onCallback(env: BotEnv, chat: string, data: string): Promise<TgCa
       return [msg(`↩️ Aktiv versiya: ${r.version_id}. Heç nə silinmədi, xərc 0.`)];
     }
     case "pause": return pause(env, v);
+    case "open": { await sendSceneCard(env, v); return []; }
+    case "prevok": {
+      const ver = await getVersion(env.DB, v);
+      const ok = await env.DB.prepare("SELECT id FROM scene_versions WHERE scene_id=? AND status='APPROVED' AND id!=? ORDER BY version_no DESC LIMIT 1").bind(ver.scene_id, v).first<any>();
+      if (!ok) return [msg("Başqa təsdiqlənmiş versiya yoxdur.")];
+      const r = await restoreVersion(env.DB, ver.scene_id, ok.id, "owner");
+      return [msg(r.ok ? `↩️ Aktiv versiya: ${r.version_id} (son təsdiqlənmiş). Heç nə silinmədi, xərc 0.` : `Bərpa olmadı: ${r.reason}`)];
+    }
+    case "cmp": {
+      const ver = await getVersion(env.DB, v);
+      const parent = ver?.parent_id ? await getVersion(env.DB, ver.parent_id) : null;
+      if (!parent) return [msg("Müqayisə üçün əvvəlki versiya yoxdur.")];
+      const fid = async (a: string | null) => a ? (await env.DB.prepare("SELECT tg_file_id FROM assets WHERE id=?").bind(a).first<any>())?.tg_file_id : null;
+      const before = await fid(parent.video_asset_id), after = await fid(ver.video_asset_id);
+      const calls: TgCall[] = [];
+      if (before) calls.push({ method: "sendVideo", payload: { video: before, caption: `Əvvəl: ${parent.id}`, disable_notification: true } });
+      if (after && after !== before) calls.push({ method: "sendVideo", payload: { video: after, caption: `Sonra: ${ver.id}`, disable_notification: true } });
+      if (!calls.length) return [msg("🔍 Preview faylları Telegram-da yoxdur (R2 hələ aktiv deyil). Runner preview hazırlayanda göndəriləcək.")];
+      if (after === before) calls.push(msg("ℹ️ Video eynidir (yalnız səs dəyişib), dinləyib müqayisə edin."));
+      return calls;
+    }
+    case "clipup": {
+      const scene = p.s ?? (await getVersion(env.DB, v))?.scene_id;
+      const ver = v ? await getVersion(env.DB, v) : null;
+      await setState(env.DB, chat, { ...st, await: "clip", scene, prod: p.p ?? ver?.production_id ?? null });
+      return [msg(`📥 ${scene} üçün Higgsfield klipini göndərin (video kimi). Sonra sərf olunan krediti seçəcəksiniz.`)];
+    }
+    case "cred": return creditsReply(env, p.r, Number(p.n), p.kind);
+    case "credx": { await setState(env.DB, chat, { ...st, await: "credits", r: p.r, kind: p.kind }); return [msg("💳 Neçə kredit sərf olundu? Rəqəmlə yazın (məs: 15).")]; }
+    case "bapprove": case "breject": {
+      const r = await decide(env.DB, { token: p.tok, action: p.a === "bapprove" ? "allow_op" : "stop", actor: "owner" });
+      return [msg(r.ok ? (p.a === "bapprove" ? "✅ Bir dəfəlik icazə verildi. Sərt limit yenə qüvvədədir." : "❌ Əməliyyat dayandırıldı.") : `Olmadı: ${r.reason === "hard_limit" ? "sərt limit təsdiqlə keçilmir" : r.reason}`)];
+    }
     case "capprove": {
       const r = await approveCorrection(env.DB, p.k, "owner");
       return [msg(r.ok ? "✅ Təsdiqləndi, növbəyə qoyuldu. Xərc bitəndən sonra bildiriləcək." : `Təsdiq olmadı: ${r.reason}`)];
@@ -199,6 +362,12 @@ async function onText(env: BotEnv, chat: string, text: string): Promise<TgCall[]
     if (!v) return [msg("Belə səhnə tapılmadı.")];
     await sendSceneCard(env, v.id);
     return [];
+  }
+  if (st.await === "credits") {
+    const m = text.match(/(\d+(?:[.,]\d+)?)/);
+    if (!m) return [msg("Rəqəmlə yazın, məs: 15.")];
+    await setState(env.DB, chat, { ...st, await: null });
+    return creditsReply(env, st.r, parseFloat(m[1].replace(",", ".")), st.kind ?? "paid");
   }
   if (st.await === "ceiling") {
     const m = text.toLocaleLowerCase("az").match(/(\d+(?:[.,]\d+)?)\s*(azn|manat|kr|kredit|credit|кредит)?/);
@@ -247,15 +416,41 @@ async function onUpload(env: BotEnv, chat: string, file: { file_id: string; dura
     params: { upload: true, upload_file: { telegram_file_id: file.file_id, duration: file.duration ?? null, mime: file.mime_type ?? null }, method: "replace_segment_upload" } });
 }
 
+async function onClip(env: BotEnv, chat: string, file: ClipFile, caption: string | undefined): Promise<TgCall[]> {
+  const st = await getState(env.DB, chat);
+  const capScene = caption?.match(/\b(EP[A-Za-z0-9]+_SC\d+)\b/)?.[1];
+  const scene = capScene ?? (st.await === "clip" ? st.scene : null);
+  if (!scene) return [msg("📥 Bu klip hansı səhnə üçündür? Status mesajında 🎬 Səhnələr → səhnə → 📥 klip seçin, və ya klipin altına səhnə kodunu yazın (məs: EP01_SC03).")];
+  const sc = await env.DB.prepare("SELECT production_id, shot_plan_json FROM scenes WHERE id=?").bind(scene).first<any>();
+  const expected = sc?.shot_plan_json ? (JSON.parse(sc.shot_plan_json).duration_s ?? null) : null;
+  const r = await receiveClip(env.DB, { production_id: sc?.production_id ?? st.prod ?? null, scene_id: scene, file, expected_s: expected });
+  await setState(env.DB, chat, { ...st, await: null });
+  if (r.duplicate) return [msg(`ℹ️ Bu klip artıq qəbul olunub (${r.receipt.id}). Təkrar qeyd edilmədi, kredit də ikinci dəfə yazılmayacaq.`)];
+  const L = [`📥 Qəbul edildi: ${scene} · ${r.receipt.id}`];
+  if (r.warnings.includes("too_big_for_bot")) L.push(TOO_BIG_HELP_AZ);
+  if (r.warnings.includes("invalid_duration")) L.push(`⚠️ Müddət gözləniləndən fərqlidir (${file.duration ?? "?"} san${expected ? `, plan ${expected} san` : ""}). Yoxlayın.`);
+  if (r.warnings.includes("portrait_clip_master_is_16x9")) L.push("⚠️ Klip şaquli (9:16) gəlib: master formatı 16:9-dur (D-41).");
+  L.push("💳 Higgsfield-də neçə kredit sərf olundu?");
+  await refreshStatus(env, r.receipt.production_id);
+  return [msg(L.join("\n"), await creditButtons(env, r.receipt.id))];
+}
+
 /** Entry point for one Telegram update. Never throws to the webhook (Telegram would retry the update). */
 export async function handleUpdate(env: BotEnv, u: any) {
   const chat = String(u?.callback_query?.message?.chat?.id ?? u?.message?.chat?.id ?? "");
   if (!chat || !env.OWNER_CHAT_ID || chat !== String(env.OWNER_CHAT_ID)) return { ok: true, ignored: true };   // owner only (R-107)
   try {
+    // Telegram re-sends an update until it gets 200: process each update_id once (R-244).
+    if (typeof u.update_id === "number") {
+      const r = await env.DB.prepare("INSERT OR IGNORE INTO tg_updates (update_id) VALUES (?)").bind(u.update_id).run();
+      if (r.meta.changes === 0) return { ok: true, duplicate: true };
+    }
     let calls: TgCall[] = [];
     if (u.callback_query) {
       calls = await onCallback(env, chat, String(u.callback_query.data ?? ""));
       calls.unshift({ method: "answerCallbackQuery", payload: { callback_query_id: u.callback_query.id } });
+    } else if (u.message?.video || (u.message?.document && /^video\//.test(u.message.document.mime_type ?? ""))) {
+      calls = await onClip(env, chat, u.message.video ?? u.message.document, u.message.caption);
     } else if (u.message?.voice || u.message?.audio || (u.message?.document && /^audio\//.test(u.message.document.mime_type ?? ""))) {
       calls = await onUpload(env, chat, u.message.voice ?? u.message.audio ?? u.message.document);
     } else if (typeof u.message?.text === "string") {
