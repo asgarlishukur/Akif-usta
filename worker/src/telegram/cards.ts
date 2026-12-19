@@ -22,6 +22,9 @@ export const REASON_AZ: Record<string, string> = {
   provider_missing: "bu iş üçün qoşulmuş xidmət yoxdur",
   capability_unverified: "xidmətin bunu bacardığı yoxlanılmayıb",
   voice_reference_pending: "personajın səs referansı hələ təsdiqlənməyib",
+  voice_reference_file_missing: "səs referansı təsdiqlənib, amma faylı hələ storage-də yoxdur",
+  needs_sfx_file: "əlavə ediləcək səs effekti faylı lazımdır",
+  needs_shift_amount: "səsi nə qədər sürüşdürmək lazım olduğunu seçin",
   tempo_change_too_large: "sürət dəyişikliyi çox böyükdür, təbii qalmaz",
   audio_provider_missing: "səs generasiyası xidməti qoşulmayıb",
   lipsync_provider_missing: "lip-sync xidməti qoşulmayıb",
@@ -52,6 +55,7 @@ export const METHOD_AZ: Record<string, string> = {
 const NOTE_AZ: Record<string, string> = {
   permanent_identity_needs_authorization: "🔐 Daimi personajın səs kimliyi icazəsiz dəyişdirilmir.",
   voice_reference_pending: "⏳ Bu personajın səs referansı hələ təsdiqlənməyib (PENDING).",
+  voice_reference_file_missing: "⏳ Səs referansı təsdiqlənib, amma faylı storage-də yoxlanılmayıb: süni səs yaradılmır.",
   overlapping_dialogue: "⚠️ Replikalar üst-üstə düşür: təmiz əvəz mümkün deyil, alternativlərə baxın.",
   mixed_track_only: "⚠️ Səhnədə yalnız qarışıq səs var: replikanın altındakı fon səsi başqa sakit hissədən götürülən fonla doldurulur. Nəticəni mütləq dinləyin.",
   budget_exceeded: "⛔ Büdcə və ya kredit limiti bu işə imkan vermir.",

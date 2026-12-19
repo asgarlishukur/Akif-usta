@@ -58,7 +58,8 @@ export async function requestCorrection(db: D1Database, cfg: BudgetConfig, regen
     : character ? segments.filter((s: any) => s.character_id === character.id).map((s: any) => s.idx) : [];
   const p = plan(regen, {
     kind: q.kind,
-    character: character ? { id: character.id, scope: character.scope, voice_ref_status: character.voice_ref_status } : null,
+    character: character ? { id: character.id, scope: character.scope, voice_ref_status: character.voice_ref_status,
+      voice_ref_available: await refsAvailable(db, character.voice_ref_asset_ids) } : null,
     segment_idx, segments, tracks,
     has_source_audio: await assetAvailable(db, base.audio_asset_id),
     has_video: await assetAvailable(db, base.video_asset_id),
@@ -84,6 +85,14 @@ export async function requestCorrection(db: D1Database, cfg: BudgetConfig, regen
       .bind(q.actor ?? "owner", JSON.stringify({ id, kind: q.kind, base: base.id, method: chosen?.method ?? null, state })),
   ]);
   return { correction: await getCorrection(db, id), plan: p, deduplicated: false };
+}
+
+async function refsAvailable(db: D1Database, idsJson: string | null) {
+  let ids: string[] = [];
+  try { ids = JSON.parse(idsJson || "[]"); } catch { ids = []; }
+  if (!ids.length) return false;
+  for (const id of ids) if (!(await assetAvailable(db, id))) return false;
+  return true;
 }
 
 export async function getCorrection(db: D1Database, id: string) {

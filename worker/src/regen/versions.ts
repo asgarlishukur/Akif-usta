@@ -85,7 +85,10 @@ export async function approveVersion(db: D1Database, id: string, actor: string) 
   const v = await getVersion(db, id);
   if (!v) throw new Error("unknown version");
   if (v.status === "REJECTED") return { ok: false, reason: "rejected" };
+  // The version's media become APPROVED assets: from now on immutable and undeletable (DB triggers).
+  const media = [v.video_asset_id, v.audio_asset_id, ...(await tracksOf(db, id)).map((t: any) => t.asset_id)].filter(Boolean) as string[];
   await db.batch([
+    ...media.map(a => db.prepare("UPDATE assets SET status='APPROVED', approved_at=COALESCE(approved_at, strftime('%Y-%m-%dT%H:%M:%SZ','now')) WHERE id=? AND status IN ('DRAFT','STALE')").bind(a)),
     db.prepare("UPDATE scene_versions SET status='APPROVED', approved_at=COALESCE(approved_at, strftime('%Y-%m-%dT%H:%M:%SZ','now')) WHERE id=?").bind(id),
     db.prepare(`INSERT INTO scene_active (scene_id, version_id) VALUES (?, ?) ON CONFLICT(scene_id) DO UPDATE SET version_id=excluded.version_id, updated_at=strftime('%Y-%m-%dT%H:%M:%SZ','now')`).bind(v.scene_id, id),
     db.prepare("UPDATE corrections SET state='DONE', updated_at=strftime('%Y-%m-%dT%H:%M:%SZ','now') WHERE result_version_id=? AND state='REVIEW'").bind(id),

@@ -12,5 +12,5 @@
 - Miks: səslər loudnorm -16 LUFS; musiqi -3 dB + sidechaincompress (threshold 0.05, ratio 3); səssiz kadrlarda brown-noise room tone.
 
 ## Səs referansları və düzəlişlər (2026-12-19, D-34, D-36)
-- Daimi personajların səs referansları **PENDING**: Higgsfield üçün təsdiqlənmiş audio referans kanonda yoxdur (Muse Video 2.0 testində 2 audio referans istifadə olunub, hansılar olduğu kanona yazılmayıb).
+- Səs referansları (istifadəçi, 2026-12-19): `AKIF_VOICE` (Akif Usta) və `SEYMUR_VOICE` (Seymur), əvvəlcədən hazırlanmış Azərbaycan dilində MP3, Higgsfield Muse Video 2.0 testində manual yüklənib. APPROVED, amma fayllar private storage-də yoxlanana qədər mövcud sayılmır. Şupçelnik, Aleksandr: PENDING.
 - Səhnənin səsi pis olsa bütün səhnə yenidən yaradılmır: yalnız həmin replika dəyişdirilir, video və digər səslər saxlanılır (PROJECT_SPEC §21).

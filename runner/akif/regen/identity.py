@@ -21,7 +21,9 @@ def for_sync(reg: dict) -> list[dict]:
         out.append({"code": c["code"], "display_name": c["display_name"], "aliases": c.get("aliases", []),
                     "canon_status": c.get("canon_status", "PROPOSED"), "identity": c.get("identity", {}),
                     "visual_ref_status": c.get("visual_refs", {}).get("status", "PENDING"),
-                    "voice_ref_status": c.get("voice_refs", {}).get("status", "PENDING")})
+                    "voice_ref_status": c.get("voice_refs", {}).get("status", "PENDING"),
+                    # file availability is never assumed: asset ids are attached only after the file is verified in storage
+                    "voice_ref_asset_ids": []})
     return out
 
 

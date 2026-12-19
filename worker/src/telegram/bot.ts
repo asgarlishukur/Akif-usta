@@ -103,7 +103,8 @@ async function pause(env: BotEnv, v: string): Promise<TgCall[]> {
 
 async function onCallback(env: BotEnv, chat: string, data: string): Promise<TgCall[]> {
   const tok = data.startsWith("t:") ? data.slice(2) : "";
-  const row = await env.DB.prepare("SELECT payload_json FROM tg_tokens WHERE token=?").bind(tok).first<{ payload_json: string }>();
+  // Buttons expire after 14 days (an old card must not act on a newer state by surprise).
+  const row = await env.DB.prepare("SELECT payload_json FROM tg_tokens WHERE token=? AND created_at >= strftime('%Y-%m-%dT%H:%M:%SZ','now','-14 days')").bind(tok).first<{ payload_json: string }>();
   if (!row) return [msg("Bu düymənin vaxtı keçib. Səhnə kartını yenidən açın.")];
   const p = JSON.parse(row.payload_json);
   const v: string = p.v;
@@ -133,7 +134,11 @@ async function onCallback(env: BotEnv, chat: string, data: string): Promise<TgCa
       return correction(env, chat, { v, kind: s.kind, c: p.c, params: s.params });
     }
     case "pron": return characterPicker(env, v, { a: "kchar", k: "PRONUNCIATION", params: { natural: true } }, "🗣 Kimin tələffüzü?");
-    case "lips": return characterPicker(env, v, { a: "kchar", k: "LIPSYNC" }, "👄 Kimin dodaq sinxronu?");
+    case "lips": return characterPicker(env, v, { a: "klips" }, "👄 Kimin dodaq sinxronu?");
+    case "klips": return [msg("👄 Preview-da səs ağızdan tez, yoxsa gec gəlir? Səsi sürüşdürək (pulsuz):", [
+      [await btn(env.DB, "Səs 0,16 s əvvələ", { a: "kchar", v, c: p.c, k: "LIPSYNC", params: { shift_ms: -160 } }), await btn(env.DB, "Səs 0,08 s əvvələ", { a: "kchar", v, c: p.c, k: "LIPSYNC", params: { shift_ms: -80 } })],
+      [await btn(env.DB, "Səs 0,08 s sonraya", { a: "kchar", v, c: p.c, k: "LIPSYNC", params: { shift_ms: 80 } }), await btn(env.DB, "Səs 0,16 s sonraya", { a: "kchar", v, c: p.c, k: "LIPSYNC", params: { shift_ms: 160 } })],
+      [await btn(env.DB, "Başqa yollar (xərc göstərilir)", { a: "kchar", v, c: p.c, k: "LIPSYNC", params: {} })]])];
     case "emo": return characterPicker(env, v, { a: "kemo" }, "🎭 Kimin emosiyası?");
     case "kemo": return [msg("🎭 Necə?", [[await btn(env.DB, "Artsın", { a: "vopt", v, c: p.c, o: "emo_up" }), await btn(env.DB, "Azalsın", { a: "vopt", v, c: p.c, o: "emo_down" })]])];
     case "kchar": return correction(env, chat, { v, kind: p.k, c: p.c, params: p.params ?? {} });
@@ -225,7 +230,12 @@ async function onText(env: BotEnv, chat: string, text: string): Promise<TgCall[]
     if (chars.length === 1) it.character_id = chars[0].id;
     else return characterPicker(env, v, { a: "kchar", k: it.kind, params: it.params }, `${KIND_AZ[it.kind]}: kimin?`);
   }
-  return correction(env, chat, { v, kind: it.kind as CorrectionKind, c: it.character_id, params: it.params, instruction: text });
+  const calls = await correction(env, chat, { v, kind: it.kind as CorrectionKind, c: it.character_id, params: it.params, instruction: text });
+  if (it.kind === "CUSTOM") {
+    // Not understood: keep the request on record, never guess, offer the buttons instead.
+    calls.push(msg("Düymələrdən birini seçin və ya başqa sözlə yazın:", await sceneKeyboard(env.DB, v)));
+  }
+  return calls;
 }
 
 async function onUpload(env: BotEnv, chat: string, file: { file_id: string; duration?: number; mime_type?: string }): Promise<TgCall[]> {
