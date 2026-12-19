@@ -14,13 +14,13 @@ Status: ✅ təsdiqlənib · 🟡 təklif, istifadəçi təsdiqi gözlənilir ·
 | D-07 | 2026-12-18 | Adaptive Crop: 16:9 master-dən səhnəyə uyğun 9:16 / 4:5 / 10:9 / 16:9, təkrar AI generasiyası yoxdur. | ✅ |
 | D-08 | 2026-12-18 | Cloudflare D1 qəbul edildi, şərtlə: transaction, atomic rezerv, concurrency və checkpoint testlərlə sübut edilməlidir. | ✅ |
 | D-09 | 2026-12-18 | Repo private. | ⛔ D-25 ilə əvəz olunub |
-| D-10 | 2026-12-18 | Video generasiyası **həmişə manual Google Flow**. Kart/API aktiv olsa belə istifadəçinin ayrıca qərarı olmadan ödənişli video API-yə keçilmir. | ✅ |
+| D-10 | 2026-12-18 | Video generasiyası **həmişə manual Google Flow**. Kart/API aktiv olsa belə istifadəçinin ayrıca qərarı olmadan ödənişli video API-yə keçilmir. | ⛔ D-30 ilə əvəz olunub |
 | D-11 | 2026-12-18 | "Pulsuz" mərhələlər yalnız development və mock testlərə aiddir. Real API testlərinin xərci əvvəlcədən göstərilir. | ✅ |
 | D-12 | 2026-12-18 | Ən vacib 3 prioritet: xərc nəzarəti; əlavə xərcsiz resume; insan çəkilişi kimi təbii və axıcı video. | ✅ |
-| D-13 | 2026-12-18 | Flow planı: Google AI Ultra $100, 10 000 kredit/ay (~170 AZN; Azərbaycan qiyməti istifadəçi tərəfindən yoxlanılır). | ✅ |
+| D-13 | 2026-12-18 | Flow planı: Google AI Ultra $100, 10 000 kredit/ay (~170 AZN; Azərbaycan qiyməti istifadəçi tərəfindən yoxlanılır). | ⛔ D-30 ilə əvəz olunub |
 | D-14 | 2026-12-18 | Flow üçün ayrıca **Credit Controller**. AZN büdcəsi və kredit büdcəsi fərqli göstəricilərdir. | ✅ |
-| D-15 | 2026-12-18 | Rəsmi kredit qiymətləri: Veo 3.1 Lite 720p = 5 kr/8 san (Ultra); Omni Flash 1.2 360p = 1 kr/san, 720p = 3 kr/san; 360p→1080p upscale (≤10 san) = 0. 4 həftə = 480 generasiya (320 + 50%). | ✅ |
-| D-16 | 2026-12-18 | İlkin keyfiyyət testi: Veo Lite 720p vs Omni 360p + 1080p upscale. Model seçimi kadr üzrə konfiqurasiya edilir (sadə → ucuz, dialoq/emosional → keyfiyyətli). | ✅ |
+| D-15 | 2026-12-18 | Rəsmi kredit qiymətləri: Veo 3.1 Lite 720p = 5 kr/8 san (Ultra); Omni Flash 1.2 360p = 1 kr/san, 720p = 3 kr/san; 360p→1080p upscale (≤10 san) = 0. 4 həftə = 480 generasiya (320 + 50%). | ⛔ D-30 ilə əvəz olunub |
+| D-16 | 2026-12-18 | İlkin keyfiyyət testi: Veo Lite 720p vs Omni 360p + 1080p upscale. Model seçimi kadr üzrə konfiqurasiya edilir (sadə → ucuz, dialoq/emosional → keyfiyyətli). | ⛔ D-30 ilə əvəz olunub (kadr üzrə model seçimi qaydası qüvvədə qalır) |
 | D-17 | 2026-12-18 | Cost Controller, Credit Controller, checkpoint, idempotency, resume ilk development mərhələsindən arxitekturaya daxildir. | ✅ |
 | D-18 | 2026-12-18 | Əsas keyfiyyət kriteriyaları: Adaptive Crop, personajların vizual sabitliyi, insan çəkilişinə bənzər axıcılıq. | ✅ |
 | D-19 | 2026-12-18 | Production kodu Phase 0 planı və yekun sənədlər təsdiqlənənə qədər yazılmır. | ✅ |
@@ -34,10 +34,14 @@ Status: ✅ təsdiqlənib · 🟡 təklif, istifadəçi təsdiqi gözlənilir ·
 | D-27 | 2026-12-18 | Git: Claude birbaşa `main`-ə push edir, hər push CI-dan (testlər) keçməlidir. CI qırmızıdırsa Claude dərhal düzəldir. | ✅ |
 | D-28 | 2026-12-18 | Daxili açarlar (Runner HMAC, Telegram webhook secret) `CLOUDFLARE_API_TOKEN`-dən törədilir, istifadəçi ayrıca açar yaratmır. | ✅ |
 | D-29 | 2026-12-18 | İstifadəçinin bütün yaradıcı məlumatları daimi kanondur: `series/akif-usta/canon/`. Claude onu avtonom yeniləyir, hər ssenari/promptdan əvvəl oxuyur, APPROVED kanonu icazəsiz dəyişmir. | ✅ |
+| D-30 | 2026-12-19 | Video generasiyası **yalnız Higgsfield** ilə, istifadəçi tərəfindən manual, Claude-un hazırladığı paketlərlə. Google Flow bütün istehsal, qayda və planlardan çıxarılıb. Kreditlər üçün Credit Controller (D-14) Higgsfield kreditlərinə aiddir. Büdcə (D-05, D-06) və təsdiq qaydaları dəyişmir. | ✅ |
+| D-31 | 2026-12-19 | Rejissor bilik bazası (Director Knowledge V2.2, MIT "cinematic-director" skill-indən uyğunlaşdırılıb) təsdiqləndi: motivasiyalı kamera azadlığı, hər epizod fərqli görünür, 14 komediya mexanizmi, retention, əvvəl post-prodaksiya sonra pullu düzəliş, Production Learning Log. Fayl private project files-dadır, repo-da deyil. | ✅ |
+| D-32 | 2026-12-19 | Ssenarist bilik bazası (Screenwriter Knowledge V2, MIT "screenwriting-skills" paketindən uyğunlaşdırılıb) APPROVED: bütün metodlar yaradıcı alətdir, məcburi qayda deyil. Personajlar inkişaf edə bilər (Seymur peşəkarlaşır, səmimiyyətini itirmir; Akif həmişə qalib gəlmir; Akif Seymurun atasını yalnız hörmət və məhəbbətlə xatırlaya bilər, heç vaxt alçaltmaq/manipulyasiya üçün yox; Şupçelnik müstəqil personajdır). Yeni bioqrafik məlumat və nümunə təkliflər kanona yalnız istifadəçinin təsdiqi ilə girir. Production Learning Log 4 reyestr saxlayır (Episode, Joke, Character Development History, Idea Bank). 10 meyarlı redaksiya qiyməti janra görə tətbiq edilir, uyğun olmayan meyar N/A. | ✅ |
+| D-33 | 2026-12-19 | Son 2 epizodun əsas komediya mexanizmini və əsas kamera fəndini təkrarlamamaq qaydası **GUIDELINE**-dır (Director Knowledge B3, C1): məqsəd təsadüfi təkrarın qarşısını almaqdır; qəsdən təkrar (callback, çoxhissəli hekayə) icazəlidir. | ✅ |
 | P-01 | 2026-12-18 | Control Worker TypeScript-də (Telegram webhook, Gateway, Cost/Credit Controller, D1-in yeganə yazıçısı); Job Runner Python-da (Actions). | ✅ texniki qərar (D-26) |
 | P-02 | 2026-12-18 | R2-də ayrıca `akif-usta` bucket (əsas kanalın bucket-indən ayrı). | ✅ texniki default (D-26), istifadəçi dəyişə bilər |
 | P-03 | 2026-12-18 | Təsdiqdən sonra seçilməyən dublar R2-dən 14 gün sonra silinir. | ✅ texniki default (D-26), istifadəçi dəyişə bilər |
-| P-04 | 2026-12-18 | Gündəlik pulsuz Flow kreditləri büdcəyə daxil edilmir, bonus kimi izlənir. | ✅ texniki default (D-26), istifadəçi dəyişə bilər |
+| P-04 | 2026-12-18 | Gündəlik pulsuz Flow kreditləri büdcəyə daxil edilmir, bonus kimi izlənir. | ⛔ D-30 ilə əvəz olunub |
 | P-05 | 2026-12-18 | AZN/USD kursu konfiqda sabit (1,70), ayda bir yoxlanılır. | ✅ texniki default (D-26), istifadəçi dəyişə bilər |
 
 ## Gözlənilən

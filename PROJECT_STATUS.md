@@ -1,6 +1,6 @@
 # PROJECT_STATUS: AKİF USTA
 
-Son yenilənmə: 2026-12-18 · Cari faza: **Phase 0 tamamlanır, Phase 1 (core) kodu yazılıb və test olunub**
+Son yenilənmə: 2026-12-19 · Cari faza: **Phase 0 tamamlanır, Phase 1 (core) kodu yazılıb və test olunub**
 
 ## Hazır olanlar
 - Yekun sənədlər v3.0: PROJECT_SPEC, ARCHITECTURE, ROADMAP, DECISIONS, CLAUDE, PROJECT_STATUS.
@@ -13,6 +13,10 @@ Son yenilənmə: 2026-12-18 · Cari faza: **Phase 0 tamamlanır, Phase 1 (core) 
   Addendum nümunəsi (2,00 / 2,60 / 2,20 + 0,50) bloklanır; 250 / 300 AZN qaydası; kredit 130% və 10 000 aylıq limit; approval yalnız bir dəfəlik, sərt limit təsdiqlə keçilmir.
 - CI (`ci.yml`) və deploy workflow-u (`deploy-worker.yml`, Cloudflare açarları gələndə avtomatik işləyir).
 - Config: `config/budget.yaml`, `credits.yaml`, `model_policy.yaml`, `platforms.yaml`; serial manifesti `series/akif-usta/series.yaml`.
+
+## Yaradıcı bilik bazası (2026-12-19)
+- D-30: video generasiyası yalnız Higgsfield (Flow çıxarıldı). D-31/D-32: Director Knowledge V2.2 və Screenwriter Knowledge V2 təsdiqləndi (fayllar private project files-da). D-33: son 2 epizodun təkrarlanmaması qaydası GUIDELINE-dır.
+- Qalan sinxronizasiya: PROJECT_SPEC (R-50…R-80), ARCHITECTURE, ROADMAP və kodda Flow adları hələ Higgsfield-ə uyğunlaşdırılmayıb.
 
 ## İstifadəçidən gözlənilən (yalnız hesab və açarlar)
 1. Telegram bot (BotFather, ad "Akif Usta") → `TELEGRAM_BOT_TOKEN` GitHub Secret.
