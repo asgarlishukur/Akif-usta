@@ -19,3 +19,8 @@
 - Kadrda olan hər personaj/avtomobil üçün yalnız APPROVED referanslar.
 - ChatGPT-də ardıcıl çoxlu edit görüntünü qarışdırır: yaxşı şəkli stil referansı kimi götürüb yeni çatda yenidən yarat.
 - Lokasiya plitələri: dərin fokus, insansız.
+
+## İkili format kompozisiyası (D-41, R-205, R-215; istifadəçi 2026-12-19)
+- Master 16:9, Shorts 9:16 həmin master-dən Adaptive Crop ilə. Ayrıca portrait generasiyası yoxdur.
+- Hər Higgsfield promptunda: əsas subyekt(lər) kadrın mərkəzi üçdə birinə yaxın; iki əsas personaj kadrın əks kənarlarına qoyulmur (portrait crop-da ən azı danışan + reaksiya bir-birinə yaxın); headroom saxlanılır; vacib əl, əşya və fiziki komediya mərkəzə yaxın; kənarlarda kritik detal yoxdur.
+- 9:16 Higgsfield testi yalnız aktyorluq, stil, işıq və səs referansıdır.

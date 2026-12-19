@@ -14,3 +14,9 @@
 ## Səs referansları və düzəlişlər (2026-12-19, D-34, D-36)
 - Səs referansları (istifadəçi, 2026-12-19): `AKIF_VOICE` (Akif Usta) və `SEYMUR_VOICE` (Seymur), əvvəlcədən hazırlanmış Azərbaycan dilində MP3, Higgsfield Muse Video 2.0 testində manual yüklənib. APPROVED, amma fayllar private storage-də yoxlanana qədər mövcud sayılmır. Şupçelnik, Aleksandr: PENDING.
 - Səhnənin səsi pis olsa bütün səhnə yenidən yaradılmır: yalnız həmin replika dəyişdirilir, video və digər səslər saxlanılır (PROJECT_SPEC §21).
+
+## Multitrack və sinxron (D-44, R-220…R-224; istifadəçi 2026-12-19)
+- Məntiqi track-lar: AKIF_VOICE, SEYMUR_VOICE, ALEXANDER_VOICE, CUSTOMER_01, CUSTOMER_02, OTHER_CHARACTERS, ROOM_TONE, AMBIENCE, SFX, MUSIC, ORIGINAL_MIX.
+- Generasiyadan gələn bir qarışıq səs `MIXED_AUDIO` kimi qeyd olunur; ayrıca personaj track-ı varmış kimi göstərilmir.
+- Müddət sinxronu ≠ zaman xətti sinxronu ≠ vizual fonem-ağız sinxronu. Vizual lip-sync yoxlanmayıbsa: insan baxışı lazımdır.
+- Bütün Azərbaycan dialoqu təbii Azərbaycan tələffüzü ilə; türk tələffüzü, robotik ifa yoxdur.
