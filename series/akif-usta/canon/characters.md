@@ -1,7 +1,7 @@
 # Personajlar
 
 > Texniki reyestr (kodlar, boylar, referans statusları): `../characters.yaml`. Daimi personajlar (D-34): AKIF_USTA, SEYMUR, SHUPCHELNIK, ALEXANDER_DMITRIEV.
-> Səs referansları: dördü üçün də **PENDING** (istifadəçi təsdiqləyənə qədər uydurulmur).
+> Səs referansları (istifadəçi, 2026-12-19): **AKIF_VOICE → AKIF_USTA** və **SEYMUR_VOICE → SEYMUR** daimi səs referansı kimi təsdiqlənib (əvvəlcədən hazırlanmış Azərbaycan dilində MP3-lər, Higgsfield-ə manual yüklənib). Fayllar hələ private storage-də yoxlanılmayıb: **mövcud deyil** sayılır. Şupçelnik və Aleksandr: PENDING.
 
 ## Akif Usta — APPROVED (kod: AKIF_USTA)
 - **Rol:** dükan sahibi, usta. 54 yaş.

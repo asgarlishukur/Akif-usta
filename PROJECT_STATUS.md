@@ -1,53 +1,42 @@
 # PROJECT_STATUS: AKİF USTA
 
-Son yenilənmə: 2026-12-19 · Cari faza: **Phase 1 (core) + Phase 4S (seçici bərpa) kodu yazılıb və test olunub; ödənişli istehsal dayandırılıb**
+Son yenilənmə: 2026-12-19 · **Hazırkı mərhələ: Phase 2 (Telegram idarəetməsi) davam edir. Core (Phase 1) və seçici bərpa (Phase 4S) lokal olaraq hazırdır. Ödənişli istehsal dayandırılıb, deploy manualdır (D-39).**
+Funksiyaların dəqiq statusu: `docs/CAPABILITIES.md`. Qoşulma təlimatı: `docs/SETUP_IPAD.md`.
 
-## Hazır olanlar
-- Yekun sənədlər v3.0: PROJECT_SPEC, ARCHITECTURE, ROADMAP, DECISIONS, CLAUDE, PROJECT_STATUS.
-- Repo: `asgarlishukur/Akif-usta` (public, D-25).
-- **Control Worker (TypeScript, Cloudflare):** D1 sxemi; Operation Gateway (idempotency, lease, checkpoint, resume, `NEEDS_RECONCILIATION`, downstream invalidation);
-  Cost Controller (AZN) və Credit Controller (Flow), tək statement-lə atomic rezerv; approvals (bir dəfəlik, scoped, audit); HMAC imzalı daxili API; Telegram webhook (secret yoxlaması, Phase 2-də tam bot).
-- **Job Runner (Python):** imzalı Control klienti, `run_operation` (məcburi ödəniş qapısı).
-- **Testlər:** Worker 20/20 (Miniflare, real D1 mühərriki), Runner 7/7. ARCHITECTURE §7-dəki məcburi testlər daxildir:
-  50 paralel rezervdən dəqiq limit qədəri keçir; batch rollback; eyni açarla paralel iş yalnız bir dəfə icra olunur; runner ölümü (3 ssenari) təkrar ödəniş yaratmır;
-  Addendum nümunəsi (2,00 / 2,60 / 2,20 + 0,50) bloklanır; 250 / 300 AZN qaydası; kredit 130% və 10 000 aylıq limit; approval yalnız bir dəfəlik, sərt limit təsdiqlə keçilmir.
-- CI (`ci.yml`) və deploy workflow-u (`deploy-worker.yml`, Cloudflare açarları gələndə avtomatik işləyir).
-- Config: `config/budget.yaml`, `credits.yaml`, `model_policy.yaml`, `platforms.yaml`; serial manifesti `series/akif-usta/series.yaml`.
+## Mərhələlər
 
-## Seçici bərpa və personaj kimliyi (2026-12-19, PROJECT_SPEC §21, D-34…D-37)
-- **Hazır və test olunub (pulsuz):** migrasiya `0002` (personajlar, səhnə versiyaları, replikalar, track-lar, düzəlişlər, Telegram tokenləri/outbox; təsdiqlənmiş asset və versiyalar trigger-lə qorunur);
-  düzəliş planlayıcısı (ucuzdan bahaya, xərc müqayisəsi, qalan kredit/büdcə, NAMƏLUM qiymət = maksimum məbləğ təsdiqi); Gateway inteqrasiyası (dublikat ödəniş yox, sərt limit);
-  Telegram səhnə kartı (12 düymə), "Səsi dəyiş" menyusu (yalnız səhnədəki personajlar), AZ/EN/RU mətn düzəlişləri, səs yazısı yükləmə; versiyaya pulsuz qayıtma; kəsilmiş işlərin bərpası;
-  runner: FFmpeg yalnız-səs əvəzi (video stream copy, pəncərədən kənar bit-bərabər), lip-sync yoxlaması, temp/səviyyə/küy/kəsmə düzəlişləri, provider interfeysləri, mock provider, content-addressed storage interfeysi, personaj identity blokları.
-- **Testlər:** Worker 58/58, Runner 19/19 (10 tələb olunan ssenarinin hamısı).
-- **Simulyasiya:** audio generasiya yalnız mock (test), storage yalnız lokal qovluq (R2 adapteri Cloudflare açarlarını gözləyir).
-- **Provider-dən asılı:** audio provider, lokal lip-sync, Higgsfield yalnız-səs/danışan əvəzi (yoxlanılmayıb), Demucs ayırma testi, Mode B.
+Statuslar: ✅ Completed · 🧪 Implemented but not tested (canlı) · 🎭 Mock only · 🔄 In progress · ⛔ Blocked · ⚪ Not started
 
-## Yaradıcı bilik bazası (2026-12-19)
-- D-30: video generasiyası yalnız Higgsfield (Flow çıxarıldı). D-31/D-32: Director Knowledge V2.2 və Screenwriter Knowledge V2 təsdiqləndi (fayllar private project files-da). D-33: son 2 epizodun təkrarlanmaması qaydası GUIDELINE-dır.
-- Qalan sinxronizasiya: PROJECT_SPEC (R-50…R-80), ARCHITECTURE, ROADMAP və kodda Flow adları hələ Higgsfield-ə uyğunlaşdırılmayıb.
+| Faza | Status | Hazırdır | Qalıb / blok |
+|---|---|---|---|
+| 0 Hazırlıq | 🔄 | Sənədlər, repo, CI, config, kanon, Higgsfield qərarı (D-30) | ⛔ bot token və Cloudflare açarları (istifadəçi); ⛔ köhnə Master Spec (istifadəçi); ⚪ Weekly Brief şablonu |
+| 1 Core: Gateway, Cost/Credit, approvals | ✅ lokal · 🧪 canlı | 62 test real D1 mühərrikində | ⛔ real Cloudflare D1-də təkrar test (açarlar); ⚪ `infra_usage` sayğacları |
+| 2 Telegram | 🔄 | Səhnə kartı, 12 düymə, düzəliş menyuları, AZ/EN/RU mətn, outbox, webhook qoşulması | ⚪ pin edilmiş status mesajı (R-100…R-106), büdcə approval kartı, Resume, Higgsfield klipinin Telegram-dan qəbulu və kredit girişi; ⛔ canlı test (token) |
+| 2Q Keyfiyyət testi | ✅ (manual) | Higgsfield Muse Video 2.0, 9:16, 10 san, 10 kredit: uğurlu (istifadəçi) | Flow testi D-30 ilə ləğv olunub |
+| 3 Asset Library, Brief, Plan | 🔄 | `assets` cədvəli, personaj reyestri, content-addressed storage interfeysi | 🎭 storage yalnız lokal; ⛔ R2 (aktivləşdirmə istifadəçinin qərarı); ⚪ Brief schema, Production Plan |
+| 4 Ssenari, shot plan, paketlər | 🔄 (manual) | Ep01 "Üç gün" paketi (PROPOSED), identity blokları kodda | ⚪ kodda shot plan/paket generatoru; istifadəçinin Ep01 təsdiqi |
+| 4S Seçici bərpa | ✅ lokal | Versiyalar, planlayıcı, FFmpeg yalnız-səs əvəzi (real klipdə yoxlanıb), lip-sync yoxlaması | 🎭 TTS; ⛔ audio/lip-sync provider, Higgsfield yalnız-səs (yoxlanmayıb), Demucs testi |
+| 5 Montaj | ⚪ | FFmpeg primitivləri hazırdır | Səhnələrin birləşdirilməsi, subtitr, musiqi, room tone |
+| 6 Adaptive Crop | ⚪ | — | ⚠️ Qərar lazımdır: Higgsfield testi 9:16 idi, spec isə 16:9 master tələb edir (R-16, D-07) |
+| 7 Başlıq, description, thumbnail | ⚪ | — | |
+| 8 Publishing | ⚪ | — | YouTube OAuth (istifadəçi hesabı) |
+| 9 Pilot (80 san) | ⚪ | — | Yuxarıdakılar |
 
-## İstifadəçidən gözlənilən (yalnız hesab və açarlar)
-1. Telegram bot (BotFather, ad "Akif Usta") → `TELEGRAM_BOT_TOKEN` GitHub Secret.
-2. Cloudflare API token + Account ID → `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` GitHub Secrets.
-3. Köhnə Master Specification mətni (birləşdirmə üçün).
-4. Telegram-da botun yazdığı chat id (`OWNER_CHAT_ID`) bot yaradılandan sonra avtomatik götürüləcək.
-5. Daimi personajların səs referansları (4-ü də PENDING) və Aleksandrın reference sheet-i: təsdiq üçün.
+## İstifadəçidən gözlənilən (minimum)
+1. Telegram bot + `/start`, Cloudflare hesabı/token, 3 GitHub Secret: `docs/SETUP_IPAD.md` (~20-30 dəq, pulsuz).
+2. Ep01 ssenarisinin təsdiqi və 9:16 / 16:9 master qərarı.
+3. AKIF_VOICE, SEYMUR_VOICE MP3-lərini Telegram-a göndərmək (bot işləyəndən sonra).
+4. Higgsfield kreditləri: istehsal başlayanda, ayrıca təsdiqlə.
 
 ## Xərclər
 | Mənbə | Məbləğ |
 |---|---|
-| Bu günə qədər development | 0 AZN |
-| Seçici bərpa işi (2026-12-19) | 0 AZN, 0 kredit |
+| Development (bütün fazalar) | 0 AZN |
+| Seçici bərpa + audit (2026-12-19) | 0 AZN, 0 kredit |
 | Əvvəlki fal.ai testləri | ~$8,06 |
+| Higgsfield Muse Video 2.0 testi (istifadəçi, manual) | 10 kredit (müşahidə) |
 
-## Növbəti
-- Phase 1 tamamlanması: real D1-də deploy və eyni testlərin real database-də yoxlanması (Cloudflare açarları lazımdır).
-- Phase 2: Telegram botu (status mesajı, approval kartları, Resume).
-
-## Bloklar
-| Blok | Təsir |
-|---|---|
-| Cloudflare açarları yoxdur | Deploy və real D1 testi gözləyir |
-| Telegram bot token yoxdur | Phase 2 real testi gözləyir |
-| Google kartı | Flow abunəsi → Phase 2Q və sonrası |
+## Məlum texniki borclar
+- PROJECT_SPEC R-50…R-80 və ARCHITECTURE-in bəzi yerləri hələ Flow adlarını işlədir (D-30 üstündür).
+- Lip-sync yoxlaması yalnız səsə əsaslanır, ağız hərəkətinin video analizi yoxdur.
+- Kod daxilində R2 adapteri və Telegram fayl endirilməsi yoxdur (açar/R2 gözlənilir).

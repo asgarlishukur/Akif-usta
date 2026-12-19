@@ -1,0 +1,30 @@
+# Manual check (Actions > check-setup > Run workflow): are the secrets present and accepted?
+# Prints only OK / MISSING / REJECTED. Never prints a secret, a URL, an id or a username (public logs).
+name: check-setup
+on: workflow_dispatch
+permissions: {contents: read}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+    steps:
+      - name: Secrets present
+        run: |
+          for v in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID TELEGRAM_BOT_TOKEN; do
+            if [ -n "${!v}" ]; then echo "$v: OK"; else echo "$v: MISSING"; fi
+          done
+      - name: Cloudflare token accepted
+        if: env.CLOUDFLARE_API_TOKEN != ''
+        run: |
+          code=$(curl -s -o /tmp/cf.json -w '%{http_code}' -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" https://api.cloudflare.com/client/v4/user/tokens/verify)
+          if [ "$code" = "200" ] && grep -q '"status":"active"' /tmp/cf.json; then echo "Cloudflare token: OK"; else echo "Cloudflare token: REJECTED"; exit 1; fi
+          rm -f /tmp/cf.json
+      - name: Telegram token accepted
+        if: env.TELEGRAM_BOT_TOKEN != ''
+        run: |
+          if curl -s "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getMe" | grep -q '"ok":true'; then echo "Telegram token: OK"; else echo "Telegram token: REJECTED"; exit 1; fi
+          n=$(curl -s "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/getUpdates" | python3 -c 'import json,sys; d=json.load(sys.stdin); print(len({u["message"]["chat"]["id"] for u in d.get("result",[]) if u.get("message",{}).get("chat",{}).get("type")=="private" and str(u["message"].get("text","")).startswith("/start")}) if d.get("ok") else "webhook")')
+          echo "Private /start chats waiting: $n (must be 1 before the first deploy; 'webhook' = bot already connected)"

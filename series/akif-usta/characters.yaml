@@ -18,7 +18,8 @@ permanent:
       speech: "Baku colloquial, emotional interjections; deep, slightly raspy voice"
     prompt_description: "a short, stocky, broad-shouldered 54-year-old mechanic with a grey flat cap, a neat grey beard and a pink-red work rag around his neck"
     visual_refs: {status: APPROVED, codes: ["reference/akif-sheet-v2.png"]}
-    voice_refs: {status: PENDING, note: "No Higgsfield audio reference approved in canon yet (an ElevenLabs timbre exists from 2026-12-15 tests)."}
+    voice_refs: {status: APPROVED, codes: ["AKIF_VOICE"], file_available: false,
+                 note: "Owner-approved 2026-12-19: pre-made Azerbaijani MP3 sample uploaded manually to Higgsfield (Muse Video 2.0 test). File not yet in private storage: not available until verified."}
   - code: SEYMUR
     display_name: "Seymur"
     aliases: ["seymur", "seymurun", "сеймур"]
@@ -33,7 +34,8 @@ permanent:
       speech: "calm, low energy, a little fast; Neftchala (southern) accent"
     prompt_description: "a very tall, extremely skinny young apprentice with long limbs, narrow shoulders, curly black hair and big ears, in a white t-shirt and dark blue overalls"
     visual_refs: {status: APPROVED, codes: ["reference/seymur-sheet-v2.png"]}
-    voice_refs: {status: PENDING, note: "Voice choice from 2026-12-15 tests was never finalised; no approved reference."}
+    voice_refs: {status: APPROVED, codes: ["SEYMUR_VOICE"], file_available: false,
+                 note: "Owner-approved 2026-12-19: pre-made Azerbaijani MP3 sample uploaded manually to Higgsfield (Muse Video 2.0 test). File not yet in private storage: not available until verified."}
   - code: SHUPCHELNIK
     display_name: "Şupçelnik"
     aliases: ["şupçelnik", "supcelnik", "pişik", "cat", "кот", "шупчельник"]

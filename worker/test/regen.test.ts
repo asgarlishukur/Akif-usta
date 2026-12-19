@@ -14,13 +14,18 @@ const regen = () => loadRegen(env.REGEN_JSON);
 let seq = 0;
 
 /** EP01_SCxx: 10 s, Akif 0-3 s, Seymur 3-6 s, customer 6-10 s, one mixed audio track (no stems). */
-async function fixture(opts: { overlap?: boolean; noAudio?: boolean; stemFor?: string } = {}) {
+async function fixture(opts: { overlap?: boolean; noAudio?: boolean; stemFor?: string; seymurVoice?: "pending" | "approved_missing" | "approved_file" } = {}) {
   const u = `${Date.now().toString(36)}${seq++}`;
+  const sv = opts.seymurVoice ?? "pending";
+  if (sv === "approved_file") {
+    await db().prepare("INSERT OR IGNORE INTO assets (id, sha256, r2_key, kind, status) VALUES ('voice_seymur', 'sha-voice-seymur', 'refs/seymur.mp3', 'audio', 'APPROVED')").run();
+  }
   const scene = `EP01_SC${u}`;
   const prod = `EP01_${u}`;
   await chars.syncPermanent(db(), "akif-usta", [
     { code: "AKIF_USTA", display_name: "Akif Usta", aliases: ["akif", "акиф"], canon_status: "APPROVED", identity: { height_cm: 167 }, voice_ref_status: "PENDING" },
-    { code: "SEYMUR", display_name: "Seymur", aliases: ["seymur", "сеймур"], canon_status: "APPROVED", identity: { height_cm: 179 }, voice_ref_status: "PENDING" },
+    { code: "SEYMUR", display_name: "Seymur", aliases: ["seymur", "сеймур"], canon_status: "APPROVED", identity: { height_cm: 179 },
+      voice_ref_status: sv === "pending" ? "PENDING" : "APPROVED", voice_ref_asset_ids: sv === "approved_file" ? ["voice_seymur"] : [] },
   ]);
   const cust = await chars.createTemporary(db(), "akif-usta", { production_id: prod, code: "CUSTOMER_01", display_name: "Müştəri 01", aliases: ["müştəri", "customer", "клиент"],
     identity: { age: 45, gender: "male", look: `moustache ${u}`, voice: "low, calm" } });
@@ -159,7 +164,7 @@ describe("5. budget", () => {
   });
 
   it("unknown price needs an explicit ceiling; a ceiling above the 300 AZN hard cap is still refused by the Gateway", async () => {
-    const f = await fixture();
+    const f = await fixture({ seymurVoice: "approved_file" });
     const rc = regen();
     rc.capabilities.higgsfield_audio_only = { status: "VERIFIED", paid: true, unit: "AZN", price: null };  // hypothetical: verified, price unknown
     const r = await request({ version_id: f.v1, kind: "EMOTION", character_id: "SEYMUR", params: { direction: "up" } }, rc);
@@ -170,6 +175,42 @@ describe("5. budget", () => {
     const b = await gw.begin(db(), cfg(), { idem_key: `corr:${r.correction.id}`, kind: "correction", month: MONTH, est_azn: 400 });
     expect(b.action).toBe("paused");
     expect((b as any).violations.some((v: any) => v.hard)).toBe(true);
+  });
+});
+
+describe("voice references", () => {
+  it("an approved voice reference whose file is not in storage is not used for synthesis", async () => {
+    const rc = regen();
+    rc.capabilities.audio_tts = { status: "VERIFIED", paid: true, unit: "AZN", price: 0.1 };   // hypothetical provider
+    const missing = await fixture({ seymurVoice: "approved_missing" });
+    const a = await request({ version_id: missing.v1, kind: "EMOTION", character_id: "SEYMUR" }, rc);
+    expect(a.plan.options.find(o => o.method === "replace_segment_tts")!.reason).toBe("voice_reference_file_missing");
+    expect(a.plan.notes).toContain("voice_reference_file_missing");
+    const ok = await fixture({ seymurVoice: "approved_file" });
+    const b = await request({ version_id: ok.v1, kind: "EMOTION", character_id: "SEYMUR" }, rc);
+    expect(b.correction.state).toBe("AWAITING_APPROVAL");
+    expect(b.correction.method).toBe("replace_segment_tts");
+    expect(b.correction.est_azn).toBe(0.1);
+  });
+});
+
+describe("approval protects media", () => {
+  it("approving a version makes its video/audio assets APPROVED (immutable)", async () => {
+    const f = await fixture();
+    await db().prepare("INSERT INTO assets (id, sha256, r2_key, kind, status) VALUES (?, ?, 'k', 'audio', 'DRAFT')").bind(`new_${f.scene}`, `sha_new_${f.scene}`).run();
+    const v2 = await ver.createVersion(db(), { scene_id: f.scene, parent_id: f.v1, audio_asset_id: `new_${f.scene}` });
+    await ver.approveVersion(db(), v2, "owner");
+    const a = await db().prepare("SELECT status FROM assets WHERE id=?").bind(`new_${f.scene}`).first<{ status: string }>();
+    expect(a!.status).toBe("APPROVED");
+    await expect(db().prepare("DELETE FROM assets WHERE id=?").bind(`new_${f.scene}`).run()).rejects.toThrow();
+  });
+  it("lip-sync shift and SFX need an explicit amount / file before anything runs", async () => {
+    const f = await fixture();
+    const l = await request({ version_id: f.v1, kind: "LIPSYNC", character_id: "SEYMUR" });
+    expect(l.correction.state).toBe("BLOCKED");
+    const l2 = await request({ version_id: f.v1, kind: "LIPSYNC", character_id: "SEYMUR", params: { shift_ms: -80 } });
+    expect(l2.correction.state).toBe("READY");
+    expect((await request({ version_id: f.v1, kind: "SFX" })).correction.block_reason).toBe("needs_sfx_file");
   });
 });
 

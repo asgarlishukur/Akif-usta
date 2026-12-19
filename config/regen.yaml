@@ -43,6 +43,6 @@ capabilities:
 limits:
   max_tempo_change: 0.06         # +-6 % atempo is the most we stretch speech (no audible stretching)
   timing_tolerance_ms: 120       # start/end drift allowed before lip-sync is considered broken
-  duration_fit_ms: 250           # replacement may differ by this much before timing correction
+  duration_fit_ms: 120           # a shorter take is padded only up to this (= lip-sync tolerance); beyond it: tempo or new take
   crossfade_ms: 40
   loudness_match_db: 1.5
