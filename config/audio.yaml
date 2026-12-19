@@ -1,0 +1,17 @@
+# Non-destructive multitrack audio (PROJECT_SPEC R-220..R-224, D-44).
+# Logical tracks. A provider that returns one mixed file only fills ORIGINAL_MIX (source MIXED_AUDIO).
+tracks: [AKIF_VOICE, SEYMUR_VOICE, ALEXANDER_VOICE, CUSTOMER_01, CUSTOMER_02, OTHER_CHARACTERS,
+         ROOM_TONE, AMBIENCE, SFX, MUSIC, ORIGINAL_MIX]
+# Permanent character code -> dialogue track. Episode characters get CUSTOMER_01, CUSTOMER_02 in order of
+# first line, everyone else OTHER_CHARACTERS. The cat has no dialogue track (cat sounds go to SFX).
+character_tracks: {AKIF_USTA: AKIF_VOICE, SEYMUR: SEYMUR_VOICE, ALEXANDER_DMITRIEV: ALEXANDER_VOICE}
+customer_tracks: [CUSTOMER_01, CUSTOMER_02]
+qc:
+  integrated_lufs: {target: -16.0, tolerance: 2.0}   # YouTube plays around -14; -16 leaves headroom
+  true_peak_max_db: -1.0
+  max_silence_ms: 2500        # longer silence inside a scene is flagged (comedy pauses are marked 'keep' in the edit list)
+  clip_sample_ratio: 0.0005   # share of samples at full scale that counts as clipping
+mix:
+  crossfade_ms: 40
+  music_db: -18
+  duck_db: 8                  # how much music dips under dialogue

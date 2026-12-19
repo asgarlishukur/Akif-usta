@@ -106,7 +106,8 @@ def _outside_identical(orig: Path, edited: Path, windows: list[tuple[int, int]])
 
 
 def lipsync_check(orig_wav: Path, new_wav: Path, seg: Seg, limits: dict, work: Path) -> dict:
-    """Speech start/end, duration and pause pattern of the new line vs the original line (mouth movements follow the original)."""
+    """Audio timing of the new line vs the original line. This is NOT proof of visual lip-sync (R-224):
+    equal speech start/end only means the new audio sits where the old audio was."""
     def window(src: Path, name: str) -> Path:
         out = work / name
         ffmpeg.run(["-ss", f"{seg.start_ms / 1000:.3f}", "-to", f"{seg.end_ms / 1000:.3f}", "-i", str(src), "-c:a", "pcm_s16le", str(out)])
@@ -118,7 +119,14 @@ def lipsync_check(orig_wav: Path, new_wav: Path, seg: Seg, limits: dict, work: P
         return {"ok": False, "reason": "no_speech_detected", "orig": a, "new": b}
     d_on, d_off = b[0] - a[0], b[1] - a[1]
     ok = abs(d_on) <= tol and abs(d_off) <= tol
-    return {"ok": ok, "onset_delta_ms": d_on, "offset_delta_ms": d_off, "tolerance_ms": tol,
+    # R-224: three different things. Only (1) and (2) are measured here; (3) needs a human or a visual model.
+    sync = {
+        "duration": {"delta_ms": (b[1] - b[0]) - (a[1] - a[0])},
+        "timeline": {"onset_delta_ms": d_on, "offset_delta_ms": d_off, "tolerance_ms": tol, "ok": ok},
+        "visual_lipsync": "HUMAN_REVIEW_REQUIRED",
+    }
+    return {"ok": ok, "onset_delta_ms": d_on, "offset_delta_ms": d_off, "tolerance_ms": tol, "sync": sync,
+            "visual_verified": False,
             "next_steps": [] if ok else ["adjust_delivery", "timing_shift", "new_take", "lipsync_local", "shot_regen", "full_regen"]}
 
 

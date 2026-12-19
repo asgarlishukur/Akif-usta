@@ -119,7 +119,11 @@ def execute(ctl, storage: Storage, reg: Registry, correction_id: str, work: Path
 
         audio_asset = _register(ctl, storage.put(res.audio_wav, "audio"))
         lips_ok = all(v.get("ok", True) for v in (res.report.get("lipsync") or {}).values())
-        label = f"{c['kind'].lower()} correction" + ("" if lips_ok else " (lip-sync check failed: listen before approving)")
+        has_lines = bool(res.report.get("lipsync"))
+        label = f"{c['kind'].lower()} correction" + ("" if lips_ok else " (audio timing check failed: listen before approving)")
+        if has_lines:  # R-224: audio timing passing is never reported as visual lip-sync
+            label += " · lip-sync: human review"
+            res.report["visual_lipsync"] = "HUMAN_REVIEW_REQUIRED"
         version = {"label": label, "audio_asset_id": audio_asset,
                    "duration_ms": ffmpeg.probe(res.video).duration_ms if res.video else base.get("duration_ms"),
                    "tracks": [{"track": "mixed", "asset_id": audio_asset, "source": "replacement"}],
