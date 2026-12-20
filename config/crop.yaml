@@ -1,0 +1,28 @@
+# Smart Adaptive Crop (PROJECT_SPEC R-110..R-116, R-210..R-215, D-43). All values tunable.
+output: {width: 1080, height: 1920, fps_from_source: true}
+modes:                 # R-110: crop aspect (w/h) per mode; B/C/D sit on a blurred copy of the frame
+  A: 0.5625            # 9:16 full vertical
+  B: 0.8               # 4:5
+  C: 1.1111            # 10:9
+  D: 1.7778            # full 16:9 frame
+fallback_order: [A, B, C, D]
+step_ms: 100                  # planning resolution
+min_hold_ms: 1500             # a focus is kept at least this long (no ping-pong between speakers)
+min_new_focus_ms: 700         # a new focus must last this long to be worth a switch
+reaction_priority: true       # reaction intervals beat the active speaker
+static_threshold: 0.06        # subject moves less than this share of source width -> locked static crop
+dead_zone: 0.12               # share of crop width the subject may move before the camera follows
+max_pan_per_s: 0.25           # share of source width per second
+follow_smoothing: 0.18        # 0..1, lower = calmer camera
+switch_style: cut             # cut | pan: how the crop moves to a new speaker
+pan_switch_max: 0.4           # switches closer than this share of crop width pan instead of cut
+subject_bias: 0.47            # subject centre at this share of crop width (keeps faces off the right-side buttons)
+safe_zone: {bottom: 0.22, right: 0.14, top: 0.06}   # YouTube Shorts UI, share of the 9:16 canvas
+headroom_min: 0.03            # face top below this share of the frame height
+detector:
+  name: yunet
+  # OpenCV Zoo face_detection_yunet_2023mar.onnx, MIT licence; fetched on demand, never committed
+  url: https://media.githubusercontent.com/media/opencv/opencv_zoo/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx
+  sha256: 8f2383e4dd3cfbb4553ea8718107fc0423210dc964f9f4280604804ed2552fa4
+  score_min: 0.8              # 0.6-0.7 gave false faces on props in our stylised test frames
+  sample_fps: 4

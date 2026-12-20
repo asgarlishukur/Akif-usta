@@ -62,7 +62,7 @@ export async function begin(db: D1Database, cfg: BudgetConfig, q: BeginRequest):
        updated_at=strftime('%Y-%m-%dT%H:%M:%SZ','now')
      WHERE op_id=? AND (state IN ('PLANNED','PAUSED_BUDGET','PAUSED_CREDIT') OR (state='FAILED' AND regen_allowed=1) OR (state='RUNNING' AND lease_until < ?))`)
     .bind(t + (q.lease_sec ?? 900), op_id, t).run();
-  if (claim.meta.changes !== 1) return { action: "wait", op_id };
+  if (claim.meta.changes === 0) return { action: "wait", op_id };
 
   const base = { op_id, month: q.month, production_id: q.production_id, step_id: q.step_id, scene_id: q.scene_id, week_id: q.week_id };
   const units: [Unit, number][] = [["AZN", est_azn], ["CREDIT", est_credits]];
@@ -95,13 +95,13 @@ async function toReconciliation(db: D1Database, op_id: string): Promise<BeginRes
 /** Must be called right before a paid request leaves the runner. */
 export async function submitting(db: D1Database, op_id: string, lease_sec = 900) {
   const r = await db.prepare("UPDATE operations SET state='SUBMITTING', lease_until=? WHERE op_id=? AND state='RUNNING'").bind(nowSec() + lease_sec, op_id).run();
-  return r.meta.changes === 1;
+  return r.meta.changes > 0;
 }
 
 export async function submitted(db: D1Database, op_id: string, provider_request_id: string) {
   const r = await db.prepare("UPDATE operations SET state='SUBMITTED', provider_request_id=?, lease_until=NULL WHERE op_id=? AND state IN ('SUBMITTING','RUNNING')")
     .bind(provider_request_id, op_id).run();
-  return r.meta.changes === 1;
+  return r.meta.changes > 0;
 }
 
 /** Result is already stored in R2 (asset id) BEFORE this call. Ledger reservations become actual costs. */
@@ -116,7 +116,7 @@ export async function succeed(db: D1Database, op_id: string, result_asset_id: st
       .bind(a ?? null, a == null ? "estimate" : source, op_id, unit));
   }
   const res = await db.batch(stmts);
-  return res[0].meta.changes === 1;
+  return res[0].meta.changes > 0;
 }
 
 /** charged: none = nothing was billed (release), full = billed although it failed, unknown = reconcile later. */

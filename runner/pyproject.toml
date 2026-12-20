@@ -6,6 +6,7 @@ dependencies = ["requests>=2.31", "pyyaml>=6"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8"]
+vision = ["opencv-python-headless>=4.10"]   # Adaptive Crop face detection (optional; planner works without it)
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

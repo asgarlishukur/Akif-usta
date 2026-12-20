@@ -1,7 +1,8 @@
 # Personajlar
 
 > Texniki reyestr (kodlar, boylar, referans statusları): `../characters.yaml`. Daimi personajlar (D-34): AKIF_USTA, SEYMUR, SHUPCHELNIK, ALEXANDER_DMITRIEV.
-> Səs referansları: dördü üçün də **PENDING** (istifadəçi təsdiqləyənə qədər uydurulmur).
+> Səs referansları (istifadəçi, 2026-12-19): **AKIF_VOICE → AKIF_USTA** və **SEYMUR_VOICE → SEYMUR** daimi səs referansı kimi təsdiqlənib (əvvəlcədən hazırlanmış Azərbaycan dilində MP3-lər, Higgsfield-ə manual yüklənib). Fayllar hələ private storage-də yoxlanılmayıb: **mövcud deyil** sayılır. Şupçelnik və Aleksandr: PENDING (`ALEXANDER_VOICE` daimi referansı gözlənilir). AKIF_VOICE/SEYMUR_VOICE Higgsfield söhbətində mövcuddur, öz storage-imizdə ayrıca qeydiyyatdan keçməlidir (R-231).
+> Bütün daimi personajlar üçün (R-230): orijinal reference sheet-lər qorunur, kimlik sürüşməsi yoxdur, baş-boyun birləşməsi təbii, danışarkən və profil dönüşündə üz həndəsəsi dəyişmir.
 
 ## Akif Usta — APPROVED (kod: AKIF_USTA)
 - **Rol:** dükan sahibi, usta. 54 yaş.
@@ -56,6 +57,8 @@
 - Müştəri, qonaq, kuryer və s. **epizod üzrə** yaradılır, daimi qeydiyyat tələb etmir. Yaş, cins, görünüş, bədən, geyim, saç, səs tembri, xarakter, peşə ssenariyə görə dəyişir.
 - Epizod boyu eyni üz, geyim, səs və görünüş. Əlaqəsiz epizodlarda eyni müştəri lazımsız təkrarlanmır.
 - Danışıq təbii Azərbaycan dilidir (ssenari başqa dil istəməsə), türk tələffüzü və robot səsi yoxdur.
+- Görünüş epizoddan epizoda dəyişə bilər; daimi reference sheet tələb olunmur, daimi personaja təşviq olunana qədər (D-45, R-232).
+- Səsləri təbii, axıcı, danışıq tərzində; eyni epizodda eyni səs.
 - Müvəqqəti personaj yalnız istifadəçinin açıq təsdiqi ilə daimi olur.
 - **Rauf — PROPOSED:** ~40 yaş, arıq, bığlı, tünd göy pencək. "Təzə detal" epizodunda; avtomobili `vehicles.md`-də.
 

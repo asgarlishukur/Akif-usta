@@ -7,7 +7,11 @@ import { loadRegen } from "./regen/config";
 import * as ver from "./regen/versions";
 import * as chars from "./regen/characters";
 import * as corr from "./regen/corrections";
-import { handleUpdate, sendSceneCard } from "./telegram/bot";
+import { handleUpdate, sendBudgetCard, sendSceneCard } from "./telegram/bot";
+import { syncDirty, syncStatus } from "./control/status";
+import * as prod from "./control/production";
+import { reservePackage } from "./control/intake";
+import * as pub from "./control/publish";
 import { flushOutbox } from "./telegram/send";
 
 export interface Env {
@@ -18,6 +22,14 @@ export interface Env {
   TELEGRAM_WEBHOOK_SECRET?: string;
   TELEGRAM_BOT_TOKEN?: string;
   OWNER_CHAT_ID?: string;
+}
+
+/** Constant-time string comparison (no early exit on the first differing byte). */
+function safeEqual(a: string, b: string) {
+  const x = new TextEncoder().encode(a), y = new TextEncoder().encode(b);
+  let diff = x.length ^ y.length;
+  for (let i = 0; i < Math.max(x.length, y.length); i++) diff |= (x[i] ?? 0) ^ (y[i] ?? 0);
+  return diff === 0;
 }
 
 const json = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json" } });
@@ -35,8 +47,11 @@ const api: Record<string, Handler> = {
   "/api/ops/allow-regen": async (env, b) => { await gw.allowRegen(env.DB, b.op_id, b.actor ?? "owner"); return { ok: true }; },
   "/api/assets/register": async (env, b) => {
     // Content-addressed: the same bytes are registered once. Existing rows are never overwritten.
-    await env.DB.prepare("INSERT OR IGNORE INTO assets (id, sha256, r2_key, kind, entity_type, entity_id, status) VALUES (?,?,?,?,?,?,?)")
-      .bind(b.id, b.sha256, b.r2_key, b.kind, b.entity_type ?? null, b.entity_id ?? null, b.status === "APPROVED" ? "APPROVED" : "DRAFT").run();
+    // The runner can only register DRAFT assets; APPROVED comes from the owner's approval (approveVersion).
+    if (!/^[0-9a-f]{64}$/.test(String(b.sha256 ?? ""))) throw new Error("bad sha256");
+    if (!/^[A-Za-z0-9_-]{1,80}$/.test(String(b.id ?? ""))) throw new Error("bad asset id");
+    await env.DB.prepare("INSERT OR IGNORE INTO assets (id, sha256, r2_key, kind, entity_type, entity_id, status) VALUES (?,?,?,?,?,?, 'DRAFT')")
+      .bind(b.id, b.sha256, b.r2_key, b.kind, b.entity_type ?? null, b.entity_id ?? null).run();
     return { ok: true, id: b.id };
   },
   "/api/assets/invalidate": async (env, b) => ({ stale: await gw.invalidateDownstream(env.DB, b.asset_id) }),
@@ -73,6 +88,20 @@ const api: Record<string, Handler> = {
   // Telegram (runner-triggered cards; the bot itself lives behind the webhook)
   "/api/telegram/scene-card": (env, b) => sendSceneCard(env, b.version_id, { preview_url: b.preview_url ?? null }),
   "/api/telegram/flush": (env) => flushOutbox(env),
+  "/api/telegram/status": (env, b) => syncStatus(env, loadBudget(env.BUDGET_JSON), b.production_id, b.month ?? new Date().toISOString().slice(0, 7)),
+  "/api/telegram/status-dirty": (env, b) => syncDirty(env, loadBudget(env.BUDGET_JSON), b.month ?? new Date().toISOString().slice(0, 7)),
+  "/api/telegram/budget-card": (env, b) => sendBudgetCard(env, b.token),
+
+  // Production control (R-241)
+  "/api/production/fail-step": async (env, b) => { await prod.failStep(env.DB, b.production_id, b.step_id, String(b.error ?? "")); return { ok: true }; },
+  "/api/production/pause": (env, b) => prod.pauseProduction(env.DB, b.production_id, b.reason ?? "PAUSED_HUMAN", "runner"),
+  "/api/production/package-reserve": (env, b) => reservePackage(env.DB, loadBudget(env.BUDGET_JSON), b),
+
+  // Publishing (mock until YouTube is connected, R-295)
+  "/api/publish/create": (env, b) => pub.createJob(env.DB, b),
+  "/api/publish/claim": (env, b) => pub.claimJob(env.DB, b.id),
+  "/api/publish/session": (env, b) => pub.saveSession(env.DB, b.id, b.upload_session),
+  "/api/publish/result": (env, b) => pub.finishJob(env.DB, b.id, b),
 };
 
 export default {
@@ -82,7 +111,7 @@ export default {
 
     if (url.pathname === "/telegram/webhook" && req.method === "POST") {
       // Phase 2: full bot. Telegram sends the secret we registered with setWebhook.
-      if (!env.TELEGRAM_WEBHOOK_SECRET || req.headers.get("X-Telegram-Bot-Api-Secret-Token") !== env.TELEGRAM_WEBHOOK_SECRET) return json({ ok: false }, 401);
+      if (!env.TELEGRAM_WEBHOOK_SECRET || !safeEqual(req.headers.get("X-Telegram-Bot-Api-Secret-Token") ?? "", env.TELEGRAM_WEBHOOK_SECRET)) return json({ ok: false }, 401);
       let update: unknown = null;
       try { update = await req.json(); } catch { return json({ ok: true }); }
       await handleUpdate(env, update);   // never throws; always 200 so Telegram does not re-deliver

@@ -1,6 +1,7 @@
 """Runs one READY correction claimed from the Control Worker (R-165..R-189).
 
-Implemented (free, local): replace_segment_upload, segment_tempo, gain, denoise, trim, timing_shift, restore.
+Implemented (free, local): replace_segment_upload, segment_tempo, gain, denoise, sfx_mix, trim, timing_shift
+(restore happens in the Control Worker, no media work).
 Provider-dependent (not executable yet): replace_segment_tts, higgsfield_audio_only, lipsync_local, local_video_edit,
 shot_regen / full_regen (manual Higgsfield generation by the owner). These fail as BLOCKED with the reason; they are
 never retried automatically and never switched to another paid path by themselves.
@@ -92,6 +93,15 @@ def execute(ctl, storage: Storage, reg: Registry, correction_id: str, work: Path
             preview = ffmpeg.remux(video, out, work / "scene_preview.mp4")
             res_report = {"video_stream_unchanged": ffmpeg.video_stream_hash(video) == ffmpeg.video_stream_hash(preview)}
             res = Result(out, preview, res_report)
+        elif method == "sfx_mix":
+            orig = ffmpeg.to_wav(audio, work / "orig.wav") if audio else ffmpeg.extract_audio(video, work / "orig.wav")
+            if not storage.exists(params.get("sfx_asset_id", "")):
+                raise CorrectionBlocked("needs_sfx_file")
+            sfx = storage.get(params["sfx_asset_id"], work)
+            out = work / "fixed.wav"
+            ffmpeg.add_sfx(orig, sfx, out, int(params.get("at_ms", 0)), float(params.get("gain_db", 0)))
+            preview = ffmpeg.remux(video, out, work / "scene_preview.mp4")
+            res = Result(out, preview, {"video_stream_unchanged": ffmpeg.video_stream_hash(video) == ffmpeg.video_stream_hash(preview)})
         elif method == "trim":
             p = ffmpeg.probe(video)
             start = int(params.get("trim_start_ms", 0))
@@ -108,7 +118,13 @@ def execute(ctl, storage: Storage, reg: Registry, correction_id: str, work: Path
             raise CorrectionBlocked("unsupported_method", {"method": method})
 
         audio_asset = _register(ctl, storage.put(res.audio_wav, "audio"))
-        version = {"label": f"{c['kind'].lower()} correction", "audio_asset_id": audio_asset,
+        lips_ok = all(v.get("ok", True) for v in (res.report.get("lipsync") or {}).values())
+        has_lines = bool(res.report.get("lipsync"))
+        label = f"{c['kind'].lower()} correction" + ("" if lips_ok else " (audio timing check failed: listen before approving)")
+        if has_lines:  # R-224: audio timing passing is never reported as visual lip-sync
+            label += " · lip-sync: human review"
+            res.report["visual_lipsync"] = "HUMAN_REVIEW_REQUIRED"
+        version = {"label": label, "audio_asset_id": audio_asset,
                    "duration_ms": ffmpeg.probe(res.video).duration_ms if res.video else base.get("duration_ms"),
                    "tracks": [{"track": "mixed", "asset_id": audio_asset, "source": "replacement"}],
                    "segments": new_segments, "params": {"method": method, "report": res.report}, "credits": 0, "azn": 0}

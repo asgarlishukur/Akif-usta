@@ -1,0 +1,47 @@
+# Manual runner jobs (no schedule: no unnecessary Actions usage, R-300). Skips cleanly until the Worker is deployed.
+# Public logs: only counts are printed. No paid provider is called by any of these jobs.
+name: runner-jobs
+on:
+  workflow_dispatch:
+    inputs:
+      job:
+        description: "recover | status-sync | corrections"
+        required: true
+        default: status-sync
+        type: choice
+        options: [recover, status-sync, corrections]
+permissions: {contents: read}
+concurrency: {group: runner-jobs, cancel-in-progress: false}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - name: Check secrets
+        id: chk
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ] || [ -z "$CLOUDFLARE_ACCOUNT_ID" ]; then
+            echo "Not set up yet: skipping."; echo "go=false" >> "$GITHUB_OUTPUT"; else echo "go=true" >> "$GITHUB_OUTPUT"; fi
+      - if: steps.chk.outputs.go == 'true'
+        uses: actions/checkout@v4
+      - if: steps.chk.outputs.go == 'true'
+        uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - if: steps.chk.outputs.go == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q -e "./runner"
+      - name: Worker address and key (masked)
+        if: steps.chk.outputs.go == 'true'
+        run: |
+          HK=$(printf 'akif-usta-runner-v1' | openssl dgst -sha256 -hmac "$CLOUDFLARE_API_TOKEN" -r | cut -d' ' -f1)
+          echo "::add-mask::$HK"; echo "RUNNER_HMAC_KEY=$HK" >> "$GITHUB_ENV"
+          SUB=$(curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/workers/subdomain" | python3 -c 'import json,sys; print((json.load(sys.stdin).get("result") or {}).get("subdomain",""))')
+          NAME=$(grep -m1 '^name' worker/wrangler.toml | cut -d'"' -f2)
+          URL="https://$NAME.$SUB.workers.dev"; echo "::add-mask::$URL"; echo "::add-mask::$SUB"
+          echo "CONTROL_URL=$URL" >> "$GITHUB_ENV"
+      - if: steps.chk.outputs.go == 'true'
+        working-directory: runner
+        env: {JOB: "${{ inputs.job }}"}
+        run: python -m akif.jobs "$JOB"

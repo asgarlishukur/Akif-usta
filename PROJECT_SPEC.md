@@ -241,3 +241,80 @@ Tələb ID-ləri (`R-xx`) kodda, testlərdə və acceptance yoxlamasında istina
 ### 21.9 Gələcək: audio-first
 - **R-190** İki istehsal rejimi: **Mode A** (indiki, üstün): birbaşa səs+video generasiyası, lazım olanda seçici düzəliş. **Mode B** (gələcək, opsional): hər personajın replikası ayrıca yaradılıb təsdiqlənir, sonra video ona sinxron edilir; Akif, Seymur, Aleksandr, müvəqqəti personajlar, fon, effektlər, musiqi üçün ayrıca track-lar.
 - **R-191** Mode B avtomatik aktivləşdirilmir (`mode_b_enabled: false`). Keçid tövsiyəsindən əvvəl keyfiyyət, xərc, texniki imkan və provider imkanları müqayisə edilir. ElevenLabs və ya başqa ödənişli asılılıq yalnız zəruri olduqda və açıq təsdiqlə.
+
+## 22. Zero-cost development, format, audio, Telegram, storage, montaj (2026-12-19, D-40…D-49)
+
+Mənbə: istifadəçinin 2026-12-19 21:02 qərarları. Ziddiyyət olanda bu bölmə §1-§21-dən üstündür.
+
+### 22.1 Development rejimi
+- **R-200** Layihə **ZERO-COST DEVELOPMENT MODE**-dadır: ödənişli əməliyyat, real AI generasiyası, abunə, production deploy və kredit sərfi yoxdur. İnkişaf büdcəsi 0 AZN.
+- **R-201** Bir mərhələ xarici asılılıq səbəbindən bloklananda layihə dayanmır: müstəqil mərhələlərə keçilir. Telegram/Cloudflare açarları gözlənilmədən əlaqəsiz modullar inkişaf etdirilir.
+- **R-202** Hər mühüm mərhələdən sonra qısa Azərbaycan dilində hesabat: nə edildi, nə real test olundu, nə mock-dur, nə bloklanıb, test nəticələri, təhlükəsizlik tapıntıları, faktiki xərc, istifadəçinin manual işləri, növbəti müstəqil işlər, PR məlumatı.
+- **R-203** Yeni PR-lər istifadəçinin təsdiqi olmadan birləşdirilmir; ayrıca branch və PR-lər.
+
+### 22.2 Format
+- **R-205** Master: **16:9 landscape**. Shorts: **9:16 portrait**. Adaptive Crop **məcburidir**. Portrait və landscape üçün ayrıca generasiya **default olaraq söndürülüb**. Orijinal master fayllar dağıdıcı dəyişikliksiz saxlanılır.
+- **R-206** Həftəlik model: 6 × 80 san Shorts + 2 × 80 san eksklüziv səhnə + səkkiz hissədən yığılan 1 həftəlik tam epizod (~640 san). Eyni footage texniki mümkün olduqca hər iki format üçün istifadə olunur.
+- **R-207** Uğurlu 9:16 Higgsfield testi yalnız aktyorluq, vizual stil, işıq və səs referansıdır; master format qərarını dəyişmir.
+- **R-208** Tam istehsaldan əvvəl **ayrıca təsdiqlənən bir 16:9 generasiya testi** aparılır və onun portrait crop keyfiyyəti yoxlanılır. Test keçənə qədər format daimi kilidlənmir (`config/format.yaml: locked: false`).
+
+### 22.3 Smart Adaptive Crop (Phase 6)
+- **R-210** Lokal, pulsuz reframing mühərriki: aktiv danışana prioritet, üz aşkarlanması və personaj izləmə (texniki mümkün olduqca dörd daimi personaj, pişik daxil), dialoq vaxtlarına inteqrasiya, reaksiya kadrına prioritet.
+- **R-211** Kamera hərəkəti hamar, idarə olunan pan/zoom; səbəbsiz qəfil hərəkət və danışanlar arasında daimi keçid yoxdur (minimum saxlama müddəti, hysteresis).
+- **R-212** Qorunur: vacib üz ifadələri, headroom, vacib əllər, əşyalar və fiziki komediya; YouTube Shorts interfeys safe zone-ları.
+- **R-213** Manual crop override, konfiqurasiya edilən crop keyframe-ləri, lazım olmayanda statik crop, iki personaj portrait kadra sığmayanda fallback strategiyaları (R-110 rejimləri B/C/D). Personajlar heç vaxt dartılmır və ya deformasiya olunmur.
+- **R-214** Standart insan üz detektorlarının stilizə 3D personajları və pişiyi tapacağı fərz edilmir: aşkarlanma test olunur, tapılmayanda manual fallback (crop keyframe-ləri) və ya hərəkət/saliency əsaslı fallback.
+- **R-215** Bütün gələcək Higgsfield promptlarında ikili format kompozisiya təlimatı var. İki əsas personaj landscape kadrın əks kənarlarına qoyulmur.
+
+### 22.4 Audio arxitekturası
+- **R-220** Dağıdıcı olmayan multitrack audio. Məntiqi track-lar: `AKIF_VOICE`, `SEYMUR_VOICE`, `ALEXANDER_VOICE`, `CUSTOMER_01`, `CUSTOMER_02`, `OTHER_CHARACTERS`, `ROOM_TONE`, `AMBIENCE`, `SFX`, `MUSIC`, `ORIGINAL_MIX`.
+- **R-221** Orijinal generasiya olunmuş video və səs saxlanılır. Ayrıca track yoxdursa mənbə açıq şəkildə `MIXED_AUDIO` kimi qeyd olunur; provider bir qarışıq fayl qaytaranda ayrıca personaj track-ları varmış kimi göstərilmir.
+- **R-222** Dəstək: ayrıca replika əvəzi, ayrıca səs səviyyəsi, replika vaxtının dəyişməsi, fon səsinin qorunması, crossfade, normallaşdırma, küy azaltma, mümkün olduqca room tone bərpası, orijinal səsə qayıtma, personaj üzrə audio versiya tarixçəsi, avtomatik audio keyfiyyət yoxlaması.
+- **R-223** Demucs və ya digər pulsuz lokal ayırma alətləri yalnız opsional fallback-dır. Üst-üstə düşən səslərin mükəmməl ayrılması vəd edilmir.
+- **R-224** Üç sinxronizasiya fərqləndirilir: (1) səs müddəti, (2) zaman xəttində yer, (3) faktiki fonem-ağız vizual sinxronu. Sıfır ms müddət fərqi vizual lip-sync sübutu kimi göstərilmir. Vizual lip-sync yoxlanıla bilmirsə `HUMAN_REVIEW_REQUIRED` qeyd olunur.
+
+### 22.5 Personajlar
+- **R-230** Fiziki continuity: Akif 167 sm, qısa, dolğun, enli çiyinli; Seymur 179 sm, arıq, uzun əl-ayaqlı, Akifdən 12 sm uzun. Orijinal reference sheet-lər qorunur; kimlik sürüşməsinin qarşısı alınır; baş-boyun düzgün birləşməsi və danışarkən/profil dönüşündə üz həndəsəsi qorunur.
+- **R-231** `AKIF_VOICE` və `SEYMUR_VOICE` Higgsfield söhbətində var, öz storage-imizdə ayrıca qeydiyyat tələb edir; yoxlanana qədər fiziki mövcud sayılmır. `ALEXANDER_VOICE` daimi referansı PENDING.
+- **R-232** Müştərilər default olaraq müvəqqətidir: görünüş epizoddan epizoda dəyişə bilər, daimi sheet tələb olunmur (təşviq olunana qədər). Eyni epizod daxilində vizual və səs continuity saxlanılır. Müştəri səsləri təbii, axıcı, danışıq tərzində.
+- **R-233** Bütün Azərbaycan dialoqu təbii Azərbaycan tələffüzü ilə; türk tələffüzü və robotik ifa yoxdur.
+
+### 22.6 Telegram Control Center (Phase 2 tamamlanması)
+- **R-240** Bir pin edilmiş canlı status mesajı, avtomatik yenilənir (yeni mesaj yox, `editMessageText`): epizod, mərhələ, cari səhnə, tamamlanmış/qalan səhnələr, təxmini və faktiki xərc, aylıq qalan büdcə, qalan provider kreditləri.
+- **R-241** Əməliyyatlar: təsdiq/rədd, Pause/Resume, Cancel, uğursuz addımı Retry, əvəz səs yükləmə, Higgsfield videosunu yükləmə, faktiki kredit sərfini qeyd etmə, əvvəlki təsdiqlənmiş versiyaya qayıtma, düzəlişdən əvvəl/sonra preview, səs düzəlişi üçün personaj seçimi, bərpa üçün səhnə seçimi, xəta detalları, istehsal tarixçəsi.
+- **R-242** iPhone/iPad üçün minimal interfeys, lazımsız bildiriş yoxdur.
+- **R-243** Köhnəlmiş təsdiq düymələri əsas istehsal vəziyyəti dəyişən kimi dərhal etibarsız olur (14 günlük müddət bitməsə də).
+- **R-244** Callback-lər idempotentdir: dublikat təsdiq, dublikat iş və dublikat xərc yaranmır.
+
+### 22.7 Asset storage (Phase 3)
+- **R-250** R2 storage adapteri yazılır, amma heç bir ödənişli xidmət aktivləşdirilmir; development və test üçün lokal adapter qalır.
+- **R-251** Saxlanılır: personaj, səs və məkan referansları, epizod asset-ləri, orijinal footage, audio stem-lər, səhnə versiyaları, təsdiqlənmiş master-lər, final export-lar. Bütövlük yoxlaması (sha256), dublikat aşkarlanması, metadata, təhlükəsiz təmizləmə siyasəti, təsdiqlənmiş və orijinal asset-lərin qorunması.
+- **R-252** R2 aktivləşdirilməzdən əvvəl ayrıca hesabat: pulsuz limitlər, ödəniş üsulu tələbi, təxmini istifadə, saxlama siyasəti, mümkün xərclər. R2 istifadəçinin təsdiqi olmadan aktivləşdirilmir.
+- **R-253** Telegram fayl ötürmə limitləri yoxlanılır; limitdən böyük video üçün fallback var.
+
+### 22.8 Montaj (Phase 5)
+- **R-260** Lokal FFmpeg montaj: səhnə yığımı, dəqiq kadr/səs vaxtı, qəsdən komediya pauzalarını silmədən sükut idarəsi, Azərbaycan subtitrləri (düzgün Unicode: ə, ğ, ı, ö, ş, ü, ç), konfiq edilən və opsional subtitr stili, fon musiqisi, SFX, room tone, ducking, keçidlər, reaksiya pauzaları, export yoxlaması, final QC, landscape master və portrait Shorts export.
+- **R-261** Təbii komediya ritmi qorunur; lazımsız keçid, həddindən artıq zoom və şişirdilmiş effekt yoxdur. Yalnız mövcud icazəli və ya lisenziyalı lokal test media; ödənişli test asset-i yaradılmır.
+
+### 22.9 İstehsal paketi generatoru
+- **R-270** Hər səhnə paketi: Episode ID, Scene ID, müddət, personaj/məkan/səs referansları, dəqiq Azərbaycan dialoqu, aktyorluq, üz ifadələri, kamera bucağı və hərəkəti, işıq, personajların yerləşməsi, ikili format kadr təlimatı, neqativ məhdudiyyətlər, əvvəlki və növbəti səhnə continuity-si, gözlənilən model, gözlənilən kredit, bərpa şərtləri.
+- **R-271** Hər səhnənin final promptu **bir kopyalanan mesaj** kimi verilir; lazımsız TXT faylları və hissələrə bölünmüş promptlar yoxdur.
+- **R-272** Müşahidə olunan konfiqurasiya (tarixi qiymət, zəmanət deyil): Higgsfield Muse Video 2.0 · Generate · 10 san · 720p model-controlled · 3 şəkil + 2 səs referansı · 10 kredit. Higgsfield generasiyası etibarlı, rəsmi və ayrıca təsdiqlənmiş inteqrasiya olana qədər manualdır.
+
+### 22.10 Cost Controller əlavələri
+- **R-280** Mövcud bütün qaydalar qalır (R-179). Əlavə: uğursuz ödənişli generasiyalar izlənir; faktiki xərc təxminidən ayrı izlənir; promo kreditlər ayrıca izlənir; retry-dan dublikat ödəniş yoxdur; büdcə vəziyyəti crash/restart-dan sonra qorunur.
+- **R-281** Sərt limit heç vaxt admin təsdiqi, retry, paralel iş və ya provider fallback ilə keçilmir. Avtomatik abunə, avtomatik kredit alışı, avtomatik ödənişli bərpa, xərcli avtomatik provider fallback yoxdur.
+
+### 22.11 Metadata və thumbnail (Phase 7)
+- **R-290** Lokal, pulsuz hazırlıq: Azərbaycan dilində epizod və Shorts başlıqları, description, hashtag, tag, thumbnail üçün kadr seçimi, thumbnail mətn təklifləri, publish metadata, epizod nömrələnməsi. Təbii insan dili; public mətnlərdə lazımsız AI sözləri yoxdur, platformanın məcburi açıqlamaları qorunur (R-122, R-123).
+
+### 22.12 Publishing hazırlığı (Phase 8)
+- **R-295** YouTube inteqrasiya arxitekturası Google hesabı qoşulmadan: OAuth konfiq şablonu, default private upload, açıq təsdiqsiz public yoxdur, metadata preview, thumbnail seçimi, dublikat upload qarşısı, upload bərpası, publish status izləmə. Development-də mock.
+
+### 22.13 GitHub və təhlükəsizlik
+- **R-300** Sirr commit olunmur, private asset açılmır, loglarda həssas məlumat yoxdur, lazımsız Actions istifadəsi yoxdur, workflow-ların vaxt limiti var, production deploy təsdiqlə idarə olunur, testlər sintetik və ya icazəli lokal fixture-larla işləyir, etibarsız PR-lərə production sirləri verilmir.
+
+### 22.14 End-to-end dry run
+- **R-310** Bütün pulsuz işlərdən sonra mövcud icazəli footage və mock provider-lərlə tam simulyasiya: epizod → Brief → ssenari → səhnə planı → büdcə təsdiqi → generasiya paketi → manual footage qəbulu → keyfiyyət yoxlaması → seçici düzəliş → montaj → Adaptive Crop → metadata → private publish simulyasiyası.
+- **R-311** Xəta ssenariləri: səs referansı yoxdur, video faylı yoxdur, etibarsız Telegram callback, dublikat təsdiq, uğursuz generasiya, kəsilmiş workflow, büdcə aşımı, gözlənilməz kredit sərfi, yanlış media müddəti, personaj kimliyi uyğunsuzluğu, uğursuz səs əvəzi, uğursuz upload, restart-dan sonra Resume.
+- **R-312** Mock inteqrasiyalar production-ready kimi təqdim edilmir.

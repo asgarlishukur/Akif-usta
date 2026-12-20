@@ -56,3 +56,20 @@ Status: ✅ təsdiqlənib · 🟡 təklif, istifadəçi təsdiqi gözlənilir ·
 | D-35 | 2026-12-19 | Aleksandrın əsl adı **Aleksandr Dmitriev**; "Bryukin Dramovich" yerlilərin onu səhv çağırdığı adlardandır (İvan, Andrey, Saşa zarafatının davamı). İstifadəçi "əsl ad + ləqəb" variantını seçdi; hansının əsl ad olduğu Claude-un şərhidir, istifadəçi tərsini istəsə dəyişir. | ✅ |
 | D-36 | 2026-12-19 | Seçici bərpa və dağıdıcı olmayan redaktə (PROJECT_SPEC §21): heç vaxt avtomatik tam bərpa yoxdur, pulsuz lokal FFmpeg üsulu əvvəl, video yalnız səs problemi üçün əvəz edilmir, səhnə versiyaları (`EP01_SC03_V0n`) və pulsuz geri qayıtma. | ✅ |
 | D-37 | 2026-12-19 | Higgsfield Muse Video 2.0 testi (9:16, 10 san, 720p, 3 vizual + 2 audio referans, 10 kredit) müşahidə olunan benchmark kimi qəbul edildi, qiymət qaydası deyil. Higgsfield-in yalnız-səs, danışan əvəzi, API, səs klonu, lokal redaktə imkanları yoxlanılana qədər `UNVERIFIED`. Mode B (audio-first) hazırlanıb, söndürülüb. | ✅ |
+| D-38 | 2026-12-19 | Daimi səs referansları: `AKIF_VOICE` → AKIF_USTA, `SEYMUR_VOICE` → SEYMUR (Azərbaycan dilində MP3, Higgsfield-ə manual yüklənib). Fayllar storage-də yoxlanana qədər "mövcud deyil": süni səs üçün istifadə olunmur. | ✅ |
+| D-39 | 2026-12-19 | Deploy hələlik yalnız manual (`deploy-worker` → Run workflow, istifadəçinin "deploy et" sözü ilə). Token və açarlar yalnız GitHub Secrets-ə, söhbətə yazılmır. Sahibin chat id-si botda `/start` ilə avtomatik təyin olunur. | ✅ |
+
+## 2026-12-19 (21:02): zero-cost development və format
+
+| ID | Tarix | Qərar | Status |
+|---|---|---|---|
+| D-40 | 2026-12-19 | **ZERO-COST DEVELOPMENT MODE** (R-200…R-203): ödənişli əməliyyat, real AI generasiyası, abunə, production deploy, kredit sərfi yoxdur. Bloklanan mərhələ layihəni dayandırmır. Yeni PR-lər istifadəçinin təsdiqi ilə birləşdirilir (D-27-ni bu hissədə əvəz edir). | ✅ |
+| D-41 | 2026-12-19 | Format: master 16:9, Shorts 9:16, Adaptive Crop məcburi, ayrıca portrait generasiyası default söndürülüb, orijinal master-lər toxunulmaz. 9:16 Higgsfield testi yalnız stil/aktyorluq/səs referansıdır. Format bir ayrıca təsdiqlənən 16:9 test + crop yoxlamasından sonra kilidlənir (`config/format.yaml`). | ✅ (kilid testdən sonra) |
+| D-42 | 2026-12-19 | Həftəlik model: 6 × 80 san Shorts + 2 × 80 san eksklüziv + ~640 san tam epizod (səkkiz hissədən). | ✅ |
+| D-43 | 2026-12-19 | Smart Adaptive Crop lokal və pulsuz (FFmpeg + OpenCV/MediaPipe yalnız lisenziya uyğundursa); stilizə personajlar və pişik üçün detektor fərz edilmir, manual keyframe fallback məcburidir. | ✅ |
+| D-44 | 2026-12-19 | Multitrack audio: 11 məntiqi track, `MIXED_AUDIO` dürüst qeyd, üç növ sinxron fərqləndirilir, vizual lip-sync yoxlanmayıbsa `HUMAN_REVIEW_REQUIRED`. Demucs opsional fallback. | ✅ |
+| D-45 | 2026-12-19 | Müştərilər epizod üzrə müvəqqəti, epizod daxilində continuity məcburi; `ALEXANDER_VOICE` PENDING; dialoq təbii Azərbaycan tələffüzü ilə. | ✅ |
+| D-46 | 2026-12-19 | Telegram: bir pin edilmiş status mesajı, köhnə düymələr vəziyyət dəyişəndə dərhal etibarsız (state version), idempotent callback-lər. | ✅ |
+| D-47 | 2026-12-19 | R2 adapteri yazılır, aktivləşdirmə yalnız ayrıca xərc hesabatı və istifadəçi təsdiqi ilə. | ✅ |
+| D-48 | 2026-12-19 | Higgsfield generasiyası manual qalır; hər səhnə promptu bir kopyalanan mesaj; Muse Video 2.0 10 kredit/10 san tarixi müşahidədir. | ✅ |
+| D-49 | 2026-12-19 | Cost Controller: faktiki/təxmini/promo kreditlər ayrıca, uğursuz ödənişli generasiyalar izlənir; sərt limit admin təsdiqi, retry, paralel iş və ya fallback ilə keçilmir. | ✅ |

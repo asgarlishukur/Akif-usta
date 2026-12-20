@@ -24,6 +24,7 @@ export function loadRegen(json: string | undefined): RegenConfig {
   if (!c.capabilities?.local_ffmpeg) throw new Error("regen config: local_ffmpeg capability missing");
   for (const [k, v] of Object.entries(c.capabilities)) {
     if (!["VERIFIED", "UNVERIFIED", "UNAVAILABLE"].includes(v.status)) throw new Error(`regen config: bad status for ${k}`);
+    if (v.paid && v.status === "VERIFIED" && k !== "higgsfield_video" && !v.unit) throw new Error(`regen config: paid capability ${k} needs a unit`);
   }
   return c;
 }

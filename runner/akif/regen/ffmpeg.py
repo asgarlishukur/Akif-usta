@@ -210,6 +210,14 @@ def _restore_outside(orig: str | Path, edited: str | Path, start_ms: int, end_ms
         w.writeframes(merged)
 
 
+def add_sfx(orig: str | Path, sfx: str | Path, out: str | Path, at_ms: int, gain_db: float = 0.0) -> Path:
+    """Lays a sound effect over the scene audio at `at_ms` (length of the scene unchanged)."""
+    run(["-i", str(orig), "-i", str(sfx), "-filter_complex",
+         f"[1:a]aformat=sample_rates={SR}:channel_layouts=mono,volume={gain_db:.2f}dB,adelay={max(0, at_ms)}:all=1[fx];[0:a][fx]amix=inputs=2:normalize=0:duration=first[m]",
+         "-map", "[m]", "-ac", "1", "-ar", str(SR), "-c:a", "pcm_s16le", str(out)])
+    return Path(out)
+
+
 def remux(video: str | Path, audio: str | Path, out: str | Path) -> Path:
     """New audio on the ORIGINAL video stream (stream copy: frames are not re-encoded)."""
     run(["-i", str(video), "-i", str(audio), "-map", "0:v:0", "-map", "1:a:0", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
@@ -222,3 +230,8 @@ def trim_video(src: str | Path, out: str | Path, start_ms: int, end_ms: int) -> 
     run(["-ss", f"{start_ms / 1000:.3f}", "-to", f"{end_ms / 1000:.3f}", "-i", str(src), "-c:v", "libx264", "-crf", "16", "-preset", "veryfast",
          "-c:a", "aac", "-b:a", "192k", str(out)])
     return Path(out)
+
+
+def loudnorm_json(stderr: str) -> dict:
+    """Parse the loudnorm print_format=json block; some ffmpeg builds log more lines after it."""
+    return json.JSONDecoder().raw_decode(stderr[stderr.rfind("{"):])[0]

@@ -1,0 +1,24 @@
+# Asset storage (PROJECT_SPEC R-250..R-253, D-47). R2 is written but OFF until the owner approves it.
+backend: local                # local | r2
+r2:
+  enabled: false              # never switched on by code; owner approval after the R2 cost report (R-252)
+  bucket: akif-usta           # P-02
+  endpoint_env: R2_ENDPOINT   # https://<account_id>.r2.cloudflarestorage.com (GitHub Secret)
+  key_id_env: R2_ACCESS_KEY_ID
+  secret_env: R2_SECRET_ACCESS_KEY
+local:
+  root: .akif-storage         # dev/test only, never committed (.gitignore)
+categories:                   # prefix per kind; key = <prefix>/<sha256><ext>
+  character_ref: refs/characters
+  voice_ref: refs/voices
+  location_ref: refs/locations
+  original_footage: episodes/{episode}/original
+  episode_asset: episodes/{episode}/assets
+  audio_stem: episodes/{episode}/stems
+  scene_version: episodes/{episode}/versions
+  approved_master: episodes/{episode}/masters
+  final_export: episodes/{episode}/exports
+protected: [character_ref, voice_ref, location_ref, original_footage, approved_master, final_export]
+cleanup:
+  draft_unselected_days: 14   # P-03: unselected takes / drafts older than this may be removed
+  dry_run_default: true
