@@ -10,3 +10,4 @@ data/
 *.mov
 *.wav
 *.egg-info/
+.akif-storage/

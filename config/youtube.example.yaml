@@ -1,0 +1,11 @@
+# YouTube publishing template (PROJECT_SPEC R-130..R-133, R-295). NOT ACTIVE. Copy to youtube.yaml only after
+# the owner connects a Google account. OAuth values go to GitHub Secrets, never into this file.
+enabled: false
+client_id_env: YT_CLIENT_ID            # GitHub Secret
+client_secret_env: YT_CLIENT_SECRET    # GitHub Secret
+refresh_token_env: YT_REFRESH_TOKEN    # GitHub Secret, created once by the owner's consent
+scopes: ["https://www.googleapis.com/auth/youtube.upload"]
+default_privacy: private               # never public by code; auto_public stays false (CLAUDE.md §2.3)
+category_id: "23"                      # Comedy
+made_for_kids: false
+contains_synthetic_media: true         # R-123 disclosure
