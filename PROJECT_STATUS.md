@@ -1,42 +1,46 @@
 # PROJECT_STATUS: AKİF USTA
 
-Son yenilənmə: 2026-12-19 · **Hazırkı mərhələ: Phase 2 (Telegram idarəetməsi) davam edir. Core (Phase 1) və seçici bərpa (Phase 4S) lokal olaraq hazırdır. Ödənişli istehsal dayandırılıb, deploy manualdır (D-39).**
-Funksiyaların dəqiq statusu: `docs/CAPABILITIES.md`. Qoşulma təlimatı: `docs/SETUP_IPAD.md`.
+Son yenilənmə: 2026-12-20 · **Rejim: ZERO-COST DEVELOPMENT (D-40). Phase 2, 3, 5, 6, 7, 8 lokal olaraq hazırdır və testlərdən keçir; canlı xidmətlər (Telegram, Cloudflare, R2, YouTube) qoşulmayıb, ödənişli addım yoxdur.**
+Funksiyaların dəqiq statusu: `docs/CAPABILITIES.md`. Qoşulma: `docs/SETUP_IPAD.md`. R2 qərarı üçün: `docs/R2_ACTIVATION_REPORT.md`.
 
 ## Mərhələlər
 
-Statuslar: ✅ Completed · 🧪 Implemented but not tested (canlı) · 🎭 Mock only · 🔄 In progress · ⛔ Blocked · ⚪ Not started
+Statuslar: ✅ lokal hazır və test olunub · 🧪 canlı yoxlanmayıb · 🎭 Mock · 🔄 Davam edir · ⛔ Blok · ⚪ Başlanmayıb
 
 | Faza | Status | Hazırdır | Qalıb / blok |
 |---|---|---|---|
-| 0 Hazırlıq | 🔄 | Sənədlər, repo, CI, config, kanon, Higgsfield qərarı (D-30) | ⛔ bot token və Cloudflare açarları (istifadəçi); ⛔ köhnə Master Spec (istifadəçi); ⚪ Weekly Brief şablonu |
-| 1 Core: Gateway, Cost/Credit, approvals | ✅ lokal · 🧪 canlı | 62 test real D1 mühərrikində | ⛔ real Cloudflare D1-də təkrar test (açarlar); ⚪ `infra_usage` sayğacları |
-| 2 Telegram | 🔄 | Səhnə kartı, 12 düymə, düzəliş menyuları, AZ/EN/RU mətn, outbox, webhook qoşulması | ⚪ pin edilmiş status mesajı (R-100…R-106), büdcə approval kartı, Resume, Higgsfield klipinin Telegram-dan qəbulu və kredit girişi; ⛔ canlı test (token) |
-| 2Q Keyfiyyət testi | ✅ (manual) | Higgsfield Muse Video 2.0, 9:16, 10 san, 10 kredit: uğurlu (istifadəçi) | Flow testi D-30 ilə ləğv olunub |
-| 3 Asset Library, Brief, Plan | 🔄 | `assets` cədvəli, personaj reyestri, content-addressed storage interfeysi | 🎭 storage yalnız lokal; ⛔ R2 (aktivləşdirmə istifadəçinin qərarı); ⚪ Brief schema, Production Plan |
-| 4 Ssenari, shot plan, paketlər | 🔄 (manual) | Ep01 "Üç gün" paketi (PROPOSED), identity blokları kodda | ⚪ kodda shot plan/paket generatoru; istifadəçinin Ep01 təsdiqi |
-| 4S Seçici bərpa | ✅ lokal | Versiyalar, planlayıcı, FFmpeg yalnız-səs əvəzi (real klipdə yoxlanıb), lip-sync yoxlaması | 🎭 TTS; ⛔ audio/lip-sync provider, Higgsfield yalnız-səs (yoxlanmayıb), Demucs testi |
-| 5 Montaj | ⚪ | FFmpeg primitivləri hazırdır | Səhnələrin birləşdirilməsi, subtitr, musiqi, room tone |
-| 6 Adaptive Crop | ⚪ | — | ⚠️ Qərar lazımdır: Higgsfield testi 9:16 idi, spec isə 16:9 master tələb edir (R-16, D-07) |
-| 7 Başlıq, description, thumbnail | ⚪ | — | |
-| 8 Publishing | ⚪ | — | YouTube OAuth (istifadəçi hesabı) |
-| 9 Pilot (80 san) | ⚪ | — | Yuxarıdakılar |
+| 0 Hazırlıq | 🔄 | Sənədlər, repo, CI (vaxt limitləri, hygiene yoxlaması), config, kanon | ⛔ bot token və Cloudflare açarları (istifadəçi); ⛔ köhnə Master Spec |
+| 1 Core: Gateway, Cost/Credit, approvals | ✅ · 🧪 | Real D1 mühərrikində testlər | ⛔ real Cloudflare D1 (açarlar) |
+| 2 Telegram Control Center | ✅ · 🧪 | Pin edilmiş canlı status, pause/resume/cancel/retry, büdcə kartı, kredit girişi, klip qəbulu, köhnə düymələrin ləğvi, idempotent callback-lər | ⛔ canlı test (token) |
+| 2Q Keyfiyyət testi | ✅ (manual) | Higgsfield 9:16 testi (yalnız stil/səs referansı) | ⚪ bir 16:9 test, ayrıca təsdiqlə (D-41); format o vaxta qədər kilidlənmir |
+| 3 Asset storage | ✅ lokal · 🎭 R2 | Lokal adapter, kateqoriyalar, sha256 yoxlaması, dublikat, qoruma, cleanup (dry-run); R2 adapteri yazılıb, söndürülüb | ⛔ R2 aktivləşdirmə: istifadəçinin qərarı (D-47) |
+| 4 Paket generatoru | ✅ lokal | Hər səhnə üçün BİR kopyalanan mesaj, bloklayıcı yoxlamalar | ⚪ Ep01 təsdiqi; Higgsfield manualdır |
+| 4S Seçici bərpa | ✅ lokal | Yalnız-səs əvəzi; vizual lip-sync = insan yoxlaması | ⛔ TTS/lip-sync provider |
+| 5 Montaj | ✅ lokal | Kəsmə, keçidlər, subtitr (AZ hərfləri), musiqi ducking, room tone, -16 LUFS, QC | ⚪ real epizod materialı |
+| 6 Smart Adaptive Crop | ✅ lokal | YuNet üz aşkarlama (stilizə üzlərdə yoxlanıb), A/B/C/D, hamar hərəkət, manual override | ⚠️ pişik avtomatik tanınmır → manual keyframe |
+| 7 Başlıq, description, thumbnail | ✅ lokal | AZ başlıqlar, nömrələmə, hashtag, kadr seçimi | |
+| 8 Publishing | 🎭 | Mock YouTube, private, dublikat qoruması, bərpa | ⛔ YouTube OAuth (istifadəçi, sonra) |
+| E2E dry run | ✅ | 13 xəta ssenarisi + real kliplərlə media axını | |
+| 9 Pilot (80 san) | ⚪ | — | 16:9 test və təsdiqlər |
 
 ## İstifadəçidən gözlənilən (minimum)
-1. Telegram bot + `/start`, Cloudflare hesabı/token, 3 GitHub Secret: `docs/SETUP_IPAD.md` (~20-30 dəq, pulsuz).
-2. Ep01 ssenarisinin təsdiqi və 9:16 / 16:9 master qərarı.
-3. AKIF_VOICE, SEYMUR_VOICE MP3-lərini Telegram-a göndərmək (bot işləyəndən sonra).
-4. Higgsfield kreditləri: istehsal başlayanda, ayrıca təsdiqlə.
+1. Telegram bot + Cloudflare token + GitHub Secrets: `docs/SETUP_IPAD.md` (pulsuz).
+2. Açıq PR-ları birləşdirmək üçün təsdiq.
+3. R2 qərarı: `docs/R2_ACTIVATION_REPORT.md`.
+4. Bir 16:9 Higgsfield testi üçün ayrıca təsdiq (~10 kredit, müşahidə).
+5. AKIF_VOICE, SEYMUR_VOICE fayllarını bot işləyəndən sonra göndərmək; ALEXANDER_VOICE gözlənilir.
 
 ## Xərclər
 | Mənbə | Məbləğ |
 |---|---|
 | Development (bütün fazalar) | 0 AZN |
 | Seçici bərpa + audit (2026-12-19) | 0 AZN, 0 kredit |
+| Zero-cost fazalar 2-8 + dry run (2026-12-20) | 0 AZN, 0 kredit |
 | Əvvəlki fal.ai testləri | ~$8,06 |
 | Higgsfield Muse Video 2.0 testi (istifadəçi, manual) | 10 kredit (müşahidə) |
 
 ## Məlum texniki borclar
 - PROJECT_SPEC R-50…R-80 və ARCHITECTURE-in bəzi yerləri hələ Flow adlarını işlədir (D-30 üstündür).
-- Lip-sync yoxlaması yalnız səsə əsaslanır, ağız hərəkətinin video analizi yoxdur.
-- Kod daxilində R2 adapteri və Telegram fayl endirilməsi yoxdur (açar/R2 gözlənilir).
+- R2 adapteri yazılıb, amma canlı R2-də yoxlanmayıb (söndürülüb).
+- Pişik (Şupçelnik) üçün avtomatik detektor yoxdur: crop manual keyframe ilə.
+- Vizual lip-sync avtomatik yoxlanmır: hər dəyişiklik insan yoxlaması tələb edir.
