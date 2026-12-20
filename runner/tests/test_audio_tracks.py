@@ -95,3 +95,8 @@ def test_replacement_report_separates_three_sync_kinds(tmp_path):
     ls = res.report["lipsync"][0]
     assert set(ls["sync"]) == {"duration", "timeline", "visual_lipsync"}
     assert ls["sync"]["visual_lipsync"] == "HUMAN_REVIEW_REQUIRED" and ls["visual_verified"] is False
+
+
+def test_loudnorm_json_ignores_trailing_log_lines():
+    s = 'x\n[Parsed_loudnorm_0 @ 0x1] \n{\n "input_i" : "-20.0"\n}\n[out#0] video:0kB audio:1kB\n'
+    assert ffmpeg.loudnorm_json(s)["input_i"] == "-20.0"

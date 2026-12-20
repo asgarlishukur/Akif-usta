@@ -174,7 +174,7 @@ def mix_audio(e: Edit, picture: Path, out_wav: Path, work: Path) -> Path:
 def _loudnorm(src: Path, out: Path, lufs: float) -> Path:
     p = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-i", str(src), "-af", f"loudnorm=I={lufs}:TP=-1.5:LRA=11:print_format=json",
                         "-f", "null", "-"], capture_output=True, text=True)
-    j = json.loads(p.stderr[p.stderr.rfind("{"):])
+    j = ffmpeg.loudnorm_json(p.stderr)
     if j["input_i"] in ("-inf", "inf"):
         ffmpeg.run(["-i", str(src), "-c:a", "pcm_s16le", str(out)])
         return out

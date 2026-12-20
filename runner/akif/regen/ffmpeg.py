@@ -230,3 +230,8 @@ def trim_video(src: str | Path, out: str | Path, start_ms: int, end_ms: int) -> 
     run(["-ss", f"{start_ms / 1000:.3f}", "-to", f"{end_ms / 1000:.3f}", "-i", str(src), "-c:v", "libx264", "-crf", "16", "-preset", "veryfast",
          "-c:a", "aac", "-b:a", "192k", str(out)])
     return Path(out)
+
+
+def loudnorm_json(stderr: str) -> dict:
+    """Parse the loudnorm print_format=json block; some ffmpeg builds log more lines after it."""
+    return json.JSONDecoder().raw_decode(stderr[stderr.rfind("{"):])[0]

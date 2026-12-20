@@ -176,7 +176,7 @@ def normalize(src: Path, out: Path, lufs: float = -16.0, tp: float = -1.5) -> Pa
     """Two-pass loudnorm (measured, then linear) so speech dynamics are not pumped."""
     p = subprocess.run(["ffmpeg", "-hide_banner", "-nostdin", "-i", str(src), "-af", f"loudnorm=I={lufs}:TP={tp}:LRA=11:print_format=json",
                         "-f", "null", "-"], capture_output=True, text=True)
-    j = json.loads(p.stderr[p.stderr.rfind("{"):])
+    j = ffmpeg.loudnorm_json(p.stderr)
     f = (f"loudnorm=I={lufs}:TP={tp}:LRA=11:measured_I={j['input_i']}:measured_TP={j['input_tp']}:"
          f"measured_LRA={j['input_lra']}:measured_thresh={j['input_thresh']}:offset={j['target_offset']}:linear=true")
     ffmpeg.run(["-i", str(src), "-af", f, "-ar", str(ffmpeg.SR), "-c:a", "pcm_s16le", str(out)])
