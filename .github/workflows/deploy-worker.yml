@@ -10,6 +10,9 @@ concurrency: {group: deploy-worker, cancel-in-progress: false}
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # Owner can add "Required reviewers" to this environment in GitHub settings for an extra approval click.
+    environment: production
     defaults: {run: {working-directory: worker}}
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
