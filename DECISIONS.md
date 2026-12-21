@@ -56,3 +56,9 @@ Status: ✅ təsdiqlənib · 🟡 təklif, istifadəçi təsdiqi gözlənilir ·
 | D-35 | 2026-12-19 | Aleksandrın əsl adı **Aleksandr Dmitriev**; "Bryukin Dramovich" yerlilərin onu səhv çağırdığı adlardandır (İvan, Andrey, Saşa zarafatının davamı). İstifadəçi "əsl ad + ləqəb" variantını seçdi; hansının əsl ad olduğu Claude-un şərhidir, istifadəçi tərsini istəsə dəyişir. | ✅ |
 | D-36 | 2026-12-19 | Seçici bərpa və dağıdıcı olmayan redaktə (PROJECT_SPEC §21): heç vaxt avtomatik tam bərpa yoxdur, pulsuz lokal FFmpeg üsulu əvvəl, video yalnız səs problemi üçün əvəz edilmir, səhnə versiyaları (`EP01_SC03_V0n`) və pulsuz geri qayıtma. | ✅ |
 | D-37 | 2026-12-19 | Higgsfield Muse Video 2.0 testi (9:16, 10 san, 720p, 3 vizual + 2 audio referans, 10 kredit) müşahidə olunan benchmark kimi qəbul edildi, qiymət qaydası deyil. Higgsfield-in yalnız-səs, danışan əvəzi, API, səs klonu, lokal redaktə imkanları yoxlanılana qədər `UNVERIFIED`. Mode B (audio-first) hazırlanıb, söndürülüb. | ✅ |
+
+## 2026-12-21: yaradıcı istiqamət
+
+| ID | Tarix | Qərar | Status |
+|---|---|---|---|
+| D-50 | 2026-12-21 | Daimi yaradıcı istiqamət (istifadəçi, "CREATIVE DIRECTION UPDATE"): serial avtomobil mədəniyyəti üzərində qurulmuş **epizodik** komediyadır; həftə = eyni kainatda 8 müstəqil komik hadisə (~80 san). Hər seriyanın mərkəzində avtomobil/sürücü/təmir hadisəsi (təxmini 75–85% avtomobil, 10–20% münasibətlər, 0–10% emosiya). Şupçelnik nadir görünür; çoxseriyalı hekayələr yalnız yan süjet; süni cliffhanger yoxdur. Əsas açılış üsulu Cold Open + Flashforward Hook (hook üçün ayrıca generasiya yoxdur, əsas səhnədən montajda). Hər həftədən əvvəl trend araşdırması; araşdırma mümkün deyilsə açıq deyilir. Bilik faylı: `rejissor/AKIF_USTA_CREATIVE_DIRECTION_V1.md` (Director və Screenwriter Knowledge-dan üstündür). Büdcə, təsdiq və texniki arxitektura dəyişmir. | ✅ |
