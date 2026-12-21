@@ -3,6 +3,7 @@
 ## Format — APPROVED
 - Azərbaycan dilində komediya, sabit avtomobil təmiri dükanı. Referans janr: türk "Sanayi sohbetleri" formatı; o kanal kopyalanmır.
 - Əsas dinamika: kök, mehriban usta və arıq, sadəlövh şagird. Şagird həmişə ustanın planlarını pozur.
+- **Epizodik format (istifadəçi, 2026-12-21, D-50):** avtomobil mədəniyyəti mərkəzdədir; hər seriya ~80 san müstəqil komediyadır, yan süjetlər seriyalar arasında davam edə bilər. Şupçelnik nadir görünür.
 - Həftəlik paket: 6 Shorts + 2 eksklüziv hissə + bazar günü onlardan montaj edilən uzun video (PROJECT_SPEC R-15).
 
 ## Arxa plan — APPROVED (istifadəçi, 2026-12-15)
