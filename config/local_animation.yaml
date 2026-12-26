@@ -1,0 +1,5 @@
+# EXPERIMENT (approach A). Keep disabled: production still uses the approved video provider.
+# Turning this on never enables a paid provider and there is no fallback from it to one.
+enabled: false
+height: 1080
+workers: null          # null = all CPU cores

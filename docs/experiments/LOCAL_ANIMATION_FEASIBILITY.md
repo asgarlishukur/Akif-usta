@@ -199,4 +199,6 @@ Yəni 7 plandan 2-si tam, 3-ü qismən, 2-si uyğun deyil [QİYMƏT].
 - Şəkil→3D tələbləri: https://vi3w.in/guides/image-to-3d-ai-local
 - GitHub runner-ləri (public repo: 4 vCPU, 16 GB, pulsuz, GPU yoxdur): https://docs.github.com/en/actions/reference/runners/github-hosted-runners
 
+Pilotun nəticəsi: [LOCAL_ANIMATION_PILOT.md](LOCAL_ANIMATION_PILOT.md)
+
 **Yoxlanmayan:** Hugging Face-dəki model kartları bu mühitdən birbaşa açılmadı, ona görə See-through və LTX çəkilərinin kartları ayrıca təsdiqlənməlidir. ISNet, LaMa və MobileSAM çəkilərinin öyrətmə datası üzrə şərtlər pilotdan əvvəl lisenziya auditində bağlanacaq.
