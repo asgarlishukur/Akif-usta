@@ -44,6 +44,15 @@ Status: ✅ təsdiqlənib · 🟡 təklif, istifadəçi təsdiqi gözlənilir ·
 | P-04 | 2026-12-18 | Gündəlik pulsuz Flow kreditləri büdcəyə daxil edilmir, bonus kimi izlənir. | ⛔ D-30 ilə əvəz olunub |
 | P-05 | 2026-12-18 | AZN/USD kursu konfiqda sabit (1,70), ayda bir yoxlanılır. | ✅ texniki default (D-26), istifadəçi dəyişə bilər |
 
+## 2026-12-27: Higgsfield MCP və 50 saniyəlik format
+
+| ID | Tarix | Qərar | Status |
+|---|---|---|---|
+| D-51 | 2026-12-27 | Hər seriya **48 san hekayə + 2 san standart outro = 50 san**. Əvvəlki ~80 san uzunluğunu əvəz edir (D-05-dəki "80 saniyəlik hissə" ölçüsü, D-42, D-50, R-15). Hissə başına 2,50 AZN limiti dəyişməyib. Həftəlik uzun videonun (~640 san) yeni uzunluğu **qərar gözləyir**: 8 × 48 san = 384 san, yəni 8 dəqiqəlik mid-roll hədəfindən qısadır. Outro-nun məzmunu da hələ təsdiqlənməyib. | ✅ (uzunluq); 🟡 (uzun video, outro) |
+| D-52 | 2026-12-27 | Video generasiyası **Higgsfield MCP** vasitəsilə, Claude tərəfindən aparılır. D-30-un və D-48-in "istifadəçi manual yaradır" hissəsini əvəz edir; "yalnız Higgsfield" qalır. Hər generasiyadan əvvəl model, keyfiyyət, müddət və MCP-nin verdiyi kredit qiyməti göstərilir; istifadəçi təsdiq etmədən generasiya başlamır. | ✅ |
+| D-53 | 2026-12-27 | **Ayrıca ödənişli API istifadə edilmir** (Google, fal.ai, ElevenLabs və s.). Generasiya yalnız Higgsfield abunəliyinin kreditləri ilədir. Avtomatik kredit alışı və paket yüksəltmə yoxdur. | ✅ |
+| D-54 | 2026-12-27 | Mövcud Telegram, Cost Controller, Credit Controller, approval və FFmpeg sistemi qorunur; MCP onları əvəz etmir. Plan: Higgsfield Ultra, 3000 kredit/ay (`config/credits.yaml`). | ✅ |
+
 ## Gözlənilən
 
 - Köhnə Master Specification: gələndə hər tələb PROJECT_SPEC.md ilə tutuşdurulacaq, fərqlər burada `D-xx` kimi qeyd olunacaq.

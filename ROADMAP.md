@@ -19,7 +19,7 @@ Cost Controller, Credit Controller, checkpoint, idempotency və resume **Phase 1
 | 6 | Adaptive Crop A/B/C/D, tracking, preview və təsdiq | 0 | 0 AZN |
 | 7 | Başlıq, description, thumbnail (frame-dən) | 0 | ~0,1-0,3 AZN |
 | 8 | YouTube private upload + status, TikTok draft/SELF_ONLY, Instagram paketi | 0 | 0 AZN |
-| 9 | Pilot: 1 Shorts (80 san) tam yol + acceptance gate; sonra 1 həftəlik paket | — | ≤ 2,50 AZN + ~290 kredit; həftə ≤ 20 AZN |
+| 9 | Pilot: 1 Shorts (50 san, D-51) tam yol + acceptance gate; sonra 1 həftəlik paket | — | ≤ 2,50 AZN + ~290 kredit; həftə ≤ 20 AZN |
 
 Pilota qədər real testlər: təxminən **1-3 AZN** + Flow kreditləri (abunə daxilində). Flow abunəliyi (~170 AZN/ay) sabit xərcdir və istifadəçi abunə olanda başlayır.
 

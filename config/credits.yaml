@@ -1,8 +1,12 @@
-# Generation credits (Credit Controller, R-75..R-80). Separate from AZN. D-30: Higgsfield only, manual.
-plan: higgsfield_pending           # plan not bought yet; credits_month is the hard cap placeholder until it is
-credits_month: 10000
+# Generation credits (Credit Controller, R-75..R-80). Separate from AZN. D-52: Higgsfield only, through MCP, each generation approved by the owner.
+plan: higgsfield_ultra             # active since 2026-12-26 (D-54)
+credits_month: 3000                # monthly subscription grant = hard cap
 credit_ratio: 1.30
 prices:                            # observed benchmarks, not guaranteed price lists (see regen.yaml)
+  # MCP quotes for a 5 s 16:9 clip with references, 2026-12-26. Always re-quote before a generation.
+  seedance-2.6-flash: {per_generation: 7.5, seconds: 5, resolution: 720p, aspect: "16:9", confidence: quoted, date: 2026-12-26}
+  seedance-2.6-flash-1080p: {per_generation: 15, seconds: 5, resolution: 1080p, aspect: "16:9", confidence: quoted, date: 2026-12-26}
+  seedance-2.6: {per_generation: 35, seconds: 5, resolution: 720p, aspect: "16:9", confidence: quoted, date: 2026-12-26}
   muse-video-2.0: {per_generation: 10, seconds: 10, resolution: 720p, aspect: "9:16", confidence: observed, date: 2026-12-19}
 retired:                           # Google Flow removed by D-30, kept for history
   veo-3.1-lite:     {per_generation: 5, durations: [4, 6, 8], resolution: 720p}
