@@ -17,6 +17,7 @@ Serialın daimi bilik bazası. Ssenari, şəkil promptu və video promptu yazmaz
 | `style.md` | Vizual üslub, rejissorluq və montaj qaydaları, prompt qaydaları |
 | `audio.md` | Səs və musiqi kanonu |
 | `production.md` | İstehsal qaydaları: seriya uzunluğu, outro, Higgsfield MCP, təsdiq və xərc |
+| `golden-reference.md` | Keyfiyyət etalonu: uğurlu prompt, parametrlər, səs referansları |
 | `references.md` | Referans şəkillərin indeksi (fayllar private storage-dədir) |
 | `CHANGELOG.md` | Kanondakı hər dəyişiklik: tarix, nə dəyişdi, kim təsdiqlədi |
 

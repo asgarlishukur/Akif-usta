@@ -52,6 +52,9 @@ Status: ✅ təsdiqlənib · 🟡 təklif, istifadəçi təsdiqi gözlənilir ·
 | D-52 | 2026-12-27 | Video generasiyası **Higgsfield MCP** vasitəsilə, Claude tərəfindən aparılır. D-30-un və D-48-in "istifadəçi manual yaradır" hissəsini əvəz edir; "yalnız Higgsfield" qalır. Hər generasiyadan əvvəl model, keyfiyyət, müddət və MCP-nin verdiyi kredit qiyməti göstərilir; istifadəçi təsdiq etmədən generasiya başlamır. | ✅ |
 | D-53 | 2026-12-27 | **Ayrıca ödənişli API istifadə edilmir** (Google, fal.ai, ElevenLabs və s.). Generasiya yalnız Higgsfield abunəliyinin kreditləri ilədir. Avtomatik kredit alışı və paket yüksəltmə yoxdur. | ✅ |
 | D-54 | 2026-12-27 | Mövcud Telegram, Cost Controller, Credit Controller, approval və FFmpeg sistemi qorunur; MCP onları əvəz etmir. Plan: Higgsfield Ultra, 3000 kredit/ay (`config/credits.yaml`). | ✅ |
+| D-55 | 2026-12-27 | **Əsas istehsal modeli Muse Video 2.0, 720p, 16:9.** Ehtiyat model Seedance 2.6 Flash 720p; testdə türkcə danışdığı üçün replikalı kadrlarda istifadə olunmur. Əvvəlki Flow model siyasəti (`config/model_policy.yaml`) əvəz olunur. | ✅ |
+| D-56 | 2026-12-27 | TEST #02 klipi **Golden Reference GR-01**-dir: bütün gələcək generasiyalar onunla tutuşdurulur. Prompt və parametrlər `canon/golden-reference.md`-də, video, şəkil və səs faylları private yaddaşdadır. | ✅ |
+| D-57 | 2026-12-27 | Aylıq kredit büdcəsi yeniləndi: seriya 56 (ən çoxu 72), həftə 448, ay 1792 kredit; sərt limit 3000 (paket). Hər generasiya yenə ayrıca təsdiqlənir. | ✅ (rəqəmlər Claude-un hesabıdır, ilk tam seriyadan sonra dəqiqləşir) |
 
 ## Gözlənilən
 

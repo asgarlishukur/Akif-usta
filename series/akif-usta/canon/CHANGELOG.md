@@ -2,6 +2,7 @@
 
 | Tarix | Dəyişiklik | Təsdiq |
 |---|---|---|
+| 2026-12-27 | `golden-reference.md` yaradıldı (GR-01, etalon klip). `production.md`: əsas model Muse Video 2.0 720p, ehtiyat Seedance 2.6 Flash, aylıq kredit planı. SEYMUR_VOICE və AKIF_VOICE faylları private yaddaşda yoxlanıb. D-55…D-57. | İstifadəçinin 2026-12-27 təsdiqi ("TEST #02 uğurludur") |
 | 2026-12-27 | `production.md` yaradıldı: 48 san hekayə + 2 san outro, Higgsfield MCP, ayrıca ödənişli API yoxdur, Telegram/Cost Controller/approval/FFmpeg qorunur. audio.md (ElevenLabs addımı) uyğunlaşdırıldı; digər fayllardakı "~80 san" qeydlərindən `production.md` üstündür. D-51…D-54. | İstifadəçinin 2026-12-27 tapşırığı |
 | 2026-12-18 | Kanon bazası yaradıldı: layihə yaddaşından və referans qovluğundan köçürüldü (personajlar, məkanlar, avtomobillər, hekayə, üslub, səs, referans indeksi). | İstifadəçinin 2026-12-18 tapşırığı |
 | 2026-12-18 | story.md: "Üç gün" epizodu PROPOSED kimi əlavə edildi (Higgsfield istehsal paketi). | Claude təklifi, istifadəçi təsdiqi gözlənilir |

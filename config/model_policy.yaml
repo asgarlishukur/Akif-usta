@@ -1,8 +1,11 @@
-# Model per shot class (R-52). Defaults are set after the Phase 2Q quality test.
-video_api_enabled: false   # R-50: video stays manual in Google Flow
-default: {model: omni-flash-1.2, resolution: 360p, upscale: 1080p, seconds: 8}
+# Model per shot class (R-52). Owner decision D-55 (2026-12-27): Muse is the production model, Seedance Flash the fallback.
+# Every generation still needs the owner's approval with the quoted credit price (D-52).
+video_api_enabled: false   # R-50/D-53: no separate paid video API; generation runs through Higgsfield MCP
+default:  {model: muse-video-2.0, resolution: 720p, aspect: "16:9", min_seconds: 4, max_seconds: 30}
+fallback: {model: seedance-2.6-flash, resolution: 720p, aspect: "16:9", shots: silent_only}   # spoke Turkish in the 2026-12-27 test
+golden_reference: GR-01    # series/akif-usta/canon/golden-reference.md
 classes:
-  simple:    {model: veo-3.1-lite, resolution: 720p, seconds: 8}
-  dialog:    {model: omni-flash-1.2, resolution: 360p, upscale: 1080p, seconds: 8}
-  emotional: {model: omni-flash-1.2, resolution: 360p, upscale: 1080p, seconds: 8}
-  action:    {model: omni-flash-1.2, resolution: 360p, upscale: 1080p, seconds: 8}
+  simple:    {model: muse-video-2.0, resolution: 720p}
+  dialog:    {model: muse-video-2.0, resolution: 720p}
+  emotional: {model: muse-video-2.0, resolution: 720p}
+  action:    {model: muse-video-2.0, resolution: 720p}
