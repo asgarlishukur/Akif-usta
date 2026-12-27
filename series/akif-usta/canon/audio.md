@@ -3,7 +3,7 @@
 ## Dialoq
 - Danışıq Bakı dili, ədəbi deyil; emosional nidalar. Seymur Neftçala ləhcəsi, sakit.
 - Təsdiqlənmiş video yanaşması (2026-12-17): dialoq kadrlarında modelin öz səsi və aktyorluğu saxlanılır; ayrıca lip-sync keçidi edilmir (canlılığı öldürür).
-  Sonra səs tembri ElevenLabs speech-to-speech ilə Akif/Seymur səsinə çevrilə bilər.
+  ElevenLabs ilə tembr çevirmə addımı 2026-12-27-dən istifadə olunmur (ayrıca ödənişli API yoxdur, D-53); səs kimliyi Higgsfield-də səs referansı ilə verilir.
 - ElevenLabs: yalnız `eleven_v3` modeli (istifadəçi multilingual_v2-ni rədd edib); "Creative" (stability 0) süni səslənir, stability ~0.5.
 
 ## Musiqi

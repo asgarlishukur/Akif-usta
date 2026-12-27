@@ -34,7 +34,7 @@ Tələb ID-ləri (`R-xx`) kodda, testlərdə və acceptance yoxlamasında istina
 
 ## 4. Nəşr formatı
 
-- **R-15** Həftəlik paket: 6 Shorts (hər biri ~80 san-a qədər), 2 eksklüziv hissə, bunlardan montaj edilən bazar günü full episode (+ bonus səhnə; mid-roll üçün hədəf 8 dəq-dən çox).
+- **R-15** Həftəlik paket: 6 Shorts və 2 eksklüziv hissə, **hər biri 50 san: 48 san hekayə + 2 san standart outro** (D-51), bunlardan montaj edilən bazar günü full episode (+ bonus səhnə; mid-roll üçün hədəf 8 dəq-dən çox). Full episode-un yeni uzunluğu qərar gözləyir (8 × 48 = 384 san).
 - **R-16** Bütün əsas səhnələr **16:9 master** formatında hazırlanır. Full episode 16:9 master-dən montaj edilir.
 - **R-17** Shorts, TikTok və Instagram Reels üçün 9:16 versiya həmin master-dən Adaptive Crop ilə hazırlanır. Eyni səhnə iki format üçün iki dəfə generasiya edilmir.
 - **R-18** Bütün platformalar üçün eyni təsdiqlənmiş master material istifadə olunur.
@@ -76,7 +76,9 @@ Tələb ID-ləri (`R-xx`) kodda, testlərdə və acceptance yoxlamasında istina
 - **R-47** Texniki qayda (testlərdən): bir klipdə yalnız bir danışan personaj olur, çünki çox danışanlı kadrda ağız sinxronu pozulur. Personaj adları video promptuna yazılmır (model onları ekrana yazı kimi çıxarır), təsvir istifadə olunur.
 - **R-48** Əsas məqsəd vizual effekt çoxluğu deyil, inandırıcı və axıcı hekayədir.
 
-## 9. Video generasiyası (manual Google Flow)
+## 9. Video generasiyası (Higgsfield MCP, D-52)
+
+> **2026-12-27 (D-52, D-53):** generasiya Higgsfield MCP ilə, Claude tərəfindən, yalnız istifadəçinin hər dəfə verdiyi təsdiqdən sonra aparılır. Ayrıca ödənişli API yoxdur. R-50, R-51 və R-53-dəki Google Flow / manual hissələr tarix üçün saxlanılıb və qüvvədə deyil; `video_api_enabled: false` qalır.
 
 - **R-50** Video klipləri həmişə istifadəçi tərəfindən **Google Flow-da manual** yaradılır. Kart və ya API aktiv olsa belə, sistem ödənişli video API-yə özü keçmir. API yalnız istifadəçinin ayrıca qərarı ilə açılır (konfiq `video_api_enabled: false` default).
 - **R-51** Sistem hər kadr üçün **Flow paketi** hazırlayır: prompt, yüklənəcək referans şəkillər, model, rezolyusiya, müddət, gözlənilən kredit, safe-area qeydi. İstifadəçi hazır klipi Telegram-a göndərir və istifadə olunan krediti təsdiqləyir.
@@ -103,7 +105,7 @@ Tələb ID-ləri (`R-xx`) kodda, testlərdə və acceptance yoxlamasında istina
 | Google Flow abunəliyi (Google AI Ultra $100), sabit | ~170 AZN/ay (Azərbaycan qiyməti istifadəçi tərəfindən yoxlanılır) |
 | Aylıq dəyişən xərc | 80 AZN |
 | Həftəlik dəyişən xərc | 20 AZN |
-| Hər 80 saniyəlik hissənin dəyişən xərci | 2,50 AZN |
+| Hər 50 saniyəlik hissənin dəyişən xərci (D-51; əvvəl 80 san) | 2,50 AZN |
 | Mərhələ üzrə maksimum avtomatik xərc | planın 130%-i |
 
 - **R-68** Limit qaydası: aylıq ümumi xərc **250 AZN-ə qədər** mərhələ limitləri daxilində avtomatikdir; **250-300 AZN** yalnız manual təsdiqlə; **300 AZN sərt maksimumdur**, heç bir manual təsdiq onu keçə bilməz (yalnız istifadəçinin konfiq dəyişikliyi ilə, audit log-a yazılaraq). Mərhələ üzrə 130% qaydası ayrıca qüvvədədir.
@@ -111,7 +113,9 @@ Tələb ID-ləri (`R-xx`) kodda, testlərdə və acceptance yoxlamasında istina
 - **R-70** Dəyişən xərcə daxildir: səs (ElevenLabs), LLM (plan, ssenari, shot plan, başlıqlar), lazım olsa thumbnail generasiyası, pulsuz limitdən artıq infrastruktur. Full episode montajı hissələrdən edildiyi üçün əlavə generasiya xərci yaratmır.
 - **R-71** Valyuta: büdcələr AZN ilə idarə olunur və göstərilir. Provider-lər USD ilə hesablayırsa, ledger USD saxlayır, AZN-ə konfiqdakı kursla çevrilir.
 
-## 11. Flow kreditləri: Credit Controller
+## 11. Higgsfield kreditləri: Credit Controller
+
+> **2026-12-27 (D-52, D-54):** plan Higgsfield Ultra, 3000 kredit/ay. R-76, R-77 və R-78-dəki Flow rəqəmləri qüvvədə deyil. Hər əməliyyatın qiyməti MCP-nin qiymət sorğusundan götürülür, faktiki sərf Higgsfield əməliyyat tarixçəsi ilə tutuşdurulur. Əsas model Muse Video 2.0 720p, ehtiyat Seedance 2.6 Flash (D-55; R-53 bağlanıb). Plan: seriya 56, həftə 448, ay 1792 kredit (D-57); təkrarlar və outro ilə ay 2252 kredit (D-59). R-75, R-79 (130% qaydası) qalır.
 
 - **R-75** Flow kreditləri AZN-dən **ayrı göstəricidir**: ayrı ledger, ayrı limitlər, status mesajında ayrı sətirlər. Abunə haqqı AZN ledger-ində sabit xərcdir.
 - **R-76** Plan: 10 000 kredit/ay (Ultra $100). Gündəlik pulsuz kreditlər büdcəyə daxil edilmir, bonus kimi izlənir.

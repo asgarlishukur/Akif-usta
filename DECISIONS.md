@@ -44,6 +44,21 @@ Status: ✅ təsdiqlənib · 🟡 təklif, istifadəçi təsdiqi gözlənilir ·
 | P-04 | 2026-12-18 | Gündəlik pulsuz Flow kreditləri büdcəyə daxil edilmir, bonus kimi izlənir. | ⛔ D-30 ilə əvəz olunub |
 | P-05 | 2026-12-18 | AZN/USD kursu konfiqda sabit (1,70), ayda bir yoxlanılır. | ✅ texniki default (D-26), istifadəçi dəyişə bilər |
 
+## 2026-12-27: Higgsfield MCP və 50 saniyəlik format
+
+| ID | Tarix | Qərar | Status |
+|---|---|---|---|
+| D-51 | 2026-12-27 | Hər seriya **48 san hekayə + 2 san standart outro = 50 san**. Əvvəlki ~80 san uzunluğunu əvəz edir (D-05-dəki "80 saniyəlik hissə" ölçüsü, D-42, D-50, R-15). Hissə başına 2,50 AZN limiti dəyişməyib. Həftəlik uzun videonun (~640 san) yeni uzunluğu **qərar gözləyir**: 8 × 48 san = 384 san, yəni 8 dəqiqəlik mid-roll hədəfindən qısadır. Outro-nun məzmunu da hələ təsdiqlənməyib. | ✅ (uzunluq); 🟡 (uzun video, outro) |
+| D-52 | 2026-12-27 | Video generasiyası **Higgsfield MCP** vasitəsilə, Claude tərəfindən aparılır. D-30-un və D-48-in "istifadəçi manual yaradır" hissəsini əvəz edir; "yalnız Higgsfield" qalır. Hər generasiyadan əvvəl model, keyfiyyət, müddət və MCP-nin verdiyi kredit qiyməti göstərilir; istifadəçi təsdiq etmədən generasiya başlamır. | ✅ |
+| D-53 | 2026-12-27 | **Ayrıca ödənişli API istifadə edilmir** (Google, fal.ai, ElevenLabs və s.). Generasiya yalnız Higgsfield abunəliyinin kreditləri ilədir. Avtomatik kredit alışı və paket yüksəltmə yoxdur. | ✅ |
+| D-54 | 2026-12-27 | Mövcud Telegram, Cost Controller, Credit Controller, approval və FFmpeg sistemi qorunur; MCP onları əvəz etmir. Plan: Higgsfield Ultra, 3000 kredit/ay (`config/credits.yaml`). | ✅ |
+| D-55 | 2026-12-27 | **Əsas istehsal modeli Muse Video 2.0, 720p, 16:9.** Ehtiyat model Seedance 2.6 Flash 720p; testdə türkcə danışdığı üçün replikalı kadrlarda istifadə olunmur. Əvvəlki Flow model siyasəti (`config/model_policy.yaml`) əvəz olunur. | ✅ |
+| D-56 | 2026-12-27 | TEST #02 klipi **Golden Reference GR-01**-dir: bütün gələcək generasiyalar onunla tutuşdurulur. Prompt və parametrlər `canon/golden-reference.md`-də, video, şəkil və səs faylları private yaddaşdadır. | ✅ |
+| D-57 | 2026-12-27 | Aylıq kredit büdcəsi yeniləndi: seriya 56 (ən çoxu 72), həftə 448, ay 1792 kredit; sərt limit 3000 (paket). Hər generasiya yenə ayrıca təsdiqlənir. | ✅ (rəqəmlər Claude-un hesabıdır, ilk tam seriyadan sonra dəqiqləşir) |
+| D-58 | 2026-12-27 | "Təzə detal" ssenarisi və 48+2 saniyəlik quruluşu təsdiqləndi. İstehsal mərhələlidir, hər mərhələ ayrıca təsdiqlənir. Bütün seriyalar üçün sabitlik, tələffüz, 9:16 və bir dəfəlik outro qaydaları `canon/production.md`-dədir. | ✅ |
+| D-59 | 2026-12-27 | Aylıq kredit hesabı ən qısa klip müddətini, təkrarları və outronu sayır: 1792 + 448 + 12 = 2252 kredit; sərt limit 3000 (paket). Seriya üzrə 130% limiti (72) dəyişmir. | ✅ (25% təkrar payı Claude-un təxminidir, ilk tam seriyadan sonra dəqiqləşir) |
+| D-60 | 2026-12-27 | K2 və K3 klipləri təsdiqləndi və GR-02 (Akif), GR-03 (epizod müştərisi) etalonları oldu; GR-01 Seymur üçün qalır. "Təzə detal" pilotu 48 saniyəlik montaj kimi, 16:9 və 9:16, hələlik outrosuz hazırlanır. Avtomatik dil tanıma qərar meyarı deyil. | ✅ |
+
 ## Gözlənilən
 
 - Köhnə Master Specification: gələndə hər tələb PROJECT_SPEC.md ilə tutuşdurulacaq, fərqlər burada `D-xx` kimi qeyd olunacaq.
