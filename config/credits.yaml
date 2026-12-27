@@ -2,12 +2,15 @@
 plan: higgsfield_ultra             # active since 2026-12-26 (D-54)
 credits_month: 3000                # monthly subscription grant = hard cap
 credit_ratio: 1.30
-budget:                            # D-57: planning targets, first full episode will calibrate them
+budget:                            # D-57, D-59: planning targets, first full episode will calibrate them
   episode: 56                      # 48 s story; clips have a 4 s minimum, so ~1.28 generated s per edited s
   episode_max: 72                  # 130 % rule, whole credits
   week: 448                        # 8 episodes
   month: 1792                      # 32 episodes
-  month_with_reserve: 2330         # every episode using its full 130 %
+  retake_ratio: 0.25               # planning allowance only; every retake still needs approval
+  outro_once: 12                   # one-time 2 s outro: 4 s minimum clip, up to 3 attempts
+  month_planned_total: 2252        # month + 25 % retakes (448) + outro
+  month_with_reserve: 2330         # every episode using its full 130 %, without the outro
 prices:                            # observed benchmarks, not guaranteed price lists (see regen.yaml)
   # MCP quotes for a 5 s 16:9 clip with references, 2026-12-26. Always re-quote before a generation.
   seedance-2.6-flash: {per_generation: 7.5, seconds: 5, resolution: 720p, aspect: "16:9", confidence: quoted, date: 2026-12-26}

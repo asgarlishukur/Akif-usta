@@ -3,7 +3,7 @@
 ## Seriya uzunluğu
 - Hər seriya **50 saniyədir: 48 san hekayə + 2 san standart outro**. Əvvəlki ~80 san uzunluğunu əvəz edir.
 - Final zarafat 48 saniyənin içində tamamlanır; outro-da yeni hekayə məlumatı yoxdur (PROPOSED).
-- Outro bütün seriyalarda eynidir: bir dəfə hazırlanır, montajda FFmpeg ilə əlavə olunur, hər seriya üçün kredit xərcləmir (PROPOSED). Görünüşü və səsi hələ **PENDING**.
+- Outro bütün seriyalarda eynidir: bir dəfə hazırlanır, montajda FFmpeg ilə əlavə olunur, hər seriya üçün kredit xərcləmir (APPROVED, D-58). Görünüşü və səsi hələ **PENDING**.
 
 ## Video generasiyası
 - Yalnız Higgsfield, **MCP vasitəsilə**; generasiyanı Claude başladır.
@@ -15,10 +15,20 @@
 - Hər generasiyadan **sonra**: faktiki kredit və qalıq bildirilir, nəticə Production Learning Log-a yazılır.
 - Uğursuz və ya qeyri-müəyyən generasiya avtomatik təkrarlanmır.
 
-## Kredit planı (D-57; rəqəmlər `config/credits.yaml`-da)
-- Seriya: plan 56 kredit, 130% qaydası ilə ən çoxu 72.
-- Ay (32 seriya): plan 1792 kredit, bütün seriyalar ehtiyatı işlətsə təxminən 2330. Paket 3000 kredit/aydır.
-- Plan 48 saniyədən çoxdur, çünki ən qısa klip 4 saniyədir və montajda kəsilir.
+## Sabitlik və ifa qaydaları (istifadəçi, 2026-12-27, D-58)
+- Bütün səhnələrdə personajların görünüşü, geyimləri, səsləri, qaraj, avtomobil, rekvizitlər və işıqlandırma sabit qalır.
+- Prioritet: təbii Bakı tələffüzü, çevik danışıq tempi, düzgün dodaq sinxronizasiyası.
+- Komediya mimikaları və reaksiyalar təbii, lakin ifadəlidir.
+- Kadrda bir nəfər danışırsa, digərlərinin ağzı hərəkət etmir. Alınmasa, replika kadrarxası səslə verilir.
+- Epizod müştərisinin təsdiqlənmiş ilk klipindəki üzü və səsi həmin epizodun sonrakı kadrları üçün sabit referansdır. Bu, müştərini daimi personaj etmir.
+- Hər klip 9:16 Adaptive Crop ilə yoxlanılır: personaj, rekvizit və əsas hərəkət kəsilməməlidir.
+- Golden Reference klipi yenidən generasiya edilmir.
+- Standart 2 saniyəlik outro ayrıca hazırlanır, təsdiqdən sonra bütün seriyalarda təkrar istifadə olunur. İstehsalı ayrıca təsdiqlədir.
+
+## Kredit planı (D-57, D-59; rəqəmlər `config/credits.yaml`-da)
+- Seriya: 56 kredit (ən qısa klip 4 saniyə olduğu üçün 48-dən çoxdur) + təkrarlar üçün 14 = 70. 130% qaydası ilə ən çoxu 72.
+- Ay (32 seriya): 1792 + təkrarlar 448 + outro 12 (bir dəfəlik) = 2252 kredit. Paket 3000 kredit/aydır, ehtiyat 748.
+- Təkrar payı 25% ilkin təxmindir, ilk tam seriyadan sonra dəqiqləşir. Plan təkrar üçün icazə vermir: hər təkrar ayrıca təsdiqlənir.
 
 ## Qorunan sistem
 - Telegram idarəetməsi, Cost Controller, Credit Controller, approval və FFmpeg montaj sistemi olduğu kimi qalır.

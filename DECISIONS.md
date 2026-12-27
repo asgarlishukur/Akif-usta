@@ -55,6 +55,8 @@ Status: ✅ təsdiqlənib · 🟡 təklif, istifadəçi təsdiqi gözlənilir ·
 | D-55 | 2026-12-27 | **Əsas istehsal modeli Muse Video 2.0, 720p, 16:9.** Ehtiyat model Seedance 2.6 Flash 720p; testdə türkcə danışdığı üçün replikalı kadrlarda istifadə olunmur. Əvvəlki Flow model siyasəti (`config/model_policy.yaml`) əvəz olunur. | ✅ |
 | D-56 | 2026-12-27 | TEST #02 klipi **Golden Reference GR-01**-dir: bütün gələcək generasiyalar onunla tutuşdurulur. Prompt və parametrlər `canon/golden-reference.md`-də, video, şəkil və səs faylları private yaddaşdadır. | ✅ |
 | D-57 | 2026-12-27 | Aylıq kredit büdcəsi yeniləndi: seriya 56 (ən çoxu 72), həftə 448, ay 1792 kredit; sərt limit 3000 (paket). Hər generasiya yenə ayrıca təsdiqlənir. | ✅ (rəqəmlər Claude-un hesabıdır, ilk tam seriyadan sonra dəqiqləşir) |
+| D-58 | 2026-12-27 | "Təzə detal" ssenarisi və 48+2 saniyəlik quruluşu təsdiqləndi. İstehsal mərhələlidir, hər mərhələ ayrıca təsdiqlənir. Bütün seriyalar üçün sabitlik, tələffüz, 9:16 və bir dəfəlik outro qaydaları `canon/production.md`-dədir. | ✅ |
+| D-59 | 2026-12-27 | Aylıq kredit hesabı ən qısa klip müddətini, təkrarları və outronu sayır: 1792 + 448 + 12 = 2252 kredit; sərt limit 3000 (paket). Seriya üzrə 130% limiti (72) dəyişmir. | ✅ (25% təkrar payı Claude-un təxminidir, ilk tam seriyadan sonra dəqiqləşir) |
 
 ## Gözlənilən
 

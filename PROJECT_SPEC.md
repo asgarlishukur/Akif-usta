@@ -115,7 +115,7 @@ Tələb ID-ləri (`R-xx`) kodda, testlərdə və acceptance yoxlamasında istina
 
 ## 11. Higgsfield kreditləri: Credit Controller
 
-> **2026-12-27 (D-52, D-54):** plan Higgsfield Ultra, 3000 kredit/ay. R-76, R-77 və R-78-dəki Flow rəqəmləri qüvvədə deyil. Hər əməliyyatın qiyməti MCP-nin qiymət sorğusundan götürülür, faktiki sərf Higgsfield əməliyyat tarixçəsi ilə tutuşdurulur. Əsas model Muse Video 2.0 720p, ehtiyat Seedance 2.6 Flash (D-55; R-53 bağlanıb). Plan: seriya 56, həftə 448, ay 1792 kredit (D-57). R-75, R-79 (130% qaydası) qalır.
+> **2026-12-27 (D-52, D-54):** plan Higgsfield Ultra, 3000 kredit/ay. R-76, R-77 və R-78-dəki Flow rəqəmləri qüvvədə deyil. Hər əməliyyatın qiyməti MCP-nin qiymət sorğusundan götürülür, faktiki sərf Higgsfield əməliyyat tarixçəsi ilə tutuşdurulur. Əsas model Muse Video 2.0 720p, ehtiyat Seedance 2.6 Flash (D-55; R-53 bağlanıb). Plan: seriya 56, həftə 448, ay 1792 kredit (D-57); təkrarlar və outro ilə ay 2252 kredit (D-59). R-75, R-79 (130% qaydası) qalır.
 
 - **R-75** Flow kreditləri AZN-dən **ayrı göstəricidir**: ayrı ledger, ayrı limitlər, status mesajında ayrı sətirlər. Abunə haqqı AZN ledger-ində sabit xərcdir.
 - **R-76** Plan: 10 000 kredit/ay (Ultra $100). Gündəlik pulsuz kreditlər büdcəyə daxil edilmir, bonus kimi izlənir.
