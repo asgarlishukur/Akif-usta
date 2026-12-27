@@ -2,6 +2,7 @@
 
 | Tarix | Dəyişiklik | Təsdiq |
 |---|---|---|
+| 2026-12-27 | `golden-reference.md`: GR-02 (Akif) və GR-03 (epizod müştərisi) əlavə edildi, dil yoxlaması qaydası. D-60. | İstifadəçinin 2026-12-27 təsdiqi (K2 və K3) |
 | 2026-12-27 | `production.md`: sabitlik və ifa qaydaları, müştəri referansı, 9:16 yoxlaması, bir dəfəlik outro; aylıq kredit planına ən qısa klip, təkrarlar və outro daxil edildi. D-58, D-59. | İstifadəçinin 2026-12-27 təsdiqi ("Təzə detal" ssenarisi və 48+2 quruluşu) |
 | 2026-12-27 | `golden-reference.md` yaradıldı (GR-01, etalon klip). `production.md`: əsas model Muse Video 2.0 720p, ehtiyat Seedance 2.6 Flash, aylıq kredit planı. SEYMUR_VOICE və AKIF_VOICE faylları private yaddaşda yoxlanıb. D-55…D-57. | İstifadəçinin 2026-12-27 təsdiqi ("TEST #02 uğurludur") |
 | 2026-12-27 | `production.md` yaradıldı: 48 san hekayə + 2 san outro, Higgsfield MCP, ayrıca ödənişli API yoxdur, Telegram/Cost Controller/approval/FFmpeg qorunur. audio.md (ElevenLabs addımı) uyğunlaşdırıldı; digər fayllardakı "~80 san" qeydlərindən `production.md` üstündür. D-51…D-54. | İstifadəçinin 2026-12-27 tapşırığı |

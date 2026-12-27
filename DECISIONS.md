@@ -57,6 +57,7 @@ Status: ✅ təsdiqlənib · 🟡 təklif, istifadəçi təsdiqi gözlənilir ·
 | D-57 | 2026-12-27 | Aylıq kredit büdcəsi yeniləndi: seriya 56 (ən çoxu 72), həftə 448, ay 1792 kredit; sərt limit 3000 (paket). Hər generasiya yenə ayrıca təsdiqlənir. | ✅ (rəqəmlər Claude-un hesabıdır, ilk tam seriyadan sonra dəqiqləşir) |
 | D-58 | 2026-12-27 | "Təzə detal" ssenarisi və 48+2 saniyəlik quruluşu təsdiqləndi. İstehsal mərhələlidir, hər mərhələ ayrıca təsdiqlənir. Bütün seriyalar üçün sabitlik, tələffüz, 9:16 və bir dəfəlik outro qaydaları `canon/production.md`-dədir. | ✅ |
 | D-59 | 2026-12-27 | Aylıq kredit hesabı ən qısa klip müddətini, təkrarları və outronu sayır: 1792 + 448 + 12 = 2252 kredit; sərt limit 3000 (paket). Seriya üzrə 130% limiti (72) dəyişmir. | ✅ (25% təkrar payı Claude-un təxminidir, ilk tam seriyadan sonra dəqiqləşir) |
+| D-60 | 2026-12-27 | K2 və K3 klipləri təsdiqləndi və GR-02 (Akif), GR-03 (epizod müştərisi) etalonları oldu; GR-01 Seymur üçün qalır. "Təzə detal" pilotu 48 saniyəlik montaj kimi, 16:9 və 9:16, hələlik outrosuz hazırlanır. Avtomatik dil tanıma qərar meyarı deyil. | ✅ |
 
 ## Gözlənilən
 
