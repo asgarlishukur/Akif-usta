@@ -14,3 +14,4 @@
 | 2026-12-28 | characters.md: Akifin təbəssüm qaydası, Şupçelnikin göz vurması. story.md: outro ssenarisi APPROVED, 6 saniyə PROPOSED. references: AKIF_SMILE_01 iki an oldu. D-68, D-69. | İstifadəçinin 2026-12-28 düzəlişləri ("Konsepti və ssenarini bəyəndim") |
 | 2026-12-28 | style.md: daimi kamera və aktyorluq standartı (D-70), `../references.yaml` `direction`. characters.md: Akifin təbəssümünün təsviri. story.md: outro 6 saniyə APPROVED, qıfıl çıqqıltısı çıxarıldı (D-69). | İstifadəçinin 2026-12-28 "Final outro & cinematic direction" tapşırığı |
 | 2026-12-28 | style.md: təbii aktyorluq, qısa prompt, orijinal səs və ilk kadr qaydaları (D-71). story.md: "Rəisdən soruş" variantı SINAQDA, outro klip v1 təsdiqlənmədi. | İstifadəçi: "Nəticəni təsdiqləmirəm." |
+| 2026-12-28 | story.md: outroda "Patrondan soruş" qalır, 5-ci səs variantı APPROVED. references.yaml: AKIF_CALM_01 və SEYMUR_CALM_01 PROPOSED. | İstifadəçi: "5-ci patrondan sorush okdu" |
