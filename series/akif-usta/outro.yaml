@@ -1,5 +1,5 @@
 # Universal signature outro (made once, added to every episode by runner/akif/outro.py). No credits per episode.
-# status: APPROVED = cannot be added to an episode. APPROVED only after the owner approved the finished outro;
+# status: PENDING = cannot be added to an episode. APPROVED only after the owner approved the finished outro;
 # then `masters` gets the file name and sha256 of each approved file.
 id: OUTRO_01
 status: APPROVED
