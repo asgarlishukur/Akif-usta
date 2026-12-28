@@ -28,5 +28,6 @@ Nəhayət məcbur olub düşür və təkərin üstündə isinmək üçün yatan 
 ## Universal outro (hər seriyanın sonu)
 - APPROVED (istifadəçi, 2026-12-28): Akif, Seymur və Şupçelnik qarajın qarşısında, Şupçelnik nərd taxtasının üstündə. Seymur (əlində qıfıl): "Usta, bağlayaq?" Akif bığaltı gülür: "Patrondan soruş." Şupçelnik kameraya baxır: uzun "Miyauuu!", sonra bir gözünü yumub açır. Ekran canlı video üzərində, onun üzündə dairə ilə axıcı bağlanır (Iris Out). Musiqi yoxdur.
 - APPROVED (istifadəçi, 2026-12-28): Akifin cavabı "Patrondan soruş" qalır, səs sınağındakı 5-ci variant (təsdiqlənmiş Akif səsi, şən ton). Klip v1 təsdiqlənməyib. Şupçelnik ilk kadrdan masanın üstündədir.
+- APPROVED (istifadəçi, 2026-12-28): outroda Şupçelnikin miyoldaması qısa və "ağıryana"dır (ağır, təmkinli, patron kimi). Əvvəlki "uzun miyoldama" ləğv olunub.
 - APPROVED (istifadəçi, 2026-12-28): uzunluq 6 saniyə (2 əvəzinə). Əlavə səs və musiqi yoxdur (qıfıl çıqqıltısı çıxarıldı).
 - İstehsal: bir dəfə hazırlanır, `runner/akif/outro.py` hər seriyaya özü əlavə edir (`../outro.yaml`).

@@ -15,3 +15,4 @@
 | 2026-12-28 | style.md: daimi kamera və aktyorluq standartı (D-70), `../references.yaml` `direction`. characters.md: Akifin təbəssümünün təsviri. story.md: outro 6 saniyə APPROVED, qıfıl çıqqıltısı çıxarıldı (D-69). | İstifadəçinin 2026-12-28 "Final outro & cinematic direction" tapşırığı |
 | 2026-12-28 | style.md: təbii aktyorluq, qısa prompt, orijinal səs və ilk kadr qaydaları (D-71). story.md: "Rəisdən soruş" variantı SINAQDA, outro klip v1 təsdiqlənmədi. | İstifadəçi: "Nəticəni təsdiqləmirəm." |
 | 2026-12-28 | story.md: outroda "Patrondan soruş" qalır, 5-ci səs variantı APPROVED. references.yaml: AKIF_CALM_01 və SEYMUR_CALM_01 PROPOSED. | İstifadəçi: "5-ci patrondan sorush okdu" |
+| 2026-12-28 | story.md: outroda miyoldama qısa və ağır, təmkinlidir. | İstifadəçi: "qisa ve agiryana bir myau olsa yaxshidi" |
