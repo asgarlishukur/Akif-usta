@@ -1,7 +1,7 @@
 # Personajlar
 
 > Texniki reyestr (kodlar, boylar, referans statusları): `../characters.yaml`. Daimi personajlar (D-34): AKIF_USTA, SEYMUR, SHUPCHELNIK, ALEXANDER_DMITRIEV.
-> Səs referansları: dördü üçün də **PENDING** (istifadəçi təsdiqləyənə qədər uydurulmur).
+> Səs referansları: Akif və Seymur **APPROVED** (2026-12-28, bax `audio.md`); Şupçelnik və Aleksandr **PENDING** (istifadəçi təsdiqləyənə qədər uydurulmur).
 
 ## Akif Usta — APPROVED (kod: AKIF_USTA)
 - **Rol:** dükan sahibi, usta. 54 yaş.
@@ -12,7 +12,7 @@
   Stil v2-də **yoxdur:** eynək, qələm, qızıl saat. Geyim sadə, tək rəng, 2-3 ləkə.
 - **Xarakter:** ürəyi təmiz və yumşaq, amma işdən gələn bir az kobud davranış; hazırcavab, incə yumor, yüngül məşənniklik (kiçik fırıldaqlar). Yumşaq tərəfini gizlədir.
 - **Danışıq:** Bakı danışıq dili, ədəbi deyil ("gələcəm", "gələcəyəm" yox), emosional nidalar ("ayə sus", "səs salma", "vay dədə"). "Seymuuur!" çağırışı.
-- **Səs:** qalın, bir az xırıltılı (ElevenLabs saxlanmış səs "Akif Usta"; istifadəçi sonra dəyişə bilər).
+- **Səs:** yaşlı, mehriban, bir az istehzalı dayı səsi (ElevenLabs "Barış", 2026-12-28 təsdiqi, bax `audio.md`).
 
 ## Seymur — APPROVED (kod: SEYMUR)
 - **Rol:** Akifin şagirdi ("uçenik"). 19-20 yaş.
@@ -22,7 +22,7 @@
 - **Arxa plan:** Neftçaladandır, atası rəhmətə gedib, Bakıya gəlib; Akif onu yanına götürüb.
 - **Xarakter:** sadəlövh, saf; təsadüfən Akifin fəndlərini ifşa edir və planlarını pozur.
 - **Danışıq:** Neftçala (cənub) ləhcəsi, sakit, enerjisi az, bir az tez danışır.
-- **Səs:** klonlanmış səs (eleven_v3, stability 0.5, ləhcə + sakit teqləri, +1 ton). Səs ID-ləri private konfiqdadır.
+- **Səs:** yüngül, maraqlı, sadəlövh (ElevenLabs "Tural", 2026-12-28 təsdiqi, bax `audio.md`). Səs ID-ləri private yaddaşdadır.
 
 ## Şupçelnik — APPROVED (kod: SHUPCHELNIK)
 - **Rol:** dükanın pişiyi, "patron".
