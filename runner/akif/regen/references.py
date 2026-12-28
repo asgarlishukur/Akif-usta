@@ -48,6 +48,19 @@ def _id(ids: dict, group: str, key: str) -> str:
     return media
 
 
+def _direction(refs: dict, cast: list[str], prompt: str) -> list[str]:
+    """The series' permanent directing standard: goes into every prompt; retired camera wording blocks the scene."""
+    d = refs.get("direction")
+    if not d:
+        return []
+    text = " ".join(prompt.lower().split())
+    old = [p for p in d.get("retired_phrases", []) if p in text]
+    if old:
+        raise ReferenceBlocked(f"retired camera wording in the prompt: {', '.join(old)}")
+    rules = d["rules"] + [r for code in cast for r in d.get("characters", {}).get(code, [])]
+    return ["", "DIRECTION"] + [f"- {r}" for r in rules]
+
+
 def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
     """Scene keys: prompt, duration, characters, speakers, vehicles, location, view, aspect_ratio,
     dialogue_audio (key of a finished dialogue track, replaces the voice samples),
@@ -137,6 +150,7 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
         head += ["Do not redesign anyone. Faces, proportions and clothes match the references in every frame.",
                  identity_block(characters, cast)]
     head += [f"- {n}" for n in notes]
+    head += _direction(refs, cast, scene["prompt"])
 
     medias = [{"role": "image_references", "value": _id(ids, "images", k)} for k, _ in images]
     medias += [{"role": "audio_references", "value": _id(ids, "audio", k)} for k, _ in audios]

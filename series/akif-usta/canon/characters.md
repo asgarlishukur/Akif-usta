@@ -12,7 +12,7 @@
   Stil v2-də **yoxdur:** eynək, qələm, qızıl saat. Geyim sadə, tək rəng, 2-3 ləkə.
 - **Xarakter:** ürəyi təmiz və yumşaq, amma işdən gələn bir az kobud davranış; hazırcavab, incə yumor, yüngül məşənniklik (kiçik fırıldaqlar). Yumşaq tərəfini gizlədir.
 - **Danışıq:** Bakı danışıq dili, ədəbi deyil ("gələcəm", "gələcəyəm" yox), emosional nidalar ("ayə sus", "səs salma", "vay dədə"). "Seymuuur!" çağırışı.
-- **Təbəssüm (istifadəçi, 2026-12-28):** şirin, mehriban, bir az bic, sevimli. Qaşlar çox çatılmır, göz çox qıyılmır, mimika karikaturaya çevrilmir. Etalon: `AKIF_SMILE_01`.
+- **Təbəssüm (istifadəçi, 2026-12-28):** şirin, mehriban, bir az bic, sevimli. Dodaq küncü yüngül qalxır, gözlər azca qıyılır, baş təbii yana əyilir. Qaşlar çox çatılmır, şübhəli baxış, kobud mimika və süni gülüş yoxdur. Etalon: `AKIF_SMILE_01`.
 - **Səs:** yaşlı, mehriban, bir az istehzalı dayı səsi (ElevenLabs "Barış", 2026-12-28 təsdiqi, bax `audio.md`).
 
 ## Seymur — APPROVED (kod: SEYMUR)

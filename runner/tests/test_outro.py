@@ -131,3 +131,24 @@ def test_every_rendered_frame_closes_further(made):
     mid = int(5.2 * cfg["fps"])                          # whole circle inside the picture: the area follows the plan
     for i in range(mid, last):
         assert light[i] / 255 == pytest.approx(want[i], rel=0.2, abs=60)
+
+
+def test_vertical_window_glides_to_the_second_speaker(made):
+    """crop_x points: the window starts on one side of the first shot and ends on the other, without a jump."""
+    d, cfg, _ = made
+    raw = d / "halves.mp4"                                   # a white line that stands still in the middle of the raw picture
+    run(["-f", "lavfi", "-i", "color=black:s=640x360:r=24:d=6", "-f", "lavfi", "-i", "sine=440:d=6",
+         "-vf", "drawbox=x=310:w=20:h=360:color=white:t=fill", "-pix_fmt", "yuv420p", "-shortest", str(raw)])
+    moving = copy.deepcopy(cfg)
+    moving["aspects"]["9:16"]["crop_x"] = [[[0.0, 0.6], [0.5, 0.6], [1.5, 0.4], [3.0, 0.4]], 0.5]
+    out = outro.build(moving, raw, d / "glide.mp4", "9:16")
+    rows = subprocess.run(["ffmpeg", "-v", "error", "-i", str(out), "-t", "2", "-vf", "format=gray,crop=180:2:0:20", "-f", "rawvideo", "-"],
+                          capture_output=True, check=True).stdout
+    bright = [[x for x in range(180) if rows[i + x] > 128] for i in range(0, len(rows), 360)]
+    xs = [sum(b) / len(b) for b in bright]                   # centre of the line in every frame
+    assert xs[0] < 60 and xs[-1] > 110
+    steps = [b - a for a, b in zip(xs, xs[1:])]
+    assert -0.6 <= min(steps) and max(steps) <= 9, steps
+    moving["aspects"]["9:16"]["crop_x"][-1] = [[3.0, 0.5], [6.0, 0.6]]
+    with pytest.raises(MediaError, match="fixed crop"):
+        outro.build(moving, raw, d / "no.mp4", "9:16")

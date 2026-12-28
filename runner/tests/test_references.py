@@ -98,3 +98,20 @@ def test_expression_replaces_the_general_board():
     assert out["attached"]["images"] == ["akif/sheet", "akif/smile", "seymur/sheet"]
     with pytest.raises(ReferenceBlocked, match="not in the shot"):
         build(characters=["SEYMUR"], expression="AKIF_SMILE_01")
+
+
+def test_directing_standard_is_in_every_prompt():
+    d = REFS["direction"]
+    both = build(characters=["AKIF_USTA", "SEYMUR"])["params"]["prompt"]
+    place_only = build(location="AKIF_GARAGE_INTERIOR")["params"]["prompt"]
+    for rule in d["rules"]:
+        assert rule in both and rule in place_only
+    for rule in d["characters"]["AKIF_USTA"]:
+        assert rule in both and rule not in place_only
+
+
+@pytest.mark.parametrize("wording", ["SETUP 1: static medium two-shot.", "Filmed on a Tripod.", "The camera does\nnot move.",
+                                     "Slow push-in, no orbit."])
+def test_retired_camera_wording_blocks_the_scene(wording):
+    with pytest.raises(ReferenceBlocked, match="retired camera wording"):
+        build(prompt=wording)

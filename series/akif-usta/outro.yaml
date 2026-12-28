@@ -4,19 +4,23 @@
 id: OUTRO_01
 status: PENDING
 fps: 24                          # native rate of the generated clip, nothing is retimed
-# One timeline: the generated clip and the finished outro have the same 6 seconds. Set again on the real clip if a cut moves.
+# One timeline: the generated clip and the finished outro have the same 6 seconds. The cut was read from the real clip.
 segments:
-  - {start: 0.0, end: 3.0}       # both men and the cat
-  - {start: 3.0, end: 6.0}       # the cat, camera slowly closer
+  - {start: 0.0, end: 2.9583}    # the apprentice asks, the camera travels to the mechanic's close-up
+  - {start: 2.9583, end: 6.0}    # the cat, camera closer: meow 3.50-4.74, one-eye wink 4.90-5.45
 # Two overlapping eased moves = one continuous closing. It starts inside the meow, is slowest around the face during the
 # wink and never stands still. radius = the circle around the face, share of the short side of the frame.
-# The second curve passes zero before its end time: the picture is black at about 5.75 s.
-iris: {approach: [3.8, 4.85], shut: [4.6, 6.4], radius: 0.44, feather_px: 5}
-click_at: 5.82                   # padlock click on black (only when a click sound is given)
+# The second curve passes zero before its end time: the picture is black at about 5.85 s.
+iris: {approach: [3.75, 5.1], shut: [4.85, 6.35], radius: 0.44, feather_px: 5}
+click_at: 5.9                    # only used when a click sound is given; the approved outro has none
 loudness_lufs: -14
-# x and y are shares of the raw frame. crop_x = centre of the vertical crop for each segment.
-# face_track = centre of the cat's face over time [second, x, y]; more points are added when the face moves.
+# x and y are shares of the raw frame. crop_x = centre of the vertical crop for each segment, or [second, centre] points.
+# face_track = centre of the cat's face over time [second, x, y], tracked on the real clip.
 aspects:
-  "16:9": {size: [1920, 1080], face_track: [[3.0, 0.5, 0.48]]}
-  "9:16": {size: [1080, 1920], face_track: [[3.0, 0.5, 0.48]], crop_x: [0.5, 0.5]}
+  "16:9": {size: [1920, 1080], face_track: [[2.96, 0.511, 0.275], [3.46, 0.511, 0.27], [3.96, 0.511, 0.24], [4.46, 0.511, 0.275], [4.71, 0.512, 0.315], [4.96, 0.514, 0.338], [5.46, 0.516, 0.36], [5.96, 0.516, 0.375]]}
+  "9:16":
+    size: [1080, 1920]
+    radius: 0.52                 # the face is larger in the vertical picture, both eyes stay visible during the wink
+    face_track: [[2.96, 0.511, 0.275], [3.46, 0.511, 0.27], [3.96, 0.511, 0.24], [4.46, 0.511, 0.275], [4.71, 0.512, 0.315], [4.96, 0.514, 0.338], [5.46, 0.516, 0.36], [5.96, 0.516, 0.375]]
+    crop_x: [[[0.0, 0.66], [0.85, 0.68], [1.6, 0.47], [2.96, 0.48]], 0.512]
 masters: {}                      # "16:9": {file: ..., sha256: ...}

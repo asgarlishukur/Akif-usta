@@ -13,6 +13,20 @@ model:
   max_videos: 5
   max_audios: 5
 
+# Permanent directing standard (owner, 2026-12-28, D-70). Added to every video prompt by the reference builder.
+# retired_phrases: camera wording that made earlier clips look like animated photos; a scene that uses one is blocked.
+direction:
+  rules:
+    - "A real film scene shot by a skilled operator with a physical camera, never an animated photograph."
+    - "The camera itself travels through the three-dimensional space on a small dolly or slider at walking pace or slower: the distance, angle and perspective change, and foreground and background slide against each other (parallax). A digital zoom is not a camera move."
+    - "Every move has a reason: a line, a look or a reaction. It starts and stops softly and flows from one character to the next. No sudden flying, no shaking."
+    - "People act while they speak and listen: breath, blinks, small shifts of weight, hands, living eyes. Nobody recites a text."
+  characters:
+    AKIF_USTA:
+      - "The mechanic's face is the heart of the scene: eyes, cheeks and the smile under the moustache are clearly visible, his head is up and turned towards the camera side, never only far away, in profile or looking down."
+      - "He is sweet, kind, clever and a little sly. When he smiles, one corner of his mouth lifts lightly, his eyes narrow only a touch and his head tips naturally to one side. No deep frown, no suspicious stare, no fake grin."
+  retired_phrases: ["tripod", "static camera", "static shot", "static medium", "static wide", "static close", "camera does not move", "completely static", "completely calm camera", "completely locked", "camera locked", "locked camera", "locked frame", "locked-off", "the frame is still", "no orbit", "no camera movement"]
+
 references:
   AKIF_MASTER:
     kind: character

@@ -78,8 +78,9 @@ def face_at(track: list, t: float) -> tuple[float, float]:
             u = (t - p[0]) / h
             out = []
             for k in (1, 2):
-                m0 = (q[k] - before[k]) / (q[0] - before[0])
-                m1 = (after[k] - p[k]) / (after[0] - p[0])
+                slope = (q[k] - p[k]) / h
+                m0 = (q[k] - before[k]) / (q[0] - before[0]) if (p[k] - before[k]) * slope > 0 or p is before else 0.0
+                m1 = (after[k] - p[k]) / (after[0] - p[0]) if (after[k] - q[k]) * slope > 0 or q is after else 0.0
                 out.append((2 * u**3 - 3 * u * u + 1) * p[k] + (u**3 - 2 * u * u + u) * h * m0
                            + (3 * u * u - 2 * u**3) * q[k] + (u**3 - u * u) * h * m1)
             return out[0], out[1]
@@ -121,7 +122,7 @@ def iris_plan(cfg: dict, aspect: str, track: list) -> list[tuple[float, float, f
     n, fps = round(length(cfg) * cfg["fps"]), cfg["fps"]
     corners = [(x, y) for x in (0, w) for y in (0, h)]
     far = max(math.dist((p[1] * w, p[2] * h), c) for p in track for c in corners) * 1.02 + 20
-    around = cfg["iris"]["radius"] * min(w, h)
+    around = cfg["aspects"][aspect].get("radius", cfg["iris"]["radius"]) * min(w, h)
     base = min(w, h) / 1080 * cfg["iris"]["feather_px"]
     rs = [iris_radius(cfg["iris"], far, around, i / fps) for i in range(n + 1)]
     out = []
@@ -163,7 +164,8 @@ def _loudness(path: Path) -> float:
 
 def build(cfg: dict, raw: str | Path, out: str | Path, aspect: str, click: str | Path | None = None) -> Path:
     """Cuts the raw clip, closes the iris on the moving face and levels the sound. The video runs live, at its own
-    speed, until the circle is shut: no stills, no retiming, no held frames."""
+    speed, until the circle is shut: no stills, no held frames.
+    crop_x (vertical only) is one centre per segment, or [second, centre] points when the window follows the speaker."""
     src, a = _info(raw), cfg["aspects"][aspect]
     w, h = a["size"]
     total, out = length(cfg), Path(out)
@@ -177,16 +179,25 @@ def build(cfg: dict, raw: str | Path, out: str | Path, aspect: str, click: str |
     if shut_at(cfg, aspect) + 0.1 > total:
         raise MediaError("the circle must be shut at least 0.1 s before the end")
     vertical = w * src["h"] < h * src["w"]
+    if vertical and isinstance(a["crop_x"][-1], list):
+        raise MediaError("the last segment needs one fixed crop centre: the circle follows the face inside it")
     cw = round(src["h"] * w / h / 2) * 2 if vertical else src["w"]
     parts, track = [], a["face_track"]
     for i, s in enumerate(cfg["segments"]):
-        crop = ""
-        if vertical:
+        crop, wide = "", w
+        if vertical and isinstance(a["crop_x"][i], list):
+            # the vertical window glides with the speaker; cropped after enlarging, so it moves in fine steps
+            wide = round(src["w"] * h / src["h"] / 2) * 2
+            xs = [min(max(face_at([[p[0], p[1], 0] for p in a["crop_x"][i]], s["start"] + k / cfg["fps"])[0] * wide - w / 2, 0), wide - w)
+                  for k in range(math.ceil((s["end"] - s["start"]) * cfg["fps"]) + 1)]
+            glide = "".join(f"if(lt(n,{k + 1}),{x:.0f}," for k, x in enumerate(xs[:-1])) + f"{xs[-1]:.0f}" + ")" * (len(xs) - 1)
+        elif vertical:
             x = min(max(a["crop_x"][i] * src["w"] - cw / 2, 0), src["w"] - cw)
             crop = f"crop={cw}:{src['h']}:{x:.0f}:0,"
             track = [[p[0], (p[1] * src["w"] - x) / cw, p[2]] for p in a["face_track"]]      # the last segment holds the cat
         d = s["end"] - s["start"]
-        parts.append(f"[0:v]trim={s['start']}:{s['end']},setpts=PTS-STARTPTS,{crop}scale={w}:{h}:flags=lanczos,setsar=1,fps={cfg['fps']}[v{i}];"
+        parts.append(f"[0:v]trim={s['start']}:{s['end']},setpts=PTS-STARTPTS,{crop}scale={wide}:{h}:flags=lanczos,"
+                     + (f"format=yuv444p,crop={w}:{h}:'{glide}':0," if wide != w else "") + f"setsar=1,fps={cfg['fps']}[v{i}];"
                      f"[0:a]atrim={s['start']}:{s['end']},asetpts=PTS-STARTPTS,aresample={SR},aformat=channel_layouts=stereo,"
                      f"afade=t=in:d=0.012,afade=t=out:st={d - 0.012:.4f}:d=0.012[a{i}]")
     n = len(cfg["segments"])
