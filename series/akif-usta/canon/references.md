@@ -44,7 +44,7 @@ Texniki reyestr: `../references.yaml`. Hər video sorğusuna uyğun referanslar�
 - Əli Usta fasadı şəklində Akifin qarajının içi təsdiqlənmiş interyerdən fərqlidir; interyer üçün istifadə olunmur.
 
 ### İstifadəçidən aydınlaşdırılmalı fərqlər
-- Akifin yaşı: kanon 54, son master mətn 45-50. Baş ölçüsü: kanon ~1.3x, master mətn ~1.4x. Şəkil əsasdır.
+- Akifin baş ölçüsü: kanon ~1.3x, master mətn ~1.4x. Şəkil əsasdır. (Yaşı həll olundu: 48, D-66.)
 - Aleksandrın sheet-i papaqsızdır və saçı açıq qəhvəyidir, kanonda sarışın və ağ papaqlıdır.
 - Əlövsət və Aleksandr sheet-ləri foto kimi realdır, Akif və Seymur stilizədir.
 - Əlinin maşını: mətn yalnız arxa şüşənin tünd və arxanın aşağı olduğunu deyir, şəkildə arxa yan şüşələr də tünddür və arxa aşağı görünmür.

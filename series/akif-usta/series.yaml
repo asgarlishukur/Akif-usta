@@ -4,7 +4,7 @@ language: az
 character_registry: characters.yaml   # full permanent registry incl. heights and voice/visual reference status
 characters:
   akif:   {status: approved, permanent: true, ref: reference/akif-sheet-v2.png,
-           look: "54, 167 cm, short, stocky, broad-shouldered, kind; grey flat cap, grey beard, pink-red work rag over the neck"}
+           look: "48, 167 cm, short, stocky, broad-shouldered, kind; grey flat cap, grey beard, pink-red work rag over the neck"}
   seymur: {status: approved, permanent: true, ref: reference/seymur-sheet-v2.png,
            look: "19-20, 179 cm (12 cm taller than the master), extremely skinny, long limbs; curly hair, big ears, blue overalls, white t-shirt"}
   supcelnik: {status: approved, permanent: true, ref: reference/supcelnik-final.png,

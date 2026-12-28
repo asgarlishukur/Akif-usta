@@ -27,7 +27,7 @@ Tələb ID-ləri (`R-xx`) kodda, testlərdə və acceptance yoxlamasında istina
 
 ## 3. Serial: Akif Usta (təsdiqlənmiş məzmun)
 
-- **R-10** Əsas personajlar (Stil v2): **Akif Usta** (54 yaş, kök, mehriban; boz kepka, boz saqqal, boynunda çəhrayı-qırmızı iş dəsmalı), **Seymur** (19-20 yaş, uzun və arıq köməkçi; buruq saç, böyük qulaqlar, göy kombinezon, ağ futbolka), pişik **Şupçelnik** (çox kök sarı-zolaqlı pişik, sol qulağı cırıq).
+- **R-10** Əsas personajlar (Stil v2): **Akif Usta** (48 yaş, kök, mehriban; boz kepka, boz saqqal, boynunda çəhrayı-qırmızı iş dəsmalı), **Seymur** (19-20 yaş, uzun və arıq köməkçi; buruq saç, böyük qulaqlar, göy kombinezon, ağ futbolka), pişik **Şupçelnik** (çox kök sarı-zolaqlı pişik, sol qulağı cırıq).
 - **R-11** Vizual üslub: dünya və dükan real görünür, dolu və canlıdır, fon bulanıqdır (boş və ya rəsm kimi görünməməlidir). Personajlar sadə karikatur başlıdır.
 - **R-12** Təsdiqlənmiş referanslar Asset Library-də saxlanılır: Akif v2 sheet, Seymur v2 sheet, Şupçelnik sheet, dükan kadrları.
 - **R-13** Claude istifadəçinin təsdiqi olmadan serialın əsas dünyasına yeni daimi personaj əlavə etmir.

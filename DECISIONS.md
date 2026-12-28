@@ -71,3 +71,4 @@ Status: ✅ təsdiqlənib · 🟡 təklif, istifadəçi təsdiqi gözlənilir ·
 | D-63 | 2026-12-28 | Yağlı Döngənin planı göz səviyyəsindəki şəkillərə görədir: Akifin sağında Əli Usta, Stalova ön-sağda, ağac ortada. Yuxarıdan görünüş köhnə plan sayılır və istifadə olunmur. | ✅ istifadəçi "B" seçdi |
 | D-64 | 2026-12-28 | Əlövsət (Əli) beşinci daimi personajdır (kod ELOVSET), avtomobili qara VAZ-2107, 77 XO 012. | ✅ istifadəçinin master sənədi |
 | D-65 | 2026-12-28 | GOLDEN_REFERENCE_01 (75222.mp4) Akif və Seymurun 10 saniyəlik klipidir. Xarakter, mimika və üslub etalonudur; otağı və köhnə səsləri etalon deyil, ona görə sorğuya yalnız səssiz nüsxəsi və yalnız istəyəndə əlavə olunur. | ✅ istifadəçi kartda seçdi · video referans kimi təsiri [TEST] |
+| D-66 | 2026-12-28 | Akifin rəsmi yaşı **48**-dir (əvvəl 54). Görünüşü təsdiqlənmiş referanslara uyğun qalır. | ✅ istifadəçi |

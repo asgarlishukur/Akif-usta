@@ -4,7 +4,7 @@
 > Səs referansları: Akif və Seymur **APPROVED** (2026-12-28, bax `audio.md`); Şupçelnik və Aleksandr **PENDING** (istifadəçi təsdiqləyənə qədər uydurulmur).
 
 ## Akif Usta — APPROVED (kod: AKIF_USTA)
-- **Rol:** dükan sahibi, usta. 54 yaş.
+- **Rol:** dükan sahibi, usta. 48 yaş (istifadəçi, 2026-12-28, D-66). Görünüş dəyişmir, referanslar əsasdır.
 - **Boy və bədən (istifadəçi, 2026-12-19):** 167 sm; qısa, dolu, enli çiyinli; təbii baş-boyun duruşu. Təsdiqlənmiş üz geometriyası və səs kimliyi qorunur.
 - **Görünüş (Stil v2, 2026-12-17):** kök, mehriban "ayıcıq dayı"; boz kepka (flat cap), səliqəli boz saqqal, qırmızı yanaqlar, qəhvəyi gözlər, açıq zeytun dəri, tünd qaşlar.
   Boynunda **nazik köhnə pambıq çəhrayı-qırmızı iş dəsmalı**: boynun arxasından asılır, düz ucları sinəyə düşür, toxunma (knitted) deyil, düyün yoxdur.
