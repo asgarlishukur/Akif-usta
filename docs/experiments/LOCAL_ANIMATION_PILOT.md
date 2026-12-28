@@ -32,7 +32,7 @@ Provider seçici bərpa sisteminə (`regen`) hələ qoşulmayıb və production 
 | Şəbəkə | render prosesində Python şəbəkə bağlantısı bloklanır, cəhd xəta verir |
 
 ## Keyfiyyət: Veo klipləri ilə müqayisə
-Higgsfield klipi arxivdə olmadığı üçün eyni səhnənin Veo klipləri götürüldü. **Ballar Claude-un kadrlara baxaraq verdiyi subyektiv qiymətdir**; səslə ağzın uyğunluğunu Claude eşidə bilmir, onu istifadəçi yoxlamalıdır.
+Eyni səhnə yalnız Veo ilə çəkildiyi üçün birbaşa müqayisə Veo klipləri ilədir. **Ballar Claude-un kadrlara baxaraq verdiyi subyektiv qiymətdir**; səslə ağzın uyğunluğunu Claude eşidə bilmir, onu istifadəçi yoxlamalıdır.
 
 | Meyar | Maks. | Lokal | Səbəb |
 |---|:-:|:-:|---|
@@ -43,6 +43,21 @@ Higgsfield klipi arxivdə olmadığı üçün eyni səhnənin Veo klipləri göt
 | Kamera, komediya vaxtı | 10 | 7 | pauza və reaksiya dəqiq idarə olunur |
 | Avtomatlaşdırma | 10 | 8 | maska və rig avtomatik, aktyorluq açarlarını Claude yazır |
 | **Cəmi** | **100** | **76** | hədəf 80 |
+
+### Mövcud Higgsfield klipləri ilə müqayisə (2026-12-28)
+İstifadəçinin Higgsfield tarixçəsindəki 3 köhnə klip götürüldü (Muse Video 2.0: 10 və 26 san, 9:16; Seedance 2.6 Flash: 26 san, 16:9). Yeni generasiya olmayıb, kredit xərclənməyib. **Heç biri su pompası səhnəsi deyil**, ona görə bu, eyni planın yox, ümumi keyfiyyətin müqayisəsidir. Ballar yenə Claude-un kadrlara baxaraq verdiyi subyektiv qiymətdir, səs qiymətləndirilməyib.
+
+| Meyar | Maks. | Lokal | Higgsfield | Səbəb |
+|---|:-:|:-:|:-:|---|
+| Kimlik | 30 | 28 | 24 | personajlar tanınır, amma üz və baş forması klipdən-klipə dəyişir |
+| Hərəkət | 20 | 11 | 18 | yerimə, maşından düşmə, baş dönməsi, telefon tutma |
+| Lip-sync, mimika | 15 | 8 | 12 | mimika xeyli geniş və canlıdır |
+| Üslub, mühit | 15 | 14 | 12 | dükan klipdən-klipə fərqlidir |
+| Kamera, komediya vaxtı | 10 | 7 | 9 | bir klipdə bir neçə plan, fokus keçidi, ön plan |
+| Avtomatlaşdırma | 10 | 8 | 5 | manual generasiya, seçim və kredit |
+| **Cəmi** | **100** | **76** | **80** | |
+
+Fərqin mənbəyi hərəkət və aktyorluqdur. Bu, HYBRID qərarını dəyişmir, gücləndirir.
 
 ## Görünən qüsurlar
 - Göz tam bağlı olanda qapaq hamar görünür (1–2 kadr); uzun yumulu göz üçün yaramır.
