@@ -4,23 +4,15 @@
 id: OUTRO_01
 status: PENDING
 fps: 24                          # native rate of the generated clip, nothing is retimed
-# One timeline: the generated clip and the finished outro have the same 6 seconds. The cut was read from the real clip.
+# One continuous shot, no iris (D-72): two lines side by side, push-in to the cat, meow 4.60-5.30, hold.
 segments:
-  - {start: 0.0, end: 3.2083}    # the apprentice asks, the camera travels to the mechanic's close-up
-  - {start: 3.2083, end: 6.0}    # the cat, camera closer: meow 3.72-4.40, one-eye wink 5.04-5.46
-# Two overlapping eased moves = one continuous closing. It starts inside the meow, is slowest around the face during the
-# wink and never stands still. radius = the circle around the face, share of the short side of the frame.
-# The second curve passes zero before its end time: the picture is black at about 5.85 s.
-iris: {approach: [3.75, 5.1], shut: [4.95, 6.3], radius: 0.45, feather_px: 5}
-click_at: 5.9                    # only used when a click sound is given; the approved outro has none
+  - {start: 0.0, end: 6.0}
 loudness_lufs: -14
-# x and y are shares of the raw frame. crop_x = centre of the vertical crop for each segment, or [second, centre] points.
-# face_track = centre of the cat's face over time [second, x, y], tracked on the real clip.
+# crop_x = centre of the vertical window as a share of the raw width, [second, centre] points read from the real clip.
+# Both men side by side are wider than a 9:16 picture, so the window goes from one speaker to the other, then to the cat.
 aspects:
-  "16:9": {size: [1920, 1080], face_track: [[3.21, 0.308, 0.235], [3.63, 0.32, 0.24], [3.87, 0.376, 0.205], [4.12, 0.425, 0.185], [4.45, 0.464, 0.215], [4.79, 0.474, 0.295], [5.12, 0.477, 0.33], [5.46, 0.485, 0.35], [5.75, 0.495, 0.365], [5.96, 0.498, 0.37]]}
+  "16:9": {size: [1920, 1080]}
   "9:16":
     size: [1080, 1920]
-    radius: 0.52                 # the face is larger in the vertical picture, both eyes stay visible during the wink
-    face_track: [[3.21, 0.308, 0.235], [3.63, 0.32, 0.24], [3.87, 0.376, 0.205], [4.12, 0.425, 0.185], [4.45, 0.464, 0.215], [4.79, 0.474, 0.295], [5.12, 0.477, 0.33], [5.46, 0.485, 0.35], [5.75, 0.495, 0.365], [5.96, 0.498, 0.37]]
-    crop_x: [[[0.0, 0.27], [1.0, 0.25], [1.75, 0.53], [2.3, 0.49], [3.21, 0.47]], [[3.21, 0.37], [3.6, 0.375], [4.45, 0.45], [5.0, 0.47], [6.0, 0.49]]]
+    crop_x: [[[0.0, 0.36], [1.3, 0.365], [2.05, 0.6], [3.3, 0.61], [4.1, 0.41], [4.6, 0.445], [5.1, 0.49], [6.0, 0.5]]]
 masters: {}                      # "16:9": {file: ..., sha256: ...}

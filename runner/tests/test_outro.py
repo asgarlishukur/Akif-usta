@@ -10,7 +10,14 @@ import pytest
 from akif import outro
 from akif.regen.ffmpeg import MediaError, available, run
 
-CFG = outro.load(Path(__file__).resolve().parents[2] / "series" / "akif-usta" / "outro.yaml")
+REPO = outro.load(Path(__file__).resolve().parents[2] / "series" / "akif-usta" / "outro.yaml")
+# The iris tools stay tested with their own config: the outro in use may have no iris.
+TRACK = [[3.21, 0.308, 0.235], [3.63, 0.32, 0.24], [3.87, 0.376, 0.205], [4.12, 0.425, 0.185], [4.45, 0.464, 0.215],
+         [4.79, 0.474, 0.295], [5.12, 0.477, 0.33], [5.46, 0.485, 0.35], [5.75, 0.495, 0.365], [5.96, 0.498, 0.37]]
+CFG = {"id": "OUTRO_TEST", "status": "PENDING", "fps": 24, "segments": [{"start": 0.0, "end": 3.2083}, {"start": 3.2083, "end": 6.0}],
+       "iris": {"approach": [3.75, 5.1], "shut": [4.95, 6.3], "radius": 0.45, "feather_px": 5}, "click_at": 5.9, "loudness_lufs": -14,
+       "aspects": {"16:9": {"size": [1920, 1080], "face_track": TRACK}, "9:16": {"size": [1080, 1920], "radius": 0.52, "face_track": TRACK}},
+       "masters": {}}
 pytestmark = pytest.mark.skipif(not available(), reason="ffmpeg missing")
 
 
@@ -54,11 +61,11 @@ def test_iris_closes_around_the_face_and_ends_black(made, aspect):
 
 
 def test_repo_outro_is_blocked_until_the_owner_approves(made):
-    if CFG["status"] == "APPROVED":
-        assert set(CFG["masters"]) == {"16:9", "9:16"}
+    if REPO["status"] == "APPROVED":
+        assert set(REPO["masters"]) == {"16:9", "9:16"}
         return
     with pytest.raises(outro.OutroBlocked, match="not APPROVED"):
-        outro.append(CFG, made[0], made[2], made[0] / "x.mp4")
+        outro.append(REPO, made[0], made[2], made[0] / "x.mp4")
 
 
 def test_append_picks_shape_and_never_adds_twice(made):
@@ -164,3 +171,14 @@ def test_circle_follows_the_face_inside_a_moving_window(made):
     lit = [x for x in range(180) if row[x] > 128]
     face = 90 + (0.5 - 0.45) * 640 * 320 / 360               # the face is right of the window's centre
     assert abs((lit[0] + lit[-1]) / 2 - face) < 3
+
+
+@pytest.mark.parametrize("aspect", ["16:9", "9:16"])
+def test_outro_without_iris_runs_live_to_the_end(made, aspect):
+    """One shot, no iris: the last frame is still the full picture and no face track is needed."""
+    d, cfg, raw = made
+    plain = {k: v for k, v in cfg.items() if k != "iris"} | {"segments": [{"start": 0.0, "end": 6.0}]}
+    plain["aspects"] = {"16:9": {"size": [320, 180]}, "9:16": {"size": [180, 320], "crop_x": [[[0.0, 0.5], [6.0, 0.45]]]}}
+    out = outro.build(plain, raw, d / f"plain{aspect[0]}.mp4", aspect)
+    assert abs(outro._info(out)["duration"] - 6) < 0.06
+    assert min(frame(out, 5.9)) > 200

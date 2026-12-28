@@ -1,4 +1,4 @@
-"""The signature outro: iris-out built with FFmpeg (no generation credits) and automatic adding to finished episodes.
+"""The signature outro: cut, optional iris-out and levels with FFmpeg (no generation credits), added to finished episodes.
 
     python -m akif.outro build  --config ../series/<id>/outro.yaml --raw clip.mp4 --out DIR [--click click.wav]
     python -m akif.outro append --config ../series/<id>/outro.yaml --masters DIR --episode ep.mp4 --out final.mp4
@@ -163,8 +163,8 @@ def _loudness(path: Path) -> float:
 
 
 def build(cfg: dict, raw: str | Path, out: str | Path, aspect: str, click: str | Path | None = None) -> Path:
-    """Cuts the raw clip, closes the iris on the moving face and levels the sound. The video runs live, at its own
-    speed, until the circle is shut: no stills, no held frames.
+    """Cuts the raw clip, closes the iris on the moving face (only when the config has `iris`) and levels the sound.
+    The video runs live, at its own speed, to the end: no stills, no held frames.
     crop_x (vertical only) is one centre per segment, or [second, centre] points when the window follows the speaker."""
     src, a = _info(raw), cfg["aspects"][aspect]
     w, h = a["size"]
@@ -173,14 +173,16 @@ def build(cfg: dict, raw: str | Path, out: str | Path, aspect: str, click: str |
         raise MediaError("the raw clip is shorter than the planned segments")
     if not src["audio"]:
         raise MediaError("the raw clip has no sound")
-    (a0, a1), (b0, b1) = cfg["iris"]["approach"], cfg["iris"]["shut"]
-    if not a0 < b0 < a1 < b1:
-        raise MediaError("the two iris moves must overlap")
-    if shut_at(cfg, aspect) + 0.1 > total:
-        raise MediaError("the circle must be shut at least 0.1 s before the end")
+    iris = cfg.get("iris")
+    if iris:
+        (a0, a1), (b0, b1) = iris["approach"], iris["shut"]
+        if not a0 < b0 < a1 < b1:
+            raise MediaError("the two iris moves must overlap")
+        if shut_at(cfg, aspect) + 0.1 > total:
+            raise MediaError("the circle must be shut at least 0.1 s before the end")
     vertical = w * src["h"] < h * src["w"]
     cw = round(src["h"] * w / h / 2) * 2 if vertical else src["w"]
-    parts, track = [], a["face_track"]
+    parts, track = [], a["face_track"] if iris else []
     for i, s in enumerate(cfg["segments"]):
         crop, wide = "", w
         if vertical and isinstance(a["crop_x"][i], list):
@@ -188,16 +190,17 @@ def build(cfg: dict, raw: str | Path, out: str | Path, aspect: str, click: str |
             wide = round(src["w"] * h / src["h"] / 2) * 2
             xs = [min(max(face_at([[p[0], p[1], 0] for p in a["crop_x"][i]], s["start"] + k / cfg["fps"])[0] * wide - w / 2, 0), wide - w)
                   for k in range(math.ceil((s["end"] - s["start"]) * cfg["fps"]) + 1)]
-            if s is cfg["segments"][-1]:        # the circle follows the face inside the moving window
+            if iris and s is cfg["segments"][-1]:        # the circle follows the face inside the moving window
                 last = len(xs) - 1
                 track = [[t, (x * wide - xs[min(max(round((t - s["start"]) * cfg["fps"]), 0), last)]) / w, y]
                          for t, x, y in ((k / cfg["fps"], *face_at(a["face_track"], k / cfg["fps"]))
                                          for k in range(round(s["start"] * cfg["fps"]), round(total * cfg["fps"]) + 1))]
-            glide = "".join(f"if(lt(n,{k + 1}),{x:.0f}," for k, x in enumerate(xs[:-1])) + f"{xs[-1]:.0f}" + ")" * (len(xs) - 1)
+            px = [round(x) for x in xs]         # a flat sum of steps: ffmpeg refuses more than 100 nested ifs
+            glide = str(px[0]) + "".join(f"{q - p:+d}*gte(n,{k})" for k, (p, q) in enumerate(zip(px, px[1:]), 1) if p != q)
         elif vertical:
             x = min(max(a["crop_x"][i] * src["w"] - cw / 2, 0), src["w"] - cw)
             crop = f"crop={cw}:{src['h']}:{x:.0f}:0,"
-            track = [[p[0], (p[1] * src["w"] - x) / cw, p[2]] for p in a["face_track"]]      # the last segment holds the cat
+            track = [[p[0], (p[1] * src["w"] - x) / cw, p[2]] for p in (a["face_track"] if iris else [])]      # the last segment holds the cat
         d = s["end"] - s["start"]
         parts.append(f"[0:v]trim={s['start']}:{s['end']},setpts=PTS-STARTPTS,{crop}scale={wide}:{h}:flags=lanczos,"
                      + (f"format=yuv444p,crop={w}:{h}:'{glide}':0," if wide != w else "") + f"setsar=1,fps={cfg['fps']}[v{i}];"
@@ -205,19 +208,20 @@ def build(cfg: dict, raw: str | Path, out: str | Path, aspect: str, click: str |
                      f"afade=t=in:d=0.012,afade=t=out:st={d - 0.012:.4f}:d=0.012[a{i}]")
     n = len(cfg["segments"])
     same = f"settb=1/{cfg['fps']},setpts=N"      # one exact clock for picture and mask, or frames pair up wrongly and the circle steps
-    graph = (";".join(parts) + ";" + "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[cut][snd];"
-             f"[1:v]{same},format=gray[m];[cut]{same},format=yuv420p[c];[c][m]alphamerge[masked];color=black:s={w}x{h}:r={cfg['fps']}:d={total:.4f},{same}[bg];"
-             f"[bg][masked]overlay=shortest=1:format=auto,format=yuv420p[v]")
+    graph = (";".join(parts) + ";" + "".join(f"[v{i}][a{i}]" for i in range(n)) + f"concat=n={n}:v=1:a=1[cut][snd];")
+    graph += (f"[1:v]{same},format=gray[m];[cut]{same},format=yuv420p[c];[c][m]alphamerge[masked];color=black:s={w}x{h}:r={cfg['fps']}:d={total:.4f},{same}[bg];"
+             f"[bg][masked]overlay=shortest=1:format=auto,format=yuv420p[v]" if iris else "[cut]format=yuv420p[v]")
     tmp, mask = out.with_suffix(".tmp.mov"), out.with_suffix(".mask.mov")
-    inputs = ["-i", str(raw), "-i", str(mask)]
+    inputs = ["-i", str(raw), *(["-i", str(mask)] if iris else [])]
     if click:
         inputs += ["-i", str(click)]
         ms = int(cfg["click_at"] * 1000)
-        graph += f";[2:a]aresample={SR},aformat=channel_layouts=stereo,adelay={ms}:all=1[ck];[snd][ck]amix=inputs=2:duration=first:normalize=0[a]"
+        graph += f";[{2 if iris else 1}:a]aresample={SR},aformat=channel_layouts=stereo,adelay={ms}:all=1[ck];[snd][ck]amix=inputs=2:duration=first:normalize=0[a]"
     else:
         graph += ";[snd]anull[a]"
     try:
-        _write_mask(cfg, aspect, track, mask)
+        if iris:
+            _write_mask(cfg, aspect, track, mask)
         run([*inputs, "-filter_complex", graph, "-map", "[v]", "-map", "[a]", "-t", f"{total:.4f}", *VIDEO, "-c:a", "pcm_s16le", str(tmp)])
         level = _loudness(tmp)
         gain = cfg["loudness_lufs"] - level if level > -60 else 0.0
