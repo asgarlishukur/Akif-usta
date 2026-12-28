@@ -21,3 +21,4 @@
 | 2026-12-29 | references.yaml: AKIF_CALM_01 üz şəkli köhnə klip kadrı əvəzinə MASTER-in yuxarı-sol üzüdür (D-73). | İstifadəçi: "Sağdakı MASTER Akif yeganə düzgün üz referansıdır." |
 | 2026-12-29 | style.md: STRICT generasiya qaydaları və keyfiyyət yoxlaması (D-74). Wan 2.7 klipi rədd edildi, `../references.yaml`-da yeganə model Muse. | İstifadəçi: "Son Wan 2.7 generasiyası REJECTED… Bu qaydaları layihənin daimi CANON və QUALITY CONTROL qaydalarına əlavə et" |
 | 2026-12-29 | style.md: danışmayanların canlılığı, rəvan dolly-in, 9:16 kadrına sığma. references.yaml: outronun kamera qaydası (D-75). | İstifadəçinin 2026-12-29 "FIX ONLY" brifi |
+| 2026-12-29 | style.md: əvvəlki klip video referans kimi verilmir (outro v8 əvvəlki klipi təkrarladı). | Claude, sınaq nəticəsi (texniki qayda) |

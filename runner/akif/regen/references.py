@@ -75,7 +75,6 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
     its character that it names),
     camera_exception (code of a camera rule the owner approved for this scene instead of the series standard),
     start_frame (image key of the still the owner approved as the opening picture; always sent as @Image1, unaltered),
-    take_reference (key of a silent earlier take: only its acting, timing and ending are used, never its camera),
     model (only to state it: another model than the series' one blocks the scene, D-74),
     allow_two_speakers."""
     model = refs["model"]
@@ -160,10 +159,8 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
     videos: list[tuple[str, str]] = []          # (media id, what it is)
     if scene.get("previous_clip"):
         videos.append((scene["previous_clip"], "the previous shot. Continue from its last moment with the same positions, clothes and light"))
-    if scene.get("take_reference"):
-        videos.append((_id(ids, "video", scene["take_reference"]),
-                       "an earlier take of this scene. Use only its acting, the order and timing of the lines and its last "
-                       "expression. Do not copy its camera move, its framing or its stillness"))
+    if scene.get("take_reference"):          # tested 2026-12-29: the model repeats the whole take, camera and framing included
+        raise ReferenceBlocked("an earlier take of the same scene is copied as a whole, so its mistakes come back")
     if scene.get("style_reference"):
         v = _approved(refs, scene["style_reference"], "style")["video"]
         videos.append((_id(ids, "video", v["key"]), v["use"]))

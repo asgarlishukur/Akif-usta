@@ -168,7 +168,6 @@ def test_another_model_needs_the_owner():
         build(model="wan2_7")
 
 
-def test_an_earlier_take_never_brings_its_camera():
-    out = build(characters=["AKIF_USTA"], take_reference="outro/take")
-    assert out["attached"]["video"] == ["id:outro/take"]
-    assert "@Video1 is an earlier take" in out["params"]["prompt"] and "Do not copy its camera move" in out["params"]["prompt"]
+def test_an_earlier_take_of_the_scene_is_never_attached():
+    with pytest.raises(ReferenceBlocked, match="mistakes come back"):
+        build(take_reference="outro/take")

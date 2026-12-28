@@ -39,6 +39,7 @@ Wan 2.7 outro klipi rədd edildi: dodaqlar səslə düz gəlmirdi, hərəkət s�
 10. Danışmayan personajlar da canlıdır: yüngül nəfəs, göz qırpma, baxış, xırda təbii reaksiya. "Donmuş, canlandırılmış şəkil" görüntüsü olmur (D-75).
 11. Kamera yaxınlaşması rəvan, nəzarətli dolly-in-dir, kəskin zoom deyil (D-75).
 12. Hər iki personaj 9:16 kadrına rahat sığır, üz və baş kəsilmir (D-75). Bu, açılış kadrı hazırlananda yoxlanılır.
+13. Düzəldilən səhnənin əvvəlki klipi video referans kimi verilmir: model onu kamera və kadrı ilə birlikdə olduğu kimi təkrarlayır (outro v8 sınağı).
 
 **Hər klip istifadəçiyə göstərilməzdən əvvəl yoxlanılır** (biri keçmirsə, klip "hazır" adlandırılmır, qüsur açıq yazılır, təkrar üçün icazə istənir):
 - Model təsdiqlənmiş modeldir, göndərilən parametrlər təsdiqlənənlərlə eynidir.
