@@ -48,12 +48,38 @@ def _id(ids: dict, group: str, key: str) -> str:
     return media
 
 
+def _direction(refs: dict, cast: list[str], prompt: str, exception: str | None = None) -> list[str]:
+    """The series' permanent directing standard: goes into every prompt; retired camera wording blocks the scene."""
+    d = refs.get("direction")
+    if not d:
+        return []
+    text = " ".join(prompt.lower().split())
+    old = [p for p in d.get("retired_phrases", []) if p in text]
+    if old:
+        raise ReferenceBlocked(f"retired camera wording in the prompt: {', '.join(old)}")
+    camera, people = d["camera"], d.get("characters", {})
+    if exception:
+        e = d.get("camera_exceptions", {}).get(exception)
+        if not e or e["status"] != "APPROVED":
+            raise ReferenceBlocked(f"{exception}: no approved camera exception")
+        camera, people = e["rule"], {**people, **e.get("characters", {})}
+    rules = [camera] + d["rules"] + [r for code in cast for r in people.get(code, [])]
+    return ["", "DIRECTION"] + [f"- {r}" for r in rules]
+
+
 def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
     """Scene keys: prompt, duration, characters, speakers, vehicles, location, view, aspect_ratio,
     dialogue_audio (key of a finished dialogue track, replaces the voice samples),
     previous_clip (media or job id of the previous shot, for continuity), style_reference (code of a golden clip),
+    expression (code, or list of codes with one per character, of approved expressions; each replaces the pictures of
+    its character that it names),
+    camera_exception (code of a camera rule the owner approved for this scene instead of the series standard),
+    start_frame (image key of the still the owner approved as the opening picture; always sent as @Image1, unaltered),
+    model (only to state it: another model than the series' one blocks the scene, D-74),
     allow_two_speakers."""
     model = refs["model"]
+    if scene.get("model", model["id"]) != model["id"]:
+        raise ReferenceBlocked(f"{scene['model']}: the owner allows only {model['id']}; ask before changing the model")
     people = permanent(characters)
     cast, speakers = scene.get("characters", []), scene.get("speakers", [])
     duration, aspect = scene["duration"], scene.get("aspect_ratio", model["default_aspect"])
@@ -69,6 +95,7 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
 
     images: list[tuple[str, str]] = []          # (key, what it is), one entry per distinct image
     notes: list[str] = []
+    shown: set[str] = set()                     # characters already described next to an image
 
     def add(key: str, text: str) -> None:
         for i, (k, t) in enumerate(images):
@@ -77,12 +104,31 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
                 return
         images.append((key, text))
 
+    if scene.get("start_frame"):
+        add(scene["start_frame"], "the approved opening picture. The shot opens directly on it: same framing, poses, faces, "
+                                  "clothes, light and background. Never mirror, redraw or rearrange it")
+    wanted = scene.get("expression") or []
+    faces: dict[str, dict] = {}                 # character -> its expression reference
+    for code in [wanted] if isinstance(wanted, str) else wanted:
+        e = _approved(refs, code, "expression")
+        if e["character"] not in cast:
+            raise ReferenceBlocked(f"{code}: its character is not in the shot")
+        if e["character"] in faces:
+            raise ReferenceBlocked(f"{code}: {e['character']} already has an expression reference")
+        faces[e["character"]] = e
+
     for code in cast:
         if code not in people:
             raise ReferenceBlocked(f"{code}: not a permanent character")
         r = _for_character(refs, code)
-        for img in r["images"]:
-            add(img["key"], f"{people[code]['prompt_description']} ({img['use']})")
+        pictures = r["images"]
+        if face := faces.get(code):
+            replaced = [face["replaces"]] if isinstance(face["replaces"], str) else face["replaces"]
+            pictures = [i for i in pictures if i["key"] not in replaced] + face["images"]
+        for img in pictures:
+            who = "the same character" if code in shown else people[code]["prompt_description"]
+            add(img["key"], f"{who} ({img['use']})")
+            shown.add(code)
         notes += r.get("notes", [])
     for code in scene.get("vehicles", []):
         r = _approved(refs, code, "vehicle")
@@ -113,6 +159,8 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
     videos: list[tuple[str, str]] = []          # (media id, what it is)
     if scene.get("previous_clip"):
         videos.append((scene["previous_clip"], "the previous shot. Continue from its last moment with the same positions, clothes and light"))
+    if scene.get("take_reference"):          # tested 2026-12-29: the model repeats the whole take, camera and framing included
+        raise ReferenceBlocked("an earlier take of the same scene is copied as a whole, so its mistakes come back")
     if scene.get("style_reference"):
         v = _approved(refs, scene["style_reference"], "style")["video"]
         videos.append((_id(ids, "video", v["key"]), v["use"]))
@@ -127,8 +175,9 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
     head += [f"@Video{i} is {text}." for i, (_, text) in enumerate(videos, 1)]
     if cast:
         head += ["Do not redesign anyone. Faces, proportions and clothes match the references in every frame.",
-                 identity_block(characters, cast)]
+                 identity_block(characters, cast, described=True)]
     head += [f"- {n}" for n in notes]
+    head += _direction(refs, cast, scene["prompt"], scene.get("camera_exception"))
 
     medias = [{"role": "image_references", "value": _id(ids, "images", k)} for k, _ in images]
     medias += [{"role": "audio_references", "value": _id(ids, "audio", k)} for k, _ in audios]

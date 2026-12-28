@@ -162,7 +162,7 @@ reconcile()         : provider hesabı / istifadəçinin Flow balansı → fərq
 
 ```json
 {"shot":"S03-K04","scene":"S03","shot_class":"dialog","type":"CU","speaker":"akif","listener":"seymur","axis_side":"L",
- "camera":{"lens":"50mm","move":"static","height":"eye"},"gen":{"model":"omni-flash-1.2","res":"360p","upscale":"1080p","sec":8,"credits_max":8},
+ "camera":{"lens":"50mm","move":"dolly_in","height":"eye"},"gen":{"model":"omni-flash-1.2","res":"360p","upscale":"1080p","sec":8,"credits_max":8},
  "edit":{"in":1.2,"out":4.6,"jcut_prev":0.4},
  "start_state":{"akif":{"pos":"under_lift_left","holding":"wrench","gaze":"seymur"},"car":{"id":"camry-2008-silver","state":"on_lift"},"light":"overcast_from_door"},
  "end_state":{"...":"..."},

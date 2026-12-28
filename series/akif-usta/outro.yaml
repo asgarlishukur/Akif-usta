@@ -1,0 +1,22 @@
+# Universal signature outro (made once, added to every episode by runner/akif/outro.py). No credits per episode.
+# status: APPROVED = cannot be added to an episode. APPROVED only after the owner approved the finished outro;
+# then `masters` gets the file name and sha256 of each approved file.
+id: OUTRO_01
+status: APPROVED
+fps: 24                          # native rate of the main model
+# One continuous shot, no iris (D-72): two lines side by side, push-in to the cat, meow 4.58-5.28, end.
+segments:
+  - {start: 0.0, end: 6.0}
+loudness_lufs: -14
+# crop_x = centre of the vertical window as a share of the raw width, [second, centre] points read from the real clip.
+# Both faces just fit into the 9:16 picture, so the window hardly moves.
+aspects:
+  "16:9": {size: [1920, 1080]}
+  "9:16":
+    size: [1080, 1920]
+    crop_x: [[[0.0, 0.497], [1.6, 0.497], [2.2, 0.51], [3.2, 0.51], [3.8, 0.5], [6.0, 0.51]]]
+# GOLDEN OUTRO MASTER (owner, 2026-12-29, D-76). Never generated, built, changed, overwritten or deleted again.
+# sha256 = hash of the picture and sound (akif.outro.content_hash), not of the whole file. Files are private, two copies.
+masters:
+  "16:9": {file: OUTRO_01_16x9.mp4, sha256: 4b591359506b0b1adc4b770f15b7a6d811958f23daf72db1e695fb56e5015e02}
+  "9:16": {file: OUTRO_01_9x16.mp4, sha256: e5aad798e394b2b9e33663747aaad61d5378c4428ae550bfdc6860c2e2facfdd}

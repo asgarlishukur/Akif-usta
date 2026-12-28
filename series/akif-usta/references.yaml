@@ -3,6 +3,7 @@
 # status: APPROVED = attached automatically; OPEN = waiting for the owner, blocks the scene; RETIRED = never attached.
 series: akif-usta
 
+# The only allowed model (owner, 2026-12-29, D-74). Changing it needs the owner's separate approval.
 model:
   id: muse_video_2_0
   resolution: 720p
@@ -13,6 +14,25 @@ model:
   max_videos: 5
   max_audios: 5
 
+# Permanent directing standard (owner, 2026-12-28, D-70). Added to every video prompt by the reference builder.
+# retired_phrases: camera wording that made earlier clips look like animated photos; a scene that uses one is blocked.
+direction:
+  # Kept short on purpose (owner, D-71): long lists of facial micro-instructions made the acting look artificial.
+  camera: "A real film scene, not an animated photograph. The camera physically travels through the space, slowly and for a reason, with parallax."
+  # Scenes whose camera the owner directed differently. The scene names the code; everything else still applies.
+  camera_exceptions:
+    OUTRO_01:                      # owner's brief, D-72, dolly-in D-75
+      status: APPROVED
+      rule: "A real film scene, not an animated photograph. One continuous eye-level shot, natural depth of field: one smooth, slow, controlled dolly-in to the cat that starts almost unnoticed and settles softly, with real parallax. No fast zoom, no crane, no orbiting."
+      characters:                  # a two-shot, so no close-up of him here
+        AKIF_USTA: ["The mechanic's face is clearly visible. Warm, kind, a little sly, with a small real smile."]
+  rules:
+    - "Natural, understated acting, like good actors in a quiet scene: small honest reactions, relaxed faces, normal eyes. No cartoon grimaces, no eye rolling, no exaggerated gestures."
+  characters:
+    AKIF_USTA:
+      - "The mechanic's face is clearly visible in a close shot. Warm, kind, a little sly, with a small real smile."
+  retired_phrases: ["tripod", "static camera", "static shot", "static medium", "static wide", "static close", "camera does not move", "completely static", "completely calm camera", "completely locked", "camera locked", "locked camera", "locked frame", "locked-off", "the frame is still", "no orbit", "no camera movement"]
+
 references:
   AKIF_MASTER:
     kind: character
@@ -22,7 +42,7 @@ references:
       - {key: akif/sheet, use: "turnaround sheet: exact face, head-to-body proportions, clothes"}
       - {key: akif/expressions, use: "warm, sly and laughing expressions of the same man"}
     voice: {key: akif/voice, status: APPROVED}
-    notes: ["No glasses, no pencil, no watch, no scarf. He is warm, sly and affectionate, never stern."]
+    notes: ["The mechanic has no glasses, no pencil, no watch, no scarf. He is warm, sly and affectionate, never stern."]
   SEYMUR_MASTER:
     kind: character
     character: SEYMUR
@@ -30,7 +50,7 @@ references:
     images:
       - {key: seymur/sheet, use: "turnaround sheet: exact face, head-to-body proportions, clothes"}
     voice: {key: seymur/voice, status: APPROVED}
-    notes: ["One small oil smudge on the left cheek. White t-shirt stays clean."]
+    notes: ["The apprentice has one small oil smudge on his left cheek. His white t-shirt stays clean."]
   SUPCELNIK_MASTER:
     kind: character
     character: SHUPCHELNIK
@@ -107,3 +127,30 @@ references:
     status: APPROVED
     # Silent copy: the original soundtrack uses the rejected old voices. The room in it is not the approved garage.
     video: {key: golden/01_silent, use: "a quality reference for charm, facial acting and rendering style only; do not copy its room, framing or dialogue"}
+
+  AKIF_SMILE_01:
+    kind: expression
+    character: AKIF_USTA
+    status: APPROVED
+    # GR-04, two moments the owner chose (2026-12-28). Used instead of the general expression board, whose sly face frowns more.
+    replaces: akif/expressions
+    images:
+      - {key: akif/smile, use: "two moments of his one gentle smile. Left: the soft closed-mouth smile and the relaxed brows. Right: the sly sideways glance and one raised corner of the mouth. Take the mouth, cheeks and warmth from both, the relaxed brows from the left; ignore the background"}
+
+  # Calm acting (D-71): the model copies expression pictures literally, so the emotion rows of the sheets are left out.
+  AKIF_CALM_01:
+    kind: expression
+    character: AKIF_USTA
+    status: APPROVED
+    replaces: [akif/sheet, akif/expressions]
+    images:
+      - {key: akif/turnaround, use: "turnaround: head-to-body proportions, build and clothes"}
+      - {key: akif/master_face, use: "the only correct face: exact features, skin tone, lively eyes and sweet smile; ignore the background"}   # top-left pose of the master sheet (D-73), never a still from a clip
+  SEYMUR_CALM_01:
+    kind: expression
+    character: SEYMUR
+    status: APPROVED
+    replaces: [seymur/sheet]
+    images:
+      - {key: seymur/turnaround, use: "turnaround: head-to-body proportions, build and clothes"}
+      - {key: seymur/calm, use: "exact face in a calm, natural moment with normal eyes; ignore the background"}

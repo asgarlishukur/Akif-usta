@@ -1,4 +1,5 @@
 """Automatic reference attachment: every request carries its masters, or the scene is blocked."""
+import copy
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -91,3 +92,82 @@ def test_registry_is_public_safe_and_covers_every_permanent_character():
     text = (SERIES / "references.yaml").read_text()
     assert not re.search(r"[0-9a-f]{8}-[0-9a-f]{4}-|https?://", text)      # no provider ids or links
     assert {r["character"] for r in REFS["references"].values() if r["kind"] == "character"} == set(permanent(CHARS))
+
+
+def test_expression_replaces_the_general_board():
+    out = build(characters=["AKIF_USTA", "SEYMUR"], expression="AKIF_SMILE_01")
+    assert out["attached"]["images"] == ["akif/sheet", "akif/smile", "seymur/sheet"]
+    with pytest.raises(ReferenceBlocked, match="not in the shot"):
+        build(characters=["SEYMUR"], expression="AKIF_SMILE_01")
+
+
+def test_directing_standard_is_in_every_prompt():
+    d = REFS["direction"]
+    both = build(characters=["AKIF_USTA", "SEYMUR"])["params"]["prompt"]
+    place_only = build(location="AKIF_GARAGE_INTERIOR")["params"]["prompt"]
+    for rule in [d["camera"], *d["rules"]]:
+        assert rule in both and rule in place_only
+    for rule in d["characters"]["AKIF_USTA"]:
+        assert rule in both and rule not in place_only
+
+
+def test_each_character_is_described_once():
+    """Repeated descriptions and long instructions crowd out the scene (D-71)."""
+    cast = ["AKIF_USTA", "SEYMUR", "SHUPCHELNIK"]
+    prompt = build(characters=cast, location="AKIF_TEA_CORNER_01", expression="AKIF_SMILE_01")["params"]["prompt"]
+    for code in cast:
+        assert prompt.count(permanent(CHARS)[code]["prompt_description"]) == 1
+    assert "the same character" in prompt and "natural, understated acting" in prompt.lower()
+
+
+@pytest.mark.parametrize("wording", ["SETUP 1: static medium two-shot.", "Filmed on a Tripod.", "The camera does\nnot move.",
+                                     "Slow push-in, no orbit."])
+def test_retired_camera_wording_blocks_the_scene(wording):
+    with pytest.raises(ReferenceBlocked, match="retired camera wording"):
+        build(prompt=wording)
+
+
+def test_calm_expressions_replace_the_sheets_of_both_people_once_approved():
+    refs = copy.deepcopy(REFS)
+    both = {"characters": ["AKIF_USTA", "SEYMUR"], "expression": ["AKIF_CALM_01", "SEYMUR_CALM_01"]}
+    for code in both["expression"]:
+        refs["references"][code]["status"] = "APPROVED"
+    out = build_request(refs, CHARS, IDS, {"prompt": "p", "duration": 6, **both})
+    assert out["attached"]["images"] == ["akif/turnaround", "akif/master_face", "seymur/turnaround", "seymur/calm"]
+    refs["references"]["AKIF_CALM_01"]["status"] = "PROPOSED"
+    with pytest.raises(ReferenceBlocked, match="PROPOSED"):
+        build_request(refs, CHARS, IDS, {"prompt": "p", "duration": 6, **both})
+
+
+def test_one_expression_per_character():
+    refs = copy.deepcopy(REFS)
+    refs["references"]["AKIF_CALM_01"]["status"] = "APPROVED"
+    with pytest.raises(ReferenceBlocked, match="already has"):
+        build_request(refs, CHARS, IDS,
+                      {"prompt": "p", "duration": 6, "characters": ["AKIF_USTA"], "expression": ["AKIF_SMILE_01", "AKIF_CALM_01"]})
+
+
+def test_camera_exception_replaces_only_the_camera_rule():
+    d = REFS["direction"]
+    prompt = build(characters=["AKIF_USTA"], camera_exception="OUTRO_01")["params"]["prompt"]
+    assert d["camera_exceptions"]["OUTRO_01"]["rule"] in prompt and d["camera"] not in prompt
+    assert all(rule in prompt for rule in d["rules"])
+    with pytest.raises(ReferenceBlocked, match="no approved camera exception"):
+        build(characters=["AKIF_USTA"], camera_exception="SOMETHING_ELSE")
+
+
+def test_start_frame_is_always_the_first_image():
+    out = build(characters=["AKIF_USTA"], start_frame="outro/start_frame", expression="AKIF_CALM_01")
+    assert out["attached"]["images"] == ["outro/start_frame", "akif/turnaround", "akif/master_face"]
+    assert "@Image1 shows the approved opening picture. The shot opens directly on it" in out["params"]["prompt"]
+
+
+def test_another_model_needs_the_owner():
+    assert build(model="muse_video_2_0")["params"]["model"] == "muse_video_2_0"
+    with pytest.raises(ReferenceBlocked, match="ask before changing the model"):
+        build(model="wan2_7")
+
+
+def test_an_earlier_take_of_the_scene_is_never_attached():
+    with pytest.raises(ReferenceBlocked, match="mistakes come back"):
+        build(take_reference="outro/take")
