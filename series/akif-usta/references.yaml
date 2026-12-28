@@ -107,3 +107,9 @@ references:
     status: APPROVED
     # Silent copy: the original soundtrack uses the rejected old voices. The room in it is not the approved garage.
     video: {key: golden/01_silent, use: "a quality reference for charm, facial acting and rendering style only; do not copy its room, framing or dialogue"}
+
+  AKIF_SMILE_01:
+    kind: style
+    status: APPROVED
+    # Silent 4 s crop of the owner-approved pump scene (GR-04 in private storage). Facial acting only.
+    video: {key: golden/04_akif_smile, use: "a silent acting reference for the mechanic's smile only: the eyes narrow a little, one corner of the mouth lifts under the moustache, the smile stays small. Do not copy its room, framing, light, words or how long it takes"}

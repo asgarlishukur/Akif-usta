@@ -72,3 +72,10 @@ Status: ✅ təsdiqlənib · 🟡 təklif, istifadəçi təsdiqi gözlənilir ·
 | D-64 | 2026-12-28 | Əlövsət (Əli) beşinci daimi personajdır (kod ELOVSET), avtomobili qara VAZ-2107, 77 XO 012. | ✅ istifadəçinin master sənədi |
 | D-65 | 2026-12-28 | GOLDEN_REFERENCE_01 (75222.mp4) Akif və Seymurun 10 saniyəlik klipidir. Xarakter, mimika və üslub etalonudur; otağı və köhnə səsləri etalon deyil, ona görə sorğuya yalnız səssiz nüsxəsi və yalnız istəyəndə əlavə olunur. | ✅ istifadəçi kartda seçdi · video referans kimi təsiri [TEST] |
 | D-66 | 2026-12-28 | Akifin rəsmi yaşı **48**-dir (əvvəl 54). Görünüşü təsdiqlənmiş referanslara uyğun qalır. | ✅ istifadəçi |
+
+## 2026-12-28: universal outro
+
+| ID | Tarix | Qərar | Status |
+|---|---|---|---|
+| D-67 | 2026-12-28 | Bütün seriyaların sonunda bir universal outro olur: Akif, Seymur və Şupçelnik qarajın qarşısında, Şupçelnikin "Miyauuu!"su və onun üzündə bağlanan Iris Out. Iris Out FFmpeg ilə edilir, kredit xərcləmir. Akifin bic təbəssümü ayrıca etalondur (GR-04, `AKIF_SMILE_01`). | ✅ istifadəçinin tapşırığı |
+| D-68 | 2026-12-28 | Outronun ssenarisi ("Usta, bağlayaq?" / "Patrondan soruş." / "Miyauuu!") və 2 əvəzinə 4 saniyə uzunluğu. Təsdiqlənənə qədər `series/<id>/outro.yaml` statusu `PENDING`-dir və outro heç bir seriyaya əlavə oluna bilmir. | 🟡 istifadəçi təsdiqi gözlənilir |

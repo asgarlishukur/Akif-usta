@@ -1,0 +1,19 @@
+# Universal signature outro (made once, added to every episode by runner/akif/outro.py). No credits per episode.
+# status: PENDING = cannot be added to an episode. APPROVED only after the owner approved the finished outro;
+# then `masters` gets the file name and sha256 of each approved file.
+id: OUTRO_01
+status: PENDING
+fps: 24
+# Parts of the raw clip that are used, in seconds. Planned from the prompt timing; set again on the real clip.
+segments:
+  - {start: 0.5, end: 3.1}       # both men and the cat
+  - {start: 3.85, end: 5.25}     # the cat, camera slowly closer, then black
+# Seconds on the finished outro. `close` = last sound of the meow.
+iris: {start: 2.95, catch: 3.35, hold: 3.6, close: 3.8, radius: 0.36}   # radius of the held circle, share of the frame height (16:9) or width (9:16)
+click_at: 3.82                   # padlock click on black (only when a click sound is given)
+loudness_lufs: -14
+# x and y are shares of the raw frame. `crop_x` = centre of the vertical crop for each segment, `face` = centre of the cat's face.
+aspects:
+  "16:9": {size: [1920, 1080], face: [0.5, 0.45]}
+  "9:16": {size: [1080, 1920], face: [0.5, 0.45], crop_x: [0.5, 0.5]}
+masters: {}                      # "16:9": {file: ..., sha256: ...}
