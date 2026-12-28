@@ -74,8 +74,12 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
     expression (code, or list of codes with one per character, of approved expressions; each replaces the pictures of
     its character that it names),
     camera_exception (code of a camera rule the owner approved for this scene instead of the series standard),
+    start_frame (image key of the still the owner approved as the opening picture; always sent as @Image1, unaltered),
+    model (only to state it: another model than the series' one blocks the scene, D-74),
     allow_two_speakers."""
     model = refs["model"]
+    if scene.get("model", model["id"]) != model["id"]:
+        raise ReferenceBlocked(f"{scene['model']}: the owner allows only {model['id']}; ask before changing the model")
     people = permanent(characters)
     cast, speakers = scene.get("characters", []), scene.get("speakers", [])
     duration, aspect = scene["duration"], scene.get("aspect_ratio", model["default_aspect"])
@@ -100,6 +104,9 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
                 return
         images.append((key, text))
 
+    if scene.get("start_frame"):
+        add(scene["start_frame"], "the approved opening picture. The shot opens directly on it: same framing, poses, faces, "
+                                  "clothes, light and background. Never mirror, redraw or rearrange it")
     wanted = scene.get("expression") or []
     faces: dict[str, dict] = {}                 # character -> its expression reference
     for code in [wanted] if isinstance(wanted, str) else wanted:

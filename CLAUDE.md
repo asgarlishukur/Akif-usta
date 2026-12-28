@@ -46,6 +46,7 @@ Bu fayl Claude-un bu repo-da necə işlədiyini müəyyən edir. Tələblər: `P
 - Kadrda olan hər personaj/avtomobil üçün yalnız `APPROVED` referanslar.
 - Hər video sorğusu `python -m akif.regen.references` ilə qurulur (D-62): referanslar əl ilə seçilmir, istifadəçidən yenidən şəkil istənmir. `BLOCKED` cavabı varsa, səhnə generasiya edilmir.
 - Kamera və aktyorluq standartı (D-70, `canon/style.md`): kamera məkanda fiziki hərəkət edir, statik və ya "canlandırılmış şəkil" kimi kadr yoxdur, Akifin üzü yaxın planda aydın görünür. `akif.regen.references` standartı hər prompta özü əlavə edir və köhnə kamera sözlərini bloklayır.
+- Generasiya qaydaları və keyfiyyət yoxlaması (D-74, `canon/style.md`, STRICT): model istifadəçinin ayrıca təsdiqi olmadan dəyişdirilmir, Wan 2.7 istifadə edilmir, süni kadr interpolasiyası yoxdur, təsdiqlənmiş açılış kadrına toxunulmur. Lip-sync və hərəkət hər klipdə kadr-kadr yoxlanılmadan nəticə "hazır" adlandırılmır.
 - Hər promptda safe-area qaydası: əsas subyektlər mərkəzdə, kənarlarda kritik detal yoxdur.
 - Hər hazır seriyanın (16:9 və 9:16) son addımı `python -m akif.outro append`-dir (D-67). `BLOCKED` cavabı varsa, outro əl ilə əvəz edilmir.
 - Əvvəlki kadrın `end_state`-i növbəti kadrın `start_state`-idir.

@@ -19,3 +19,4 @@
 | 2026-12-28 | references.yaml: AKIF_CALM_01 və SEYMUR_CALM_01 APPROVED (outro klipi v2 üçün). Miyoldama variantı B. | İstifadəçi "B" + klipə icazə |
 | 2026-12-29 | story.md: yeni universal outro konsepti, əvvəlki ləğv. style.md, references.yaml: outro üçün kamera istisnası (D-72). | İstifadəçinin 2026-12-29 brifi |
 | 2026-12-29 | references.yaml: AKIF_CALM_01 üz şəkli köhnə klip kadrı əvəzinə MASTER-in yuxarı-sol üzüdür (D-73). | İstifadəçi: "Sağdakı MASTER Akif yeganə düzgün üz referansıdır." |
+| 2026-12-29 | style.md: STRICT generasiya qaydaları və keyfiyyət yoxlaması (D-74). Wan 2.7 klipi rədd edildi, `../references.yaml`-da yeganə model Muse. | İstifadəçi: "Son Wan 2.7 generasiyası REJECTED… Bu qaydaları layihənin daimi CANON və QUALITY CONTROL qaydalarına əlavə et" |

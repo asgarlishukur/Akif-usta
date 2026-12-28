@@ -3,7 +3,7 @@
 # then `masters` gets the file name and sha256 of each approved file.
 id: OUTRO_01
 status: PENDING
-fps: 30                          # native rate of the generated clip
+fps: 24                          # native rate of the main model; crop_x below is from a rejected clip, read it again from the approved one
 # One continuous shot, no iris (D-72): two lines side by side, push-in to the cat, meow 4.90-5.60, end.
 segments:
   - {start: 0.0, end: 6.0}

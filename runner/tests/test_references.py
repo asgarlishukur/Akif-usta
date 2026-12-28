@@ -154,3 +154,15 @@ def test_camera_exception_replaces_only_the_camera_rule():
     assert all(rule in prompt for rule in d["rules"])
     with pytest.raises(ReferenceBlocked, match="no approved camera exception"):
         build(characters=["AKIF_USTA"], camera_exception="SOMETHING_ELSE")
+
+
+def test_start_frame_is_always_the_first_image():
+    out = build(characters=["AKIF_USTA"], start_frame="outro/start_frame", expression="AKIF_CALM_01")
+    assert out["attached"]["images"] == ["outro/start_frame", "akif/turnaround", "akif/master_face"]
+    assert "@Image1 shows the approved opening picture. The shot opens directly on it" in out["params"]["prompt"]
+
+
+def test_another_model_needs_the_owner():
+    assert build(model="muse_video_2_0")["params"]["model"] == "muse_video_2_0"
+    with pytest.raises(ReferenceBlocked, match="ask before changing the model"):
+        build(model="wan2_7")

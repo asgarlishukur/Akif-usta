@@ -3,6 +3,7 @@
 # status: APPROVED = attached automatically; OPEN = waiting for the owner, blocks the scene; RETIRED = never attached.
 series: akif-usta
 
+# The only allowed model (owner, 2026-12-29, D-74). Changing it needs the owner's separate approval.
 model:
   id: muse_video_2_0
   resolution: 720p

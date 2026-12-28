@@ -24,6 +24,26 @@
 - Hər generasiya ayrı-ayrı meyarlarla qiymətləndirilir; uğursuz nəticə avtomatik təsdiqlənmir və təsdiqsiz təkrarlanmır.
 - Referans Short analizi: ~13 kadr / 48 san (orta ~3.7 san), çöldə, 2-3 personaj eyni kadrda, çay stəkanı rekvizit, yandırılmış subtitr (açar sözlər sarı).
 
+### Generasiya qaydaları və keyfiyyət yoxlaması (QUALITY CONTROL) — APPROVED, STRICT (istifadəçi, 2026-12-29, D-74; bütün seriyalar üçün)
+Wan 2.7 outro klipi rədd edildi: dodaqlar səslə düz gəlmirdi, hərəkət süni və sürüşkən, kamera qeyri-təbii idi, 180 kadrdan 64-ü süni interpolasiya edilmişdi, model istifadəçinin ayrıca təsdiqi olmadan dəyişdirilmişdi.
+1. Wan 2.7 istifadə edilmir.
+2. Model yalnız istifadəçinin **ayrıca** təsdiqi ilə dəyişir. "Uyğun modeli seç", büdcə və ya keyfiyyət tələbi təsdiq sayılmır. Yeganə icazəli model `../references.yaml` → `model`; `references.py` başqasını bloklayır.
+3. Uğursuz generasiya süni kadr interpolasiyası ilə düzəldilmir.
+4. Təsdiqlənmiş açılış kadrı (outroda OUTRO_MASTER_START_FRAME) dəyişdirilmir: nə bulanıqlıq, nə rötuş. Dəyişiklik lazımdırsa, əvvəl soruşulur.
+5. Akifin orijinal şirin siması və ifadəsi qorunur (D-73).
+6. Düzgün Azərbaycan danışığı və düzgün lip-sync məcburidir.
+7. Hərəkət modelin öz generasiyasında təbii və axıcı olmalıdır.
+8. Təsdiqlənmiş ssenari, dialoq və kamera məntiqi dəyişdirilmir.
+9. Native 720p, düzgün lip-sync və təbii animasiya süni görünən 1080p-dən üstündür.
+
+**Hər klip istifadəçiyə göstərilməzdən əvvəl yoxlanılır** (biri keçmirsə, klip "hazır" adlandırılmır, qüsur açıq yazılır, təkrar üçün icazə istənir):
+- Model təsdiqlənmiş modeldir, göndərilən parametrlər təsdiqlənənlərlə eynidir.
+- Birinci kadr təsdiqlənmiş açılış kadrı ilə yan-yana müqayisə olunub.
+- Akifin üzü MASTER ilə başda, ortada və sonda müqayisə olunub.
+- Lip-sync hər replikada kadr-kadr səslə tutuşdurulub (ağız səslə açılır, samitlərdə bağlanır, səs bitəndə dayanır). Bir neçə dayanmış kadra baxmaq yoxlama sayılmır.
+- Kamera və bədən hərəkəti hər kadrda ölçülüb: sıçrayış, sürüşmə, təkrarlanan və ya əlavə edilmiş kadr yoxdur.
+- Tələffüz və lip-sync üzrə son qərarı istifadəçi verir.
+
 ## Prompt qaydaları (testlərdən, pozulmaz)
 - **Bir klipdə bir danışan.** Danışanı ekrandakı mövqe və görünüşlə təsvir et, əlavə et: "the others keep their mouths closed and only listen". Başlanğıc kadrda dinləyənlər mümkünsə yan/arxa.
 - **Personaj adları video promptuna yazılmır** (model adı ekrana yazı kimi çıxarır), təsvir istifadə olunur.
