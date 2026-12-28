@@ -15,7 +15,7 @@
 - Canlandırılmış şəkil yox, həqiqi film səhnəsi. Kamera fiziki olaraq üçölçülü məkanda hərəkət edir: yaxınlaşma, uzaqlaşma, lateral tracking, rakurs və perspektiv dəyişir, ön və arxa plan arasında parallax hiss olunur. Rəqəmsal zoom kamera hərəkəti sayılmır.
 - Kamera nə statik qalır, nə də sürətlə uçur. Hərəkət replika, baxış və ya reaksiya ilə motivasiyalıdır və personajdan personaja axıcı keçir. Bütün texnikalar bir səhnəyə yığılmır.
 - Akifin üzü səhnənin əsas dəyəridir: hər səhnəsində aydın yaxın plan olur, gözləri, yanaqları və bığaltı təbəssümü görünür. Daim uzaqdan, yandan və ya başı aşağı göstərilmir.
-- Outroda kameraya baxmaq olar.
+- Outroda kameraya baxmaq olar. Outronun kamerası istisnadır (D-72): dialoq zamanı demək olar sabit, sonda pişiyə yavaş yaxınlaşma. Başqa səhnələrdə D-70 qalır.
 - Səslər canlıdır: nəfəs, pauza, reaksiya. Mətn oxuyur kimi danışmaq, lazımsız musiqi, əlavə səs və fon danışığı yoxdur.
 - **Təbii aktyorluq (istifadəçi, 2026-12-28, D-71):** kiçik, səmimi reaksiyalar, rahat üzlər; şişirdilmiş animasiya hərəkəti yoxdur. Prompt xırda mimika və saniyəlik hərəkət göstərişləri ilə yüklənmir: vəziyyət və personajın istəyi yazılır.
 - Yekun montajda klipin öz səsi yox, təsdiqlənmiş orijinal səs yazısı qalır, dodaqlar ona uyğunlaşdırılır.

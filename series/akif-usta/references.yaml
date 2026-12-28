@@ -17,8 +17,15 @@ model:
 # retired_phrases: camera wording that made earlier clips look like animated photos; a scene that uses one is blocked.
 direction:
   # Kept short on purpose (owner, D-71): long lists of facial micro-instructions made the acting look artificial.
+  camera: "A real film scene, not an animated photograph. The camera physically travels through the space, slowly and for a reason, with parallax."
+  # Scenes whose camera the owner directed differently. The scene names the code; everything else still applies.
+  camera_exceptions:
+    OUTRO_01:                      # owner's brief, D-72
+      status: APPROVED
+      rule: "A real film scene, not an animated photograph. One continuous eye-level shot, natural depth of field: the camera is nearly still while the people speak, then pushes in gently and smoothly to the cat. No fast zoom, no crane, no orbiting."
+      characters:                  # a two-shot, so no close-up of him here
+        AKIF_USTA: ["The mechanic's face is clearly visible. Warm, kind, a little sly, with a small real smile."]
   rules:
-    - "A real film scene, not an animated photograph. The camera physically travels through the space, slowly and for a reason, with parallax."
     - "Natural, understated acting, like good actors in a quiet scene: small honest reactions, relaxed faces, normal eyes. No cartoon grimaces, no eye rolling, no exaggerated gestures."
   characters:
     AKIF_USTA:

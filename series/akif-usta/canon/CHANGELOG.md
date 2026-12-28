@@ -17,3 +17,4 @@
 | 2026-12-28 | story.md: outroda "Patrondan soruş" qalır, 5-ci səs variantı APPROVED. references.yaml: AKIF_CALM_01 və SEYMUR_CALM_01 PROPOSED. | İstifadəçi: "5-ci patrondan sorush okdu" |
 | 2026-12-28 | story.md: outroda miyoldama qısa və ağır, təmkinlidir. | İstifadəçi: "qisa ve agiryana bir myau olsa yaxshidi" |
 | 2026-12-28 | references.yaml: AKIF_CALM_01 və SEYMUR_CALM_01 APPROVED (outro klipi v2 üçün). Miyoldama variantı B. | İstifadəçi "B" + klipə icazə |
+| 2026-12-29 | story.md: yeni universal outro konsepti, əvvəlki ləğv. style.md, references.yaml: outro üçün kamera istisnası (D-72). | İstifadəçinin 2026-12-29 brifi |

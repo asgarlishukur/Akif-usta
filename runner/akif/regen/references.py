@@ -48,7 +48,7 @@ def _id(ids: dict, group: str, key: str) -> str:
     return media
 
 
-def _direction(refs: dict, cast: list[str], prompt: str) -> list[str]:
+def _direction(refs: dict, cast: list[str], prompt: str, exception: str | None = None) -> list[str]:
     """The series' permanent directing standard: goes into every prompt; retired camera wording blocks the scene."""
     d = refs.get("direction")
     if not d:
@@ -57,7 +57,13 @@ def _direction(refs: dict, cast: list[str], prompt: str) -> list[str]:
     old = [p for p in d.get("retired_phrases", []) if p in text]
     if old:
         raise ReferenceBlocked(f"retired camera wording in the prompt: {', '.join(old)}")
-    rules = d["rules"] + [r for code in cast for r in d.get("characters", {}).get(code, [])]
+    camera, people = d["camera"], d.get("characters", {})
+    if exception:
+        e = d.get("camera_exceptions", {}).get(exception)
+        if not e or e["status"] != "APPROVED":
+            raise ReferenceBlocked(f"{exception}: no approved camera exception")
+        camera, people = e["rule"], {**people, **e.get("characters", {})}
+    rules = [camera] + d["rules"] + [r for code in cast for r in people.get(code, [])]
     return ["", "DIRECTION"] + [f"- {r}" for r in rules]
 
 
@@ -67,6 +73,7 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
     previous_clip (media or job id of the previous shot, for continuity), style_reference (code of a golden clip),
     expression (code, or list of codes with one per character, of approved expressions; each replaces the pictures of
     its character that it names),
+    camera_exception (code of a camera rule the owner approved for this scene instead of the series standard),
     allow_two_speakers."""
     model = refs["model"]
     people = permanent(characters)
@@ -161,7 +168,7 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
         head += ["Do not redesign anyone. Faces, proportions and clothes match the references in every frame.",
                  identity_block(characters, cast, described=True)]
     head += [f"- {n}" for n in notes]
-    head += _direction(refs, cast, scene["prompt"])
+    head += _direction(refs, cast, scene["prompt"], scene.get("camera_exception"))
 
     medias = [{"role": "image_references", "value": _id(ids, "images", k)} for k, _ in images]
     medias += [{"role": "audio_references", "value": _id(ids, "audio", k)} for k, _ in audios]

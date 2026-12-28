@@ -105,7 +105,7 @@ def test_directing_standard_is_in_every_prompt():
     d = REFS["direction"]
     both = build(characters=["AKIF_USTA", "SEYMUR"])["params"]["prompt"]
     place_only = build(location="AKIF_GARAGE_INTERIOR")["params"]["prompt"]
-    for rule in d["rules"]:
+    for rule in [d["camera"], *d["rules"]]:
         assert rule in both and rule in place_only
     for rule in d["characters"]["AKIF_USTA"]:
         assert rule in both and rule not in place_only
@@ -145,3 +145,12 @@ def test_one_expression_per_character():
     with pytest.raises(ReferenceBlocked, match="already has"):
         build_request(refs, CHARS, IDS,
                       {"prompt": "p", "duration": 6, "characters": ["AKIF_USTA"], "expression": ["AKIF_SMILE_01", "AKIF_CALM_01"]})
+
+
+def test_camera_exception_replaces_only_the_camera_rule():
+    d = REFS["direction"]
+    prompt = build(characters=["AKIF_USTA"], camera_exception="OUTRO_01")["params"]["prompt"]
+    assert d["camera_exceptions"]["OUTRO_01"]["rule"] in prompt and d["camera"] not in prompt
+    assert all(rule in prompt for rule in d["rules"])
+    with pytest.raises(ReferenceBlocked, match="no approved camera exception"):
+        build(characters=["AKIF_USTA"], camera_exception="SOMETHING_ELSE")
