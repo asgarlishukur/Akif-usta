@@ -3,16 +3,16 @@
 # then `masters` gets the file name and sha256 of each approved file.
 id: OUTRO_01
 status: PENDING
-fps: 24                          # native rate of the main model; crop_x below is from a rejected clip, read it again from the approved one
-# One continuous shot, no iris (D-72): two lines side by side, push-in to the cat, meow 4.90-5.60, end.
+fps: 24                          # native rate of the main model
+# One continuous shot, no iris (D-72): two lines side by side, push-in to the cat, meow 4.58-5.28, end.
 segments:
   - {start: 0.0, end: 6.0}
 loudness_lufs: -14
 # crop_x = centre of the vertical window as a share of the raw width, [second, centre] points read from the real clip.
-# Both faces nearly fill the 9:16 picture: the window leans to the speaker, then to the cat.
+# Both faces just fit into the 9:16 picture, so the window hardly moves.
 aspects:
   "16:9": {size: [1920, 1080]}
   "9:16":
     size: [1080, 1920]
-    crop_x: [[[0.0, 0.485], [1.4, 0.487], [2.1, 0.515], [2.6, 0.53], [3.2, 0.575], [3.5, 0.575], [4.3, 0.515], [6.0, 0.512]]]
+    crop_x: [[[0.0, 0.497], [1.6, 0.497], [2.2, 0.51], [3.2, 0.51], [3.8, 0.5], [6.0, 0.51]]]
 masters: {}                      # "16:9": {file: ..., sha256: ...}
