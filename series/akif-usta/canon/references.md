@@ -35,7 +35,7 @@ Texniki reyestr: `../references.yaml`. Hər video sorğusuna uyğun referanslar�
 | AKIF_TEA_CORNER_01 | Çay və nərd küncü, 2 bucaq | APPROVED |
 | AKIF_VOICE_MASTER, SEYMUR_VOICE_MASTER | "Barış" və "Tural" nümunə replikaları | APPROVED |
 | GOLDEN_REFERENCE_01 | 75222.mp4: Akif və Seymur, 10 san. Yalnız xarakter, mimika və üslub üçün; otağı və səsi əsas deyil | APPROVED |
-| AKIF_SMILE_01 | GR-04: Akifin bic bığaltı təbəssümü, təsdiqlənmiş nasos səhnəsindən 4 saniyəlik səssiz kəsik. Yalnız mimika üçün, istəyəndə əlavə olunur | APPROVED |
+| AKIF_SMILE_01 | GR-04: Akifin mehriban, bic təbəssümü, istifadəçinin seçdiyi iki an (2026-12-28). Qaş çatmaq və gözü çox qıymaq yoxdur. Səhnədə istənəndə ümumi ifadə lövhəsini əvəz edir | APPROVED |
 | TOYOTA_CAMRY | Gümüşü Camry (müvəqqəti müştəri maşını), yalnız maşın, otaq yox | APPROVED |
 
 ### Şəkillərdəki məlum səhvlər (prompt düzəldir, şəkil dəyişdirilmir)

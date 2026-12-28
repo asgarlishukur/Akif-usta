@@ -1,6 +1,7 @@
 """Signature outro: iris timing, approval gate, automatic adding to an episode."""
 import copy
 import hashlib
+import math
 import subprocess
 from pathlib import Path
 
@@ -29,8 +30,8 @@ def frame(path, t):
 def made(tmp_path_factory):
     d = tmp_path_factory.mktemp("outro")
     cfg = copy.deepcopy(CFG)
-    cfg["aspects"] = {"16:9": {"size": [320, 180], "face": [0.5, 0.45]},
-                      "9:16": {"size": [180, 320], "face": [0.6, 0.45], "crop_x": [0.4, 0.6]}}
+    cfg["aspects"] = {"16:9": {"size": [320, 180], "face_track": [[3, 0.5, 0.45]]},
+                      "9:16": {"size": [180, 320], "face_track": [[3, 0.6, 0.45]], "crop_x": [0.4, 0.6]}}
     raw = clip(d / "raw.mp4", "640x360", 6)
     cfg["masters"] = {}
     for a in cfg["aspects"]:
@@ -46,7 +47,7 @@ def test_iris_closes_around_the_face_and_ends_black(made, aspect):
     f, i = d / cfg["masters"][aspect]["file"], cfg["iris"]
     assert abs(outro._info(f)["duration"] - outro.length(cfg)) < 0.06
     face = int(0.45 * 64) * 64 + 32
-    before, held, after = frame(f, i["start"] - 0.1), frame(f, (i["catch"] + i["hold"]) / 2), frame(f, i["close"] + 0.05)
+    before, held, after = frame(f, i["approach"][0] - 0.1), frame(f, 5.0), frame(f, outro.shut_at(cfg, aspect) + 0.05)
     assert min(before) > 200
     assert held[face] > 200 and held[0] < 30 and held[-1] < 30
     assert max(after) < 30
@@ -67,7 +68,7 @@ def test_append_picks_shape_and_never_adds_twice(made):
         out = outro.append(cfg, d, ep, d / f"final{size}.mp4")
         got = outro._info(out)
         assert f"{got['w']}x{got['h']}" == size and abs(got["duration"] - 2 - outro.length(cfg)) < 0.15
-        assert min(frame(out, 1.5)) > 200 and max(frame(out, 2 + cfg["iris"]["close"] + 0.05)) < 30
+        assert min(frame(out, 1.5)) > 200 and max(frame(out, 2 + outro.shut_at(cfg, "16:9") + 0.05)) < 30
         with pytest.raises(outro.OutroBlocked, match="already"):
             outro.append(cfg, d, out, d / "twice.mp4")
 
@@ -84,3 +85,49 @@ def test_short_raw_clip_is_refused(made):
     d, cfg, _ = made
     with pytest.raises(MediaError, match="shorter"):
         outro.build(cfg, clip(d / "short.mp4", "320x180", 3), d / "y.mp4", "16:9")
+
+
+@pytest.mark.parametrize("aspect", ["16:9", "9:16"])
+def test_iris_never_steps_or_stops(aspect):
+    """Every frame of the closing is smaller than the one before, and the speed changes gradually."""
+    plan = outro.iris_plan(CFG, aspect, CFG["aspects"][aspect]["face_track"])
+    fps, t0 = CFG["fps"], CFG["iris"]["approach"][0]
+    r = [p[2] for p in plan]
+    first, last = int(t0 * fps) + 3, next(i for i, x in enumerate(r) if x <= 0)
+    steps = [r[i] - r[i + 1] for i in range(first, last)]
+    assert outro.shut_at(CFG, aspect) < CFG["click_at"] and min(steps) > 2          # always moving, by more than two pixels a frame
+    jumps = [abs(b - a) for a, b in zip(steps, steps[1:])]
+    assert max(jumps) < 0.35 * max(steps)
+
+
+def test_mask_edge_is_soft_and_subpixel():
+    row = lambda r: outro.mask_frame(100, 60, 50, 30, r, 3)[30 * 100:31 * 100]
+    a, b = row(20.0), row(20.25)
+    assert a[50] == 255 and a[0] == 0 and len(set(a)) > 4      # not a hard black-and-white edge
+    assert sum(b) > sum(a)                                     # a quarter pixel already changes the picture
+    assert a == a[::-1]
+
+
+def test_iris_follows_the_face():
+    track = [[3.0, 0.4, 0.5], [4.5, 0.5, 0.48], [6.0, 0.55, 0.47]]
+    plan = outro.iris_plan(CFG, "16:9", track)
+    xs = [p[0] / 1920 for p in plan[72:]]
+    assert xs[0] == pytest.approx(0.4) and xs[36] == pytest.approx(0.5) and xs[-1] == pytest.approx(0.55, abs=0.01)
+    assert all(0 <= b - a < 0.01 for a, b in zip(xs, xs[1:]))
+
+
+def test_every_rendered_frame_closes_further(made):
+    """Reads the finished file back: no repeated or skipped circle between two neighbouring frames."""
+    d, cfg, _ = made
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(d / cfg["masters"]["16:9"]["file"]), "-vf", "format=gray", "-f", "rawvideo", "-"],
+                         capture_output=True, check=True).stdout
+    size = 320 * 180
+    light = [sum(raw[i:i + size]) for i in range(0, len(raw), size)]
+    assert len(light) == round(outro.length(cfg) * cfg["fps"])
+    first, last = int(4.3 * cfg["fps"]), int(outro.shut_at(cfg, "16:9") * cfg["fps"]) - 2
+    want = [math.pi * max(p[2], 0) ** 2 for p in outro.iris_plan(cfg, "16:9", cfg["aspects"]["16:9"]["face_track"])]
+    for i in range(first, last):
+        assert light[i + 1] < light[i], f"frame {i + 1} repeats"
+    mid = int(5.2 * cfg["fps"])                          # whole circle inside the picture: the area follows the plan
+    for i in range(mid, last):
+        assert light[i] / 255 == pytest.approx(want[i], rel=0.2, abs=60)

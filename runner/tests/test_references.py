@@ -91,3 +91,10 @@ def test_registry_is_public_safe_and_covers_every_permanent_character():
     text = (SERIES / "references.yaml").read_text()
     assert not re.search(r"[0-9a-f]{8}-[0-9a-f]{4}-|https?://", text)      # no provider ids or links
     assert {r["character"] for r in REFS["references"].values() if r["kind"] == "character"} == set(permanent(CHARS))
+
+
+def test_expression_replaces_the_general_board():
+    out = build(characters=["AKIF_USTA", "SEYMUR"], expression="AKIF_SMILE_01")
+    assert out["attached"]["images"] == ["akif/sheet", "akif/smile", "seymur/sheet"]
+    with pytest.raises(ReferenceBlocked, match="not in the shot"):
+        build(characters=["SEYMUR"], expression="AKIF_SMILE_01")

@@ -22,7 +22,7 @@ references:
       - {key: akif/sheet, use: "turnaround sheet: exact face, head-to-body proportions, clothes"}
       - {key: akif/expressions, use: "warm, sly and laughing expressions of the same man"}
     voice: {key: akif/voice, status: APPROVED}
-    notes: ["No glasses, no pencil, no watch, no scarf. He is warm, sly and affectionate, never stern."]
+    notes: ["The mechanic has no glasses, no pencil, no watch, no scarf. He is warm, sly and affectionate, never stern."]
   SEYMUR_MASTER:
     kind: character
     character: SEYMUR
@@ -30,7 +30,7 @@ references:
     images:
       - {key: seymur/sheet, use: "turnaround sheet: exact face, head-to-body proportions, clothes"}
     voice: {key: seymur/voice, status: APPROVED}
-    notes: ["One small oil smudge on the left cheek. White t-shirt stays clean."]
+    notes: ["The apprentice has one small oil smudge on his left cheek. His white t-shirt stays clean."]
   SUPCELNIK_MASTER:
     kind: character
     character: SHUPCHELNIK
@@ -109,7 +109,10 @@ references:
     video: {key: golden/01_silent, use: "a quality reference for charm, facial acting and rendering style only; do not copy its room, framing or dialogue"}
 
   AKIF_SMILE_01:
-    kind: style
+    kind: expression
+    character: AKIF_USTA
     status: APPROVED
-    # Silent 4 s crop of the owner-approved pump scene (GR-04 in private storage). Facial acting only.
-    video: {key: golden/04_akif_smile, use: "a silent acting reference for the mechanic's smile only: the eyes narrow a little, one corner of the mouth lifts under the moustache, the smile stays small. Do not copy its room, framing, light, words or how long it takes"}
+    # GR-04, two moments the owner chose (2026-12-28). Used instead of the general expression board, whose sly face frowns more.
+    replaces: akif/expressions
+    images:
+      - {key: akif/smile, use: "two moments of his one gentle smile. Left: the soft closed-mouth smile and the relaxed brows. Right: the sly sideways glance and one raised corner of the mouth. Take the mouth, cheeks and warmth from both, the relaxed brows from the left; ignore the background"}

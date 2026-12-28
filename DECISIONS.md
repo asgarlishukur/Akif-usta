@@ -78,4 +78,5 @@ Status: ✅ təsdiqlənib · 🟡 təklif, istifadəçi təsdiqi gözlənilir ·
 | ID | Tarix | Qərar | Status |
 |---|---|---|---|
 | D-67 | 2026-12-28 | Bütün seriyaların sonunda bir universal outro olur: Akif, Seymur və Şupçelnik qarajın qarşısında, Şupçelnikin "Miyauuu!"su və onun üzündə bağlanan Iris Out. Iris Out FFmpeg ilə edilir, kredit xərcləmir. Akifin bic təbəssümü ayrıca etalondur (GR-04, `AKIF_SMILE_01`). | ✅ istifadəçinin tapşırığı |
-| D-68 | 2026-12-28 | Outronun ssenarisi ("Usta, bağlayaq?" / "Patrondan soruş." / "Miyauuu!") və 2 əvəzinə 4 saniyə uzunluğu. Təsdiqlənənə qədər `series/<id>/outro.yaml` statusu `PENDING`-dir və outro heç bir seriyaya əlavə oluna bilmir. | 🟡 istifadəçi təsdiqi gözlənilir |
+| D-68 | 2026-12-28 | Outronun ssenarisi təsdiqləndi: "Usta, bağlayaq?" / "Patrondan soruş." / "Miyauuu!" + Şupçelnikin göz vurması (imza hərəkəti). Iris Out canlı video üzərində, hər kadrda axıcı. | ✅ istifadəçi |
+| D-69 | 2026-12-28 | Outronun uzunluğu 2 əvəzinə 6 saniyə; generasiya da 6 saniyədir. Hazır outro təsdiqlənənə qədər `series/<id>/outro.yaml` statusu `PENDING`-dir və heç bir seriyaya əlavə oluna bilmir. | 🟡 istifadəçi təsdiqi gözlənilir |

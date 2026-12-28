@@ -52,6 +52,7 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
     """Scene keys: prompt, duration, characters, speakers, vehicles, location, view, aspect_ratio,
     dialogue_audio (key of a finished dialogue track, replaces the voice samples),
     previous_clip (media or job id of the previous shot, for continuity), style_reference (code of a golden clip),
+    expression (code of an approved expression that replaces the general expression board of its character),
     allow_two_speakers."""
     model = refs["model"]
     people = permanent(characters)
@@ -77,11 +78,18 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
                 return
         images.append((key, text))
 
+    face = _approved(refs, scene["expression"], "expression") if scene.get("expression") else None
+    if face and face["character"] not in cast:
+        raise ReferenceBlocked(f"{scene['expression']}: its character is not in the shot")
+
     for code in cast:
         if code not in people:
             raise ReferenceBlocked(f"{code}: not a permanent character")
         r = _for_character(refs, code)
-        for img in r["images"]:
+        pictures = r["images"]
+        if face and face["character"] == code:
+            pictures = [i for i in pictures if i["key"] != face["replaces"]] + face["images"]
+        for img in pictures:
             add(img["key"], f"{people[code]['prompt_description']} ({img['use']})")
         notes += r.get("notes", [])
     for code in scene.get("vehicles", []):

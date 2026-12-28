@@ -26,6 +26,6 @@ Nəhayət məcbur olub düşür və təkərin üstündə isinmək üçün yatan 
 | Üç gün (Ep 1, Higgsfield) | PROPOSED (2026-12-18, istifadəçi təsdiqi gözlənilir) | Akif telefonla müştəriyə "az-az üç gün" deyir; Seymur maşını işə salıb "hazırdı" deyir, sonra "dükanda bircə maşın var axı". Şupçelnik hakim kimi baxır. Akif: "...İki gün." ~50 san, yalnız dükan içi. |
 
 ## Universal outro (hər seriyanın sonu)
-- APPROVED (istifadəçi, 2026-12-28): Akif, Seymur və Şupçelnik qarajın qarşısında; sonda kamera Şupçelnikə yaxınlaşır, o kameraya baxıb "Miyauuu!" deyir, ekran üzünün ətrafında dairə ilə bağlanır (Iris Out). Musiqi yoxdur.
-- PROPOSED: Şupçelnik nərd taxtasının üstündə oturub. Seymur (əlində qıfıl): "Usta, bağlayaq?" Akif bığaltı gülür: "Patrondan soruş." Şupçelnik: "Miyauuu!" Ekran bağlanır, qıfıl çıqqıldayır. 4 saniyə.
+- APPROVED (istifadəçi, 2026-12-28): Akif, Seymur və Şupçelnik qarajın qarşısında, Şupçelnik nərd taxtasının üstündə. Seymur (əlində qıfıl): "Usta, bağlayaq?" Akif bığaltı gülür: "Patrondan soruş." Şupçelnik kameraya baxır: uzun "Miyauuu!", sonra bir gözünü yumub açır. Ekran canlı video üzərində, onun üzündə dairə ilə axıcı bağlanır (Iris Out). Musiqi yoxdur.
+- PROPOSED: uzunluq 6 saniyə (2 əvəzinə); qaranlıqda qıfıl çıqqıltısı.
 - İstehsal: bir dəfə hazırlanır, `runner/akif/outro.py` hər seriyaya özü əlavə edir (`../outro.yaml`).

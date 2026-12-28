@@ -12,6 +12,7 @@
   Stil v2-də **yoxdur:** eynək, qələm, qızıl saat. Geyim sadə, tək rəng, 2-3 ləkə.
 - **Xarakter:** ürəyi təmiz və yumşaq, amma işdən gələn bir az kobud davranış; hazırcavab, incə yumor, yüngül məşənniklik (kiçik fırıldaqlar). Yumşaq tərəfini gizlədir.
 - **Danışıq:** Bakı danışıq dili, ədəbi deyil ("gələcəm", "gələcəyəm" yox), emosional nidalar ("ayə sus", "səs salma", "vay dədə"). "Seymuuur!" çağırışı.
+- **Təbəssüm (istifadəçi, 2026-12-28):** şirin, mehriban, bir az bic, sevimli. Qaşlar çox çatılmır, göz çox qıyılmır, mimika karikaturaya çevrilmir. Etalon: `AKIF_SMILE_01`.
 - **Səs:** yaşlı, mehriban, bir az istehzalı dayı səsi (ElevenLabs "Barış", 2026-12-28 təsdiqi, bax `audio.md`).
 
 ## Seymur — APPROVED (kod: SEYMUR)
@@ -28,6 +29,7 @@
 - **Rol:** dükanın pişiyi, "patron".
 - **Görünüş:** çox kök sarı-zolaqlı (ginger tabby) erkək pişik, krem qarın, sol qulağı cırıq, burnunda yağ ləkəsi, darıxmış "boss" sifəti.
 - **Ad:** istifadəçi tərəfindən sabitlənib. Mənşəyi: `story.md`.
+- **İmza hərəkəti (istifadəçi, 2026-12-28):** uzun "Miyauuu!"dan sonra bir gözünü komik, amma təbii şəkildə yumub açır.
 - **Səs:** yalnız təbii pişik səsləri (miyovuldama, mırıltı), heç vaxt söz demir. Xasiyyəti (tənbəl "patron") qorunur.
 
 ## Aleksandr Dmitriev — APPROVED (ad, rol, görünüş; kod: ALEXANDER_DMITRIEV)
