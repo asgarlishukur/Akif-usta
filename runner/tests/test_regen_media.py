@@ -188,6 +188,8 @@ def test_identity_registry_heights_and_pending_refs():
     assert "exactly 12 cm taller" in block and "179 cm vs 167 cm" in block
     assert "Akif" not in block and "Seymur" not in block                    # no names in prompts
     assert "Turkish" in block
-    assert missing_references(r, ["ALEXANDER_DMITRIEV", "AKIF_USTA"]) == ["ALEXANDER_DMITRIEV"]
+    assert missing_references(r, ["ALEXANDER_DMITRIEV", "AKIF_USTA", "ELOVSET"]) == []
+    r["permanent"][0]["visual_refs"]["status"] = "PENDING"
+    assert missing_references(r, ["ALEXANDER_DMITRIEV", "AKIF_USTA"]) == ["AKIF_USTA"]
     assert {c["code"]: c["voice_ref_status"] for c in for_sync(r)} == {
-        "AKIF_USTA": "APPROVED", "SEYMUR": "APPROVED", "SHUPCHELNIK": "PENDING", "ALEXANDER_DMITRIEV": "PENDING"}
+        "AKIF_USTA": "APPROVED", "SEYMUR": "APPROVED", "SHUPCHELNIK": "PENDING", "ALEXANDER_DMITRIEV": "PENDING", "ELOVSET": "PENDING"}

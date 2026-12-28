@@ -1,6 +1,6 @@
 # Personajlar
 
-> Texniki reyestr (kodlar, boylar, referans statusları): `../characters.yaml`. Daimi personajlar (D-34): AKIF_USTA, SEYMUR, SHUPCHELNIK, ALEXANDER_DMITRIEV.
+> Texniki reyestr (kodlar, boylar, referans statusları): `../characters.yaml`. Daimi personajlar (D-34): AKIF_USTA, SEYMUR, SHUPCHELNIK, ALEXANDER_DMITRIEV; 2026-12-28-dən ELOVSET (D-64).
 > Səs referansları: Akif və Seymur **APPROVED** (2026-12-28, bax `audio.md`); Şupçelnik və Aleksandr **PENDING** (istifadəçi təsdiqləyənə qədər uydurulmur).
 
 ## Akif Usta — APPROVED (kod: AKIF_USTA)
@@ -37,8 +37,16 @@
 - **Danışıq:** yarı rusca, yarı azərbaycanca qırıq dil. "Ehh, siz azərbaycanlılar həmişə belesiz".
 - **Satır:** borş, Kiyev kotleti, Stolichny salatı və s.
 - **Daimi zarafat:** yerlilər adını heç vaxt düz demir: İvan, Andrey, Saşa, "Bryukin Dramovich"...
-- **Referans:** təsdiqlənmiş reference sheet hələ yoxdur (PENDING).
+- **Referans:** `ALEKSANDR_MASTER` (2026-12-28). Sheet-də papaq yoxdur, saç açıq qəhvəyidir; bax `references.md`.
 - Nisyə dəftəri zarafatı (Akif ən çox borcludur) ona keçə bilər (PROPOSED).
+
+## Əlövsət (Əli) — APPROVED (kod: ELOVSET, 2026-12-28)
+- **Rol:** təcrübəli usta ("Hər şeyi düzəldən"), Akifin sağındakı "ƏLİ USTA" emalatxanasının sahibi. 33-38 yaş.
+- **Görünüş:** qısa qara saç, sıx qara saqqal, bir az arıqlaşdırılmış möhkəm bədən; tünd boz üst, qırmızı detallı tünd boz kombinezon, qəhvəyi iş çəkmələri.
+- **Xarakter:** sərrast, zarafatçıl, mehriban, ixtiraçı; "Mümkün deyil" sözünü sevmir. Hər növ təmir, çətin işlər, improvizasiya.
+- **Akiflə münasibət:** dost, həmkar, bəzən rəqib, amma həmişə bir yerdə.
+- **Sevimli ifadələr:** "Ay Əli, bax bu da həll oldu!", "Rahat ol, düzəldərik!", "Mənim üçün problem deyil!", "İki dəqiqə, bir şey fikirləşim..."
+- **Maşını:** qara VAZ-2107 (`vehicles.md`). **Referans:** `ELOVSET_MASTER`. **Səs:** PENDING.
 
 ## Qulu müəllim — PROPOSED
 - Sexin sahibi / icarə yığan (istifadəçinin fikri: "Qulu sexin sahibi də ola bilər"). Görünüşü hələ təsdiqlənməyib.

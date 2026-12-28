@@ -1,0 +1,93 @@
+"""Automatic reference attachment: every request carries its masters, or the scene is blocked."""
+import re
+from collections import defaultdict
+from pathlib import Path
+
+import pytest
+
+from akif.regen.identity import load_registry, permanent
+from akif.regen.references import ReferenceBlocked, build_request, load_references
+
+SERIES = Path(__file__).resolve().parents[2] / "series" / "akif-usta"
+REFS, CHARS = load_references(SERIES), load_registry(SERIES)
+
+
+class _Ids(defaultdict):
+    def get(self, key, default=None):
+        return f"id:{key}"
+
+
+IDS = {"images": _Ids(), "audio": _Ids(), "video": _Ids()}
+
+
+def build(**scene):
+    return build_request(REFS, CHARS, IDS, {"prompt": "They talk.", "duration": 10, **scene})
+
+
+def test_garage_dialogue_gets_all_masters_in_order():
+    out = build(characters=["AKIF_USTA", "SEYMUR"], speakers=["AKIF_USTA"], location="AKIF_GARAGE_INTERIOR")
+    p = out["params"]
+    assert out["attached"] == {"images": ["akif/sheet", "akif/expressions", "seymur/sheet", "garage/layout"],
+                               "audio": ["akif/voice"], "video": []}
+    assert [m["role"] for m in p["medias"]] == ["image_references"] * 4 + ["audio_references"]
+    assert p["medias"][3]["value"] == "id:garage/layout" and "@Image4 shows the layout" in p["prompt"]
+    assert (p["model"], p["resolution"], p["aspect_ratio"]) == ("muse_video_2_0", "720p", "16:9")
+    assert p["prompt"].endswith("They talk.")
+
+
+def test_no_character_names_in_header():
+    head = build(characters=[c for c in permanent(CHARS)], location="AKIF_GARAGE_INTERIOR")["params"]["prompt"]
+    for c in CHARS["permanent"]:
+        assert c["display_name"] not in head and c["code"] not in head
+
+
+def test_shared_image_is_attached_once():
+    out = build(characters=["ELOVSET"], vehicles=["ELI_VAZ_2107"], location="YAGLI_DONGE_EXTERIOR", view="right_unit")
+    assert out["attached"]["images"] == ["elovset/sheet", "eli/vaz2107"]
+    assert "also the facades" in out["params"]["prompt"]
+
+
+def test_outdated_rent_sign_is_corrected_only_where_visible():
+    note = "ƏLİ USTA"
+    assert note in build(location="YAGLI_DONGE_EXTERIOR", view="facade")["params"]["prompt"]
+    assert note not in build(location="YAGLI_DONGE_EXTERIOR", view="gate_inside")["params"]["prompt"]
+
+
+def test_dialogue_track_replaces_voice_samples_and_previous_clip_is_attached():
+    out = build(characters=["AKIF_USTA", "SEYMUR"], speakers=["AKIF_USTA", "SEYMUR"], allow_two_speakers=True,
+                dialogue_audio="scene/dialogue", previous_clip="job-1")
+    assert out["attached"]["audio"] == ["scene/dialogue"]
+    assert out["params"]["medias"][-1] == {"role": "video_references", "value": "job-1"}
+
+
+def test_golden_clip_is_optional_and_follows_the_previous_clip():
+    out = build(characters=["AKIF_USTA"], previous_clip="job-1", style_reference="GOLDEN_REFERENCE_01")
+    assert out["attached"]["video"] == ["job-1", "id:golden/01_silent"]
+    assert "@Video2 is a quality reference" in out["params"]["prompt"]
+    assert build(characters=["AKIF_USTA"])["attached"]["video"] == []
+
+
+@pytest.mark.parametrize("scene, why", [
+    ({"location": "YAGLI_DONGE_AERIAL"}, "RETIRED"),
+    ({"characters": ["RAUF"]}, "not a permanent character"),
+    ({"characters": ["ELOVSET"], "speakers": ["ELOVSET"]}, "no approved voice"),
+    ({"characters": ["AKIF_USTA", "SEYMUR"], "speakers": ["AKIF_USTA", "SEYMUR"]}, "one speaker per clip"),
+    ({"speakers": ["SEYMUR"]}, "every speaker"),
+    ({"location": "YAGLI_DONGE_EXTERIOR", "view": "drone"}, "unknown view"),
+    ({"vehicles": ["LADA"]}, "no such vehicle"),
+    ({"duration": 48}, "outside 4-30s"),
+])
+def test_blocked_scenes(scene, why):
+    with pytest.raises(ReferenceBlocked, match=why):
+        build(**scene)
+
+
+def test_missing_provider_id_blocks():
+    with pytest.raises(ReferenceBlocked, match="akif/sheet"):
+        build_request(REFS, CHARS, {"images": {}}, {"prompt": "x", "duration": 5, "characters": ["AKIF_USTA"]})
+
+
+def test_registry_is_public_safe_and_covers_every_permanent_character():
+    text = (SERIES / "references.yaml").read_text()
+    assert not re.search(r"[0-9a-f]{8}-[0-9a-f]{4}-|https?://", text)      # no provider ids or links
+    assert {r["character"] for r in REFS["references"].values() if r["kind"] == "character"} == set(permanent(CHARS))

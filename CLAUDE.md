@@ -44,6 +44,7 @@ Bu fayl Claude-un bu repo-da necə işlədiyini müəyyən edir. Tələblər: `P
 
 - Bir klipdə bir danışan personaj. Personaj adları video promptuna yazılmır, təsvir istifadə olunur.
 - Kadrda olan hər personaj/avtomobil üçün yalnız `APPROVED` referanslar.
+- Hər video sorğusu `python -m akif.regen.references` ilə qurulur (D-62): referanslar əl ilə seçilmir, istifadəçidən yenidən şəkil istənmir. `BLOCKED` cavabı varsa, səhnə generasiya edilmir.
 - Hər promptda safe-area qaydası: əsas subyektlər mərkəzdə, kənarlarda kritik detal yoxdur.
 - Əvvəlki kadrın `end_state`-i növbəti kadrın `start_state`-idir.
 

@@ -1,0 +1,109 @@
+# Master reference registry (canon data). The human-readable index is canon/references.md.
+# PUBLIC file: image/audio keys only. Provider media ids live in a private JSON file that maps each key to an id.
+# status: APPROVED = attached automatically; OPEN = waiting for the owner, blocks the scene; RETIRED = never attached.
+series: akif-usta
+
+model:
+  id: muse_video_2_0
+  resolution: 720p
+  default_aspect: "16:9"
+  aspects: ["16:9", "9:16"]
+  duration: {min: 4, max: 30}
+  max_images: 20
+  max_videos: 5
+  max_audios: 5
+
+references:
+  AKIF_MASTER:
+    kind: character
+    character: AKIF_USTA
+    status: APPROVED
+    images:
+      - {key: akif/sheet, use: "turnaround sheet: exact face, head-to-body proportions, clothes"}
+      - {key: akif/expressions, use: "warm, sly and laughing expressions of the same man"}
+    voice: {key: akif/voice, status: APPROVED}
+    notes: ["No glasses, no pencil, no watch, no scarf. He is warm, sly and affectionate, never stern."]
+  SEYMUR_MASTER:
+    kind: character
+    character: SEYMUR
+    status: APPROVED
+    images:
+      - {key: seymur/sheet, use: "turnaround sheet: exact face, head-to-body proportions, clothes"}
+    voice: {key: seymur/voice, status: APPROVED}
+    notes: ["One small oil smudge on the left cheek. White t-shirt stays clean."]
+  SUPCELNIK_MASTER:
+    kind: character
+    character: SHUPCHELNIK
+    status: APPROVED
+    images:
+      - {key: supcelnik/sheet, use: "exact face, fur pattern and body of the cat"}
+  ALEKSANDR_MASTER:
+    kind: character
+    character: ALEXANDER_DMITRIEV
+    status: APPROVED
+    images:
+      - {key: aleksandr/sheet, use: "exact face, build and clothes; render him in the same semi-stylized look as the other characters"}
+    voice: {status: PENDING}
+  ELOVSET_MASTER:
+    kind: character
+    character: ELOVSET
+    status: APPROVED
+    images:
+      - {key: elovset/sheet, use: "exact face, beard, build and clothes; ignore the text panel; render him in the same semi-stylized look as the other characters"}
+    voice: {status: PENDING}
+
+  ELI_VAZ_2107:
+    kind: vehicle
+    status: APPROVED
+    images:
+      - {key: eli/vaz2107, use: "the black sedan only: body, wheels, plate, stance"}
+    notes: ["The black sedan has plate 77 XO 012, factory body and steel wheels, a slightly lowered rear and only the rear window tinted. It is very clean and never blocks the entrance of the unit on the left."]
+  TOYOTA_CAMRY:
+    kind: vehicle
+    status: APPROVED
+    temporary: true
+    images:
+      - {key: temp/camry, use: "the silver sedan only; ignore the room around it"}
+
+  AKIF_GARAGE_INTERIOR:
+    kind: location
+    status: APPROVED
+    default_view: layout
+    views:
+      layout: {key: garage/layout, use: "the layout, walls, props and neutral light of the garage; it is a high-angle plan, the camera of the shot stays at eye level inside the room"}
+    notes: ["The inspection pit runs between the two red lift posts. Lower walls are green, upper walls dirty white. Cool neutral light."]
+  AKIF_TEA_CORNER_01:
+    kind: location
+    status: APPROVED
+    default_view: front
+    views:
+      front: {key: tea/front, use: "the tea and backgammon corner, front view"}
+      high: {key: tea/high, use: "the tea and backgammon corner from above"}
+    notes: ["There is only one tea table in the yard: wooden table, three mismatched chairs, backgammon board, tea glasses, samovar."]
+  YAGLI_DONGE_EXTERIOR:
+    kind: location
+    status: APPROVED
+    default_view: yard_left
+    views:
+      gate_front: {key: yard/gate_front, use: "the gate and yard seen from the street", rented_sign: true}
+      yard_left: {key: yard/yard_left, use: "a wide view of the yard from the left", rented_sign: true}
+      facade: {key: yard/facade, use: "the facade of the main garage", rented_sign: true}
+      right_row: {key: yard/right_row, use: "the right row with the car wash and the canteen", rented_sign: true}
+      yard_right: {key: yard/yard_right, use: "a wide view of the yard from the right side of the gate", rented_sign: true}
+      yard_front_left: {key: yard/yard_front_left, use: "a wide view of the yard from the front left", rented_sign: true}
+      from_garage: {key: yard/from_garage, use: "the view from inside the main garage out to the yard"}
+      gate_inside: {key: yard/gate_inside, use: "the gate seen from inside the yard"}
+      right_unit: {key: eli/vaz2107, use: "the facades of the main garage and of the unit on its right; ignore the room inside the left garage"}
+    # Added for every view that still shows the old "for rent" shutter right of the main garage.
+    rented_sign_note: "The unit directly right of the main garage is an open workshop with a green sign reading \"ƏLİ USTA\", not a closed shutter for rent."
+    notes: ["Keep sign lettering exactly as in the reference; keep small slogans out of focus. One big tree stands in the middle of the yard."]
+  YAGLI_DONGE_AERIAL:
+    kind: location
+    status: RETIRED
+    reason: "Shows the old yard plan. The owner chose the eye-level layout on 2026-12-28."
+
+  GOLDEN_REFERENCE_01:
+    kind: style
+    status: APPROVED
+    # Silent copy: the original soundtrack uses the rejected old voices. The room in it is not the approved garage.
+    video: {key: golden/01_silent, use: "a quality reference for charm, facial acting and rendering style only; do not copy its room, framing or dialogue"}
