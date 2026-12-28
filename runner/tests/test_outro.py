@@ -149,6 +149,18 @@ def test_vertical_window_glides_to_the_second_speaker(made):
     assert xs[0] < 60 and xs[-1] > 110
     steps = [b - a for a, b in zip(xs, xs[1:])]
     assert -0.6 <= min(steps) and max(steps) <= 9, steps
-    moving["aspects"]["9:16"]["crop_x"][-1] = [[3.0, 0.5], [6.0, 0.6]]
-    with pytest.raises(MediaError, match="fixed crop"):
-        outro.build(moving, raw, d / "no.mp4", "9:16")
+
+
+def test_circle_follows_the_face_inside_a_moving_window(made):
+    """The window glides during the last shot: the circle must still sit on the face, not where the window was."""
+    d, cfg, _ = made
+    raw = d / "white.mp4"
+    run(["-f", "lavfi", "-i", "color=white:s=640x360:r=24:d=6", "-f", "lavfi", "-i", "sine=440:d=6", "-pix_fmt", "yuv420p", "-shortest", str(raw)])
+    moving = copy.deepcopy(cfg)
+    moving["aspects"]["9:16"].update(face_track=[[3.0, 0.5, 0.45]], crop_x=[0.5, [[3.0, 0.4], [4.5, 0.45], [6.0, 0.45]]])
+    out = outro.build(moving, raw, d / "follow.mp4", "9:16")
+    row = subprocess.run(["ffmpeg", "-v", "error", "-ss", "5.5", "-i", str(out), "-frames:v", "1", "-vf", "format=gray,crop=180:2:0:144",
+                          "-f", "rawvideo", "-"], capture_output=True, check=True).stdout[:180]
+    lit = [x for x in range(180) if row[x] > 128]
+    face = 90 + (0.5 - 0.45) * 640 * 320 / 360               # the face is right of the window's centre
+    assert abs((lit[0] + lit[-1]) / 2 - face) < 3

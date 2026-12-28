@@ -179,8 +179,6 @@ def build(cfg: dict, raw: str | Path, out: str | Path, aspect: str, click: str |
     if shut_at(cfg, aspect) + 0.1 > total:
         raise MediaError("the circle must be shut at least 0.1 s before the end")
     vertical = w * src["h"] < h * src["w"]
-    if vertical and isinstance(a["crop_x"][-1], list):
-        raise MediaError("the last segment needs one fixed crop centre: the circle follows the face inside it")
     cw = round(src["h"] * w / h / 2) * 2 if vertical else src["w"]
     parts, track = [], a["face_track"]
     for i, s in enumerate(cfg["segments"]):
@@ -190,6 +188,11 @@ def build(cfg: dict, raw: str | Path, out: str | Path, aspect: str, click: str |
             wide = round(src["w"] * h / src["h"] / 2) * 2
             xs = [min(max(face_at([[p[0], p[1], 0] for p in a["crop_x"][i]], s["start"] + k / cfg["fps"])[0] * wide - w / 2, 0), wide - w)
                   for k in range(math.ceil((s["end"] - s["start"]) * cfg["fps"]) + 1)]
+            if s is cfg["segments"][-1]:        # the circle follows the face inside the moving window
+                last = len(xs) - 1
+                track = [[t, (x * wide - xs[min(max(round((t - s["start"]) * cfg["fps"]), 0), last)]) / w, y]
+                         for t, x, y in ((k / cfg["fps"], *face_at(a["face_track"], k / cfg["fps"]))
+                                         for k in range(round(s["start"] * cfg["fps"]), round(total * cfg["fps"]) + 1))]
             glide = "".join(f"if(lt(n,{k + 1}),{x:.0f}," for k, x in enumerate(xs[:-1])) + f"{xs[-1]:.0f}" + ")" * (len(xs) - 1)
         elif vertical:
             x = min(max(a["crop_x"][i] * src["w"] - cw / 2, 0), src["w"] - cw)
