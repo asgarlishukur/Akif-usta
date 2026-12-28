@@ -1,13 +1,14 @@
 # Məkanlar
 
-## "YAĞLI DÖNGƏ / Sənaye Sexi" — APPROVED (2026-12-14)
+## "YAĞLI DÖNGƏ / Sənaye Sexi" — APPROVED (plan 2026-12-28-də yeniləndi, D-63)
+- Məkan üçün əsas mənbə: `YAGLI_DONGE_EXTERIOR` göz səviyyəsi şəkilləri. Yuxarıdan görünüş köhnə plandır, istifadə olunmur.
 - U formalı kompleks: 9 bərabər dükan + qarovul budkası, bütün qapılar həyətə baxır.
-- **Arxa sıra:** SLESAR | **AKİF USTA — Motor Həkimi** (mərkəzdə, ən böyük, darvazanın qarşısında) | STALOVA "PolnuBak — Qarnın da dolsun, bakın da" (şüşə qapı, plastik masalar).
+- **Arxa sıra:** SLESAR | **AKİF USTA — Motor Həkimi** (mərkəzdə, ən böyük, darvazanın qarşısında) | **ƏLİ USTA** (yaşıl lövhə, Əlövsətin emalatxanası; əvvəl "İCARƏYƏ VERİLİR").
 - **Sol (arxadan önə):** KRASKA | KULŞİTEL | YAĞ DƏYİŞMƏ.
-- **Sağ (arxadan önə):** KANSANER | MOYKA "Ramiz tər-təmiz" | boş dükan "İCARƏYƏ VERİLİR" (gələcək personajlar üçün).
-- **Ön:** divar, "YAĞLI DÖNGƏ" tağı, köhnə yaşıl dəmir açıq darvaza; darvazanın içində solda "Axrana" budkası.
-- **Həyət:** ortada kərpiclər üstündə köhnə Lada (normal ölçü), Stalovanın yanında böyük ağac, sağda 2 park edilmiş maşın, yatan pişik.
-- **Çay/nərd masası:** YALNIZ BİR dənə, Akifin, onun jalüzünün solunda paslı talvarın altında; uyğunsuz oturacaqlar (taxta taburet, plastik stul, üstündə yastıq olan boya vedrəsi).
+- **Sağ (arxadan önə):** KANSANER | MOYKA "Ramiz tər-təmiz" | STALOVA "PolnuBak — Qarnın da dolsun, bakın da" (ön-sağda, darvazanın yanında; şüşə qapı, plastik masalar).
+- **Ön:** divar, "YAĞLI DÖNGƏ" tağı, köhnə yaşıl dəmir açıq darvaza; darvazanın solunda "Axrana" budkası.
+- **Həyət:** ortada böyük ağac, solda kərpiclər üstündə köhnə Lada (normal ölçü), sağda 2 park edilmiş maşın, yatan pişik.
+- **Çay/nərd masası:** YALNIZ BİR dənə, Akifin, onun jalüzünün solunda paslı talvarın altında; taxta masa, üç uyğunsuz stul, nərd, çay stəkanları, samovar (`AKIF_TEA_CORNER_01`, 2026-12-28).
 - **Üslub:** real, dürüst köhnə post-sovet (solğun qopan suvaq, paslı büzməli dam, əsl köhnə rənglənmiş metal lövhələr, A4 çap yox). Zibillik deyil, steril də deyil.
 
 ## Akif Ustanın dükanı (interyer) — APPROVED (2026-12-14)

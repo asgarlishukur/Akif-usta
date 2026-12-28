@@ -12,11 +12,11 @@ permanent:
     identity:
       height_cm: 167
       build: "short, stocky, broad-shouldered, round belly; natural head and neck alignment"
-      age: 54
+      age: 48
       look: "grey flat cap, neat grey beard, red cheeks, brown eyes, light olive skin, dark brows; thin old pink-red cotton work rag hanging around the neck (no knot); light grey slightly dirty open-collar work shirt, sleeves rolled; dark grey old wide pleated trousers; black laced shoes"
       personality: "kind and soft inside, a little rough from the work, quick-witted, small harmless tricks"
       speech: "Baku colloquial, emotional interjections; warm, slightly amused older-uncle voice"
-    prompt_description: "a short, stocky, broad-shouldered 54-year-old mechanic with a grey flat cap, a neat grey beard and a pink-red work rag around his neck"
+    prompt_description: "a short, stocky, broad-shouldered 48-year-old mechanic with a grey flat cap, a neat grey beard and a pink-red work rag around his neck"
     visual_refs: {status: APPROVED, codes: ["reference/akif-sheet-v2.png"]}
     voice_refs: {status: APPROVED, note: "Owner approved 2026-12-28: ElevenLabs voice 'Barış', see canon/audio.md. Ids are private."}
   - code: SEYMUR
@@ -60,7 +60,21 @@ permanent:
       personality: "friendly Russian-speaking neighbour, a bit tired of the locals"
       speech: "half Russian, half broken Azerbaijani"
     prompt_description: "a tall, slim blond man in a white cook's outfit and white cap"
-    visual_refs: {status: PENDING, note: "No approved reference sheet yet (yard frame k10 not approved)."}
+    visual_refs: {status: APPROVED, codes: ["ALEKSANDR_MASTER"], note: "Sheet sent by the owner 2026-12-28. It shows no cap and light brown hair, see canon/references.md."}
     voice_refs: {status: PENDING}
+  - code: ELOVSET
+    display_name: "Əlövsət"
+    aliases: ["əlövsət", "elovset", "əli", "eli", "əli usta", "алёвсат", "али"]
+    canon_status: APPROVED
+    identity:
+      build: "sturdy but slightly slimmer than broad; adult proportions"
+      age: "33-38"
+      look: "short black hair, dense black beard; dark grey zip-neck top, sleeves pushed up; dark grey worn overalls with red stitching and red pocket detailing; brown work boots"
+      role: "experienced mechanic, owner of the unit directly right of the main garage"
+      personality: "cool, humorous, kind, inventive; hates the word 'impossible'"
+      speech: "Baku colloquial, relaxed"
+    prompt_description: "a sturdy bearded mechanic in his mid thirties with short black hair, a dark grey zip-neck top and dark grey overalls with red details"
+    visual_refs: {status: APPROVED, codes: ["ELOVSET_MASTER"]}
+    voice_refs: {status: PENDING, note: "No voice chosen yet."}
 temporary_characters:
   rule: "Customers, visitors, drivers and other background people are episode-scoped. Same face, clothes and voice for the whole episode. Promotion to permanent only with the owner's explicit approval."

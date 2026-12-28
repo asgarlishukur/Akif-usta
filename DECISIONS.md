@@ -62,3 +62,13 @@ Status: ✅ təsdiqlənib · 🟡 təklif, istifadəçi təsdiqi gözlənilir ·
 | ID | Tarix | Qərar | Status |
 |---|---|---|---|
 | D-61 | 2026-12-28 | Daimi ElevenLabs səsləri (`eleven_v4`): Akif = "Barış", Seymur = "Tural". Əvvəlki "Akif Usta" və klonlanmış Seymur səsi rədd edilib. Təfərrüat: `canon/audio.md`. Səs ID-ləri repo-da saxlanmır. | ✅ |
+
+## 2026-12-28: master referanslar
+
+| ID | Tarix | Qərar | Status |
+|---|---|---|---|
+| D-62 | 2026-12-28 | Higgsfield əvvəlki çatı xatırlamır və referansı özü əlavə etmir. Ona görə hər video sorğusu `runner/akif/regen/references.py` ilə qurulur: personaj, maşın, məkan bucağı və səs referansları `series/<id>/references.yaml`-dan avtomatik əlavə olunur. Referans təsdiqlənməyibsə və ya çatmırsa, səhnə dayanır, əvəzlənmir. Modul provider-i çağırmır, kredit xərcləmir. | ✅ |
+| D-63 | 2026-12-28 | Yağlı Döngənin planı göz səviyyəsindəki şəkillərə görədir: Akifin sağında Əli Usta, Stalova ön-sağda, ağac ortada. Yuxarıdan görünüş köhnə plan sayılır və istifadə olunmur. | ✅ istifadəçi "B" seçdi |
+| D-64 | 2026-12-28 | Əlövsət (Əli) beşinci daimi personajdır (kod ELOVSET), avtomobili qara VAZ-2107, 77 XO 012. | ✅ istifadəçinin master sənədi |
+| D-65 | 2026-12-28 | GOLDEN_REFERENCE_01 (75222.mp4) Akif və Seymurun 10 saniyəlik klipidir. Xarakter, mimika və üslub etalonudur; otağı və köhnə səsləri etalon deyil, ona görə sorğuya yalnız səssiz nüsxəsi və yalnız istəyəndə əlavə olunur. | ✅ istifadəçi kartda seçdi · video referans kimi təsiri [TEST] |
+| D-66 | 2026-12-28 | Akifin rəsmi yaşı **48**-dir (əvvəl 54). Görünüşü təsdiqlənmiş referanslara uyğun qalır. | ✅ istifadəçi |
