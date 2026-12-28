@@ -18,3 +18,4 @@
 | 2026-12-28 | story.md: outroda miyoldama qısa və ağır, təmkinlidir. | İstifadəçi: "qisa ve agiryana bir myau olsa yaxshidi" |
 | 2026-12-28 | references.yaml: AKIF_CALM_01 və SEYMUR_CALM_01 APPROVED (outro klipi v2 üçün). Miyoldama variantı B. | İstifadəçi "B" + klipə icazə |
 | 2026-12-29 | story.md: yeni universal outro konsepti, əvvəlki ləğv. style.md, references.yaml: outro üçün kamera istisnası (D-72). | İstifadəçinin 2026-12-29 brifi |
+| 2026-12-29 | references.yaml: AKIF_CALM_01 üz şəkli köhnə klip kadrı əvəzinə MASTER-in yuxarı-sol üzüdür (D-73). | İstifadəçi: "Sağdakı MASTER Akif yeganə düzgün üz referansıdır." |

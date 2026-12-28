@@ -144,7 +144,7 @@ references:
     replaces: [akif/sheet, akif/expressions]
     images:
       - {key: akif/turnaround, use: "turnaround: head-to-body proportions, build and clothes"}
-      - {key: akif/calm, use: "exact face in a calm, natural moment; ignore the background"}
+      - {key: akif/master_face, use: "the only correct face: exact features, skin tone, lively eyes and sweet smile; ignore the background"}   # top-left pose of the master sheet (D-73), never a still from a clip
   SEYMUR_CALM_01:
     kind: expression
     character: SEYMUR

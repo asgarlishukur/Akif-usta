@@ -3,16 +3,16 @@
 # then `masters` gets the file name and sha256 of each approved file.
 id: OUTRO_01
 status: PENDING
-fps: 24                          # native rate of the generated clip, nothing is retimed
-# One continuous shot, no iris (D-72): two lines side by side, push-in to the cat, meow 4.60-5.30, hold.
+fps: 30                          # native rate of the generated clip
+# One continuous shot, no iris (D-72): two lines side by side, push-in to the cat, meow 4.90-5.60, end.
 segments:
   - {start: 0.0, end: 6.0}
 loudness_lufs: -14
 # crop_x = centre of the vertical window as a share of the raw width, [second, centre] points read from the real clip.
-# Both men side by side are wider than a 9:16 picture, so the window goes from one speaker to the other, then to the cat.
+# Both faces nearly fill the 9:16 picture: the window leans to the speaker, then to the cat.
 aspects:
   "16:9": {size: [1920, 1080]}
   "9:16":
     size: [1080, 1920]
-    crop_x: [[[0.0, 0.36], [1.3, 0.365], [2.05, 0.6], [3.3, 0.61], [4.1, 0.41], [4.6, 0.445], [5.1, 0.49], [6.0, 0.5]]]
+    crop_x: [[[0.0, 0.485], [1.4, 0.487], [2.1, 0.515], [2.6, 0.53], [3.2, 0.575], [3.5, 0.575], [4.3, 0.515], [6.0, 0.512]]]
 masters: {}                      # "16:9": {file: ..., sha256: ...}
