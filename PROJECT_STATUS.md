@@ -23,6 +23,9 @@ Son yenilənmə: 2026-12-19 · Cari faza: **Phase 1 (core) + Phase 4S (seçici b
 - **Simulyasiya:** audio generasiya yalnız mock (test), storage yalnız lokal qovluq (R2 adapteri Cloudflare açarlarını gözləyir).
 - **Provider-dən asılı:** audio provider, lokal lip-sync, Higgsfield yalnız-səs/danışan əvəzi (yoxlanılmayıb), Demucs ayırma testi, Mode B.
 
+## Universal outro (2026-12-29, D-76)
+- **Hazır və kilidli:** GOLDEN OUTRO MASTER, 6 saniyə, 16:9 və 9:16 (private storage). Hər seriyaya `python -m akif.outro append` ilə qoşulur, 0 kredit. Real epizod parçasında hər iki formatda yoxlanılıb.
+
 ## Yaradıcı bilik bazası (2026-12-19)
 - D-30: video generasiyası yalnız Higgsfield (Flow çıxarıldı). D-31/D-32: Director Knowledge V2.2 və Screenwriter Knowledge V2 təsdiqləndi (fayllar private project files-da). D-33: son 2 epizodun təkrarlanmaması qaydası GUIDELINE-dır.
 - Qalan sinxronizasiya: PROJECT_SPEC (R-50…R-80), ARCHITECTURE, ROADMAP və kodda Flow adları hələ Higgsfield-ə uyğunlaşdırılmayıb.

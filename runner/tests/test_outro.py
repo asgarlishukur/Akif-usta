@@ -1,6 +1,5 @@
 """Signature outro: iris timing, approval gate, automatic adding to an episode."""
 import copy
-import hashlib
 import math
 import subprocess
 from pathlib import Path
@@ -43,7 +42,7 @@ def made(tmp_path_factory):
     cfg["masters"] = {}
     for a in cfg["aspects"]:
         f = outro.build(cfg, raw, d / f"o{a[0]}.mp4", a)
-        cfg["masters"][a] = {"file": f.name, "sha256": hashlib.sha256(f.read_bytes()).hexdigest()}
+        cfg["masters"][a] = {"file": f.name, "sha256": outro.content_hash(f)}
     cfg["status"] = "APPROVED"
     return d, cfg, raw
 
@@ -91,7 +90,7 @@ def test_changed_master_is_refused(made):
 def test_short_raw_clip_is_refused(made):
     d, cfg, _ = made
     with pytest.raises(MediaError, match="shorter"):
-        outro.build(cfg, clip(d / "short.mp4", "320x180", 3), d / "y.mp4", "16:9")
+        outro.build({**cfg, "status": "PENDING"}, clip(d / "short.mp4", "320x180", 3), d / "y.mp4", "16:9")
 
 
 @pytest.mark.parametrize("aspect", ["16:9", "9:16"])
@@ -148,7 +147,7 @@ def test_vertical_window_glides_to_the_second_speaker(made):
          "-vf", "drawbox=x=310:w=20:h=360:color=white:t=fill", "-pix_fmt", "yuv420p", "-shortest", str(raw)])
     moving = copy.deepcopy(cfg)
     moving["aspects"]["9:16"]["crop_x"] = [[[0.0, 0.6], [0.5, 0.6], [1.5, 0.4], [3.0, 0.4]], 0.5]
-    out = outro.build(moving, raw, d / "glide.mp4", "9:16")
+    out = outro.build({**moving, "status": "PENDING"}, raw, d / "glide.mp4", "9:16")
     rows = subprocess.run(["ffmpeg", "-v", "error", "-i", str(out), "-t", "2", "-vf", "format=gray,crop=180:2:0:20", "-f", "rawvideo", "-"],
                           capture_output=True, check=True).stdout
     bright = [[x for x in range(180) if rows[i + x] > 128] for i in range(0, len(rows), 360)]
@@ -165,7 +164,7 @@ def test_circle_follows_the_face_inside_a_moving_window(made):
     run(["-f", "lavfi", "-i", "color=white:s=640x360:r=24:d=6", "-f", "lavfi", "-i", "sine=440:d=6", "-pix_fmt", "yuv420p", "-shortest", str(raw)])
     moving = copy.deepcopy(cfg)
     moving["aspects"]["9:16"].update(face_track=[[3.0, 0.5, 0.45]], crop_x=[0.5, [[3.0, 0.4], [4.5, 0.45], [6.0, 0.45]]])
-    out = outro.build(moving, raw, d / "follow.mp4", "9:16")
+    out = outro.build({**moving, "status": "PENDING"}, raw, d / "follow.mp4", "9:16")
     row = subprocess.run(["ffmpeg", "-v", "error", "-ss", "5.5", "-i", str(out), "-frames:v", "1", "-vf", "format=gray,crop=180:2:0:144",
                           "-f", "rawvideo", "-"], capture_output=True, check=True).stdout[:180]
     lit = [x for x in range(180) if row[x] > 128]
@@ -179,6 +178,40 @@ def test_outro_without_iris_runs_live_to_the_end(made, aspect):
     d, cfg, raw = made
     plain = {k: v for k, v in cfg.items() if k != "iris"} | {"segments": [{"start": 0.0, "end": 6.0}]}
     plain["aspects"] = {"16:9": {"size": [320, 180]}, "9:16": {"size": [180, 320], "crop_x": [[[0.0, 0.5], [6.0, 0.45]]]}}
-    out = outro.build(plain, raw, d / f"plain{aspect[0]}.mp4", aspect)
+    out = outro.build({**plain, "status": "PENDING"}, raw, d / f"plain{aspect[0]}.mp4", aspect)
     assert abs(outro._info(out)["duration"] - 6) < 0.06
     assert min(frame(out, 5.9)) > 200
+
+
+def test_approved_outro_is_locked_and_files_are_never_overwritten(tmp_path):
+    out = tmp_path / "OUTRO_TEST_16x9.mp4"
+    with pytest.raises(outro.OutroBlocked, match="locked"):
+        outro.build({**CFG, "status": "APPROVED"}, "raw.mp4", out, "16:9")
+    out.write_bytes(b"master")
+    with pytest.raises(outro.OutroBlocked, match="never overwritten"):
+        outro.build(CFG, "raw.mp4", out, "16:9")
+    assert out.read_bytes() == b"master"
+
+
+def test_append_never_writes_over_a_master(made, tmp_path):
+    raw, ep = made[0], tmp_path / "ep.mp4"
+    clip(ep, "640x360", 1)
+    out = tmp_path / "OUTRO_TEST_16x9.mp4"
+    out.write_bytes(b"master")
+    with pytest.raises(outro.OutroBlocked, match="masters folder"):
+        outro.append({**CFG, "status": "APPROVED"}, tmp_path, ep, out)
+    assert out.read_bytes() == b"master"
+
+
+def test_origin_label_from_the_storage_does_not_matter_but_other_media_does(made):
+    d, cfg, raw = made
+    f = d / cfg["masters"]["16:9"]["file"]
+    b = f.read_bytes()
+    labelled = d / "labelled.mp4"                       # an extra box, like the origin label the storage writes
+    labelled.write_bytes(b + (24).to_bytes(4, "big") + b"uuid" + b"\1" * 16)
+    assert outro.content_hash(labelled) == cfg["masters"]["16:9"]["sha256"] != outro.content_hash(raw)
+
+
+def test_repo_masters_name_both_shapes():
+    if REPO["status"] == "APPROVED":
+        assert all(len(m["sha256"]) == 64 and m["file"].endswith(".mp4") for m in REPO["masters"].values())

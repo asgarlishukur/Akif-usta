@@ -29,4 +29,5 @@ Nəhayət məcbur olub düşür və təkərin üstündə isinmək üçün yatan 
 - APPROVED konsept (istifadəçinin brifi, 2026-12-29, D-72): Akif və Seymur Akifin emalatxanasında yan-yana, kameraya baxır, Şupçelnik Akifin qucağındadır. Akif: "Kanala abunə ol!" Seymur: "Davamını qaçırma!" Kamera yavaşca Şupçelnikin üzünə yaxınlaşır, o, yuxulu gözlərini açır, kameraya baxır, bir dəfə tənbəl "Miyauu" edir və laqeyd üzlə qalır.
 - 6 saniyə, 16:9, bir fasiləsiz plan. Üç personaj 9:16 kəsimi üçün mərkəzdədir. Musiqi, yazı, loqo, əlavə rekvizit, keçid və Iris Out yoxdur.
 - Əvvəlki "Usta, bağlayaq?" / "Patrondan soruş" konsepti (D-67, D-69) ləğv olunub.
-- İstehsal: bir dəfə hazırlanır, istifadəçi təsdiqləyəndən sonra `runner/akif/outro.py` hər seriyaya özü əlavə edir (`../outro.yaml`, hazırda `PENDING`).
+- **GOLDEN OUTRO MASTER: APPROVED** (istifadəçi, 2026-12-29, D-76). Hazır fayllar: `OUTRO_01_16x9.mp4` və `OUTRO_01_9x16.mp4` (private storage, `golden/GOLDEN_OUTRO_MASTER/`, ehtiyat nüsxə `archive/`-də). Video və səs bir daha dəyişdirilmir, faylların üzərinə yazılmır, silinmir.
+- Hər seriyanın sonuna hazır fayl qoşulur: `python -m akif.outro append` (`../outro.yaml`, 0 kredit). Outro heç bir seriya üçün yenidən generasiya edilmir. Dəyişiklik yalnız istifadəçinin açıq tapşırığı ilə, yeni ID altında olur.

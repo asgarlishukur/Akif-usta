@@ -4,15 +4,16 @@
     python -m akif.outro append --config ../series/<id>/outro.yaml --masters DIR --episode ep.mp4 --out final.mp4
 
 `append` refuses to run until the owner approved the outro (status + sha256 in the config) and never adds it twice.
+Once approved, `build` is locked: every episode uses the same finished files, and those are never overwritten.
 """
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 import math
 import re
 import subprocess
+import tempfile
 from pathlib import Path
 
 import yaml
@@ -162,10 +163,22 @@ def _loudness(path: Path) -> float:
     return float(re.findall(r"I:\s+(-?[\d.]+) LUFS", run(["-i", str(path), "-af", "ebur128", "-f", "null", "-"]))[-1])
 
 
+def content_hash(path: str | Path) -> str:
+    """sha256 of the picture and sound themselves. The file as a whole is no use here: the storage adds an origin label to it."""
+    with tempfile.TemporaryDirectory() as d:
+        out = Path(d) / "hash"
+        run(["-i", str(path), "-map", "0:v:0", "-map", "0:a:0", "-c", "copy", "-f", "hash", "-hash", "sha256", str(out)])
+        return out.read_text().strip().rsplit("=", 1)[-1].lower()
+
+
 def build(cfg: dict, raw: str | Path, out: str | Path, aspect: str, click: str | Path | None = None) -> Path:
     """Cuts the raw clip, closes the iris on the moving face (only when the config has `iris`) and levels the sound.
     The video runs live, at its own speed, to the end: no stills, no held frames.
     crop_x (vertical only) is one centre per segment, or [second, centre] points when the window follows the speaker."""
+    if cfg["status"] == "APPROVED":
+        raise OutroBlocked(f"{cfg['id']} is approved and locked: use the finished files, never build it again")
+    if Path(out).exists():
+        raise OutroBlocked(f"{Path(out).name} already exists: outro files are never overwritten")
     src, a = _info(raw), cfg["aspects"][aspect]
     w, h = a["size"]
     total, out = length(cfg), Path(out)
@@ -240,7 +253,7 @@ def approved_master(cfg: dict, masters: str | Path, aspect: str) -> Path:
     if not m:
         raise OutroBlocked(f"{cfg['id']}: no approved {aspect} file")
     path = Path(masters) / m["file"]
-    if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != m["sha256"]:
+    if not path.is_file() or content_hash(path) != m["sha256"]:
         raise OutroBlocked(f"{path.name}: missing, or not the file the owner approved")
     return path
 
@@ -254,6 +267,8 @@ def append(cfg: dict, masters: str | Path, episode: str | Path, out: str | Path)
         raise MediaError("the episode has no sound")
     if Path(out).resolve() == Path(episode).resolve():
         raise MediaError("write the result to a new file")
+    if Path(out).exists() and Path(out).resolve().parent == Path(masters).resolve():
+        raise OutroBlocked("never write over a file in the masters folder")
     outro = approved_master(cfg, masters, "9:16" if ep["h"] > ep["w"] else "16:9")
     fit = (f"scale={ep['w']}:{ep['h']}:force_original_aspect_ratio=decrease:flags=lanczos,"
            f"pad={ep['w']}:{ep['h']}:(ow-iw)/2:(oh-ih)/2,setsar=1,fps={cfg['fps']},format=yuv420p")
@@ -286,7 +301,7 @@ def main() -> None:
             print("WARNING: frozen frames in the raw clip at", frozen(args.raw))
         for aspect in cfg["aspects"]:
             f = build(cfg, args.raw, Path(args.out) / f"{cfg['id']}_{aspect.replace(':', 'x')}.mp4", aspect, args.click)
-            print(aspect, f.name, hashlib.sha256(f.read_bytes()).hexdigest())
+            print(aspect, f.name, content_hash(f))
     except (OutroBlocked, MediaError) as e:
         raise SystemExit(f"BLOCKED: {e}")
 
