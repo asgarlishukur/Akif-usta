@@ -65,7 +65,8 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
     """Scene keys: prompt, duration, characters, speakers, vehicles, location, view, aspect_ratio,
     dialogue_audio (key of a finished dialogue track, replaces the voice samples),
     previous_clip (media or job id of the previous shot, for continuity), style_reference (code of a golden clip),
-    expression (code of an approved expression that replaces the general expression board of its character),
+    expression (code, or list of codes with one per character, of approved expressions; each replaces the pictures of
+    its character that it names),
     allow_two_speakers."""
     model = refs["model"]
     people = permanent(characters)
@@ -92,17 +93,24 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
                 return
         images.append((key, text))
 
-    face = _approved(refs, scene["expression"], "expression") if scene.get("expression") else None
-    if face and face["character"] not in cast:
-        raise ReferenceBlocked(f"{scene['expression']}: its character is not in the shot")
+    wanted = scene.get("expression") or []
+    faces: dict[str, dict] = {}                 # character -> its expression reference
+    for code in [wanted] if isinstance(wanted, str) else wanted:
+        e = _approved(refs, code, "expression")
+        if e["character"] not in cast:
+            raise ReferenceBlocked(f"{code}: its character is not in the shot")
+        if e["character"] in faces:
+            raise ReferenceBlocked(f"{code}: {e['character']} already has an expression reference")
+        faces[e["character"]] = e
 
     for code in cast:
         if code not in people:
             raise ReferenceBlocked(f"{code}: not a permanent character")
         r = _for_character(refs, code)
         pictures = r["images"]
-        if face and face["character"] == code:
-            pictures = [i for i in pictures if i["key"] != face["replaces"]] + face["images"]
+        if face := faces.get(code):
+            replaced = [face["replaces"]] if isinstance(face["replaces"], str) else face["replaces"]
+            pictures = [i for i in pictures if i["key"] not in replaced] + face["images"]
         for img in pictures:
             who = "the same character" if code in shown else people[code]["prompt_description"]
             add(img["key"], f"{who} ({img['use']})")

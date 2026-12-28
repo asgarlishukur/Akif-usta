@@ -1,4 +1,5 @@
 """Automatic reference attachment: every request carries its masters, or the scene is blocked."""
+import copy
 import re
 from collections import defaultdict
 from pathlib import Path
@@ -124,3 +125,23 @@ def test_each_character_is_described_once():
 def test_retired_camera_wording_blocks_the_scene(wording):
     with pytest.raises(ReferenceBlocked, match="retired camera wording"):
         build(prompt=wording)
+
+
+def test_calm_expressions_replace_the_sheets_of_both_people_once_approved():
+    refs = copy.deepcopy(REFS)
+    both = {"characters": ["AKIF_USTA", "SEYMUR"], "expression": ["AKIF_CALM_01", "SEYMUR_CALM_01"]}
+    for code in both["expression"]:
+        refs["references"][code]["status"] = "APPROVED"
+    out = build_request(refs, CHARS, IDS, {"prompt": "p", "duration": 6, **both})
+    assert out["attached"]["images"] == ["akif/turnaround", "akif/calm", "seymur/turnaround", "seymur/calm"]
+    refs["references"]["AKIF_CALM_01"]["status"] = "PROPOSED"
+    with pytest.raises(ReferenceBlocked, match="PROPOSED"):
+        build_request(refs, CHARS, IDS, {"prompt": "p", "duration": 6, **both})
+
+
+def test_one_expression_per_character():
+    refs = copy.deepcopy(REFS)
+    refs["references"]["AKIF_CALM_01"]["status"] = "APPROVED"
+    with pytest.raises(ReferenceBlocked, match="already has"):
+        build_request(refs, CHARS, IDS,
+                      {"prompt": "p", "duration": 6, "characters": ["AKIF_USTA"], "expression": ["AKIF_SMILE_01", "AKIF_CALM_01"]})

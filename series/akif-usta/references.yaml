@@ -128,3 +128,21 @@ references:
     replaces: akif/expressions
     images:
       - {key: akif/smile, use: "two moments of his one gentle smile. Left: the soft closed-mouth smile and the relaxed brows. Right: the sly sideways glance and one raised corner of the mouth. Take the mouth, cheeks and warmth from both, the relaxed brows from the left; ignore the background"}
+
+  # Calm acting (D-71): the model copies expression pictures literally, so the emotion rows of the sheets are left out.
+  AKIF_CALM_01:
+    kind: expression
+    character: AKIF_USTA
+    status: PROPOSED
+    replaces: [akif/sheet, akif/expressions]
+    images:
+      - {key: akif/turnaround, use: "turnaround: head-to-body proportions, build and clothes"}
+      - {key: akif/calm, use: "exact face in a calm, natural moment; ignore the background"}
+  SEYMUR_CALM_01:
+    kind: expression
+    character: SEYMUR
+    status: PROPOSED
+    replaces: [seymur/sheet]
+    images:
+      - {key: seymur/turnaround, use: "turnaround: head-to-body proportions, build and clothes"}
+      - {key: seymur/calm, use: "exact face in a calm, natural moment with normal eyes; ignore the background"}
