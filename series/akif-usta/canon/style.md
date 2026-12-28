@@ -36,6 +36,10 @@ Wan 2.7 outro klipi rədd edildi: dodaqlar səslə düz gəlmirdi, hərəkət s�
 8. Təsdiqlənmiş ssenari, dialoq və kamera məntiqi dəyişdirilmir.
 9. Native 720p, düzgün lip-sync və təbii animasiya süni görünən 1080p-dən üstündür.
 
+10. Danışmayan personajlar da canlıdır: yüngül nəfəs, göz qırpma, baxış, xırda təbii reaksiya. "Donmuş, canlandırılmış şəkil" görüntüsü olmur (D-75).
+11. Kamera yaxınlaşması rəvan, nəzarətli dolly-in-dir, kəskin zoom deyil (D-75).
+12. Hər iki personaj 9:16 kadrına rahat sığır, üz və baş kəsilmir (D-75). Bu, açılış kadrı hazırlananda yoxlanılır.
+
 **Hər klip istifadəçiyə göstərilməzdən əvvəl yoxlanılır** (biri keçmirsə, klip "hazır" adlandırılmır, qüsur açıq yazılır, təkrar üçün icazə istənir):
 - Model təsdiqlənmiş modeldir, göndərilən parametrlər təsdiqlənənlərlə eynidir.
 - Birinci kadr təsdiqlənmiş açılış kadrı ilə yan-yana müqayisə olunub.
