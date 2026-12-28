@@ -110,6 +110,15 @@ def test_directing_standard_is_in_every_prompt():
         assert rule in both and rule not in place_only
 
 
+def test_each_character_is_described_once():
+    """Repeated descriptions and long instructions crowd out the scene (D-71)."""
+    cast = ["AKIF_USTA", "SEYMUR", "SHUPCHELNIK"]
+    prompt = build(characters=cast, location="AKIF_TEA_CORNER_01", expression="AKIF_SMILE_01")["params"]["prompt"]
+    for code in cast:
+        assert prompt.count(permanent(CHARS)[code]["prompt_description"]) == 1
+    assert "the same character" in prompt and "natural, understated acting" in prompt.lower()
+
+
 @pytest.mark.parametrize("wording", ["SETUP 1: static medium two-shot.", "Filmed on a Tripod.", "The camera does\nnot move.",
                                      "Slow push-in, no orbit."])
 def test_retired_camera_wording_blocks_the_scene(wording):

@@ -83,6 +83,7 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
 
     images: list[tuple[str, str]] = []          # (key, what it is), one entry per distinct image
     notes: list[str] = []
+    shown: set[str] = set()                     # characters already described next to an image
 
     def add(key: str, text: str) -> None:
         for i, (k, t) in enumerate(images):
@@ -103,7 +104,9 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
         if face and face["character"] == code:
             pictures = [i for i in pictures if i["key"] != face["replaces"]] + face["images"]
         for img in pictures:
-            add(img["key"], f"{people[code]['prompt_description']} ({img['use']})")
+            who = "the same character" if code in shown else people[code]["prompt_description"]
+            add(img["key"], f"{who} ({img['use']})")
+            shown.add(code)
         notes += r.get("notes", [])
     for code in scene.get("vehicles", []):
         r = _approved(refs, code, "vehicle")
@@ -148,7 +151,7 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
     head += [f"@Video{i} is {text}." for i, (_, text) in enumerate(videos, 1)]
     if cast:
         head += ["Do not redesign anyone. Faces, proportions and clothes match the references in every frame.",
-                 identity_block(characters, cast)]
+                 identity_block(characters, cast, described=True)]
     head += [f"- {n}" for n in notes]
     head += _direction(refs, cast, scene["prompt"])
 

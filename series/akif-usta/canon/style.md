@@ -17,6 +17,9 @@
 - Akifin üzü səhnənin əsas dəyəridir: hər səhnəsində aydın yaxın plan olur, gözləri, yanaqları və bığaltı təbəssümü görünür. Daim uzaqdan, yandan və ya başı aşağı göstərilmir.
 - Outroda kameraya baxmaq olar.
 - Səslər canlıdır: nəfəs, pauza, reaksiya. Mətn oxuyur kimi danışmaq, lazımsız musiqi, əlavə səs və fon danışığı yoxdur.
+- **Təbii aktyorluq (istifadəçi, 2026-12-28, D-71):** kiçik, səmimi reaksiyalar, rahat üzlər; şişirdilmiş animasiya hərəkəti yoxdur. Prompt xırda mimika və saniyəlik hərəkət göstərişləri ilə yüklənmir: vəziyyət və personajın istəyi yazılır.
+- Yekun montajda klipin öz səsi yox, təsdiqlənmiş orijinal səs yazısı qalır, dodaqlar ona uyğunlaşdırılır.
+- Səhnədə sonra lazım olan hər personaj və əşya ilk kadrdan görünür.
 - Köhnə kamera sözləri (tripod, static / locked camera, "camera does not move", "no orbit") promptda işlənmir: `references.py` belə səhnəni dayandırır və standartı hər prompta özü əlavə edir (`../references.yaml`, `direction`).
 - Hər generasiya ayrı-ayrı meyarlarla qiymətləndirilir; uğursuz nəticə avtomatik təsdiqlənmir və təsdiqsiz təkrarlanmır.
 - Referans Short analizi: ~13 kadr / 48 san (orta ~3.7 san), çöldə, 2-3 personaj eyni kadrda, çay stəkanı rekvizit, yandırılmış subtitr (açar sözlər sarı).

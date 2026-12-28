@@ -31,12 +31,14 @@ def missing_references(reg: dict, codes: list[str]) -> list[str]:
     return [c for c in codes if c in p and p[c].get("visual_refs", {}).get("status") != "APPROVED"]
 
 
-def identity_block(reg: dict, codes: list[str], temporary: list[dict] | None = None) -> str:
-    """English prompt block: descriptions (no names), height relations, language rule."""
+def identity_block(reg: dict, codes: list[str], temporary: list[dict] | None = None, described: bool = False) -> str:
+    """English prompt block: descriptions (no names), height relations, language rule.
+
+    described: the prompt already describes the permanent characters (next to their images), so do not repeat it."""
     p = permanent(reg)
     lines = []
     people = [p[c] for c in codes if c in p]
-    for c in people:
+    for c in [] if described else people:
         lines.append(f"- {c['prompt_description']}.")
     for t in temporary or []:
         i = t.get("identity", {})
