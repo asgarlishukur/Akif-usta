@@ -133,7 +133,7 @@ def test_calm_expressions_replace_the_sheets_of_both_people_once_approved():
     for code in both["expression"]:
         refs["references"][code]["status"] = "APPROVED"
     out = build_request(refs, CHARS, IDS, {"prompt": "p", "duration": 6, **both})
-    assert out["attached"]["images"] == ["akif/turnaround", "akif/calm", "seymur/turnaround", "seymur/calm"]
+    assert out["attached"]["images"] == ["akif/turnaround", "akif/master_face", "seymur/turnaround", "seymur/calm"]
     refs["references"]["AKIF_CALM_01"]["status"] = "PROPOSED"
     with pytest.raises(ReferenceBlocked, match="PROPOSED"):
         build_request(refs, CHARS, IDS, {"prompt": "p", "duration": 6, **both})
