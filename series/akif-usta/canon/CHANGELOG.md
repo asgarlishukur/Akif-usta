@@ -7,3 +7,4 @@
 | 2026-12-19 | characters.md + `../characters.yaml`: 4 daimi personaj kodu; Akif 167 sm, qısa/enli çiyinli; Seymur 179 sm (dəqiq 12 sm uzun), həddən artıq arıq; Şupçelnik yalnız pişik səsləri; müvəqqəti personaj qaydası; bütün səs referansları PENDING. | İstifadəçinin 2026-12-19 tapşırığı |
 | 2026-12-19 | Aleksandr: əsl ad "Aleksandr Dmitriev", "Bryukin Dramovich" səhv çağırılan adlardan biri (əvvəl tam ad kimi yazılmışdı). | İstifadəçi kartda "əsl ad + ləqəb" seçdi; hansının əsl ad olması Claude-un şərhidir |
 | 2026-12-19 | audio.md: səs referans statusu və seçici səs düzəlişi qaydası. | İstifadəçinin 2026-12-19 tapşırığı |
+| 2026-12-28 | audio.md, characters.md, `../characters.yaml`: Akif ("Barış") və Seymur ("Tural") üçün daimi səslər, səs referansları APPROVED, `eleven_v4`; köhnə səslər rədd edildi. D-61. | İstifadəçinin 2026-12-28 təsdiqi ("Dayı 2 ilə davam edək, hər iki səsi də yaddaşa saxla") |

@@ -190,4 +190,4 @@ def test_identity_registry_heights_and_pending_refs():
     assert "Turkish" in block
     assert missing_references(r, ["ALEXANDER_DMITRIEV", "AKIF_USTA"]) == ["ALEXANDER_DMITRIEV"]
     assert {c["code"]: c["voice_ref_status"] for c in for_sync(r)} == {
-        "AKIF_USTA": "PENDING", "SEYMUR": "PENDING", "SHUPCHELNIK": "PENDING", "ALEXANDER_DMITRIEV": "PENDING"}
+        "AKIF_USTA": "APPROVED", "SEYMUR": "APPROVED", "SHUPCHELNIK": "PENDING", "ALEXANDER_DMITRIEV": "PENDING"}
