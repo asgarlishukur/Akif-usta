@@ -133,7 +133,7 @@ references:
   AKIF_CALM_01:
     kind: expression
     character: AKIF_USTA
-    status: PROPOSED
+    status: APPROVED
     replaces: [akif/sheet, akif/expressions]
     images:
       - {key: akif/turnaround, use: "turnaround: head-to-body proportions, build and clothes"}
@@ -141,7 +141,7 @@ references:
   SEYMUR_CALM_01:
     kind: expression
     character: SEYMUR
-    status: PROPOSED
+    status: APPROVED
     replaces: [seymur/sheet]
     images:
       - {key: seymur/turnaround, use: "turnaround: head-to-body proportions, build and clothes"}
