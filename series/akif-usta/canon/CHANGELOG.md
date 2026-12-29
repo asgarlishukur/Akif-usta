@@ -26,3 +26,4 @@
 | 2026-12-29 | style.md: əvvəlki klip video referans kimi verilmir (outro v8 əvvəlki klipi təkrarladı). | Claude, sınaq nəticəsi (texniki qayda) |
 | 2026-12-29 | story.md: outro GOLDEN OUTRO MASTER kimi APPROVED və kilidli (D-76). `../outro.yaml`: status APPROVED, 16:9 və 9:16 faylları. | İstifadəçi: "Son outro təsdiqləndi. GOLDEN OUTRO MASTER kimi kanona əlavə et." + kartda "Sonuncu sınaq klipi" |
 | 2026-12-29 | audio.md: GOLDEN VOICE REFERENCE (Akif, Seymur, "Plyonka" müştərisi), "dalni" və "arjinal" qaydası, digər personajlar üçün yalnız Azərbaycan səsləri. D-77. | İstifadəçi: "Təsdiqlənmiş personaj səslərini Golden Voice Reference kimi kanona əlavə et. Cüzi fərqləri hələlik qəbul edirik." |
+| 2026-12-29 | audio.md: "BMW" = "be-em-ve"; replikada deyilən hərəkət kadrda əvvəlcədən aydın görünür. | İstifadəçi: "BMV oxunmalı idi", "daha belirgin etmek lazimdir 1-2 saniyelik de olsa bilinsin" |
