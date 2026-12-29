@@ -12,7 +12,7 @@ pytest.importorskip("cv2")
 
 from akif.episode import sound as S  # noqa: E402
 from akif.episode.__main__ import main, state  # noqa: E402
-from akif.episode.edit import heard, loud, mix, render, timeline, window  # noqa: E402
+from akif.episode.edit import flare, heard, loud, mix, render, timeline, window  # noqa: E402
 from akif.episode.ledger import Blocked, Ledger  # noqa: E402
 from akif.episode.picture import cuts, frames, info  # noqa: E402
 from akif.episode.plan import Plan, PlanError  # noqa: E402
@@ -143,6 +143,15 @@ def plan(tmp_path):
         {"id": "1", "who": "X", "from": .6, "to": 2.5, "place": [[0, 2, .6, 2]]}, {"id": "2", "who": "X", "from": 3.2, "to": 5.2, "place": [[0, 2, 3.2, 2]]}]}
     (tmp_path / "work/A-v1.json").write_text(json.dumps(rep))
     return tmp_path / "plan.yaml"
+
+
+def test_a_lamp_hides_the_cut_only_at_its_edges():
+    img = np.full((4, 4, 3), 60, np.uint8)
+    out = {"out": .25, "rgb": [255, 150, 40]}
+    assert (flare(img, 0, 48, out) == img).all() and (flare(img, 10, 48, None) == img).all()
+    assert flare(img, 47, 48, out)[0, 0].tolist() == [40, 150, 255]          # BGR, fully covered on the last frame
+    assert flare(img, 0, 48, {"in": .25})[0, 0].tolist() == [40, 150, 255]
+    assert 60 < flare(img, 45, 48, out)[0, 0, 2] <= 255
 
 
 @ff
