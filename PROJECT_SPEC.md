@@ -34,9 +34,9 @@ Tələb ID-ləri (`R-xx`) kodda, testlərdə və acceptance yoxlamasında istina
 
 ## 4. Nəşr formatı
 
-- **R-15** Həftəlik paket: 6 Shorts (hər biri ~80 san-a qədər), 2 eksklüziv hissə, bunlardan montaj edilən bazar günü full episode (+ bonus səhnə; mid-roll üçün hədəf 8 dəq-dən çox).
+- **R-15** Həftəlik paket: 6 gündəlik seriya, 2 eksklüziv hissə (hər biri 90 san, outro daxil, D-84), bunlardan montaj edilən bazar günü full episode (+ bonus səhnə; mid-roll üçün hədəf 8 dəq-dən çox).
 - **R-16** Bütün əsas səhnələr **16:9 master** formatında hazırlanır. Full episode 16:9 master-dən montaj edilir.
-- **R-17** Shorts, TikTok və Instagram Reels üçün 9:16 versiya həmin master-dən Adaptive Crop ilə hazırlanır. Eyni səhnə iki format üçün iki dəfə generasiya edilmir.
+- **R-17** (D-84 ilə dayandırılıb: format yalnız 16:9) Shorts, TikTok və Instagram Reels üçün 9:16 versiya həmin master-dən Adaptive Crop ilə hazırlanır. Eyni səhnə iki format üçün iki dəfə generasiya edilmir.
 - **R-18** Bütün platformalar üçün eyni təsdiqlənmiş master material istifadə olunur.
 
 ## 5. İstehsal axını və insan təsdiqləri
@@ -253,8 +253,8 @@ Mənbə: istifadəçinin 2026-12-19 21:02 qərarları. Ziddiyyət olanda bu böl
 - **R-203** Yeni PR-lər istifadəçinin təsdiqi olmadan birləşdirilmir; ayrıca branch və PR-lər.
 
 ### 22.2 Format
-- **R-205** Master: **16:9 landscape**. Shorts: **9:16 portrait**. Adaptive Crop **məcburidir**. Portrait və landscape üçün ayrıca generasiya **default olaraq söndürülüb**. Orijinal master fayllar dağıdıcı dəyişikliksiz saxlanılır.
-- **R-206** Həftəlik model: 6 × 80 san Shorts + 2 × 80 san eksklüziv səhnə + səkkiz hissədən yığılan 1 həftəlik tam epizod (~640 san). Eyni footage texniki mümkün olduqca hər iki format üçün istifadə olunur.
+- **R-205** Format: **yalnız 16:9 landscape** (D-84). 9:16 Shorts və Adaptive Crop dayandırılıb, kod ehtiyat kimi qalır. Portrait və landscape üçün ayrıca generasiya **default olaraq söndürülüb**. Orijinal master fayllar dağıdıcı dəyişikliksiz saxlanılır.
+- **R-206** Həftəlik model: 6 × 90 san gündəlik seriya + 2 × 90 san eksklüziv hissə + səkkiz hissədən yığılan 1 həftəlik tam epizod (~680 san, bir outro ilə) (D-84).
 - **R-207** Uğurlu 9:16 Higgsfield testi yalnız aktyorluq, vizual stil, işıq və səs referansıdır; master format qərarını dəyişmir.
 - **R-208** Tam istehsaldan əvvəl **ayrıca təsdiqlənən bir 16:9 generasiya testi** aparılır və onun portrait crop keyfiyyəti yoxlanılır. Test keçənə qədər format daimi kilidlənmir (`config/format.yaml: locked: false`).
 

@@ -3,8 +3,8 @@
 ## Format — APPROVED
 - Azərbaycan dilində komediya, sabit avtomobil təmiri dükanı. Referans janr: türk "Sanayi sohbetleri" formatı; o kanal kopyalanmır.
 - Əsas dinamika: kök, mehriban usta və arıq, sadəlövh şagird. Şagird həmişə ustanın planlarını pozur.
-- Seriya: 48 saniyə hekayə + 6 saniyə hazır outro (`production-standard.md`).
-- Həftəlik paket: 6 Shorts + 2 eksklüziv hissə + bazar günü onlardan montaj edilən uzun video (PROJECT_SPEC R-15).
+- Seriya: **90 saniyə** = 84 saniyə hekayə + 6 saniyə hazır outro, yalnız 16:9 (D-84, `production-standard.md`).
+- Həftəlik paket: 6 gündəlik seriya + 2 eksklüziv hissə + bazar günü onlardan montaj edilən uzun video (PROJECT_SPEC R-15).
 
 ## Arxa plan — APPROVED (istifadəçi, 2026-12-15)
 - Akif içdən saf və yumşaqdır, amma işdən gələn kobud davranışı, hazırcavablığı və yüngül məşənnikliyi var.
@@ -27,6 +27,9 @@ Nəhayət məcbur olub düşür və təkərin üstündə isinmək üçün yatan 
 | Təzə detal | Ssenari hazır (25 plan, istifadəçi baxışı gözlənilir) | Maşın podyomnikdə, Akif altında ayaq üstə işləyir; sonda müştəri Rauf köhnə nasosunu istəyib maşınla gedir, Akif əsl təzə detal taxır. |
 | Həftə 1 planı | PROPOSED | 6 Shorts: Təzə detal; İvan/Andrey/Saşa; Ramiz su döyüşü; Tofiq eşitmir; Patron Şupçelnik; Qulu müəllim gəlir. Uzun video + "Yağışlı axşam" (pişik mənşəyi) + "İcarəyə verilir" (cliffhanger). |
 | Üç gün (Ep 1, Higgsfield) | PROPOSED (2026-12-18, istifadəçi təsdiqi gözlənilir) | Akif telefonla müştəriyə "az-az üç gün" deyir; Seymur maşını işə salıb "hazırdı" deyir, sonra "dükanda bircə maşın var axı". Şupçelnik hakim kimi baxır. Akif: "...İki gün." ~50 san, yalnız dükan içi. |
+
+### 90 saniyəlik yeni ssenarilər — PROPOSED (2026-12-29, D-84, istifadəçinin təsdiqi gözlənilir)
+Tam mətnlər private storage-dədir (`epizodlar/90-saniye/`). Sıra: Plyonka (BMW), Kirvə (Range Rover), Səsli idarə (Çin krossoveri), Qadın sürüb (Corolla), Mənə sərindi (Prius taksi, köhnə adı "Kondisioner"), Zaryad (elektromobil), Diaqnoz (süni intellekt, köhnə adı "Sualı düz ver"), Alman Usta (W124), Təzə detal (Camry). Təsdiqdən sonra yuxarıdakı 48 saniyəlik versiyaları əvəz edir. Müvəqqəti personajlar və yeni bioqrafik detallar təsdiqə qədər kanon deyil.
 
 ## Universal outro (hər seriyanın sonu)
 - APPROVED konsept (istifadəçinin brifi, 2026-12-29, D-72): Akif və Seymur Akifin emalatxanasında yan-yana, kameraya baxır, Şupçelnik Akifin qucağındadır. Akif: "Kanala abunə ol!" Seymur: "Davamını qaçırma!" Kamera yavaşca Şupçelnikin üzünə yaxınlaşır, o, yuxulu gözlərini açır, kameraya baxır, bir dəfə tənbəl "Miyauu" edir və laqeyd üzlə qalır.

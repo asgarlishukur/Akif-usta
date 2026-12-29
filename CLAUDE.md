@@ -49,8 +49,8 @@ Bu fayl Claude-un bu repo-da necə işlədiyini müəyyən edir. Tələblər: `P
 - Kamera və aktyorluq standartı (D-70, `canon/style.md`): kamera məkanda fiziki hərəkət edir, statik və ya "canlandırılmış şəkil" kimi kadr yoxdur, Akifin üzü yaxın planda aydın görünür. `akif.regen.references` standartı hər prompta özü əlavə edir və köhnə kamera sözlərini bloklayır.
 - Generasiya qaydaları və keyfiyyət yoxlaması (D-74, `canon/style.md`, STRICT): model istifadəçinin ayrıca təsdiqi olmadan dəyişdirilmir, Wan 2.7 istifadə edilmir, süni kadr interpolasiyası yoxdur, təsdiqlənmiş açılış kadrına toxunulmur. Lip-sync və hərəkət hər klipdə kadr-kadr yoxlanılmadan nəticə "hazır" adlandırılmır.
 - Hər promptda safe-area qaydası: əsas subyektlər mərkəzdə, kənarlarda kritik detal yoxdur.
-- Hər hazır seriyanın (16:9 və 9:16) son addımı `python -m akif.outro append`-dir (D-67). `BLOCKED` cavabı varsa, outro əl ilə əvəz edilmir. Outro GOLDEN OUTRO MASTER-dir (D-76): yenidən generasiya edilmir, faylları dəyişdirilmir və silinmir.
-- Seriya istehsalı yalnız `python -m akif.episode` ilə gedir (D-78, `docs/EPISODE_PIPELINE.md`): bir plan faylı, kredit limiti, keyfiyyət yoxlaması, montaj, 9:16, outro. Yeni seriya üçün ayrıca skript yazılmır.
+- Seriya 90 saniyədir: 84 saniyə hekayə + 6 saniyə outro, format yalnız 16:9 (D-84). Hər hazır seriyanın son addımı `python -m akif.outro append`-dir (D-67). `BLOCKED` cavabı varsa, outro əl ilə əvəz edilmir. Outro GOLDEN OUTRO MASTER-dir (D-76): yenidən generasiya edilmir, faylları dəyişdirilmir və silinmir.
+- Seriya istehsalı yalnız `python -m akif.episode` ilə gedir (D-78, `docs/EPISODE_PIPELINE.md`): bir plan faylı, kredit limiti, keyfiyyət yoxlaması, montaj, outro. Yeni seriya üçün ayrıca skript yazılmır.
 - Əvvəlki kadrın `end_state`-i növbəti kadrın `start_state`-idir.
 
 ## 5. Sənəd və iş idarəsi

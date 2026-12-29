@@ -70,6 +70,9 @@ def test_final_waits_for_the_owner_only_when_both_formats_pass(ep):
     assert [s for _, s, _ in ts.stages(PLAN, ep)][3:] == ["retake", "todo"]
     (ep / "prod/final/final.json").write_text(json.dumps({"ok": True, "checks": {}}))
     assert [s for _, s, _ in ts.stages(PLAN, ep)] == ["done"] * 4 + ["run"]
+    (ep / "prod/final/ep-9x16.mp4").unlink()                    # horizontal only (D-84)
+    (ep / "prod/final/final.json").write_text(json.dumps({"ok": True, "checks": {"16x9": {"ok": True}}}))
+    assert [s for _, s, _ in ts.stages(PLAN, ep)] == ["done"] * 4 + ["run"]
 
 
 def test_one_pinned_message_is_edited_and_unchanged_status_is_silent(ep):

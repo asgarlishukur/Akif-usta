@@ -22,7 +22,8 @@ Code: `runner/akif/episode/`. Numbers: `config/episode.yaml`. Everything about a
 | `edit` | shots: `clip`, `in`, `out` (seconds in the clip), `say` (lines heard); `rewind: seconds`; optional `x` for the vertical window |
 | `sounds` | `relay` (indicator clicks) or `file`, placed relative to a shot |
 | music | the approved cues of SERIES_MUSIC_01 (D-80, private storage), as `sounds` of kind `file`: `db: 0` in a gap, about `-4` under speech; none over the strongest joke or the outro |
-| `story_seconds` | length without the outro; the cut must match it |
+| `story_seconds` | length without the outro (84 since D-84); the cut must match it |
+| `formats` | optional, default `["16x9"]` |
 | `accept_flaws` | list of known faults; only when the cap is used up, and then told to the owner |
 
 ## Steps (run from `runner/`)
@@ -35,7 +36,7 @@ python -m akif.episode sent    PLAN CLIP --id REQUEST_ID
 python -m akif.episode done    PLAN CLIP --file take.mp4
 python -m akif.episode check   PLAN CLIP            # quality gates, contact sheet and lip strips in work/
 python -m akif.episode verdict PLAN CLIP PASS|RETAKE --note "why"
-python -m akif.episode finish  PLAN                 # cut, sound, 16:9, 9:16, outro, final checks
+python -m akif.episode finish  PLAN                 # cut, sound, 16:9, outro, final checks
 ```
 If it is unknown whether a request went out, look it up at the provider first. Never send it a second time to find out.
 
@@ -57,7 +58,7 @@ Without it, or when Telegram is down, production goes on. The chat id and messag
 
 ## The edit
 The clip's own sound is never used. Each approved line is laid where the lips are, run by run between its pauses, without stretching the voice.
-The vertical version is a full-frame crop on the speaker, no bars. The outro is the approved master (`akif.outro append`).
+Only 16:9 is made (D-84). With `formats: ["16x9", "9x16"]` in the plan a vertical version is cut too, full frame on the speaker, no bars. The outro is the approved master (`akif.outro append`).
 `finish` listens to the finished file again and refuses to report success when a line is off the lips, the length, loudness or size is wrong.
 
 It calls no provider and publishes nothing.

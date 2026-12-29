@@ -7,7 +7,7 @@ Mənbəyi "dərs" olan bəndlər istifadəçinin sözü yox, birinci seriyadan �
 ## 1. İş qaydası
 - İstifadəçi yalnız **ssenarini** və **hazır videonu** təsdiqləyir. Aralıq kliplər, xırda təsdiqlər və lazımsız sınaqlar yoxdur (D-78).
 - Ssenari təsdiqlənmədən generasiya başlamır və kredit xərclənmir.
-- Hər seriyanın kredit limiti ayrıca təsdiqlənir: hədəf **55**, maksimum **71**. Aşmaq üçün ayrıca təsdiq alınır. Limit seriyadan seriyaya özü keçmir.
+- Hər seriyanın kredit limiti ayrıca təsdiqlənir. 55/71 limiti 48 saniyəlik format üçün idi; 90 saniyəlik seriyanın limitini istifadəçi hələ təsdiqləməyib, smeta təxminən 95, təkrarlarla 125-ə qədərdir (D-84). Aşmaq üçün ayrıca təsdiq alınır. Limit seriyadan seriyaya özü keçmir.
 - Yalnız alınmayan klip təkrarlanır: klip başına ən çox bir dəfə, sorğu dəyişdirilərək, limit daxilində. Yaxşı kliplər saxlanılır.
 - İstehsal yalnız büdcə limiti və ya kritik problem olanda dayanır. Kredit qənaətinə görə keyfiyyət qurban verilmir.
 - Aylıq 300 AZN limitinə bütün xidmətlər daxildir. Hər ödənişli addımdan sonra xərc və qalıq yazılır.
@@ -29,7 +29,11 @@ Mənbəyi "dərs" olan bəndlər istifadəçinin sözü yox, birinci seriyadan �
 - İşıq, maşın, rekvizit və yerlər kadrdan kadra uyğundur. Sonra lazım olan hər şey ilk kadrdan görünür.
 
 ## 4. Ssenari (Creative Direction, Screenwriter Knowledge)
-- **48 saniyə hekayə** + hazır outro. Outro faylı **6 saniyədir**, istifadəçi onu 2026-12-29-da yenidən təsdiqləyib; kəsilmir və yenidən yaradılmır.
+- Seriya **90 saniyədir** (D-84): **84 saniyə hekayə** + hazır **6 saniyəlik** outro faylı. Outro kəsilmir və yenidən yaradılmır.
+- Məqsəd 90 saniyəyə daha çox söz yerləşdirmək deyil, 90 saniyəlik maraqlı komediya yaşatmaqdır. Hekayə süni dialoqla və lazımsız səhnə ilə uzadılmır; hadisə inkişaf edir, situasiyalar və gözlənilməz dönüşlər artır.
+- Mimikaya, baxışa, reaksiyaya və təbii pauzaya ayrıca vaxt verilir. Hər saniyədə danışıq olmur: bəzən Akifin baxışı replikadan gülməlidir. Dialoq tələsik oxunmur. Bələdçi: seriyada təxminən 60-105 söz.
+- Əsas avtomobil zarafatı ilə yanaşı hər seriyada **2-3 kiçik situasiya komediyası** olur.
+- Tövsiyə olunan quruluş (sərt şablon deyil, hekayənin axarı üstündür): 0-5 hook · 5-20 başlanğıc · 20-40 problemin inkişafı · 40-60 komik situasiyalar və dönüş · 60-80 kulminasiya · 80-84 final zarafatı · 84-90 outro. Final gözlənilməz, güclü və yaddaqalandır.
 - Açılış hadisənin ən vurucu anıdır, sonra əvvələ qayıdılır və həmin səhnəyə təbii çatılır. İkinci dəfə səhnə yeni məlumatla davam edir. Hook final zarafatını açmır. Hook üçün ayrıca klip yaradılmır.
 - Əvvələ keçid hər seriyada başqadır. Hər 10-15 saniyədə yeni nəsə olur. Salamlaşma, uzun giriş, boş replika yoxdur.
 - Seriya müstəqil baxılır, mövzusu maşındır, hadisə həmin seriyada bitir, məntiqi möhkəmdir. Mem başlanğıcdır, zarafat deyil.
@@ -77,7 +81,7 @@ Mənbəyi "dərs" olan bəndlər istifadəçinin sözü yox, birinci seriyadan �
 - Fonda sakit, real qaraj və həyət səsi. Yad danışıq, mırıltı, süni effekt yoxdur.
 - Musiqi yalnız SERIES_MUSIC_01-dir: keçidlərdə qısa səs, danışığın altında çox zəif fon. Ən güclü zarafatda susur, outronun üstünə qoyulmur (D-80).
 - Son replikadan sonra, outrodan əvvəl ən azı **1 saniyə sakit reaksiya** qalır (birinci seriyada çatmırdı).
-- 9:16 tam ekran kəsimdir. Bulanıq zolaqlar **yoxdur**. Üz, əl və zarafatı daşıyan əşya kəsilmir.
+- Format **yalnız horizontal 16:9**-dur (D-84). 9:16 versiya hazırlanmır.
 
 ## 10. Göstərməzdən əvvəl yoxlama
 - [ ] Hər replikada dodaqlar səslə kadr-kadr tutuşdurulub; düzgün adam danışır.
@@ -86,8 +90,8 @@ Mənbəyi "dərs" olan bəndlər istifadəçinin sözü yox, birinci seriyadan �
 - [ ] Kamera nə donur, nə qaçır; danışmayanlar canlıdır.
 - [ ] Rekvizit, geyim, maşın və işıq kadrlar arasında uyğundur.
 - [ ] Zarafatı daşıyan hərəkət səssiz də başa düşülür.
-- [ ] Hekayə 48 saniyədir, sonda sakit an var, outro toxunulmayıb.
-- [ ] 16:9 və 9:16 tam keyfiyyətdə, üstəgəl telefon üçün yüngül nüsxə (10-12 MB-dan az).
+- [ ] Hekayə 84 saniyə, seriya outro ilə 90 saniyədir, sonda sakit an var, outro toxunulmayıb.
+- [ ] 16:9 tam keyfiyyətdə, üstəgəl telefon üçün yüngül nüsxə (10-12 MB-dan az).
 - [ ] Qüsurlar gizlədilmir, hər meyar ayrıca qiymətləndirilir. Xərc və qalıq yazılıb.
 
 ## 11. Təqdimat
