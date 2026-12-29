@@ -2,6 +2,17 @@
 
 Bu fayl Claude-un bu repo-da necə işlədiyini müəyyən edir. Tələblər: `PROJECT_SPEC.md`. Arxitektura: `ARCHITECTURE.md`. Qərarlar: `DECISIONS.md`. Vəziyyət: `PROJECT_STATUS.md`.
 
+## 0. Hər yeni söhbət: əvvəl bunlar (D-86, məcburi)
+
+İstehsal yaddaşı: `series/akif-usta/memory/problems.yaml` (keçmiş səhvlər, səbəb, düzəliş, qayda), `series/akif-usta/memory/quality.yaml` (PASS / FIX / FAIL meyarları), `series/akif-usta/memory/golden.yaml` (uğurlu nümunələr). Video, ssenari, səs və montaj işindən əvvəl `akif-production` skill-ini (`.claude/skills/akif-production/SKILL.md`) oxu.
+
+1. İşin birinci addımı, pulsuz düzəliş olsa belə: `python -m akif.episode start PLAN --why "..."` (status və 5 dəqiqəlik Telegram yoxlaması özü başlayır).
+2. İlk kreditdən əvvəl hər klipin texniki kartı yazılır (D-87, `docs/EPISODE_PIPELINE.md`, nümunə `docs/shot-card-example.yaml`): səhnənin vəziyyəti, kamera, saniyəlik hərəkətlər, dialoq, fizika. `python -m akif.episode board PLAN` bütün kartları bir-biri ilə yoxlayır. Prompt əl ilə yazılmır, kartdan yaranır. Sonra hər generasiyadan əvvəl: `python -m akif.episode preflight PLAN KLIP`. Keçməyibsə kredit rezerv olunmur. Çıxan dərslər və oxunacaq kanon faylları həqiqətən oxunur.
+3. Hər klipdən sonra: `check`, köhnə versiya varsa `compare`, sonra vərəqi doldur və `python -m akif.episode verdict PLAN KLIP PASS|FIX|FAIL`. Baxılmayan meyar UNCHECKED qalır.
+4. İstifadəçinin klip haqqında hər sözü dərhal: `python -m akif.episode feedback PLAN KLIP PASS|FIX|FAIL --criterion ID --text "..."`. İstifadəçinin xatırlatması gözlənilmir.
+5. Sonda: `finish`, videoya bax, `deliver`. `deliver` keçmədən video istifadəçiyə göstərilmir.
+6. Hər yeni dərs üçün `scope`: ümumi qayda, yoxsa yalnız bu seriya. İş bitəndə jurnaldakı yeni WORKED dərslər `problems.yaml`-a köçürülür və commit olunur. İşləməyən düzəliş qayda kimi yazılmır, `failed_fixes`-ə düşür.
+
 ## 1. İstifadəçi ilə iş
 
 - İstifadəçi ilə **Azərbaycan dilində**, sadə və addım-addım danışılır. İstifadəçi iPad/Mac istifadə edir və kod yazmır.
@@ -49,8 +60,8 @@ Bu fayl Claude-un bu repo-da necə işlədiyini müəyyən edir. Tələblər: `P
 - Kamera və aktyorluq standartı (D-70, `canon/style.md`): kamera məkanda fiziki hərəkət edir, statik və ya "canlandırılmış şəkil" kimi kadr yoxdur, Akifin üzü yaxın planda aydın görünür. `akif.regen.references` standartı hər prompta özü əlavə edir və köhnə kamera sözlərini bloklayır.
 - Generasiya qaydaları və keyfiyyət yoxlaması (D-74, `canon/style.md`, STRICT): model istifadəçinin ayrıca təsdiqi olmadan dəyişdirilmir, Wan 2.7 istifadə edilmir, süni kadr interpolasiyası yoxdur, təsdiqlənmiş açılış kadrına toxunulmur. Lip-sync və hərəkət hər klipdə kadr-kadr yoxlanılmadan nəticə "hazır" adlandırılmır.
 - Hər promptda safe-area qaydası: əsas subyektlər mərkəzdə, kənarlarda kritik detal yoxdur.
-- Hər hazır seriyanın (16:9 və 9:16) son addımı `python -m akif.outro append`-dir (D-67). `BLOCKED` cavabı varsa, outro əl ilə əvəz edilmir. Outro GOLDEN OUTRO MASTER-dir (D-76): yenidən generasiya edilmir, faylları dəyişdirilmir və silinmir.
-- Seriya istehsalı yalnız `python -m akif.episode` ilə gedir (D-78, `docs/EPISODE_PIPELINE.md`): bir plan faylı, kredit limiti, keyfiyyət yoxlaması, montaj, 9:16, outro. Yeni seriya üçün ayrıca skript yazılmır.
+- Seriya 90 saniyədir: 84 saniyə hekayə + 6 saniyə outro, format yalnız 16:9 (D-84). Hər hazır seriyanın son addımı `python -m akif.outro append`-dir (D-67). `BLOCKED` cavabı varsa, outro əl ilə əvəz edilmir. Outro GOLDEN OUTRO MASTER-dir (D-76): yenidən generasiya edilmir, faylları dəyişdirilmir və silinmir.
+- Seriya istehsalı yalnız `python -m akif.episode` ilə gedir (D-78, `docs/EPISODE_PIPELINE.md`): bir plan faylı, kredit limiti, keyfiyyət yoxlaması, montaj, outro. Yeni seriya üçün ayrıca skript yazılmır.
 - Əvvəlki kadrın `end_state`-i növbəti kadrın `start_state`-idir.
 
 ## 5. Sənəd və iş idarəsi

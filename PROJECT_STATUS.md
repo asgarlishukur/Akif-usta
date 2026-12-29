@@ -25,8 +25,16 @@ Statuslar: ✅ lokal hazır və test olunub · 🧪 canlı yoxlanmayıb · 🎭 
 
 ## Seriya zənciri (2026-12-29, D-78)
 - **İşləyir:** `akif.episode`: bir plan faylı, kredit limiti (dublikat və limit bloku), avtomatik keyfiyyət yoxlaması (dodaq, danışıq, kimlik, kamera), montaj, tam ekran 9:16, outro, yekun yoxlama. Köhnə kliplərlə 0 kreditlik tam sınaq keçib və ilk tam seriya bu zəncirlə hazırlanıb (istifadəçinin baxışını gözləyir). Bələdçi: `docs/EPISODE_PIPELINE.md`.
-- **Seriya 1:** hazırdır, yekun təsdiq gözlənilir. **Seriya 2 (Kirvə):** ssenari təsdiqlənib, istehsaldadır (D-82). Daimi standart: `canon/production-standard.md` (D-81).
+- **Seriya 1:** hazırdır, yekun təsdiq gözlənilir. **Seriya 2 (Kirvə):** 90 saniyəlik 16:9 versiya son keyfiyyət düzəlişindən keçdi, yekun təsdiq gözlənilir (D-82). Daimi standart: `canon/production-standard.md` (D-81).
 - **Qeyd:** Generasiya yalnız Claude sessiyasından (Higgsfield MCP), GitHub Actions-dan yox. Yayım avtomatik deyil.
+
+## İstehsal yaddaşı və keyfiyyət sistemi (2026-12-29, D-86, R-320…R-326)
+- **İşləyir (testlərlə):** `preflight`, yoxlama vərəqi, `compare`, `track`, avtomatik öyrənmə, `costs`, `deliver`, 5 dəqiqəlik yoxlamanın özü başlaması.
+- **Hələ sübut olunmayıb:** təkrar xərcin nə qədər azalması yalnız növbəti seriyada ölçüləcək.
+
+## Kadr spesifikasiyası və davamlılıq (2026-12-29, D-87, R-330…R-337)
+- **İşləyir (testlərlə və «Kirvə»nin real materialı ilə, 0 kredit):** texniki kart, `board`, `card`, prompt generatoru, məkan sxemi, davamlılıq / kamera / fizika / dialoq kilidləri, saniyəlik yoxlama şəkilləri, hər kəsimin yoxlanması, `scope`.
+- **Hələ sübut olunmayıb:** kartdan yaranan promptla hələ heç bir klip generasiya olunmayıb. İlk nəticə növbəti seriyada görünəcək.
 
 ## Universal outro (2026-12-29, D-76)
 - **Hazır və kilidli:** GOLDEN OUTRO MASTER, 6 saniyə, 16:9 və 9:16 (private storage). Hər seriyaya `python -m akif.outro append` ilə qoşulur, 0 kredit. Real epizod parçasında hər iki formatda yoxlanılıb.

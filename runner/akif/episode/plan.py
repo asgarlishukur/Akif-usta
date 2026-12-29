@@ -10,6 +10,7 @@ from pathlib import Path
 
 import yaml
 
+from . import card as K
 from ..regen.identity import load_registry
 from ..regen.references import build_request, load_references
 
@@ -37,7 +38,46 @@ class Plan:
         return self.d["clips"]
 
     def scene(self, clip: str) -> dict:
-        return json.loads(self.file(self.clips[clip]["scene"]).read_text())
+        c = self.clips[clip]
+        if "scene" not in c:                    # finished footage without a request, e.g. a piece of another take
+            from .picture import info
+            return {"prompt": "", "characters": c.get("characters", []), "duration": info(self.raw(clip))["duration"]}
+        s = yaml.safe_load(self.file(c["scene"]).read_text())           # JSON or YAML
+        if "card" in s:
+            if s.get("prompt"):
+                raise PlanError(f"clip {clip}: the prompt is written from the card, remove `prompt` from the scene file")
+            s["card"] = self.cards()[clip]
+            place = K.places(self.series)
+            s["prompt"] = "" if K.shape(s["card"], s, place) else self.words(clip, s, place)
+        return s
+
+    def words(self, clip: str, s: dict, place: dict) -> str:
+        try:
+            return K.prompt(s["card"], s, self.lines(clip), place[s["card"]["map"]])
+        except (KeyError, TypeError, ValueError, AttributeError):       # the preflight names what is wrong with the card
+            return ""
+
+    def cards(self) -> dict[str, dict]:
+        """The technical cards of all clips that have one, completed with what continues from the clip before (D-87)."""
+        raw = {}
+        for c, v in self.clips.items():
+            if "scene" in v and self.file(v["scene"]).exists() and (k := yaml.safe_load(self.file(v["scene"]).read_text()).get("card")):
+                raw[c] = k
+        try:
+            return {c: K.inherit(raw, c) for c in raw}
+        except K.CardError as e:
+            raise PlanError(str(e)) from None
+
+    def without_card(self) -> list[str]:
+        """Clips that still have to be generated and have no card."""
+        cards, out = self.cards(), []
+        for c in self.d.get("order", self.clips):
+            if c not in cards:
+                try:
+                    self.raw(c)
+                except PlanError:
+                    out.append(c)
+        return out
 
     def seconds(self) -> int:
         return sum(self.scene(c)["duration"] for c in self.clips)
@@ -48,13 +88,46 @@ class Plan:
         return sorted(out, key=lambda l: l["at"])
 
     def raw(self, clip: str) -> Path:
-        """The take the edit uses: `use` in the plan, else the newest one."""
+        """The take the edit uses: `use` in the plan, else the newest one that did not fail and did not lose the comparison (D-86)."""
         if u := self.clips[clip].get("use"):
             return self.file(u)
         takes = sorted(self.file(self.d.get("takes", "takes")).glob(f"{clip}-v*.mp4"), key=lambda p: int(p.stem.rsplit("-v", 1)[1]))
         if not takes:
             raise PlanError(f"clip {clip}: no take yet")
+        for t in reversed(takes):
+            r = self.file(self.d.get("work", "work")) / f"{t.stem}.json"
+            v = json.loads(r.read_text()).get("review", {}) if r.exists() else {}
+            if v.get("verdict") not in ("FAIL", "RETAKE") and v.get("kept") != "old":
+                return t
         return takes[-1]
+
+    def older(self, clip: str) -> Path | None:
+        """What this take has to beat: the take before it, or the clip it replaces (`replaces: <clip>` in the plan)."""
+        now = self.raw(clip)
+        if r := self.clips[clip].get("replaces"):
+            return self.raw(r)
+        if self.clips[clip].get("use"):              # chosen by hand from finished footage
+            return None
+        name, _, n = now.stem.rpartition("-v")
+        return now.with_name(f"{name}-v{int(n) - 1}.mp4") if name and n.isdigit() and int(n) > 1 and now.with_name(f"{name}-v{int(n) - 1}.mp4").exists() else None
+
+    def twins(self, clip: str) -> list[str]:
+        """Other clips that already show one of this clip's lines: the same moment under another name."""
+        text = lambda c: {" ".join(l["text"].lower().split()) for l in self.lines(c)} - {""}
+        out = []
+        for c in self.clips:
+            if c != clip and text(c) & text(clip):
+                try:
+                    self.raw(c)
+                    out.append(c)
+                except PlanError:
+                    pass
+        return out
+
+    def journal(self) -> Path:
+        """The private journal shared by all episodes, else one next to the ledger."""
+        p = self.file(self.d.get("journal", self.cfg["memory"]["journal"]))
+        return p if p.parent.exists() else self.file(self.d.get("ledger", "ledger.json")).with_name("production-journal.json")
 
     def report(self, clip: str) -> Path:
         return self.file(self.d.get("work", "work")) / f"{self.raw(clip).stem}.json"
@@ -73,6 +146,8 @@ class Plan:
                 continue
             if s["clip"] not in d["clips"]:
                 raise PlanError(f"edit {s['id']}: unknown clip {s['clip']}")
+            if (r := d["clips"][s["clip"]].get("replaces")) and r not in d["clips"]:
+                raise PlanError(f"clip {s['clip']}: replaces unknown clip {r}")
             if not 0 <= s["in"] < s["out"]:
                 raise PlanError(f"edit {s['id']}: bad in/out")
             for l in s.get("say", []):

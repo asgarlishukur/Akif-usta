@@ -4,10 +4,17 @@
 Hər ssenaridən, səs yazısından, video sorğusundan və montajdan əvvəl oxunur. Təfərrüat göstərilən fayllardadır; ziddiyyət olsa, istifadəçinin son sözü üstündür.
 Mənbəyi "dərs" olan bəndlər istifadəçinin sözü yox, birinci seriyadan çıxan texniki nəticədir.
 
+Yoxlanan forması: `../memory/quality.yaml` (meyarlar) və `../memory/problems.yaml` (keçmiş səhvlər). Burada yazılan qaydanı sistem orada tətbiq edir (D-86).
+
 ## 1. İş qaydası
+- Kadr spesifikasiyası və davamlılıq protokolu (istifadəçi, 2026-12-29, D-87): ilk kreditdən əvvəl hər klipin texniki kartı olur (səhnənin vəziyyəti, kamera, saniyəlik hərəkətlər, dialoq, fizika, qonşu klip) və bütün kartlar bir-biri ilə yoxlanır. Kamera dəyişəndə məkan dəyişmir. Məkanın sxemi: `../memory/places.yaml`.
+- İstifadəçi ssenariyə və yaradıcılığa baxır, texniki istehsal və keyfiyyət sistemin məsuliyyətidir (istifadəçi, 2026-12-29).
+- İstifadəçi rejissor, montajçı və keyfiyyət nəzarətçisi deyil: səhvi sistem özü tapır, səbəbini yazır və təkrar etmir (istifadəçi, 2026-12-29). Bir seriyaya 200-dən çox kredit qəbuledilməzdir.
+- Əvvəl pulsuz montaj və səs düzəlişi, sonra bir klipin təkrarı. Bir klip kifayətdirsə, bütün video yenidən yaradılmır. Təsdiqlənmiş kadrlar maksimum işlədilir.
+- Yeni klip köhnəsi ilə yan-yana müqayisə edilir. Açıq daha yaxşı deyilsə, köhnəsi qalır.
 - İstifadəçi yalnız **ssenarini** və **hazır videonu** təsdiqləyir. Aralıq kliplər, xırda təsdiqlər və lazımsız sınaqlar yoxdur (D-78).
 - Ssenari təsdiqlənmədən generasiya başlamır və kredit xərclənmir.
-- Hər seriyanın kredit limiti ayrıca təsdiqlənir: hədəf **55**, maksimum **71**. Aşmaq üçün ayrıca təsdiq alınır. Limit seriyadan seriyaya özü keçmir.
+- Hər seriyanın kredit limiti ayrıca təsdiqlənir. 55/71 limiti 48 saniyəlik format üçün idi; 90 saniyəlik seriyanın limitini istifadəçi hələ təsdiqləməyib, smeta təxminən 95, təkrarlarla 125-ə qədərdir (D-84). Aşmaq üçün ayrıca təsdiq alınır. Limit seriyadan seriyaya özü keçmir.
 - Yalnız alınmayan klip təkrarlanır: klip başına ən çox bir dəfə, sorğu dəyişdirilərək, limit daxilində. Yaxşı kliplər saxlanılır.
 - İstehsal yalnız büdcə limiti və ya kritik problem olanda dayanır. Kredit qənaətinə görə keyfiyyət qurban verilmir.
 - Aylıq 300 AZN limitinə bütün xidmətlər daxildir. Hər ödənişli addımdan sonra xərc və qalıq yazılır.
@@ -29,7 +36,11 @@ Mənbəyi "dərs" olan bəndlər istifadəçinin sözü yox, birinci seriyadan �
 - İşıq, maşın, rekvizit və yerlər kadrdan kadra uyğundur. Sonra lazım olan hər şey ilk kadrdan görünür.
 
 ## 4. Ssenari (Creative Direction, Screenwriter Knowledge)
-- **48 saniyə hekayə** + hazır outro. Outro faylı **6 saniyədir**, istifadəçi onu 2026-12-29-da yenidən təsdiqləyib; kəsilmir və yenidən yaradılmır.
+- Seriya **90 saniyədir** (D-84): **84 saniyə hekayə** + hazır **6 saniyəlik** outro faylı. Outro kəsilmir və yenidən yaradılmır.
+- Məqsəd 90 saniyəyə daha çox söz yerləşdirmək deyil, 90 saniyəlik maraqlı komediya yaşatmaqdır. Hekayə süni dialoqla və lazımsız səhnə ilə uzadılmır; hadisə inkişaf edir, situasiyalar və gözlənilməz dönüşlər artır.
+- Mimikaya, baxışa, reaksiyaya və təbii pauzaya ayrıca vaxt verilir. Hər saniyədə danışıq olmur: bəzən Akifin baxışı replikadan gülməlidir. Dialoq tələsik oxunmur. Bələdçi: seriyada təxminən 60-105 söz.
+- Əsas avtomobil zarafatı ilə yanaşı hər seriyada **2-3 kiçik situasiya komediyası** olur.
+- Tövsiyə olunan quruluş (sərt şablon deyil, hekayənin axarı üstündür): 0-5 hook · 5-20 başlanğıc · 20-40 problemin inkişafı · 40-60 komik situasiyalar və dönüş · 60-80 kulminasiya · 80-84 final zarafatı · 84-90 outro. Final gözlənilməz, güclü və yaddaqalandır.
 - Açılış hadisənin ən vurucu anıdır, sonra əvvələ qayıdılır və həmin səhnəyə təbii çatılır. İkinci dəfə səhnə yeni məlumatla davam edir. Hook final zarafatını açmır. Hook üçün ayrıca klip yaradılmır.
 - Əvvələ keçid hər seriyada başqadır. Hər 10-15 saniyədə yeni nəsə olur. Salamlaşma, uzun giriş, boş replika yoxdur.
 - Seriya müstəqil baxılır, mövzusu maşındır, hadisə həmin seriyada bitir, məntiqi möhkəmdir. Mem başlanğıcdır, zarafat deyil.
@@ -65,19 +76,29 @@ Mənbəyi "dərs" olan bəndlər istifadəçinin sözü yox, birinci seriyadan �
 - Eyni səhnənin əvvəlki klipi video referans kimi verilmir.
 - Bir neçə nəfər danışanda hər kəs öz kadrında, növbə ilə danışır; replikalar üst-üstə düşmür, səslər və dodaqlar qarışmır.
 - Seriyanın maşınının modeli, rəngi, diskləri və detalları, müvəqqəti personajların üzü və geyimi bütün səhnələrdə eynidir: hər biri üçün bir referans hazırlanır və hər klipə o əlavə olunur.
-- Əşyaların fizikası təbiidir: çəki, sürtünmə, tarazlıq. Heç nə uçmur, sürüşmür, öz-özünə yox olmur.
+- Əşyaların fizikası təbiidir: çəki, sürtünmə, tarazlıq. Heç nə uçmur, sürüşmür, öz-özünə yox olmur. Kapotun üstündəki əşya kapotun eyni nöqtəsində qalır və yalnız onunla birlikdə qalxır (istifadəçi, "Kirvə").
+- **Pnevmatik asqı** (istifadəçi, "Kirvə"): yalnız qabaq yox, bütün kuzov yerə paralel və tədricən, normal hündürlüyünə qədər qalxır. Təkərlər yerdə qalır, maşın həddindən artıq hündür olmur, proporsiyası dəyişmir.
+- **Telefon səhnəsi** (istifadəçi, "Kirvə"): nömrə yığılır, zəng çalır, cavab verilir, reaksiya gəlir. Heç bir addım buraxılmır, komik pauzaya vaxt qalır.
+- Danışmayanların ağzı bağlıdır, onlar mimika ilə reaksiya verir. Səs olmayan yerdə mənasız dodaq hərəkəti qətiyyən olmur (istifadəçi, "Kirvə").
 - Dərs: rekvizit hekayədən çıxandan sonra referansı da çıxarılır; əks halda model onu geri qaytarır.
 - Dərs: "qapı çərçivəsindən keçib" kimi hərəkət yazılmır, çərçivə üzü örtür. Qapının açıq və kadrdan kənarda olduğu yazılır.
+- Dərs ("Kirvə"): maşının vəziyyəti dəyişirsə (yatır, qalxır), başlanğıc vəziyyətin öz referansı verilir və sorğuda başlanğıc və son vəziyyət ayrıca yazılır. Yalnız söz kifayət etmir.
+- Dərs ("Kirvə"): maşın içi kadrda sükanın kimin qabağında olduğu və hansı pəncərədən baxıldığı yazılır. Lövhəsi olan referans yalnız o lövhə lazım olanda verilir.
 - Dərs: təhlükəsizlik rədd cavabı səhv ola bilər; kredit qayıdır, sorğu başqa sözlə yazılır.
 
 ## 9. Montaj, səs fonu, musiqi
 - **Keyfiyyət yoxlamasından keçməyən klip final montaja daxil edilmir.**
 - Sürprizi kamera açır: finaldakı zarafat nə hookda, nə də kadrın əvvəlində görünür.
 - Kadrda təsdiqlənmiş səs yazısı qalır və dodaqlara söz-söz oturdulur; klipin öz danışığı istifadə olunmur.
+- Dərs ("Kirvə"): səs dodağa oturdulanda ən çox 6% sürətlənir. Sığmırsa, əvvəl sözlər arasındakı pauza qısaldılır, sonra son söz növbəti kadrın üstünə keçirilir.
+- Dərs ("Kirvə"): kiçik ləkə qüsuru kadr-kadr, pulsuz təmizlənə bilər; klip buna görə yenidən çəkilmir.
+- Dərs ("Kirvə", 90 saniyə): köhnə klipləri təzələrlə birləşdirəndə hər iki dostun kadrın hansı tərəfində durduğu sorğuda açıq yazılır ("solda", "sağda", "yerini dəyişmir"); yoxsa qonşu kadrlarda yerlərini dəyişirlər.
+- Dərs ("Kirvə", 90 saniyə): təkrar görünən əşyanın (tort, şam) rəngi və forması hər sorğuda eyni sözlərlə və referansla verilir.
+- Dərs ("Kirvə", 90 saniyə): replikanın tempi istehsaldan əvvəl ölçülür: saniyədə 5,8 hecadan yuxarı tələsik eşidilir, 4-5 heca sakit danışıqdır. Pıçıltının altında musiqi və radio çox zəif olur.
 - Fonda sakit, real qaraj və həyət səsi. Yad danışıq, mırıltı, süni effekt yoxdur.
 - Musiqi yalnız SERIES_MUSIC_01-dir: keçidlərdə qısa səs, danışığın altında çox zəif fon. Ən güclü zarafatda susur, outronun üstünə qoyulmur (D-80).
 - Son replikadan sonra, outrodan əvvəl ən azı **1 saniyə sakit reaksiya** qalır (birinci seriyada çatmırdı).
-- 9:16 tam ekran kəsimdir. Bulanıq zolaqlar **yoxdur**. Üz, əl və zarafatı daşıyan əşya kəsilmir.
+- Format **yalnız horizontal 16:9**-dur (D-84). 9:16 versiya hazırlanmır.
 
 ## 10. Göstərməzdən əvvəl yoxlama
 - [ ] Hər replikada dodaqlar səslə kadr-kadr tutuşdurulub; düzgün adam danışır.
@@ -86,8 +107,8 @@ Mənbəyi "dərs" olan bəndlər istifadəçinin sözü yox, birinci seriyadan �
 - [ ] Kamera nə donur, nə qaçır; danışmayanlar canlıdır.
 - [ ] Rekvizit, geyim, maşın və işıq kadrlar arasında uyğundur.
 - [ ] Zarafatı daşıyan hərəkət səssiz də başa düşülür.
-- [ ] Hekayə 48 saniyədir, sonda sakit an var, outro toxunulmayıb.
-- [ ] 16:9 və 9:16 tam keyfiyyətdə, üstəgəl telefon üçün yüngül nüsxə (10-12 MB-dan az).
+- [ ] Hekayə 84 saniyə, seriya outro ilə 90 saniyədir, sonda sakit an var, outro toxunulmayıb.
+- [ ] 16:9 tam keyfiyyətdə, üstəgəl telefon üçün yüngül nüsxə (10-12 MB-dan az).
 - [ ] Qüsurlar gizlədilmir, hər meyar ayrıca qiymətləndirilir. Xərc və qalıq yazılıb.
 
 ## 11. Təqdimat

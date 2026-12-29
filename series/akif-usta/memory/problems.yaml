@@ -1,0 +1,631 @@
+# İstehsal yaddaşı: hər problem bir dəfə yazılır, bir daha baş verməməlidir (D-86).
+#
+# Oxuyan: `python -m akif.episode preflight` (generasiyadan əvvəl, səhnəyə uyğun olanları özü seçir) və hər yeni söhbət.
+# Yazan: `verdict`, `fixed`, `feedback` əmrləri əvvəlcə private jurnala avtomatik yazır; təsdiqlənmiş dərs bura köçürülür (docs/EPISODE_PIPELINE.md).
+#
+# status   PROVEN    düzəliş işləyib: istifadəçi bəyənib və ya ölçü / kadr yoxlaması göstərib
+#          UNPROVEN  düzəliş məntiqlidir, amma hələ sınanmayıb
+#          REJECTED  yanaşma özü rədd edilib, yalnız qadağa kimi qalır
+# cause.known  yes = yoxlanıb · likely = ən inandırıcı izah, sübut yoxdur · no = bilinmir
+# failed_fixes = sınanıb və alınmayıb. HEÇ VAXT qayda deyil, təkrar təklif edilmir.
+# when     səhnə etiketlərindən biri uyğundursa dərs bu səhnəyə aiddir (`tags` və kodda hesablananlar: always, vehicles, silent, speakers, two_people,
+#          two_speakers, multi_shot, retake, personaj kodu)
+# scope    general   hər seriyaya, hər hekayəyə aid ümumi qayda (məsələn: əşya qoyulduğu səthlə təmasını itirmir)
+#          series    AKİF USTA-nın daimi personaj və məkanlarına aid qayda
+#          episode   yalnız bir hekayəyə aiddir (`episode: <id>`), başqa seriyada tətbiq olunmur
+# cases    ümumi qaydanın bir hekayədəki konkret forması (məsələn: tort kapotda), yalnız həmin seriyada göstərilir
+# by_card  sualın cavabı texniki kartdadır (D-87), ayrıca yazılmır
+# forbid   promptda olarsa sorğu bloklanır · require: promptda yoxdursa bloklanır · ask: cavabı səhnə faylında (`check.answers`) yazılmalıdır
+# good_prompt / bad_prompt = promptun həlledici hissəsi. Tam promptlar private layihə fayllarında, klipin yanındadır.
+# bad_sha = uğursuz promptun izi: həmin prompt bir daha göndərilə bilməz.
+
+tags:
+  vehicle_rise: "suspension (?:fires|wakes|lifts|starts)|\\b(?:suv|car|sedan|body|bonnet)\\b[^.\\n]{0,60}\\b(?:rises?|rising|climbs|lifts itself|shoots up)\\b"
+  vehicle_state: "low reference|on its belly|normal reference|air suspension|\\bsunken\\b"
+  vehicle_moves: "\\b(?:car|suv|sedan|truck)\\b[^.\\n]{0,80}\\b(?:rolls|drives|turns|passes|moves off|comes in)\\b|driver's window of the moving"
+  prop_on_vehicle: "\\b(?:cake|glass|cup|box|tool)\\b[^.\\n]{0,60}\\bbonnet\\b|bonnet[^.\\n]{0,60}\\b(?:cake|glass|cup|box|tool)\\b"
+  repeated_prop: "\\b(?:cake|candle|relay|photo|photos|film|phone)\\b"
+  vehicle_interior: "steering wheel|passenger seat|in the cab|driver's seat"
+  phone: "\\bphone\\b"
+  doorway: "door frame|doorway|open door|driver's door"
+  crowd: "\\bpass(?:es|ing)? (?:by|in front)|glid\\w+ past|slides past"
+  laugh: "\\blaugh|\\bchuckl|\\bgiggl"
+  cat: "\\b(?:tom)?cat\\b"
+  smudge: "\\bsmudge\\b"
+  close: "close-up"
+  tow: "\\btow(?:ing)?\\b[^.\\n]{0,40}\\brope\\b|\\btow rope\\b"
+  sign: "\\bsigns?\\b"
+
+problems:
+
+# ---------- avtomobil və fizika ----------
+- id: suspension-front-only
+  category: vehicles
+  scope: general
+  problem: Pnevmatik asqı işləyəndə yalnız maşının qabağı qalxır, həddindən artıq hündür olur, maşının proporsiyası dəyişir.
+  where: ["Kirvə 90 s, klip K v1, 3,1-5,7 s"]
+  cause: {known: likely, text: "Prompt sıçrayış istəyirdi («bir güclü təkanla atılır», «təkərin üstündə böyük boşluq», «başlarının üstünə»). Model bunu yalnız görünən qabaq təkərin yanında icra etdi."}
+  fix: 48 saniyəlik versiyanın 5 v2 kadrı bərpa edildi (0 kredit). Orada kuzov aşağı referansdan normal referansa qədər rəvan və bərabər qalxır.
+  result: 5 v2-də kuzov və tort birlikdə qalxır, təkər yerdədir (kadr izləməsi ilə ölçülüb). Klipdə maşının yalnız qabaq yarısı görünür.
+  status: PROVEN
+  good_prompt: "the whole body of the SUV rises, smoothly and evenly, clearly visible against the wheel and the truck behind: the tyre comes out of the wheel arch ... The wheels stay on the ground."
+  bad_prompt: "the whole body of the SUV shoots up in one strong, smooth push and stops high, with a small soft bounce ... a big dark gap opens above the tyre ... past their noses, above their heads"
+  bad_sha: ["6a543511a686e6a9"]   # K-v1
+  rule: Maşın öz normal hündürlüyünə qədər, qabağı və arxası birlikdə, yerə paralel və tədricən qalxır. Təkərlər yerdə qalır, sıçrayış, silkələnmə, normadan hündür dayanma yoxdur.
+  check: Preflight sıçrayış sözlərini bloklayır və «evenly», «front and rear», «on the ground» tələb edir. Klipdən sonra `track` qabaq və arxa nöqtənin birlikdə qalxmasını ölçür.
+  when: [vehicle_rise]
+  forbid: ["shoots? up", "strong,? (?:smooth )?push", "\\bbounce", "above their heads", "big dark gap", "jumps? up", "springs? up"]
+  require:
+    - {any: ["evenly", "\\blevel\\b", "parallel"], say: "kuzov bərabər (evenly / level) qalxır"}
+    - {any: ["front and rear", "front and (?:the )?back", "all four corners"], say: "qabaq və arxa birlikdə (front and rear together)"}
+    - {any: ["(?:wheels?|tyres?) (?:all )?stays? on the ground", "tyres? staying on the ground"], say: "təkərlər yerdə qalır (the wheels stay on the ground)"}
+    - {any: ["normal (?:full |ride )?height", "normal reference"], say: "qalxma normal hündürlükdə dayanır (normal height)"}
+
+- id: vehicle-state-needs-reference
+  category: vehicles
+  scope: general
+  problem: Maşının vəziyyəti dəyişməli idi (yatır, qalxır), amma kadrda dəyişiklik görünmədi.
+  where: ["Kirvə 48 s, klip 5 v1"]
+  cause: {known: "yes", text: "Yatmış vəziyyət yalnız sözlə yazılmışdı, referans maşını normal hündürlükdə göstərirdi."}
+  fix: Yatmış vəziyyət üçün ayrıca referans şəkli hazırlandı, promptda başlanğıc və son vəziyyət ayrıca yazıldı.
+  result: 5 v2-də maşın aydın görünən şəkildə, rəvan qalxır.
+  status: PROVEN
+  good_prompt: "AT THE START it lies on its belly exactly as in the low reference ... AT THE END OF SHOT 1 it stands tall as in the normal reference"
+  bad_prompt: "Its air suspension has failed: the whole body has sunk evenly right down ... slowly and smoothly rises on its own wheels by about a hand's width"
+  bad_sha: ["dd9a7a00eaa2be02"]   # 5-v1
+  rule: Vəziyyəti dəyişən maşın və ya əşya üçün hər vəziyyətin öz referansı verilir, başlanğıc və son vəziyyət promptda ayrıca yazılır.
+  check: Preflight «at the start» və «at the end / from» sözlərini, həm də iki maşın referansını tələb edir.
+  when: [vehicle_rise]
+  require:
+    - {any: ["at the start", "in shot 1 it"], say: "başlanğıc vəziyyət (AT THE START ...)"}
+    - {any: ["at the end", "from the end of"], say: "son vəziyyət (AT THE END ...)"}
+  vehicles_min: 2
+
+- id: prop-leaves-its-place
+  category: vehicles
+  scope: general
+  problem: Kapotun üstündəki tort havaya uçur kimi görünür, kapotdan ayrı hərəkət edir.
+  where: ["Kirvə 90 s, klip K v1, 3,1-5,7 s"]
+  cause: {known: likely, text: "Prompt tortu kişilərin başından yuxarı göndərirdi və onun kapotda sabit qaldığı yer yazılmamışdı."}
+  fix: 5 v2 kadrı bərpa edildi (0 kredit).
+  result: Tort kapotun eyni nöqtəsində qalır (izləmə ilə ölçülüb), istifadəçi köhnə versiyanı daha təbii sayır.
+  status: PROVEN
+  good_prompt: "the bonnet climbs, and the heavy cake rides up with it, steady on its plate"
+  bad_prompt: "The heavy cake rides up with the bonnet, steady on its plate, past their noses, above their heads"
+  rule: Üstünə əşya qoyulan səth tərpənəndə əşya həmin səthin eyni nöqtəsində qalır, onunla eyni sürətlə hərəkət edir, uçmur, sürüşmür. Bu, promptda yazılır.
+  check: Preflight «same spot» və ya oxşar ifadə tələb edir; klipdən sonra `track` əşya ilə səthin bir-birinə görə sürüşməsini ölçür.
+  when: [prop_on_vehicle+vehicle_rise]
+  cases:
+    - {episode: kirve, rule: "Tort kapotun ortasındadır və bütün seriya boyu orada qalır."}
+  require:
+    - {any: ["same (?:spot|place|point) (?:of|on) (?:the|its) \\w+", "never (?:slides|leaves) "], say: "əşya eyni nöqtədə qalır (stays on the same spot of the surface)"}
+
+- id: steering-wheel-wrong-person
+  category: vehicles
+  scope: general
+  problem: Sükan sərnişinin qabağında göründü.
+  where: ["Kirvə 48 s, klip 1 v1"]
+  cause: {known: "yes", text: "Kimin sükan arxasında, kimin yaxın pəncərədə olduğu qarışıq yazılmışdı, maşının hansı tərəfinin göründüyü deyilməmişdi."}
+  fix: "«Sol tərəfi görürük, sürücü bizə ən yaxındır, yeganə sükanın arxasında; sərnişinin qabağında sükan yoxdur» yazıldı."
+  result: 1 v2 düzgün çıxdı.
+  status: PROVEN
+  good_prompt: "We see its LEFT side, the driver's side. The driver sits nearest to us, right behind the only steering wheel ... The owner sits beyond him on the passenger seat, with no wheel in front of him"
+  bad_prompt: "The tow-truck driver sits behind the steering wheel on the far side of the cab ... The car owner sits beside him at the near window"
+  bad_sha: ["02fe0b9cb06de5b7"]   # 1-v1
+  rule: Maşın içi kadrda hansı tərəfin göründüyü, yeganə sükanın kimin qabağında olduğu yazılır.
+  check: "Preflight sual verir: hansı tərəf, kim sükanda. Klipdə göz yoxlaması."
+  when: [vehicle_interior]
+  ask: Maşının hansı tərəfi görünür, yeganə sükan kimin qabağındadır, sərnişin harada oturur?
+
+- id: vehicle-side-flips
+  category: vehicles
+  scope: general
+  problem: Eyni səhnənin qonşu kadrlarında maşının başqa tərəfi görünür, maşın əks istiqamətə baxır.
+  where: ["Kirvə 90 s, klip T v1, 7,4-12 s"]
+  cause: {known: likely, text: "Üçüncü kadrın baxış tərəfi maşına görə yox, yalnız adamlara görə yazılmışdı."}
+  fix: "Səhv hissə işlədilmədi. E klipində əvvəlki kadrın şəkli əlavə edildi; sonra montajda P klipinin düzgün kadrları bərpa olundu."
+  result: Maşın düzgün tərəfdən görünür, amma E klipi telefon üçün çox tələsik çıxdı.
+  status: PROVEN
+  good_prompt: "Eyni tərəf əvvəlki kadrın şəkli ilə bağlanıb (WINDOW referansı)"
+  bad_prompt: "both in one picture from the side, a medium wide shot, the owner standing on the LEFT"
+  rule: Hər kadrda maşının hansı tərəfinin göründüyü və burnunun hansı yana baxdığı yazılır. Kamera bir xəttin bir tərəfində qalır.
+  check: "Preflight sual verir. Klipdə qonşu kadrla yan-yana göz yoxlaması."
+  when: [vehicle_interior+multi_shot, vehicle_moves+multi_shot]
+  by_card: true
+  ask: Hər kadrda maşının hansı tərəfi görünür və burnu hansı yana baxır? Kadrdan kadra dəyişmir?
+
+- id: removed-prop-returns
+  category: vehicles
+  scope: general
+  problem: Hekayədə çıxarılmış əşya (plyonka) növbəti kadrda yerinə qayıtdı.
+  where: ["Plyonka, klip 3B v1"]
+  cause: {known: "yes", text: "Həmin yerin köhnə vəziyyətini göstərən referans hələ sorğuya əlavə olunurdu."}
+  fix: Köhnə vəziyyətin referansı çıxarıldı, yer kadra salınmadı.
+  result: 3B v2 yaxşı alındı.
+  status: PROVEN
+  good_prompt: "The steering wheel and the controls are not shown."
+  bad_prompt: "the camera glides from the apprentice's hand on the stalk to the mechanic's face (köhnə qolun şəkli əlavə olunub)"
+  bad_sha: ["df0307c499d4fe9c"]   # 3B-v1
+  rule: Hər referans səhnənin o anındakı vəziyyəti göstərir. Hekayədən çıxan əşyanın referansı da çıxır.
+  check: "Preflight sual verir: əlavə olunan şəkillərdə artıq olmayan nəsə varmı?"
+  when: [repeated_prop]
+  ask: Əlavə olunan referanslar əşyaların məhz bu andakı vəziyyətini göstərirmi (rəng, forma, yanır / sönüb, var / yoxdur)?
+
+- id: held-prop-vanishes
+  category: vehicles
+  scope: general
+  problem: Personajın əlindəki əşya növbəti kadrda yoxa çıxır (sürücü telefonla danışırdı, bir kadr sonra əlində telefon yoxdur).
+  where: ["Kirvə 90 s, klip P v1, 4-cü kadr, 10,3-12 s"]
+  cause: {known: "no", text: "Promptda «each with a phone at his ear» yazılmışdı, model bunu bir nəfər üçün yerinə yetirmədi."}
+  fix: Həmin hissə kəsildi, yerinə E klipinin 4,0-6,0 s səssiz baxışı qoyuldu (0 kredit).
+  result: Hazır montajda səhnə davamlıdır (kadr yoxlaması), istifadəçinin rəyi gözlənilir.
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: "both in one picture from the side ... each with a phone at his ear"
+  rule: Əldə tutulan əşya hər kadrda, hər adam üçün ayrıca yazılır (kim, hansı əldə). Kəsimdən əvvəlki və sonrakı kadr yan-yana yoxlanır.
+  check: "Preflight sual verir; klipdə «physics» və «prop-look» meyarları."
+  when: [phone+multi_shot, repeated_prop+multi_shot]
+  by_card: true
+  ask: Hər kadrda kimin əlində nə var və hansı əldədir? Kadrdan kadra itmir?
+
+- id: prop-look-changes
+  category: vehicles
+  scope: general
+  problem: Təkrar görünən əşyanın rəngi və forması kliplər arasında dəyişir (tort ağ / krem, şam qızılı / rəngli).
+  where: ["Kirvə 90 s, klip B v1", "Kirvə 48 s, klip 5 v2 (şam)"]
+  cause: {known: "yes", text: "Əşya yalnız sözlə, hər klipdə bir az fərqli yazılmışdı, referansı yox idi."}
+  fix: Tort üçün bir referans hazırlandı, bütün promptlarda eyni sözlər işlədildi; köhnə kliplərdə rəng montajda düzəldildi (0 kredit).
+  result: B v1 rəng düzəlişindən sonra uyğunlaşdı.
+  status: PROVEN
+  good_prompt: "the cake of the cake reference: low, round, pale cream, on a white plate, with one gold candle in the shape of the number 10 and one small flame"
+  bad_prompt: "a round white cream cake on a plate, with one lit candle in the shape of the number 10"
+  rule: İki klipdən çox görünən əşyanın bir referansı və bir cümləlik dəyişməz təsviri olur. Rəng fərqi generasiya ilə yox, montajda düzəldilir.
+  check: "Preflight sual verir; klipdə əvvəlki kadrla yan-yana göz yoxlaması."
+  when: [repeated_prop]
+  ask: Təkrar görünən əşyanın öz referansı varmı və təsviri əvvəlki kliplərdəki ilə eyni sözlərdirmi?
+
+- id: wrong-sign
+  category: vehicles
+  scope: series
+  problem: Emalatxanada səhv lövhə göründü.
+  where: ["Kirvə 48 s, klip 1 v1"]
+  cause: {known: "yes", text: "Qonşu dükanın lövhəsini göstərən bucaq referans kimi əlavə olunmuşdu."}
+  fix: Lövhəsiz bucaq seçildi, «no signs in the picture» yazıldı.
+  result: 1 v2 düzgün çıxdı.
+  status: PROVEN
+  good_prompt: "in front of a red lift post inside the wide open doorway of his own workshop ... no signs in the picture"
+  bad_prompt: "the mechanic standing in the open doorway of his workshop (lövhəli bucaq əlavə olunub)"
+  rule: Lövhəsi görünən referans yalnız həmin lövhə hekayəyə lazım olanda verilir.
+  check: Klipdə göz yoxlaması (meyar «place»).
+  when: [doorway]
+  ask: Seçilmiş məkan bucağında hansı lövhələr görünür və onlar bu səhnədə düzgündürmü?
+
+# ---------- dialoq, dodaq, səs ----------
+- id: silent-lips-move
+  category: dialogue
+  scope: general
+  problem: Danışmayan personajın dodaqları replika varmış kimi tərpənir.
+  where: ["Kirvə 90 s: K, G, F, E, T (yoxlama işarələmişdi, amma ümumi qeydlə keçirilmişdi)", "Kirvə 48 s: 1, 5, 7"]
+  cause: {known: likely, text: "Bəzisi təbəssümdür, bəzisi yad ağız hərəkəti. Əsas səbəb proses idi: işarə olunan anlar bir-bir baxılmadan «bütün kadrlara baxıldı» yazılıb keçirilmişdi."}
+  fix: İndi hər işarə olunan an üçün ayrıca cavab yazılmadan klip qəbul edilmir; səssiz anlardakı ağız hərəkəti ayrıca ölçülür.
+  result: Yoxlama köhnə kliplərdə işləyir; prompt tərəfində düzəliş hələ generasiya ilə sınanmayıb.
+  status: UNPROVEN
+  good_prompt: "Only the one who speaks moves his lips; everyone else keeps his mouth closed, but stays alive: he breathes, blinks and follows the action with his eyes."
+  bad_prompt: null
+  rule: Səs olmayan yerdə heç kimin ağzı danışıq kimi tərpənmir. Danışmayanlar təbii mimika ilə reaksiya verir, ağızları bağlıdır.
+  check: "Preflight cümləni tələb edir. `check` hər üzün səssiz anlardakı ağız hərəkətini saniyə ilə göstərir, hər biri ayrıca cavablandırılır."
+  when: [silent, speakers]
+  require:
+    - {any: ["mouths? (?:stays? |is |are )?closed", "keeps? (?:his|her|their) mouths? closed", "closed-mouth"], say: "danışmayanların ağzı bağlıdır (keeps his mouth closed)"}
+
+- id: silent-people-frozen
+  category: dialogue
+  scope: general
+  problem: Danışmayan personajlar donub qalır.
+  where: ["Outro, 7-ci versiya"]
+  cause: {known: "yes", text: "Promptda onların nə etdiyi yazılmamışdı, yalnız ağızlarının bağlı qalması istənirdi."}
+  fix: "«Nəfəs alır, göz qırpır, danışana baxır» yazıldı."
+  result: Təsdiqlənmiş outro bununla hazırlandı.
+  status: PROVEN
+  good_prompt: "stays alive: he breathes, blinks and follows the action with his eyes"
+  bad_prompt: "the others stay silent and do not move"
+  rule: Danışmayan hər personajın kiçik canlı hərəkəti var (nəfəs, göz qırpma, baxış).
+  check: Preflight tələb edir; klipdə göz yoxlaması.
+  when: [silent]
+  forbid: ["stands? (?:completely |perfectly )?(?:still|motionless|frozen)", "do(?:es)? not move at all"]
+  require:
+    - {any: ["breath", "blink", "\\blooks?\\b", "\\bwatch", "\\blistens?\\b", "\\beyes\\b"], say: "susanların canlı reaksiyası (breathes, blinks, looks ...)"}
+
+- id: lips-off-the-line
+  category: dialogue
+  scope: general
+  problem: Ağız səsdən əvvəl bağlanır və ya söz dodaqdan yüzlərlə millisaniyə aralı düşür.
+  where: ["Kirvə 90 s, klip T v1, 1-ci kadr, 2,6-3,2 s", "Kirvə 90 s, klip Q v2 (bir söz 547 ms)"]
+  cause: {known: "no", text: "Model replikanı öz sürəti ilə oynayır; dəqiq səbəb məlum deyil."}
+  fix: "T-nin yerinə P klipinin 1-ci kadrı qaytarıldı (0 kredit)."
+  result: P kadrında dodaqlar replikaya uyğundur (kadr-kadr göz yoxlaması).
+  status: PROVEN
+  good_prompt: "Lip movements match these words precisely and stop when each line ends."
+  bad_prompt: null
+  failed_fixes: ["Yoxlamanın işarəsini ümumi «əla» qeydi ilə keçmək"]
+  rule: Replika təsdiqlənmiş yazıdan söz-söz dodağa oturdulur. 120 ms-dən çox qalan fərq qəbul edilmir, əvvəl başqa çəkilişdəki eyni replika yoxlanır.
+  check: "`check` hər sözün fərqini ölçür; `finish` hazır faylda yenidən ölçür."
+  when: [speakers]
+  require:
+    - {any: ["lip movements match"], say: "«Lip movements match these words precisely and stop when each line ends»"}
+
+- id: rushed-speech
+  category: dialogue
+  scope: general
+  problem: Danışıq tələsik səslənir, replika ayrılmış vaxta sıxılıb.
+  where: ["Kirvə 48 s, bir neçə replika", "Kirvə 90 s, klip P (telefon səhnəsi)"]
+  cause: {known: "yes", text: "Tempi generasiyadan əvvəl ölçülmürdü; uzun replika qısa kadra yazılırdı."}
+  fix: Tələsik replikalar sakit tempdə yenidən yazıldı, kadrlar uzadıldı.
+  result: 90 saniyəlik versiyada saniyədə 4-5 heca ilə sakit danışıq alındı.
+  status: PROVEN
+  good_prompt: "Nobody hurries: they speak slowly and naturally, with real pauses, and listen to each other."
+  bad_prompt: null
+  failed_fixes: ["Səsi montajda 6 %-dən çox sürətləndirmək"]
+  rule: Replika saniyədə ən çox 5,8 heca, adətən 4-5 heca ilə deyilir. Sığmırsa, söz və ya kadr dəyişir, səs sürətləndirilmir.
+  check: Preflight yazının hecalarını və müddətini ölçür, sığmayanı bloklayır.
+  when: [speakers]
+
+- id: turkish-speech
+  category: dialogue
+  scope: series
+  problem: Personaj türk tələffüzü ilə danışır.
+  where: ["Su pompası sınağı (Seedance 2.6 Flash)", "Outro v3, «Patrondan soruş»", "Yusifin ilk səsi"]
+  cause: {known: "yes", text: "Başqa model; ElevenLabs sorğusunda dil kodu yox idi; uzun ingilis səs göstərişi."}
+  fix: "Yalnız Muse; dil kodu «az»; 1-2 sözlük səs göstərişi; təsdiqlənmiş yazı dodağa oturdulur, klipin öz səsi işlədilmir."
+  result: Təsdiqlənmiş səslər və outro bununla hazırlandı.
+  status: PROVEN
+  good_prompt: "The spoken language is Azerbaijani, everyday Baku speech, exactly as recorded in @Audio1, never Turkish."
+  bad_prompt: null
+  rule: Dil promptda açıq yazılır, səs yalnız təsdiqlənmiş yazıdandır. Tələffüz haqqında son söz istifadəçinindir.
+  check: Preflight cümləni tələb edir. Tələffüzü sistem eşitmir, istifadəçiyə «yoxlanmayıb» kimi yazılır.
+  when: [speakers]
+  require:
+    - {any: ["azerbaijani"], say: "«The spoken language is Azerbaijani ... never Turkish»"}
+    - {any: ["copy the audio"], say: "«Copy the audio from @Audio1 as is.»"}
+
+- id: laugh-added-later
+  category: dialogue
+  scope: general
+  problem: Kadrda gülüş görünür, səsi yoxdur; sonradan əlavə olunan gülüş başqasının səsi kimi eşidilir.
+  where: ["Çirkli pompa v2, v3, v4, v5"]
+  cause: {known: "yes", text: "Gülüş replikadan ayrı yazılmışdı."}
+  fix: Replika, nəfəs və gülüş bir fasiləsiz yazıda, videodan əvvəl yazıldı (v6).
+  result: v6 qəbul edildi (istifadəçi - «hardasa okdu»).
+  status: PROVEN
+  good_prompt: "line. [low chuckle in the same voice] Hı-hı, hı-hı."
+  bad_prompt: "ayrıca yazılmış «Hi-hi-hi» gülüşü"
+  failed_fixes: ["Ayrıca yazılmış gülüşü yapışdırmaq (v3)", "Eyni yazıdan kəsib yerinə qoymaq (v4)", "Tonunu alçaltmaq (v5)"]
+  rule: Görünən hər gülüş və ah səs yazısında replika ilə birlikdə olur. Yazıda yoxdursa, promptda səsli gülüş istənmir.
+  check: "Preflight sual verir: bu gülüş yazıda varmı?"
+  when: [laugh]
+  ask: Görünən gülüş və ya ah təsdiqlənmiş yazıda replika ilə bir yerdə varmı? Yoxdursa, səssiz təbəssümlə əvəz et.
+
+- id: artificial-acting
+  category: dialogue
+  scope: general
+  problem: Aktyorluq süni çıxır, personaj ifadə lövhəsini hərfi təkrarlayır.
+  where: ["Outro v3"]
+  cause: {known: "yes", text: "Saniyə-saniyə mimika göstərişləri və ifadə lövhəsinin çoxlu üzləri."}
+  fix: Qısa prompt, vəziyyət və istək yazıldı, yalnız sakit üz referansı verildi.
+  result: Təsdiqlənmiş outro.
+  status: PROVEN
+  good_prompt: "The driver turns to him and asks, shaken, like a man whose holiday has been spoiled."
+  bad_prompt: "at 1.2 s he raises the left eyebrow, at 1.6 s the corner of the mouth goes up ..."
+  rule: Personajın nə istədiyi və nə hiss etdiyi yazılır, saniyə-saniyə mimika yazılmır.
+  check: Preflight «at 1.2 s he raises» tipli göstərişi bloklayır.
+  when: [always]
+  forbid: ["at \\d+(?:\\.\\d+)? ?s(?:ec|econds)?,? (?:he|she|the \\w+) (?:raises|lifts|blinks|smiles|frowns|tilts)"]
+
+# ---------- personajlar ----------
+- id: face-from-generated-still
+  category: characters
+  scope: general
+  problem: Akifin üzü şişmiş, qızarmış və yaşlı çıxdı.
+  where: ["Outro v4"]
+  cause: {known: "yes", text: "Üz referansı generasiya olunmuş klipdən götürülmüş kadr idi."}
+  fix: Yalnız MASTER şəklin yuxarı-sol pozası üz referansı oldu.
+  result: Sonrakı kliplərdə üz düzgündür.
+  status: PROVEN
+  good_prompt: "the only correct face: exact features, skin tone, lively eyes and sweet smile"
+  bad_prompt: null
+  rule: Üz referansı yalnız təsdiqlənmiş MASTER şəkildəndir. Generasiya olunmuş klipin kadrı üz referansı olmur.
+  check: Reyestrdən kənar və təsdiqlənməmiş referansı sorğu qurucusu bloklayır.
+  when: [always]
+
+- id: features-bleed
+  category: characters
+  scope: general
+  problem: Bir personajın əlaməti digərinə keçdi (Akifin bığı qara oldu).
+  where: ["Kirvə 90 s, klip A v1"]
+  cause: {known: likely, text: "Kadrda həm boz bığlı usta, həm qara bığlı sürücü var idi; fərqləri promptda yazılmamışdı."}
+  fix: Hər üzün fərqli əlaməti ayrıca yazıldı.
+  result: A v2-də bığ düzgündür.
+  status: PROVEN
+  good_prompt: "FACES, exactly as in their own references: the mechanic's moustache is the SAME LIGHT GREY as his beard, never black; only the tow-truck driver has a black moustache."
+  bad_prompt: "(üzlərin fərqi yazılmayıb)"
+  bad_sha: ["8a53e2eaee87c6e6"]   # A-v1
+  rule: İki və daha çox oxşar əlamətli (bığ, saqqal, geyim rəngi) adam bir kadrdadırsa, kimin nəyi olduğu ayrıca yazılır.
+  check: "Preflight sual verir; klipdə göz yoxlaması."
+  when: [two_people]
+  ask: Kadrdakı adamların qarışa biləcək əlamətləri (bığ, saç, geyim rəngi) promptda ayrı-ayrı yazılıbmı?
+
+- id: people-swap-sides
+  category: characters
+  scope: general
+  problem: Qonşu kadrlarda personajlar yerlərini dəyişdi.
+  where: ["Kirvə 90 s, klip Q v1"]
+  cause: {known: "yes", text: "Kimin solda, kimin sağda olduğu yazılmamışdı."}
+  fix: "Hər biri üçün LEFT / RIGHT və «yerini dəyişmir» yazıldı."
+  result: Q v2-də yerlər düzgündür.
+  status: PROVEN
+  good_prompt: "The driver in the orange vest stands on the LEFT of the picture, the owner in the bordeaux polo stands on the RIGHT, shoulder to shoulder, and they never change places."
+  bad_prompt: "the two friends side by side behind the wing of the sunken SUV"
+  bad_sha: ["73c3e99007a65d9d"]   # Q-v1
+  rule: İki və daha çox adam olan hər səhnədə hər kəsin tərəfi yazılır və qonşu kliplə eynidir.
+  check: Preflight LEFT və RIGHT sözlərini tələb edir.
+  when: [two_people]
+  require:
+    - {any: ["\\bLEFT\\b"], say: "kim solda (LEFT)", case: true}
+    - {any: ["\\bRIGHT\\b"], say: "kim sağda (RIGHT)", case: true}
+
+- id: extra-smudge
+  category: characters
+  scope: series
+  problem: Seymurun burnunda artıq yağ ləkəsi yaranır.
+  where: ["Plyonka 2B, 3B, 5", "Kirvə 48 s klip 4", "Kirvə 90 s G, A v1"]
+  cause: {known: likely, text: "Model ləkəni üzün ortasına da çəkir; təmiz burun açıq yazılmayanda tez-tez olur."}
+  fix: "«Yanaqda bir ləkə, burunda heç nə» yazıldı; qalan ləkə kadr-kadr pulsuz təmizləndi."
+  result: Təmizləmə hər dəfə işləyib. Prompt sözləri tez-tez kömək edir, zəmanət vermir.
+  status: PROVEN
+  good_prompt: "one single small oil smudge on the cheek and nothing on the nose"
+  bad_prompt: "(ləkənin yeri yazılmayıb)"
+  failed_fixes: ["Yalnız ləkəyə görə klipi yenidən çəkmək: artıq xərcdir"]
+  rule: Seymur kadrdadırsa, bir ləkə (sol yanaq) və təmiz burun yazılır. Artıq ləkə FIX-dir, montajda təmizlənir, FAIL deyil.
+  check: Preflight tələb edir; klipdə göz yoxlaması.
+  when: [SEYMUR]
+  require:
+    - {any: ["nothing on the nose", "nose is clean", "clean nose"], say: "burun təmizdir (nothing on the nose)"}
+
+- id: charm-lost
+  category: characters
+  scope: series
+  problem: Akif adi, ciddi usta kimi çıxdı, şirinliyi itdi.
+  where: ["Çirkli pompa v1"]
+  cause: {known: "yes", text: "«Completely serious», «dry» kimi sözlər."}
+  fix: Mehriban, bic, isti təbiəti yazıldı; sakit üz referansı verildi.
+  result: v2-də Akif təsdiqləndi.
+  status: PROVEN
+  good_prompt: "warm, a little sly, like a man who has seen everything and still likes people"
+  bad_prompt: "completely serious, dry"
+  rule: Akif həmişə isti və bicdir. Onu tamamilə ciddi, quru və ya qaşqabaqlı edən söz yazılmır.
+  check: Preflight bu sözləri bloklayır.
+  when: [AKIF_USTA]
+  forbid: ["the mechanic(?!'s ear)[^.\\n]{0,60}(?:completely serious|\\bdry(?:ly)?\\b(?! hands)|\\bstern\\b|\\bgrumpy\\b)"]
+
+- id: extra-person
+  category: characters
+  scope: general
+  problem: Kameranın qabağından tanınmayan əlavə adam keçdi.
+  where: ["Outro v3-v4 arası sınaq"]
+  cause: {known: likely, text: "«glides past» ifadəsi keçən adam kimi başa düşüldü, kadrda kimlərin olduğu sayla yazılmamışdı."}
+  fix: "«Yalnız bu üç nəfər, heç nə kameranın qabağından keçmir» yazıldı."
+  result: Əlavə adam bir daha görünmədi.
+  status: PROVEN
+  good_prompt: "Only these two people are in the picture; nothing crosses the camera."
+  bad_prompt: "the foreground glides past the camera"
+  rule: Kadrdakı adamların sayı promptda açıq yazılır.
+  check: "Preflight «only these ...» tipli cümləni tələb edir."
+  when: [two_people]
+  forbid: ["glides? past"]
+  require:
+    - {any: ["only (?:these|the) (?:two|three|four|\\w+ people|\\w+ friends|\\w+ men)", "only these", "nobody else", "\\balone\\b"], say: "kadrda yalnız kimlər var (Only these two people)"}
+
+- id: things-appear-late
+  category: characters
+  scope: general
+  problem: Pişik kadrda qəfil peyda oldu, miyoldaması və ağzı süni idi.
+  where: ["Outro v3"]
+  cause: {known: "yes", text: "Sonra lazım olan personaj ilk kadrda yox idi."}
+  fix: Pişik ilk kadrdan Akifin qucağında oldu.
+  result: Təsdiqlənmiş outro.
+  status: PROVEN
+  good_prompt: "the cat lies in his arms from the first frame"
+  bad_prompt: "then the cat appears on the bench"
+  rule: Sonra lazım olan hər personaj və əşya ilk kadrdan görünür və ya kadra fiziki yolla girir.
+  check: Preflight «appears» sözünü bloklayır, pişik səhnəsində sual verir.
+  when: [always]
+  forbid: ["\\b(?:suddenly |then )?(?:the |a )?(?:cat|man|person|car|cake|phone) appears\\b"]
+
+# ---------- kamera və rejissorluq ----------
+- id: static-photograph
+  category: camera
+  scope: general
+  problem: Video canlandırılmış fotoşəkil kimi görünür, kamera donub.
+  where: ["Təzə detal pilotu, bütün kliplər"]
+  cause: {known: "yes", text: "«Camera completely locked» yazılırdı, hər kadr hazır şəkildən başlayırdı."}
+  fix: Hazır açılış şəkli olmadan, kanon referansları ilə, hərəkətli kamera ilə çox kadrlı klip.
+  result: İstifadəçi metodu təsdiqlədi (2026-12-27).
+  status: PROVEN
+  good_prompt: "medium close-up, the camera moving slowly in"
+  bad_prompt: "the camera is completely locked, start from the exact composition of the image"
+  rule: Hər kadrda kameranın real, səbəbli hərəkəti yazılır.
+  check: Preflight hər kadrda «camera» sözünü axtarır; `check` kameranın yolunu ölçür.
+  when: [always]
+  require:
+    - {any: ["\\bcamera\\b", "\\bdolly", "travelling"], say: "kameranın hərəkəti"}
+
+- id: flying-camera
+  category: camera
+  scope: general
+  problem: Kamera uçur, çox sürətli hərəkət edir.
+  where: ["Çirkli pompa v1"]
+  cause: {known: "yes", text: "On saniyəlik gəzən izləmə kadrı istənmişdi."}
+  fix: İnsan sürətində yavaş dolly.
+  result: v2 təsdiqləndi.
+  status: PROVEN
+  good_prompt: "one slow dolly-in to a close-up"
+  bad_prompt: "a 10-second walking tracking shot around the workshop"
+  rule: Kamera insan addımı sürətindədir, bir kadrda bir hərəkət edir, divar və maşından keçmir.
+  check: Preflight sürət sözlərini bloklayır; `check` sürəti ölçür.
+  when: [always]
+  forbid: ["\\bwhip[- ]pan", "\\bdrone\\b", "\\bcrash zoom", "\\bfast (?:zoom|dolly|pan)", "camera (?:flies|swoops|rushes|spins)", "\\bquick(?:ly)? zoom"]
+
+- id: door-frame-wipe
+  category: camera
+  scope: general
+  problem: Qapı çərçivəsi danışanın üzünü örtür.
+  where: ["Plyonka, klip 4 v1"]
+  cause: {known: "yes", text: "Kameraya «qapı çərçivəsinin yanından» keçmək yazılmışdı."}
+  fix: "«Qapı tam açıqdır və kadrdan kənardadır, heç nə kamera ilə üzlərin arasına girmir»."
+  result: 4 v2-də üz aydındır.
+  status: PROVEN
+  good_prompt: "The driver's door is swung fully open and stays outside the picture; ... no door, window frame or pillar ever comes between the camera and the faces."
+  bad_prompt: "The camera slowly travels backwards past the door frame while he talks."
+  bad_sha: ["65e038a076fad14e"]   # 4-v1
+  rule: Kamera danışanla öz arasına heç nə salmır; qapı və dirəyin yeri (kadrdan kənar) yazılır.
+  check: Preflight «past the door frame» ifadəsini bloklayır.
+  when: [doorway, vehicle_interior]
+  forbid: ["(?:past|through|behind) the (?:open )?(?:door|window) ?frame", "past the pillar"]
+
+- id: portraits-in-a-row
+  category: camera
+  scope: general
+  problem: Eyni ölçülü yaxın planlar ardıcıl gəlir, səhnə danışan başlar kimi görünür.
+  where: ["Kirvə 90 s, klip P v1 (üç dənə medium close-up)", "Kirvə 48 s"]
+  cause: {known: "yes", text: "Kadr ölçüləri plan yazılanda bir-biri ilə müqayisə olunmurdu."}
+  fix: T klipində çiyin üstündən baxış işlədildi; montajda ümumi və orta planlar arasına qoyuldu.
+  result: Plan növbələşməsi yaxşılaşdı, amma T-nin özündə başqa qüsurlar var idi.
+  status: PROVEN
+  good_prompt: "over the owner's shoulder: his back and dark hair blurred at the left edge, the driver in the open window in a medium shot"
+  bad_prompt: "SHOT 1 ... medium close-up. SHOT 2 ... medium close-up. SHOT 3 ... medium close-up."
+  rule: Eyni ölçülü üç kadr ardıcıl gəlmir. Ümumi, orta, yaxın və çiyin üstündən planlar səbəbli növbələşir.
+  check: Preflight klipdə, `finish` bütün seriyada ardıcıl ölçüləri sayır.
+  when: [multi_shot]
+
+- id: joke-action-unseen
+  category: camera
+  scope: general
+  problem: Zarafatı daşıyan hərəkət aydın görünmədi, tamaşaçı başa düşmədi.
+  where: ["Plyonka, klip 5 (dönüş siqnalı)", "Kirvə finalı (kim kimi yedəyə alıb)"]
+  cause: {known: "yes", text: "Hərəkətin öz kadrı və vaxtı yox idi."}
+  fix: Hərəkətə replikadan əvvəl ayrıca kadr, finalda 2-3 saniyə ümumi plan verildi.
+  result: "Plyonka v2 və Kirvə F klipi: hər iki maşın bir kadrda, vəziyyət aydındır."
+  status: PROVEN
+  good_prompt: "a wide shot from far across the yard, the camera almost at rest: the whole joke in one picture"
+  bad_prompt: null
+  rule: Zarafatı daşıyan hərəkət replikadan əvvəl 1-2 saniyə, final vəziyyəti 2-3 saniyə aydın, ümumi planda görünür.
+  check: "Preflight sual verir: zarafat hansı saniyədə, hansı planda görünür?"
+  when: [always]
+  ask: Bu klipdə zarafatı və ya hadisəni daşıyan hərəkət hansı saniyələrdə, hansı planda aydın görünür?
+
+- id: rushed-sequence
+  category: camera
+  scope: general
+  problem: Ardıcıl hərəkətlər (nömrəni yığmaq, çalmaq, cavab vermək) bir-birinin üstünə düşür, komik pauza qalmır.
+  where: ["Kirvə 90 s, klip E v1, T v1", "Kirvə 90 s montajı, telefon səhnəsi"]
+  cause: {known: "yes", text: "Hər addıma vaxt ayrılmamışdı; montaj ara addımları kəsmişdi."}
+  fix: "P klipinin addımları bərpa olundu: yığır, qulağına aparır, telefon çalır, ekrana baxır, cavab verir, baxışırlar (0 kredit)."
+  result: P klipində hər addımın öz anı var (5,25-10,25 s; sonrası qüsurludur). Yeni montajın istifadəçi rəyi gözlənilir.
+  status: UNPROVEN
+  good_prompt: "takes his phone, dials with one thumb and puts it to his ear ... Something buzzes in his vest pocket. Surprised, he feels for it, pulls out his own ringing phone, looks at the screen ... and only then answers"
+  bad_prompt: "(E) səhnə telefon artıq qulaqda ikən başlayır və 2,5 s-də cavab verilir"
+  rule: "Telefon ardıcıllığı: yığır → zəng gedir → telefon çalır → kim olduğuna baxır → cavab verir → reaksiya. Hər addıma ən azı 0,7 s, reaksiyaya ən azı 1,5 s."
+  check: "Preflight addımların saniyələrini istəyir; montajda ayrıca meyar var."
+  when: [phone]
+  ask: Hər addımın saniyəsini yaz (yığır, çalır, baxır, cavab verir, reaksiya). Reaksiyaya neçə saniyə qalır?
+
+- id: two-rooms
+  category: camera
+  scope: general
+  problem: Son kadr başqa qaraja keçdi, otaq dəyişdi.
+  where: ["Çirkli pompa v1"]
+  cause: {known: "yes", text: "Rekvizit şəkli otağın başqa versiyasını da göstərirdi."}
+  fix: Rekvizit ağ fonda ayrıca şəkil oldu, məkanın bir bucağı verildi.
+  result: v2-də bir otaq qaldı.
+  status: PROVEN
+  good_prompt: "ignore the studio background"
+  bad_prompt: "(arxasında başqa qaraj görünən rekvizit şəkli əlavə olunub)"
+  rule: Məkanın yalnız bir bucağı verilir, rekvizit və maşın şəkilləri fonsuzdur.
+  check: Sorğu qurucusu yalnız bir məkan bucağı əlavə edir; klipdə göz yoxlaması.
+  when: [always]
+
+# ---------- montaj və proses ----------
+- id: new-take-not-compared
+  category: process
+  scope: general
+  problem: Yeni klip köhnəsi ilə yan-yana müqayisə edilmədən qəbul edildi, halbuki köhnəsi daha yaxşı idi.
+  where: ["Kirvə 90 s: K köhnə 5-in, T və E isə P-nin yerinə qoyuldu"]
+  cause: {known: "yes", text: "Müqayisə addımı yox idi; yeni klip avtomatik montaja düşürdü."}
+  fix: "Müqayisə məcburi oldu (`compare`); yeni klip daha yaxşı deyilsə, köhnəsi avtomatik qalır."
+  result: Köhnə kadrlar 0 kreditlə bərpa edildi.
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: Eyni anın iki versiyası varsa, hər meyar üzrə müqayisə edilir. Yeni versiya açıq daha yaxşı deyilsə, köhnəsi qalır.
+  check: "`verdict` köhnə versiyası olan klipdə müqayisəsiz işləmir."
+  when: [retake]
+
+- id: generic-approval
+  category: process
+  scope: general
+  problem: Qüsurlu klip «kadrlara baxıldı, əla» qeydi ilə PASS aldı.
+  where: ["Kirvə 90 s: K, E, T", "Kirvə 48 s: 2"]
+  cause: {known: "yes", text: "Yoxlama istənilən qeydi qəbul edirdi, meyarlar ayrı-ayrı soruşulmurdu."}
+  fix: "Hər meyar və hər işarə ayrıca cavablandırılır; cavabsız meyar «yoxlanmayıb» qalır və PASS-ı bloklayır."
+  result: Testlərdə ümumi və təkrarlanan qeyd bloklanır.
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: PASS yalnız hər meyar üzrə nə göründüyü yazılanda verilir. Yoxlanmayan meyar yoxlanmış kimi yazılmır.
+  check: "`verdict` review faylını yoxlayır."
+  when: [retake]
+
+- id: model-changed
+  category: process
+  scope: general
+  problem: İcazəsiz başqa model və süni kadr interpolasiyası işlədildi; dodaq və hərəkət pozuldu.
+  where: ["Outro, Wan 2.7 klipi"]
+  cause: {known: "yes", text: "Model istifadəçidən soruşulmadan dəyişdirilmişdi."}
+  fix: Klip rədd edildi, D-74 qaydaları yazıldı.
+  result: Sorğu qurucusu və limit jurnalı başqa modeli bloklayır.
+  status: REJECTED
+  good_prompt: null
+  bad_prompt: null
+  rule: Yalnız Muse Video 2.0. Başqa model istifadəçinin ayrıca icazəsi ilədir. İnterpolasiya yoxdur.
+  check: Kod bloklayır.
+  when: [always]
+
+- id: earlier-take-as-reference
+  category: process
+  scope: general
+  problem: Əvvəlki çəkiliş video referans kimi verildi, model səhvləri ilə birlikdə hamısını təkrarladı.
+  where: ["Outro v8"]
+  cause: {known: "yes", text: "Muse video referansı bütöv köçürür."}
+  fix: Referans çıxarıldı.
+  result: Sorğu qurucusu bunu bloklayır.
+  status: REJECTED
+  good_prompt: null
+  bad_prompt: null
+  rule: Eyni səhnənin əvvəlki klipi referans verilmir. Davamlılıq üçün yalnız bir kadr (still) məkan referansı ola bilər, üz üçün yox.
+  check: Kod bloklayır (`take_reference`).
+  when: [retake]
+
+- id: status-looks-stopped
+  category: process
+  scope: general
+  problem: Pulsuz yenidən montaj gedəndə Telegram «təsdiqinizi gözləyir» göstərirdi, 5 dəqiqəlik yoxlama isə işləmirdi. İstifadəçi elə bildi ki, iş dayanıb.
+  where: ["Kirvə 90 s, son pulsuz montaj"]
+  cause: {known: "yes", text: "Yoxlama əl ilə başladılırdı, status isə köhnə hazır fayla baxırdı."}
+  fix: "`start` və hər istehsal addımı yoxlamanı özü başladır; iş gedərkən status «düzəldilir» göstərir, təsdiq yalnız `deliver`-dən sonra istənir."
+  result: Testdə işləyir, real botla hələ yoxlanmayıb.
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: Hər iş dövrü, pulsuz düzəliş də daxil, `start` ilə başlayır və `deliver` ilə bitir.
+  check: Kod özü başladır.
+  when: [retake]

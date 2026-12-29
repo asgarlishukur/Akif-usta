@@ -83,10 +83,15 @@ def clip_states(plan: dict, root: Path) -> dict[str, str]:
             out[clip] = "retake" if again else "run"
         else:
             qc = _json(root / plan["work"] / f"{name}.json", {})
-            verdict = (qc.get("review") or {}).get("verdict") or qc.get("verdict")   # the review wins over the machine
+            review = qc.get("review") or {}
+            verdict = review.get("verdict") or qc.get("verdict")                     # the review wins over the machine
+            if qc.get("qa") and not review and verdict == "PASS":                    # since D-86 the machine alone never passes a clip
+                verdict = "LOOK"
+            if verdict == "FIX" and not review.get("fixed"):
+                verdict = "LOOK"
             made = sum(str(x["clip"]) == clip and x["state"] == "DONE" for x in ledger)
             bad = "done" if plan.get("accept_flaws") else "fail" if made >= TAKES_MAX else "retake"
-            out[clip] = {"PASS": "done", "RETAKE": bad}.get(verdict, "check")
+            out[clip] = {"PASS": "done", "FIX": "done", "RETAKE": bad, "FAIL": bad}.get(verdict, "check")
     return out
 
 
@@ -101,6 +106,12 @@ def credits(plan: dict, root: Path) -> tuple[float, float]:
     return spent, held
 
 
+def working(plan: dict, root: Path) -> str | None:
+    """Why the episode is being worked on right now (`akif.episode start`, closed by `deliver`), free re-edits included."""
+    r = _json(root / Path(plan["ledger"]).parent / "round.json", {})
+    return (r.get("why") or "iş gedir") if r.get("open") else None
+
+
 def stages(plan: dict, root: Path) -> list[tuple[str, str, str]]:
     """[(label, state, note)]"""
     clips = clip_states(plan, root)
@@ -110,7 +121,8 @@ def stages(plan: dict, root: Path) -> list[tuple[str, str, str]]:
     final = _json(final_dir(plan, root) / "final.json", {})
     formats = [f for f in ("16x9", "9x16") if (final_dir(plan, root) / f"{plan['id']}-{f}.mp4").exists()]
     checks = final.get("checks", {})
-    built = len(formats) == 2 and final.get("ok") is True
+    built = bool(formats) and set(checks) <= set(formats) and final.get("ok") is True
+    redo = working(plan, root) if built else None            # a finished file that is being changed again does not wait for the owner
     if built:
         clips = dict.fromkeys(clips, "done")
         done = total
@@ -123,13 +135,15 @@ def stages(plan: dict, root: Path) -> list[tuple[str, str, str]]:
                if (cs := [c for c, v in clips.items() if v == want])]
         c_state = "run" if started and not (bad and not now) else "fail" if bad else "todo"
         note = f"{done}/{total}" + "".join(f", {x}" for x in now) + (f", alınmadı: {', '.join(bad)}" if bad else "")
+    if redo:
+        built = False
     fixing = not built and any(checks.get(f, {}).get("ok") is False for f in formats)
     m_state = "done" if built else "retake" if fixing else "run" if done == total else "todo"
     return [
         ("Ssenari", "done" if plan.get("approved") else "run", ""),
         ("Səslər", "done" if lines and voices == len(lines) else "run", "" if voices == len(lines) else f"{voices}/{len(lines)}"),
         ("Video kliplər", c_state, note),
-        ("Montaj, 16:9 və 9:16, outro", m_state, "yoxlamadan keçmədi, düzəldilir" if fixing else ""),
+        ("Montaj, outro", m_state, "yoxlamadan keçmədi, düzəldilir" if fixing else redo or ""),
         ("Final video: sənin təsdiqin", "run" if built else "todo", "baxmağını gözləyir" if built else ""),
     ]
 

@@ -1,0 +1,40 @@
+# Məkanların sabit sxemi (D-87): hər klipin texniki kartında mövqelər bu nöqtələrlə yazılır, kamera, sol / sağ və davamlılıq bunlardan hesablanır.
+#
+# Mənbə: APPROVED kanon (canon/locations.md). Rəqəmlər METR DEYİL: dəqiq ölçülər məlum deyil. Sxem yalnız nəyin harada və nəyin nədən solda / sağda
+# olduğunu saxlayır. İki nöqtənin arasındakı məsafə təxminidir və videoda ölçü kimi istifadə edilmir.
+# size: eni, dərinliyi · at: [x, y], x soldan sağa, y önə yaxından arxaya · call: promptda işlənən söz · solid: kamera ilə adamın arasına düşəndə onu örtür
+places:
+  yard:
+    title: "YAĞLI DÖNGƏ həyəti. Darvazadan içəri baxanda: x soldan sağa, y darvazadan (0) arxa sıraya (10)"
+    references: [YAGLI_DONGE_EXTERIOR, AKIF_TEA_CORNER_01]
+    size: [10, 10]
+    landmarks:
+      gate: {at: [5, 0], call: "the open green iron gate"}
+      guard_booth: {at: [3.4, 0.2], call: "the guard booth"}
+      slesar: {at: [2.2, 10], call: "the workshop left of the main garage"}
+      akif_garage: {at: [5, 10], call: "the front of the main garage"}
+      eli_usta: {at: [7.8, 10], call: "the workshop with the green sign"}
+      kraska: {at: [0, 8], call: "the paint shop"}
+      kulshitel: {at: [0, 5.5], call: "the exhaust workshop"}
+      oil_change: {at: [0, 3], call: "the oil-change unit"}
+      kansaner: {at: [10, 8], call: "the air-conditioning workshop"}
+      car_wash: {at: [10, 5.5], call: "the car wash"}
+      canteen: {at: [10, 3], call: "the canteen with its plastic tables"}
+      tree: {at: [5, 5], call: "the big tree in the middle of the yard", solid: true}
+      old_lada: {at: [1.8, 5], call: "the old Lada on bricks"}
+      parked_cars: {at: [8.4, 5], call: "the two parked cars"}
+      tea_corner: {at: [3.7, 9.2], call: "the tea and backgammon table under the rusty canopy"}
+  garage:
+    title: "Akif Ustanın dükanının içi. Jalüz qapıdan içəri baxanda: x soldan sağa, y girişdən (0) arxa divara (10)"
+    references: [AKIF_GARAGE_INTERIOR]
+    size: [10, 10]
+    landmarks:
+      shutter_door: {at: [3, 0], call: "the open roller door to the yard"}
+      pit: {at: [5, 5], call: "the inspection pit"}
+      lift_post_left: {at: [4, 5], call: "the left red lift post", solid: true}
+      lift_post_right: {at: [6.4, 5], call: "the right red lift post", solid: true}
+      tool_wall: {at: [5, 10], call: "the tool wall"}
+      rest_corner: {at: [8.8, 9], call: "the rest corner with the leather sofa"}
+      tyres: {at: [0.3, 6], call: "the tyres on the left wall"}
+      oil_barrels: {at: [0.3, 3], call: "the oil barrels"}
+      desk: {at: [9, 1], call: "the desk by the window"}

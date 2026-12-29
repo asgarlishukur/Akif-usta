@@ -1,0 +1,15 @@
+# Uğurlu nümunələr. OWNER = istifadəçi bəyənib. QA = yoxlamadan keçib, istifadəçi ayrıca qiymətləndirməyib.
+# Fayllar private layihə qovluğundadır. Nümunə keyfiyyət və prompt quruluşu üçündür: klip özü video referans kimi göndərilmir (yalnız reyestrdəki `style`).
+golden:
+- {id: GR-01, by: OWNER, tags: [speakers, SEYMUR, close], what: "Seymur bir replika deyir: təbii üz, dodaq, işıq"}
+- {id: GR-02, by: OWNER, tags: [speakers, AKIF_USTA, close], what: "Akif kədərli replika deyir, sonda 0,9 s səssiz pauza"}
+- {id: GR-04, by: OWNER, tags: [AKIF_USTA, silent], what: "Akifin mehriban, bic təbəssümü (AKIF_SMILE_01)"}
+- {id: pompa-v2, by: OWNER, tags: [two_speakers, multi_shot], what: "İki danışan, üç kadr, hazır səs yazısı ilə: səslər bəyənildi, kamera sakit dolly"}
+- {id: outro-master, by: OWNER, tags: [two_speakers, cat, silent], what: "Danışmayanlar canlı, pişik ilk kadrdan görünür, rəvan dolly-in"}
+- {id: kirve-5-v2-qalxma, by: OWNER, tags: [vehicle_rise, prop_on_vehicle, vehicle_state], what: "0-2,8 s: kuzov tədricən qalxır, tort yerində qalır (istifadəçi köhnə versiyanı təbii saydı)"}
+- {id: kirve-S-telefon, by: OWNER, tags: [phone, repeated_prop], what: "Telefondakı şəkillər: çiyin üstündən ekran aydın görünür (istifadəçi: qorunsun)"}
+- {id: kirve-G-rele, by: OWNER, tags: [SEYMUR, speakers, multi_shot], what: "Seymur relen ilə sevinir, sonra Akifin səssiz reaksiyası (istifadəçi: qorunsun)"}
+- {id: kirve-P-telefon, by: QA, tags: [phone, vehicle_interior], what: "yalnız 5,25-10,25 s: yığır, qulağına aparır, telefon çalır, ekrana baxır, cavab verir"}
+- {id: kirve-F-final, by: QA, tags: [vehicle_moves, tow], what: "Yedəyə alma: Range, kəndir, evakuator və ümumi plan bir hərəkətdə"}
+- {id: kirve-1-v2, by: QA, tags: [vehicle_interior, vehicle_moves], what: "Evakuator içi: sürücü bizə yaxın, sükan yalnız onda"}
+- {id: plyonka-4-v2, by: QA, tags: [doorway, speakers], what: "Qapı kadrdan kənarda, üz son sözə qədər aydın"}

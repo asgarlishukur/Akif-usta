@@ -34,9 +34,9 @@ Tələb ID-ləri (`R-xx`) kodda, testlərdə və acceptance yoxlamasında istina
 
 ## 4. Nəşr formatı
 
-- **R-15** Həftəlik paket: 6 Shorts (hər biri ~80 san-a qədər), 2 eksklüziv hissə, bunlardan montaj edilən bazar günü full episode (+ bonus səhnə; mid-roll üçün hədəf 8 dəq-dən çox).
+- **R-15** Həftəlik paket: 6 gündəlik seriya, 2 eksklüziv hissə (hər biri 90 san, outro daxil, D-84), bunlardan montaj edilən bazar günü full episode (+ bonus səhnə; mid-roll üçün hədəf 8 dəq-dən çox).
 - **R-16** Bütün əsas səhnələr **16:9 master** formatında hazırlanır. Full episode 16:9 master-dən montaj edilir.
-- **R-17** Shorts, TikTok və Instagram Reels üçün 9:16 versiya həmin master-dən Adaptive Crop ilə hazırlanır. Eyni səhnə iki format üçün iki dəfə generasiya edilmir.
+- **R-17** (D-84 ilə dayandırılıb: format yalnız 16:9) Shorts, TikTok və Instagram Reels üçün 9:16 versiya həmin master-dən Adaptive Crop ilə hazırlanır. Eyni səhnə iki format üçün iki dəfə generasiya edilmir.
 - **R-18** Bütün platformalar üçün eyni təsdiqlənmiş master material istifadə olunur.
 
 ## 5. İstehsal axını və insan təsdiqləri
@@ -253,8 +253,8 @@ Mənbə: istifadəçinin 2026-12-19 21:02 qərarları. Ziddiyyət olanda bu böl
 - **R-203** Yeni PR-lər istifadəçinin təsdiqi olmadan birləşdirilmir; ayrıca branch və PR-lər.
 
 ### 22.2 Format
-- **R-205** Master: **16:9 landscape**. Shorts: **9:16 portrait**. Adaptive Crop **məcburidir**. Portrait və landscape üçün ayrıca generasiya **default olaraq söndürülüb**. Orijinal master fayllar dağıdıcı dəyişikliksiz saxlanılır.
-- **R-206** Həftəlik model: 6 × 80 san Shorts + 2 × 80 san eksklüziv səhnə + səkkiz hissədən yığılan 1 həftəlik tam epizod (~640 san). Eyni footage texniki mümkün olduqca hər iki format üçün istifadə olunur.
+- **R-205** Format: **yalnız 16:9 landscape** (D-84). 9:16 Shorts və Adaptive Crop dayandırılıb, kod ehtiyat kimi qalır. Portrait və landscape üçün ayrıca generasiya **default olaraq söndürülüb**. Orijinal master fayllar dağıdıcı dəyişikliksiz saxlanılır.
+- **R-206** Həftəlik model: 6 × 90 san gündəlik seriya + 2 × 90 san eksklüziv hissə + səkkiz hissədən yığılan 1 həftəlik tam epizod (~680 san, bir outro ilə) (D-84).
 - **R-207** Uğurlu 9:16 Higgsfield testi yalnız aktyorluq, vizual stil, işıq və səs referansıdır; master format qərarını dəyişmir.
 - **R-208** Tam istehsaldan əvvəl **ayrıca təsdiqlənən bir 16:9 generasiya testi** aparılır və onun portrait crop keyfiyyəti yoxlanılır. Test keçənə qədər format daimi kilidlənmir (`config/format.yaml: locked: false`).
 
@@ -318,3 +318,22 @@ Mənbə: istifadəçinin 2026-12-19 21:02 qərarları. Ziddiyyət olanda bu böl
 - **R-310** Bütün pulsuz işlərdən sonra mövcud icazəli footage və mock provider-lərlə tam simulyasiya: epizod → Brief → ssenari → səhnə planı → büdcə təsdiqi → generasiya paketi → manual footage qəbulu → keyfiyyət yoxlaması → seçici düzəliş → montaj → Adaptive Crop → metadata → private publish simulyasiyası.
 - **R-311** Xəta ssenariləri: səs referansı yoxdur, video faylı yoxdur, etibarsız Telegram callback, dublikat təsdiq, uğursuz generasiya, kəsilmiş workflow, büdcə aşımı, gözlənilməz kredit sərfi, yanlış media müddəti, personaj kimliyi uyğunsuzluğu, uğursuz səs əvəzi, uğursuz upload, restart-dan sonra Resume.
 - **R-312** Mock inteqrasiyalar production-ready kimi təqdim edilmir.
+
+### 22.15 İstehsal yaddaşı və keyfiyyət sistemi (istifadəçi, 2026-12-29, D-86)
+- **R-320** Hər problem üçün saxlanılır: təsvir, seriya və klip, səbəb və onun nə qədər dəqiq olduğu, düzəliş, nəticə, uğurlu prompt, uğursuz prompt, məcburi qayda, təkrarın qarşısını alan yoxlama. Uğursuz yanaşma qayda kimi yazılmır.
+- **R-321** Yaddaş hər verdikt, düzəliş və istifadəçi rəyindən sonra avtomatik yenilənir.
+- **R-322** Hər generasiyadan əvvəl məcburi yoxlama: kanon, qaydalar, səhnəyə uyğun keçmiş səhvlər, uğurlu nümunələr, prompt, referanslar, fiziki mümkünlük, dialoqun müddəti. Yalnız səhnəyə uyğun qaydalar tətbiq olunur. Keçməyibsə kredit rezerv olunmur.
+- **R-323** Hər klip montajdan əvvəl PASS, FIX və ya FAIL alır. Yoxlanmayan meyar yoxlanmış kimi göstərilmir.
+- **R-324** Yeni versiya köhnəsi ilə müqayisə edilir; daha yaxşı deyilsə, köhnəsi qalır.
+- **R-325** Təsdiqlənmiş kadr və pulsuz düzələn klip üçün yenidən ödənilmir; uğursuz prompt dəyişmədən göndərilmir; limitdə dayanılır; planlaşdırılmış və faktiki xərc müqayisə olunur.
+- **R-326** Yeni söhbət bu sistemi `CLAUDE.md`, `akif-production` skill-i və kodun özü vasitəsilə tətbiq edir.
+
+### 22.16 Kadr spesifikasiyası və davamlılıq (istifadəçi, 2026-12-29, D-87)
+- **R-330** Hər klipin texniki kartı: məqsəd, seriyadakı saniyələri, qonşu kliplər, səhnənin vəziyyəti, kamera, işıq, səslər, başlanğıc və son vəziyyət. Naməlum ölçü uydurulmur.
+- **R-331** Hərəkətlər, pauzalar və dialoq saniyə-saniyə planlaşdırılır, boş saniyə qalmır.
+- **R-332** Davamlılıq: klipin sonu növbətinin başlanğıcıdır, səbəbsiz fərq bloklanır. 180 dərəcə qaydası və hərəkətin istiqaməti hesablanır.
+- **R-333** Fizika: təmas, çəki, təkərlər, asqı, əllər, maye, külək. Mürəkkəb avtomobil texnikası generasiyadan əvvəl ayrıca yoxlanır.
+- **R-334** Dialoq: kim, nə vaxt, hansı duyğu və temp, hara baxır, qalanlar səssiz nə edir.
+- **R-335** Prompt kartdan yaranır. Bütün seriyanın kartları uyğun olmadan kredit rezerv olunmur.
+- **R-336** Klipdən sonra hər planlaşdırılmış an və hər birləşmə ayrıca yoxlanır; səhvin saniyəsi, səbəbi və düzəliş üsulu yazılır. Hazır videoda hər kəsim yoxlanır, açıq səhvlə video təqdim edilmir.
+- **R-337** Ümumi qaydalar bir seriyaya aid qaydalardan ayrı saxlanılır.

@@ -94,10 +94,11 @@ def speech_span(x: np.ndarray, floor: float = -44) -> tuple[float, float]:
     return (float(on[0]), float(on[-1]) + .01) if len(on) else (0.0, len(x) / SR)
 
 
-def place(line: np.ndarray, m: dict, slow: float = 1.25, fast: float = 0.85, end: float | None = None) -> list[list[float]]:
+def place(line: np.ndarray, m: dict, slow: float = 1.12, fast: float = 0.94, end: float | None = None) -> list[list[float]]:
     """[from, to, second in the clip, length there] for every word group: each word starts where the lips start it.
 
-    A word may be spoken up to 15 % faster or 25 % slower than recorded (pitch untouched); what is left becomes a pause.
+    A word may be spoken up to 6 % faster or 12 % slower than recorded (pitch untouched): the owner does not want speech that is
+    audibly sped up (D-81). What is left becomes a pause.
     `end` = the end of the clip: a last word that would run over it is spoken a little faster, together with the words before it."""
     p = np.array(m["pairs"], float)
     s0, s1 = speech_span(line)
