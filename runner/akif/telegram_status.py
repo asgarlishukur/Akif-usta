@@ -25,8 +25,9 @@ import requests
 import yaml
 
 Api = Callable[[str, dict], dict]
+TAKES_MAX = 2   # like akif.episode.ledger: after this many bad takes the clip needs the owner
 BAKU = timezone(timedelta(hours=4))
-ICON = {"todo": "▫️", "run": "⏳", "done": "✅", "fail": "❌"}
+ICON = {"todo": "▫️", "run": "⏳", "retake": "🔄", "done": "✅", "fail": "❌"}
 TOKEN_FILE = Path.home() / ".config" / "akif" / "telegram_token"
 
 
@@ -62,8 +63,12 @@ def final_dir(plan: dict, root: Path) -> Path:
 
 
 def clip_states(plan: dict, root: Path) -> dict[str, str]:
-    """todo / run (requested) / check (made, being checked) / done / fail for every clip, from ledger and checks."""
-    last = {str(e["clip"]): e for e in _json(root / plan["ledger"], [])}   # the newest take of a clip is its last entry
+    """todo / run (requested) / retake (repeated by itself) / check (made, being checked) / done / fail, for every clip.
+
+    fail means production cannot go on by itself: the allowed takes are used up. Anything repaired automatically is retake.
+    """
+    ledger = _json(root / plan["ledger"], [])
+    last = {str(e["clip"]): e for e in ledger}   # the newest take of a clip is its last entry
     out = {}
     for clip in map(str, plan["order"]):
         e = last.get(clip)
@@ -74,18 +79,24 @@ def clip_states(plan: dict, root: Path) -> dict[str, str]:
         if not name:
             out[clip] = "todo"
         elif not use and e["state"] != "DONE":
-            out[clip] = "fail" if e["state"] == "FAILED" else "run"
+            again = e["state"] == "FAILED" or sum(str(x["clip"]) == clip for x in ledger) > 1
+            out[clip] = "retake" if again else "run"
         else:
             qc = _json(root / plan["work"] / f"{name}.json", {})
             verdict = (qc.get("review") or {}).get("verdict") or qc.get("verdict")   # the review wins over the machine
-            out[clip] = {"PASS": "done", "RETAKE": "fail"}.get(verdict, "check")
+            made = sum(str(x["clip"]) == clip and x["state"] == "DONE" for x in ledger)
+            bad = "done" if plan.get("accept_flaws") else "fail" if made >= TAKES_MAX else "retake"
+            out[clip] = {"PASS": "done", "RETAKE": bad}.get(verdict, "check")
     return out
 
 
 def credits(plan: dict, root: Path) -> tuple[float, float]:
-    """(spent, reserved). A refused request counts only what the provider really kept."""
+    """(spent, reserved). A refused request counts only what the provider really kept.
+
+    `credits_before` in the plan: approved credits spent before this ledger existed (reference pictures).
+    """
     ledger = _json(root / plan["ledger"], [])
-    spent = sum(e.get("credits") or 0 for e in ledger if e["state"] in ("DONE", "FAILED"))
+    spent = plan.get("credits_before", 0) + sum(e.get("credits") or 0 for e in ledger if e["state"] in ("DONE", "FAILED"))
     held = sum(e.get("credits") or 0 for e in ledger if e["state"] not in ("DONE", "FAILED"))
     return spent, held
 
@@ -108,21 +119,17 @@ def stages(plan: dict, root: Path) -> list[tuple[str, str, str]]:
         c_state, note = "done", f"{total}/{total}"
     else:
         bad = [c for c, v in clips.items() if v == "fail"]
-        now = [f"{word}: {', '.join(cs)}" for word, want in (("çəkilir", "run"), ("yoxlanılır", "check"))
+        now = [f"{word}: {', '.join(cs)}" for word, want in (("çəkilir", "run"), ("təkrar", "retake"), ("yoxlanılır", "check"))
                if (cs := [c for c, v in clips.items() if v == want])]
         c_state = "run" if started and not (bad and not now) else "fail" if bad else "todo"
-        note = f"{done}/{total}" + "".join(f", {x}" for x in now) + (f", təkrar lazımdır: {', '.join(bad)}" if bad else "")
-    if built:
-        m_state = "done"
-    elif formats and any(checks.get(f, {}).get("ok") is False for f in formats):
-        m_state = "fail"
-    else:
-        m_state = "run" if done == total else "todo"
+        note = f"{done}/{total}" + "".join(f", {x}" for x in now) + (f", alınmadı: {', '.join(bad)}" if bad else "")
+    fixing = not built and any(checks.get(f, {}).get("ok") is False for f in formats)
+    m_state = "done" if built else "retake" if fixing else "run" if done == total else "todo"
     return [
         ("Ssenari", "done" if plan.get("approved") else "run", ""),
         ("Səslər", "done" if lines and voices == len(lines) else "run", "" if voices == len(lines) else f"{voices}/{len(lines)}"),
         ("Video kliplər", c_state, note),
-        ("Montaj, 16:9 və 9:16, outro", m_state, ""),
+        ("Montaj, 16:9 və 9:16, outro", m_state, "yoxlamadan keçmədi, düzəldilir" if fixing else ""),
         ("Final video: sənin təsdiqin", "run" if built else "todo", "baxmağını gözləyir" if built else ""),
     ]
 
@@ -137,7 +144,7 @@ def render(plan: dict, root: Path, note: str = "", fail: str = "", now: datetime
     L = [f"🎬 <b>{escape(plan['title'])}</b>", ""]
     L += [f"{ICON[s]} {escape(label)}{' — ' + escape(n) if n else ''}" for label, s, n in st]
     L += ["", " ".join(f"{icon[s]}{escape(c)}" for c, s in clips.items()), "",
-          f"💳 Kredit: {_num(spent)} / {_num(plan['cap_credits'])}" + (f" (gözləyən {_num(held)})" if held else "")]
+          f"💳 Kredit: {_num(spent)} / {_num(plan['cap_credits'] + plan.get('credits_before', 0))}" + (f" (gözləyən {_num(held)})" if held else "")]
     if note:
         L.append(f"📝 {escape(note)}")
     if fail:
@@ -164,7 +171,8 @@ def sync(api: Api, plan: dict, root: Path, note: str = "", fail: str = "", log=p
     text = render(plan, root, note, fail)
     body = re.sub(r"\nYeniləndi: .*$", "", text)
     st = stages(plan, root)
-    stage = next((f"{ICON[s]} {label}" for label, s, _ in st if s in ("run", "fail")), None)
+    stage = next((f"{ICON['run' if s == 'retake' else s]} {label}" for label, s, _ in st if s in ("run", "retake", "fail")), None)
+    # ❌ rings only when production has stopped. A retake is part of the same stage: silent edit.
     ring = f"❌ {fail[:300]}" if fail else stage
 
     def save():
@@ -218,7 +226,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("plan")
     ap.add_argument("--note", default="", help="one line about what is happening now (Azerbaijani)")
-    ap.add_argument("--fail", default="", help="what went wrong (Azerbaijani)")
+    ap.add_argument("--fail", default="", help="production has stopped: what is needed from the owner (Azerbaijani)")
     ap.add_argument("--dry-run", action="store_true", help="print the message, send nothing")
     a = ap.parse_args(argv)
     if a.dry_run:

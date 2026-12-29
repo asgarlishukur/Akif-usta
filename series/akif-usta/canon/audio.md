@@ -2,14 +2,14 @@
 
 ## Dialoq
 - Danışıq Bakı dili, ədəbi deyil; emosional nidalar. Seymur Neftçala ləhcəsi, sakit.
-- Təsdiqlənmiş video yanaşması (2026-12-17): dialoq kadrlarında modelin öz səsi və aktyorluğu saxlanılır; ayrıca lip-sync keçidi edilmir (canlılığı öldürür).
-  Sonra səs tembri ElevenLabs speech-to-speech ilə Akif/Seymur səsinə çevrilə bilər.
+- RETIRED (D-71 ilə əvəz olunub): 2026-12-17-nin "modelin öz səsi saxlanılır" yanaşması. İndi təsdiqlənmiş səs yazısı qalır, klipin öz danışığı istifadə olunmur.
 - ElevenLabs: 2026-12-28-dən daimi səslər `eleven_v4` ilə yaradılır (aşağıdakı bölmə); əvvəlki `eleven_v3` qaydasını əvəz edir. multilingual_v2 rədd edilib; "Creative" (stability 0) süni səslənir, stability ~0.5.
 
-## Musiqi
-- Situasiya fon musiqisi (tema mahnısı deyil), bütün video boyu, danışıqdan ~6-13 dB aşağı, boşluqlarda qalxır; səhnə dönüşlərində swell.
-- Üslub: saz/ud/akkordeon tonlu qısa əhval-ruhiyyə kuları (söhbət, əsəbi, pıçıltı/plan, xoşbəxt, ürəyəyatan), 2 san crossfade.
-- Miks: səslər loudnorm -16 LUFS; musiqi -3 dB + sidechaincompress (threshold 0.05, ratio 3); səssiz kadrlarda brown-noise room tone.
+## Musiqi — APPROVED (istifadəçi 2026-12-29, D-80)
+- Serialın daimi musiqisi **SERIES_MUSIC_01**-dir: sitkom üslubunda qısa keçid səsləri (pizzikato, klarnet, faqot) və danışığın altında çox zəif, oynaq fon. Motiv orijinaldır və bütün seriyalarda eynidir.
+- Yerləri: giriş motivi, səhnə keçidləri, zarafatın vurğusu; gərginlikdə yüksəlir, nəsə tərs gedəndə düşür. Ən güclü zarafatda musiqi susur.
+- Səviyyə: boşluqlarda danışıqdan ~5-10 dB, danışığın altında ~13-17 dB aşağı. Outronun üstünə musiqi qoyulmur.
+- Fayllar private storage-dədir, üzərinə yazılmır. Əvvəlki saz/ud/akkordeon üslubu (2026-12-15) bununla əvəz olunur.
 
 ## Daimi səslər (istifadəçi təsdiqi 2026-12-28, D-61) — APPROVED
 - **Akif:** ElevenLabs səsi "Barış": yaşlı, mehriban, bir az istehzalı dayı səsi; `eleven_v4`, stability 0.5, montajda temp x1.12.
@@ -24,7 +24,8 @@
 - Hər yeni replika bu yazılarla müqayisə olunur: tembr, hündürlük, temp. İstifadəçi cüzi fərqləri hələlik qəbul edir; səsin özü və ya temp nəzərə çarpan dərəcədə dəyişibsə, replika istifadə edilmir.
 - Etalon fayllar silinmir və üzərinə yazılmır. Akif və Seymurun səsi istifadəçinin icazəsi olmadan dəyişdirilmir.
 - Qalan bütün personajlar üçün yalnız Azərbaycan səsləri seçilir, türk səsi yox.
-- Tələffüz və yazılış: "dalni" ("dalnı" yox; rus dilindəki kimi yumşaq "l"), "arjinal" ("orijinal" yox).
+- Tələffüz və yazılış: "dalni" ("dalnı" yox; rus dilindəki kimi yumşaq "l"), "arjinal" ("orijinal" yox). "BMW" danışıqda "be-em-ve" (BMV) deyilir, "be-em-dablyu" yox; səsləndirmədə "Be-em-ve" yazılır.
+- Kadrda deyilən hərəkət (məsələn, "sağı yandırıb, sola döndü") replikadan əvvəl 1-2 saniyə aydın görünməlidir.
 
 ## Səs referansları və düzəlişlər (2026-12-19, D-34, D-36)
 - Akif və Seymurun səs referansı **APPROVED** (yuxarıdakı bölmə). Şupçelnik və Aleksandrın səs referansı **PENDING**.

@@ -281,7 +281,7 @@ def finish(plan: Plan, out: Path) -> dict:
     with ThreadPoolExecutor(2) as pool:
         list(pool.map(one, pics))
     res["dialogue"] = heard(plan, tl, Path(res["files"]["16x9"]))
-    res["ok"] = all(c["ok"] for c in res["checks"].values()) and all(abs(d["off_ms"]) <= plan.cfg["edit"]["tolerance_ms"] for d in res["dialogue"])
+    res["ok"] = all(c["ok"] for c in res["checks"].values()) and all(abs(d["off_ms"]) <= plan.cfg["edit"]["tolerance_ms"] and d["match"] > .8 for d in res["dialogue"])
     for f in res["files"].values():
         shutil.copyfile(f, keep / Path(f).name)
     for k in pics:
@@ -294,9 +294,11 @@ def finish(plan: Plan, out: Path) -> dict:
 
 def heard(plan: Plan, tl: dict, final: Path) -> list[dict]:
     """Listens to the finished file: every approved line must be there, at the lips."""
-    x, out = S.pcm(final), []
+    # re-timed speech has to be compared at the rate it was made: the time stretcher answers differently at another rate
+    low = lambda y: y[:len(y) // 3 * 3].reshape(-1, 3).mean(1)
+    x, out = low(S.pcm(final, SR)), []
     for s in tl["says"]:
-        y = S.lay(S.pcm(plan.file(plan.d["lines"][s["id"]]["file"])), s["place"], S.SR)[0]
+        y = low(S.lay(S.pcm(plan.file(plan.d["lines"][s["id"]]["file"]), SR), s["place"], SR)[0])
         a = max(0, int((s["at"] - .3) * S.SR))
         seg = x[a:a + len(y) + int(.6 * S.SR)]
         c = np.correlate(seg, y, "valid")

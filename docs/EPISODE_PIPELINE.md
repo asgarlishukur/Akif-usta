@@ -13,6 +13,7 @@ Code: `runner/akif/episode/`. Numbers: `config/episode.yaml`. Everything about a
 | Key | Meaning |
 |---|---|
 | `cap_credits`, `approved` | the owner's cap and approval. The ledger never passes the cap |
+| `credits_before` | optional: approved credits already spent before the ledger (reference pictures). Only shown in the Telegram status, on top of `cap_credits` |
 | `ids`, `temporary` | provider ids; people, cars and rooms of this episode (merged into the registry in memory, never into the canon) |
 | `faces` | approved face pictures per character, for the identity gate |
 | `lines` | id, who, recording |
@@ -20,6 +21,7 @@ Code: `runner/akif/episode/`. Numbers: `config/episode.yaml`. Everything about a
 | `order` | hardest clip first |
 | `edit` | shots: `clip`, `in`, `out` (seconds in the clip), `say` (lines heard); `rewind: seconds`; optional `x` for the vertical window |
 | `sounds` | `relay` (indicator clicks) or `file`, placed relative to a shot |
+| music | the approved cues of SERIES_MUSIC_01 (D-80, private storage), as `sounds` of kind `file`: `db: 0` in a gap, about `-4` under speech; none over the strongest joke or the outro |
 | `story_seconds` | length without the outro; the cut must match it |
 | `accept_flaws` | list of known faults; only when the cap is used up, and then told to the owner |
 
@@ -39,7 +41,7 @@ If it is unknown whether a request went out, look it up at the provider first. N
 
 ## Telegram status
 Every step that changes something updates one pinned message in the owner's bot by itself (`akif.telegram_status`): stages, clips, credits.
-A new stage also sends one short message. By hand: `python -m akif.telegram_status PLAN [--note "..."] [--dry-run]`.
+A new stage also sends one short message. 🔄 = repeated or repaired by itself; ❌ = production has stopped and needs the owner. By hand: `python -m akif.telegram_status PLAN [--note "..."] [--dry-run]`.
 The session needs the bot token in `~/.config/akif/telegram_token` or `TELEGRAM_BOT_TOKEN`, never in the repo or in shared files.
 Without it, or when Telegram is down, production goes on. The chat id and message id are in `telegram.json` next to the ledger (private).
 

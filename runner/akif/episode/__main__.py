@@ -57,8 +57,8 @@ def main(argv: list[str] | None = None) -> None:
             s.add_argument("verdict", choices=["PASS", "RETAKE"])
     a = p.parse_args(argv)
 
-    def tell(fail: str = "") -> None:
-        telegram(a.plan, fail=fail, log=lambda m: print(m, file=sys.stderr))   # stdout stays the step's own output
+    def tell() -> None:
+        telegram(a.plan, log=lambda m: print(m, file=sys.stderr))   # stdout stays the step's own output
 
     try:
         plan = Plan(a.plan)
@@ -114,7 +114,7 @@ def main(argv: list[str] | None = None) -> None:
             r = finish(plan, work.parent / plan.d.get("final", "final"))
             print("READY FOR THE OWNER" if r["ok"] else "FINAL CHECK FAILED", json.dumps({k: r[k] for k in ("files", "checks", "dialogue")}, indent=1))
             if not r["ok"]:
-                tell("Final yoxlamasından keçmədi, düzəldilir")
+                tell()
                 raise SystemExit(1)
         if a.cmd not in ("status", "request"):
             tell()

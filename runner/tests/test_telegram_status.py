@@ -49,9 +49,11 @@ def test_clip_states_and_credits(ep):
     ledger(ep, ("2B", 1, "DONE", 11), ("1", 1, "SENT", 6))
     assert ts.clip_states(PLAN, ep) == {"2B": "done", "1": "run"} and ts.credits(PLAN, ep) == (11, 6)
     (ep / "prod/work/2B-v1.json").write_text('{"verdict": "RETAKE"}')
-    assert ts.clip_states(PLAN, ep)["2B"] == "fail"
+    assert ts.clip_states(PLAN, ep)["2B"] == "retake"
+    ledger(ep, ("2B", 1, "FAILED", 0))
+    assert ts.clip_states(PLAN, ep)["2B"] == "retake"
     ledger(ep, ("2B", 1, "FAILED", 0), ("2B", 2, "SENT", 11))
-    assert ts.clip_states(PLAN, ep)["2B"] == "run" and ts.credits(PLAN, ep) == (0, 11)
+    assert ts.clip_states(PLAN, ep)["2B"] == "retake" and ts.credits(PLAN, ep) == (0, 11)
 
 
 def test_clip_that_reuses_a_take_needs_no_generation(ep):
@@ -65,7 +67,7 @@ def test_final_waits_for_the_owner_only_when_both_formats_pass(ep):
     for f in ("16x9", "9x16"):
         (ep / f"prod/final/ep-{f}.mp4").touch()
     (ep / "prod/final/final.json").write_text(json.dumps({"ok": False, "checks": {"16x9": {"ok": True}, "9x16": {"ok": False}}}))
-    assert [s for _, s, _ in ts.stages(PLAN, ep)][3:] == ["fail", "todo"]
+    assert [s for _, s, _ in ts.stages(PLAN, ep)][3:] == ["retake", "todo"]
     (ep / "prod/final/final.json").write_text(json.dumps({"ok": True, "checks": {}}))
     assert [s for _, s, _ in ts.stages(PLAN, ep)] == ["done"] * 4 + ["run"]
 
@@ -83,6 +85,25 @@ def test_one_pinned_message_is_edited_and_unchanged_status_is_silent(ep):
     ledger(ep, ("2B", 1, "DONE", 11))
     ts.sync(tg, PLAN, ep)
     assert tg.names()[5:] == ["editMessageText"]                  # same stage: silent edit only
+
+
+def test_automatic_retake_is_no_alarm_but_used_up_takes_are(ep):
+    tg = FakeTelegram()
+    ledger(ep, ("2B", 1, "SENT", 11))
+    ts.sync(tg, PLAN, ep)
+    ledger(ep, ("2B", 1, "DONE", 11))
+    (ep / "prod/work/2B-v1.json").write_text('{"verdict": "RETAKE"}')
+    ts.sync(tg, PLAN, ep)
+    assert tg.names()[-1] == "editMessageText" and "❌" not in tg.calls[-1][1]["text"] and "🔄2B" in tg.calls[-1][1]["text"]
+    ledger(ep, ("2B", 1, "DONE", 11), ("2B", 2, "DONE", 11))
+    (ep / "prod/work/2B-v2.json").write_text('{"verdict": "RETAKE"}')
+    ts.sync(tg, PLAN, ep)
+    assert tg.names()[-1] == "sendMessage" and "❌" in tg.calls[-1][1]["text"]
+
+
+def test_credits_spent_before_the_ledger_count_in_spend_and_cap(ep):
+    ledger(ep, ("2B", 1, "DONE", 18))
+    assert "Kredit: 21 / 71" in ts.render(PLAN | {"cap_credits": 68, "credits_before": 3}, ep)
 
 
 def test_deleted_message_is_replaced(ep):

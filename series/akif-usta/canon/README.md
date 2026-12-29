@@ -10,6 +10,7 @@ Serialın daimi bilik bazası. Ssenari, şəkil promptu və video promptu yazmaz
 ## Fayllar
 | Fayl | Məzmun |
 |---|---|
+| `production-standard.md` | **Daimi istehsal standartı (D-81):** istifadəçinin bütün kommentləri bir siyahıda, hər seriyadan əvvəl oxunur |
 | `characters.md` | Personajlar: görünüş, xarakter, danışıq, səs, münasibətlər |
 | `locations.md` | Yağlı Döngə sexi, Akif Ustanın dükanı, qonşu dükanlar |
 | `vehicles.md` | Avtomobillər |

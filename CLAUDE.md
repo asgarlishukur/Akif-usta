@@ -34,7 +34,7 @@ Bu fayl Claude-un bu repo-da necə işlədiyini müəyyən edir. Tələblər: `P
 
 ## 4a. Kanon (serialın daimi bilik bazası)
 
-- Ssenari, şəkil promptu və ya video promptu yazmazdan **əvvəl** həmişə `series/<id>/canon/` oxunur (README, characters, locations, vehicles, story, style, audio, references).
+- Ssenari, şəkil promptu və ya video promptu yazmazdan **əvvəl** həmişə `series/<id>/canon/` oxunur (README, production-standard, characters, locations, vehicles, story, style, audio, references).
 - İstifadəçinin verdiyi hər yaradıcı məlumat (personaj, referans şəkil, məkan, avtomobil, arxa plan, qərar) daimi bilikdir: Claude uyğun kanon faylını **özü** yeniləyir və `CHANGELOG.md`-ə yazır. İstifadəçidən faylları təşkil etmək istənmir.
 - **APPROVED** kanon (personaj kimliyi, görünüş, hekayə) istifadəçinin açıq icazəsi olmadan dəyişdirilmir və ya üzərinə yazılmır. Ziddiyyət görünsə, soruşulur.
 - Claude-un öz təklifləri **PROPOSED** kimi yazılır, istifadəçi təsdiqləyəndə APPROVED olur.
@@ -42,7 +42,8 @@ Bu fayl Claude-un bu repo-da necə işlədiyini müəyyən edir. Tələblər: `P
 
 ## 4. Prompt və video qaydaları
 
-- Bir klipdə bir danışan personaj. Personaj adları video promptuna yazılmır, təsvir istifadə olunur.
+- Hər işdən əvvəl daimi istehsal standartı oxunur: `canon/production-standard.md` (D-81).
+- Bir klipdə bir danışan personaj (istisna yalnız istifadəçinin seriya üzrə icazəsi ilə). Personaj adları video promptuna yazılmır, təsvir istifadə olunur.
 - Kadrda olan hər personaj/avtomobil üçün yalnız `APPROVED` referanslar.
 - Hər video sorğusu `python -m akif.regen.references` ilə qurulur (D-62): referanslar əl ilə seçilmir, istifadəçidən yenidən şəkil istənmir. `BLOCKED` cavabı varsa, səhnə generasiya edilmir.
 - Kamera və aktyorluq standartı (D-70, `canon/style.md`): kamera məkanda fiziki hərəkət edir, statik və ya "canlandırılmış şəkil" kimi kadr yoxdur, Akifin üzü yaxın planda aydın görünür. `akif.regen.references` standartı hər prompta özü əlavə edir və köhnə kamera sözlərini bloklayır.
