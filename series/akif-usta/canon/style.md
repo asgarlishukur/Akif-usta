@@ -50,7 +50,7 @@ Wan 2.7 outro klipi rədd edildi: dodaqlar səslə düz gəlmirdi, hərəkət s�
 - Tələffüz və lip-sync üzrə son qərarı istifadəçi verir.
 
 ## Prompt qaydaları (testlərdən, pozulmaz)
-- **Bir klipdə bir danışan.** Danışanı ekrandakı mövqe və görünüşlə təsvir et, əlavə et: "the others keep their mouths closed and only listen". Başlanğıc kadrda dinləyənlər mümkünsə yan/arxa.
+- **Bir klipdə bir danışan** (istisna yalnız ssenari ilə birlikdə istifadəçinin icazəsi ilə, seriya üzrə). Danışanı ekrandakı mövqe və görünüşlə təsvir et, əlavə et: "the others keep their mouths closed and only listen". Başlanğıc kadrda dinləyənlər mümkünsə yan/arxa.
 - **Personaj adları video promptuna yazılmır** (model adı ekrana yazı kimi çıxarır), təsvir istifadə olunur.
 - Əsas subyektlər mərkəzi safe-area-da (9:16 Adaptive Crop üçün).
 - Kadrda olan hər personaj/avtomobil üçün yalnız APPROVED referanslar.
