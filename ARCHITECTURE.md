@@ -260,3 +260,16 @@ Sahib: ✅ → versiya APPROVED + aktiv · ↩️ → əvvəlki versiya aktiv (p
 | Xərc | ~10 kr / 10 san (müşahidə) | Audio provider xərci + video; hələ NAMƏLUM |
 | Status | Aktiv | `mode_b_enabled: false`, Worker Mode B versiyasını rədd edir |
 Tövsiyə: Mode A qalır. Mode B yalnız Higgsfield-in səsə sinxron video imkanı və uyğun audio provider yoxlanandan sonra müqayisə testi ilə.
+
+## 16. Zero-cost fazalar (PROJECT_SPEC §22, D-40…D-49)
+
+- **Control Center** (`worker/src/control/`): `production.ts` (pause/resume/cancel/retry; ödənişli nəticəsi bilinməyən addım təkrarlanmır), `intake.ts` (paket rezervi Gateway ilə, klip qəbulu `file_unique_id` ilə dedupe, kredit girişi faktiki sərfi rezervə yazır, 130%/aylıq limit aşanda PAUSED_BUDGET_APPROVAL), `status.ts` (bir pin edilmiş mesaj, yalnız edit, hash dəyişməyibsə göndərilmir), `publish.ts` (private, platform+sha256 dedupe, bərpa).
+- **Köhnə düymələr** (migrasiya 0003): trigger-lər `state_versions` açarlarını artırır; düymə tokeni öz `state_key/state_ver`-ini saxlayır və uyğunsuzluqda rədd olunur. `once` düymələr atomik `used_at`; `tg_updates` update_id dedupe.
+- **Storage** (`runner/akif/storage/`): `AssetStore` → `LocalBackend` | `R2Backend` (`config/storage.yaml`: `r2.enabled: false`). Açar `category/sha[:2]/sha.ext`; `get` sha256 yoxlayır; protected kateqoriyalar silinmir; cleanup əvvəl plan, sonra `confirm`.
+- **Audio** (`runner/akif/audio/`): 11 track-lıq manifest; provider faylı `ORIGINAL_MIX` (MIXED_AUDIO); dəyişikliklər qeyri-dağıdıcı, orijinala qayıtmaq mümkündür.
+- **Montaj** (`runner/akif/assembly/`): concat/xfade, tpad, sidechain ducking, iki keçidli loudnorm, ASS subtitr (DejaVu Sans), `validate_export`.
+- **Crop** (`runner/akif/crop/`): `detect.py` (YuNet, sha ilə yoxlanan model, `vision` extra), `plan.py` (hysteresis, dead-zone, maksimum pan sürəti, A/B/C/D, manual override), `render.py` (sendcmd ilə crop x, B/C/D blur fon üstündə).
+- **Paketlər** (`runner/akif/packages/`): səhnə → bir mesaj; bloklar: birdən çox danışan, təsdiqsiz referans, naməlum personaj, promptda ad, türk sözləri, continuity.
+- **Meta/publish** (`runner/akif/meta/`, `runner/akif/publish/`): başlıq/description/tag, thumbnail kadr seçimi; YouTube yalnız mock.
+- **Dry run** (`runner/akif/dryrun.py`, `worker/test/e2e.test.ts`): bütün axın və 13 xəta ssenarisi.
+- **CI**: hygiene job (sirr/media nümunələri), concurrency, timeout-lar; `runner-jobs.yml` yalnız manual, sirr yoxdursa keçir; deploy `environment: production` (təsdiqlə).

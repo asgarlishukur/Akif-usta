@@ -56,7 +56,7 @@ export async function setTemporaryRefs(db: D1Database, id: string, kind: "visual
   const col = kind === "visual" ? "visual_ref" : "voice_ref";
   const r = await db.prepare(`UPDATE characters SET ${col}_asset_ids=?, ${col}_status='APPROVED' WHERE id=? AND scope='EPISODE' AND ${col}_status='PENDING'`)
     .bind(JSON.stringify(asset_ids), id).run();
-  return { ok: r.meta.changes === 1, reason: r.meta.changes === 1 ? undefined : "already_locked_or_unknown" };
+  return { ok: r.meta.changes > 0, reason: r.meta.changes > 0 ? undefined : "already_locked_or_unknown" };
 }
 
 export async function getCharacter(db: D1Database, id: string) {

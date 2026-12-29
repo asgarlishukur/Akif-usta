@@ -151,7 +151,11 @@ def test_executor_blocks_provider_dependent_methods(media, tmp_path):
 
 def test_executor_free_local_fixes_keep_video(media, tmp_path):
     store = LocalStorage(tmp_path / "r2")
-    for method, params, idx in (("gain", {"gain_db": 3}, [1]), ("denoise", {}, []), ("segment_tempo", {"tempo": 1.05}, [0])):
+    fx = tmp_path / "fx.wav"
+    ffmpeg.run(["-f", "lavfi", "-i", "sine=frequency=1500:sample_rate=48000:duration=0.3", "-c:a", "pcm_s16le", str(fx)])
+    fx_id = store.put(fx, "audio")["id"]
+    for method, params, idx in (("gain", {"gain_db": 3}, [1]), ("denoise", {}, []), ("segment_tempo", {"tempo": 1.05}, [0]),
+                                ("timing_shift", {"shift_ms": 80}, [1]), ("sfx_mix", {"sfx_asset_id": fx_id, "at_ms": 2000}, [])):
         ctl = FakeControl(claim_for(store, media, method, idx, params))
         out = execute(ctl, store, reg(), "c1", tmp_path / method)
         assert out["status"] == "review", (method, out)
@@ -193,3 +197,13 @@ def test_identity_registry_heights_and_pending_refs():
     assert missing_references(r, ["ALEXANDER_DMITRIEV", "AKIF_USTA"]) == ["AKIF_USTA"]
     assert {c["code"]: c["voice_ref_status"] for c in for_sync(r)} == {
         "AKIF_USTA": "APPROVED", "SEYMUR": "APPROVED", "SHUPCHELNIK": "PENDING", "ALEXANDER_DMITRIEV": "PENDING", "ELOVSET": "PENDING"}
+
+
+def test_storage_rejects_path_like_ids(tmp_path):
+    s = LocalStorage(tmp_path / "r2")
+    (tmp_path / "secret.txt").write_text("x")
+    assert s.exists("../secret") is False
+    with pytest.raises(ValueError):
+        s.get("../secret", tmp_path)
+    with pytest.raises(ValueError):
+        s.get("*", tmp_path)

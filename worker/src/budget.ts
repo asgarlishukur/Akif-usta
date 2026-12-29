@@ -122,7 +122,7 @@ export async function reserve(db: D1Database, cfg: BudgetConfig, q: ReserveReque
   const res = await db.prepare(sql).bind(
     q.op_id, q.unit, q.fixed ? 1 : 0, q.production_id ?? null, q.step_id ?? null, q.scene_id ?? null, q.week_id ?? null, q.month, q.amount,
     ...condArgs).run();
-  if (res.meta.changes === 1) return { ok: true, ledger_id: Number(res.meta.last_row_id), existing: false };
+  if (res.meta.changes > 0) return { ok: true, ledger_id: Number(res.meta.last_row_id), existing: false };
 
   // Explain which limits would be crossed (read-only, after the fact).
   const violations: Violation[] = [];

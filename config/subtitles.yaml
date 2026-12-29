@@ -1,0 +1,12 @@
+# Burned-in Azerbaijani subtitles (R-260). Optional per export. Font must cover ə Ə ğ Ğ ı İ ö ş ç ü.
+enabled_default: true
+font: DejaVu Sans        # free font (Bitstream Vera / public domain changes); available on Ubuntu runners
+font_dir: /usr/share/fonts/truetype/dejavu
+max_chars_per_line: 32
+max_lines: 2
+min_duration_ms: 900
+styles:
+  landscape: {play_res: [1920, 1080], size: 58, outline: 3, shadow: 1, margin_v: 70, bold: 1}
+  # Shorts UI covers the bottom ~20% and the right edge; subtitles sit above it.
+  portrait:  {play_res: [1080, 1920], size: 64, outline: 4, shadow: 1, margin_v: 520, bold: 1}
+keyword_colour: "&H0000D7FF"   # ASS BGR: yellow, used only for words marked *like this*
