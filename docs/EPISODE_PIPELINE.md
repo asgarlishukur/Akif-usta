@@ -1,0 +1,55 @@
+# Episode pipeline: from the approved script to the finished video
+
+The owner approves two things: the script and the finished video. Everything between runs by this guide (D-78).
+Code: `runner/akif/episode/`. Numbers: `config/episode.yaml`. Everything about a story lives in one private plan file, outside this repo.
+
+## What a new episode needs
+1. An approved script and an approved credit cap (the owner's own words; price shown first).
+2. Approved voice recordings, one file per line; one track per clip with the lines at their start times.
+3. Pictures of temporary people and cars (this episode only), uploaded, their provider ids in a JSON file next to the plan.
+4. One scene JSON per clip (`references.py` format) and `plan.yaml`. Copy the last episode's plan and change it.
+
+## plan.yaml
+| Key | Meaning |
+|---|---|
+| `cap_credits`, `approved` | the owner's cap and approval. The ledger never passes the cap |
+| `ids`, `temporary` | provider ids; people, cars and rooms of this episode (merged into the registry in memory, never into the canon) |
+| `faces` | approved face pictures per character, for the identity gate |
+| `lines` | id, who, recording |
+| `clips` | scene file, start second of every line, optional `use` to choose a take |
+| `order` | hardest clip first |
+| `edit` | shots: `clip`, `in`, `out` (seconds in the clip), `say` (lines heard); `rewind: seconds`; optional `x` for the vertical window |
+| `sounds` | `relay` (indicator clicks) or `file`, placed relative to a shot |
+| `story_seconds` | length without the outro; the cut must match it |
+| `accept_flaws` | list of known faults; only when the cap is used up, and then told to the owner |
+
+## Steps (run from `runner/`)
+```
+python -m akif.episode status  PLAN
+python -m akif.episode request PLAN CLIP            # checked request; quote exactly this with the provider
+python -m akif.episode reserve PLAN CLIP --quote N  # blocks: cap, open operation, same request again, third take, other model
+#   the Claude session now sends the request through the provider's MCP tool, ONCE
+python -m akif.episode sent    PLAN CLIP --id REQUEST_ID
+python -m akif.episode done    PLAN CLIP --file take.mp4
+python -m akif.episode check   PLAN CLIP            # quality gates, contact sheet and lip strips in work/
+python -m akif.episode verdict PLAN CLIP PASS|RETAKE --note "why"
+python -m akif.episode finish  PLAN                 # cut, sound, 16:9, 9:16, outro, final checks
+```
+If it is unknown whether a request went out, look it up at the provider first. Never send it a second time to find out.
+
+## Quality gates
+- **technical** size, frame rate, length, frozen frames.
+- **speech** the clip's own sound against the recording (same words?), stray voices.
+- **lips** the right person's mouth moves during a line and the others' stay still; delay.
+- **identity** face likeness to the approved pictures. Clothes, hands, props and continuity: the session looks at the contact sheet.
+- **camera** real travel without the people's movement: neither static nor flying.
+
+`PASS` goes on. `FREE` faults are repaired by the edit. `LOOK` needs the session's eyes on the pictures and a `verdict`.
+`RETAKE`: find the cause and change the request first; one retake per clip, inside the cap. The hardest clip failing twice stops the production.
+
+## The edit
+The clip's own sound is never used. Each approved line is laid where the lips are, run by run between its pauses, without stretching the voice.
+The vertical version is a full-frame crop on the speaker, no bars. The outro is the approved master (`akif.outro append`).
+`finish` listens to the finished file again and refuses to report success when a line is off the lips, the length, loudness or size is wrong.
+
+It calls no provider and publishes nothing.

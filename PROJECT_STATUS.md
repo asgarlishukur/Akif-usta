@@ -1,6 +1,6 @@
 # PROJECT_STATUS: AKİF USTA
 
-Son yenilənmə: 2026-12-20 · **Rejim: ZERO-COST DEVELOPMENT (D-40). Phase 2, 3, 5, 6, 7, 8 lokal olaraq hazırdır və testlərdən keçir; canlı xidmətlər (Telegram, Cloudflare, R2, YouTube) qoşulmayıb, ödənişli addım yoxdur.**
+Son yenilənmə: 2026-12-29 · **Rejim: hər ödənişli iş istifadəçinin ayrıca limiti ilə (D-78). Phase 2, 3, 5, 6, 7, 8 lokal olaraq hazırdır və testlərdən keçir; canlı xidmətlər (Telegram, Cloudflare, R2, YouTube) qoşulmayıb, ödənişli addım yoxdur.**
 Funksiyaların dəqiq statusu: `docs/CAPABILITIES.md`. Qoşulma: `docs/SETUP_IPAD.md`. R2 qərarı üçün: `docs/R2_ACTIVATION_REPORT.md`.
 
 ## Mərhələlər
@@ -22,6 +22,10 @@ Statuslar: ✅ lokal hazır və test olunub · 🧪 canlı yoxlanmayıb · 🎭 
 | 8 Publishing | 🎭 | Mock YouTube, private, dublikat qoruması, bərpa | ⛔ YouTube OAuth (istifadəçi, sonra) |
 | E2E dry run | ✅ | 13 xəta ssenarisi + real kliplərlə media axını | |
 | 9 Pilot (80 san) | ⚪ | — | 16:9 test və təsdiqlər |
+
+## Seriya zənciri (2026-12-29, D-78)
+- **İşləyir:** `akif.episode`: bir plan faylı, kredit limiti (dublikat və limit bloku), avtomatik keyfiyyət yoxlaması (dodaq, danışıq, kimlik, kamera), montaj, tam ekran 9:16, outro, yekun yoxlama. Köhnə kliplərlə 0 kreditlik tam sınaq keçib. Bələdçi: `docs/EPISODE_PIPELINE.md`.
+- **Pilot:** seriya 1 istehsaldadır. Generasiya yalnız Claude sessiyasından (Higgsfield MCP), GitHub Actions-dan yox. Yayım avtomatik deyil.
 
 ## Universal outro (2026-12-29, D-76)
 - **Hazır və kilidli:** GOLDEN OUTRO MASTER, 6 saniyə, 16:9 və 9:16 (private storage). Hər seriyaya `python -m akif.outro append` ilə qoşulur, 0 kredit. Real epizod parçasında hər iki formatda yoxlanılıb.
