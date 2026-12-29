@@ -75,7 +75,7 @@ def staging(scene: dict, cfg: dict) -> tuple[list[str], list[str]]:
         block.append(f"the shot times do not cover the {scene['duration']} s without gaps: " + ", ".join(f"{s['from']:g}-{s['to']:g}" for s in cut))
     for i, s in enumerate(cut, 1):
         if not re.search(r"\bcamera\b|\bdolly|travell?ing", s["text"], re.I):
-            block.append(f"shot {i}: no camera movement is written")
+            block.append(f"shot {i}: no camera is written (its movement, or that it stands on one spot)")
         if s["size"] is None:
             notes.append(f"shot {i}: no shot size is written")
         if s["to"] - s["from"] < cfg["shot_min"]:
@@ -129,7 +129,7 @@ def run(plan, clip: str, journal: M.Journal, retake: bool, seconds=spoken_second
     if clip not in cards:
         card.append("this clip has no technical card (D-87): `card` in the scene file instead of a prompt")
     else:
-        card += K.check(cards, clip, scene, plan.lines(clip), talk[2], K.places(plan.series), plan.cfg["card"])
+        card += K.check(cards, clip, scene, plan.lines(clip), talk[2], K.places(plan.series), plan.cfg["card"], plan.d.get("objects"), plan.cuts(clip))
     if left := [c for c in plan.without_card() if c != clip]:
         card.append(f"clips without a technical card: {', '.join(left)}. Continuity is planned for the whole episode before the first credit")
     read = [str(f.relative_to(plan.root)) for f in relevant(plan.series, scene)]

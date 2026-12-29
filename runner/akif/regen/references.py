@@ -48,16 +48,17 @@ def _id(ids: dict, group: str, key: str) -> str:
     return media
 
 
-def _direction(refs: dict, cast: list[str], prompt: str, exception: str | None = None) -> list[str]:
+def _direction(refs: dict, cast: list[str], prompt: str, exception: str | None = None, fixed: bool = False, no_close: list[str] = ()) -> list[str]:
     """The series' permanent directing standard: goes into every prompt; retired camera wording blocks the scene."""
     d = refs.get("direction")
     if not d:
         return []
     text = " ".join(prompt.lower().split())
-    old = [p for p in d.get("retired_phrases", []) if p in text]
+    old = [p for p in d.get("retired_phrases", []) + ([] if fixed else d.get("fixed_phrases", [])) if p in text]
     if old:
         raise ReferenceBlocked(f"retired camera wording in the prompt: {', '.join(old)}")
-    camera, people = d["camera"], d.get("characters", {})
+    camera, people = d["camera_fixed"] if fixed and d.get("camera_fixed") else d["camera"], d.get("characters", {})
+    people = {c: [*r, *([d["close"][c]] if c in d.get("close", {}) and c not in no_close else [])] for c, r in people.items()}
     if exception:
         e = d.get("camera_exceptions", {}).get(exception)
         if not e or e["status"] != "APPROVED":
@@ -73,6 +74,7 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
     previous_clip (media or job id of the previous shot, for continuity), style_reference (code of a golden clip),
     expression (code, or list of codes with one per character, of approved expressions; each replaces the pictures of
     its character that it names),
+    camera_fixed (the card's camera stands on one spot for a reason, D-89), no_close (people who have no close view in this shot),
     camera_exception (code of a camera rule the owner approved for this scene instead of the series standard),
     start_frame (image key of the still the owner approved as the opening picture; always sent as @Image1, unaltered),
     model (only to state it: another model than the series' one blocks the scene, D-74),
@@ -177,7 +179,7 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
         head += ["Do not redesign anyone. Faces, proportions and clothes match the references in every frame.",
                  identity_block(characters, cast, described=True)]
     head += [f"- {n}" for n in notes]
-    head += _direction(refs, cast, scene["prompt"], scene.get("camera_exception"))
+    head += _direction(refs, cast, scene["prompt"], scene.get("camera_exception"), bool(scene.get("camera_fixed")), scene.get("no_close", []))
 
     medias = [{"role": "image_references", "value": _id(ids, "images", k)} for k, _ in images]
     medias += [{"role": "audio_references", "value": _id(ids, "audio", k)} for k, _ in audios]

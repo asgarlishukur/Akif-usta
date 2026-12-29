@@ -12,15 +12,16 @@
 - Lazımsız zoom, süni silkələnmə, səbəbsiz keçid yoxdur.
 
 ### Kamera və aktyorluq standartı — APPROVED (istifadəçi, 2026-12-28, D-70; bütün seriyalar üçün)
-- Canlandırılmış şəkil yox, həqiqi film səhnəsi. Kamera fiziki olaraq üçölçülü məkanda hərəkət edir: yaxınlaşma, uzaqlaşma, lateral tracking, rakurs və perspektiv dəyişir, ön və arxa plan arasında parallax hiss olunur. Rəqəmsal zoom kamera hərəkəti sayılmır.
-- Kamera nə statik qalır, nə də sürətlə uçur. Hərəkət replika, baxış və ya reaksiya ilə motivasiyalıdır və personajdan personaja axıcı keçir. Bütün texnikalar bir səhnəyə yığılmır.
+- Canlandırılmış şəkil yox, həqiqi film səhnəsi. Kamera hərəkət edəndə fiziki olaraq üçölçülü məkanda hərəkət edir: yaxınlaşma, uzaqlaşma, lateral tracking, rakurs və perspektiv dəyişir, ön və arxa plan arasında parallax hiss olunur. Rəqəmsal zoom kamera hərəkəti sayılmır.
+- **Kamera hərəkəti məcburi deyil (istifadəçi, 2026-12-30, D-89):** "Bəzən sabit kamera komediya üçün daha effektivdir." Hərəkət də, sabitlik də səbəblidir (replika, baxış, reaksiya, zarafatın vaxtı). Sabit kamerada insanlar nəfəs alır, baxır, tərpənir. Kamera uçmur, bütün texnikalar bir səhnəyə yığılmır.
+- **Bir generasiya = mümkün qədər bir fasiləsiz plan (D-89)**, kəsiklər montajda edilir.
 - Akifin üzü səhnənin əsas dəyəridir: hər səhnəsində aydın yaxın plan olur, gözləri, yanaqları və bığaltı təbəssümü görünür. Daim uzaqdan, yandan və ya başı aşağı göstərilmir.
-- Outroda kameraya baxmaq olar. Outronun kamerası istisnadır (D-72): dialoq zamanı demək olar sabit, sonda pişiyə yavaş yaxınlaşma. Başqa səhnələrdə D-70 qalır.
+- Outroda kameraya baxmaq olar. Outronun kamerası istisnadır (D-72): dialoq zamanı demək olar sabit, sonda pişiyə yavaş yaxınlaşma. Başqa səhnələrdə D-70 və D-89 işləyir.
 - Səslər canlıdır: nəfəs, pauza, reaksiya. Mətn oxuyur kimi danışmaq, lazımsız musiqi, əlavə səs və fon danışığı yoxdur.
 - **Təbii aktyorluq (istifadəçi, 2026-12-28, D-71):** kiçik, səmimi reaksiyalar, rahat üzlər; şişirdilmiş animasiya hərəkəti yoxdur. Prompt xırda mimika və saniyəlik hərəkət göstərişləri ilə yüklənmir: vəziyyət və personajın istəyi yazılır.
 - Yekun montajda klipin öz səsi yox, təsdiqlənmiş orijinal səs yazısı qalır, dodaqlar ona uyğunlaşdırılır.
 - Səhnədə sonra lazım olan hər personaj və əşya ilk kadrdan görünür.
-- Köhnə kamera sözləri (tripod, static / locked camera, "camera does not move", "no orbit") promptda işlənmir: `references.py` belə səhnəni dayandırır və standartı hər prompta özü əlavə edir (`../references.yaml`, `direction`).
+- Köhnə kamera sözləri (tripod, static / locked camera, "camera does not move", "no orbit") promptda işlənmir: `references.py` belə səhnəni dayandırır və standartı hər prompta özü əlavə edir (`../references.yaml`, `direction`). Sabit kamera kartda `move: fixed` və səbəblə yazılır, promptdakı sözləri kod seçir (D-89).
 - Hər generasiya ayrı-ayrı meyarlarla qiymətləndirilir; uğursuz nəticə avtomatik təsdiqlənmir və təsdiqsiz təkrarlanmır.
 - Referans Short analizi: ~13 kadr / 48 san (orta ~3.7 san), çöldə, 2-3 personaj eyni kadrda, çay stəkanı rekvizit, yandırılmış subtitr (açar sözlər sarı).
 

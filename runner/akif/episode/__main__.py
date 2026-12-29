@@ -92,7 +92,7 @@ def board(plan: Plan, cards: dict, work, only: list[str]) -> list[str]:
     maps, faults, story = K.places(plan.series), [], []
     for c in only:
         s, lines = plan.scene(c), plan.lines(c)
-        bad = K.check(cards, c, s, lines, F.dialogue(s | {"prompt": s["prompt"] or " "}, lines, plan.cfg["preflight"], F.spoken_seconds)[2], maps, plan.cfg["card"])
+        bad = K.check(cards, c, s, lines, F.dialogue(s | {"prompt": s["prompt"] or " "}, lines, plan.cfg["preflight"], F.spoken_seconds)[2], maps, plan.cfg["card"], plan.d.get("objects"), plan.cuts(c))
         k = cards[c]
         print(f"{'OK ' if not bad else 'BAD'} {c}: {k.get('purpose', '')} | story {k.get('story')} | after {k.get('after')} | {len(k.get('shots', []))} shots, {len(k.get('beats', []))} actions")
         print("".join(f"      - {b}\n" for b in bad), end="")
@@ -258,7 +258,7 @@ def main(argv: list[str] | None = None) -> None:
             work.mkdir(parents=True, exist_ok=True)
             s, out = plan.scene(a.clip), plan.report(a.clip)
             m = {c: v for c, v in plan.masters().items() if c in s["characters"]}
-            r = check(plan.raw(a.clip), plan.lines(a.clip), m, s["duration"], plan.cfg["qc"], out)
+            r = check(plan.raw(a.clip), plan.lines(a.clip), m, s["duration"], plan.cfg["qc"], out, bool(s.get("camera_fixed")))
             if card := plan.cards().get(a.clip):
                 r["issues"] += R.cut_issues(card, r["cuts"])
             out.write_text(json.dumps(r, ensure_ascii=False))

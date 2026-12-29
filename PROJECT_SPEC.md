@@ -70,7 +70,7 @@ Tələb ID-ləri (`R-xx`) kodda, testlərdə və acceptance yoxlamasında istina
 - **R-41** İstifadəçinin referans videoları əsas rejissorluq və montaj nümunəsidir.
 - **R-42** Claude hər bölüm üçün ayrıca **cinematic shot plan** hazırlayır. Planda bunlar nəzərə alınır: təbii kamera davranışı, realistik fokus dəyişiklikləri, məntiqli kamera bucaqları, baxış istiqamətləri, 180-degree rule, shot-reverse-shot, match on action, eyeline match, reaction shots, insert shots, dialoqdan əvvəl və sonra təbii pauzalar, komediya timing, bədən dili, personajların bir-birinə reaksiyası, təbii əl hərəkətləri, məkanın davamlılığı, əşyaların uyğunluğu, işığın davamlılığı, audio continuity, J-cut və L-cut, təbii ambient səs, səhnəyə uyğun SFX.
 - **R-43** Kliplər 8 saniyə generasiya oluna bilər, amma final montajda tam istifadə məcburi deyil. Kadr uzunluğu süjet və komediya ritminə görə dəyişir.
-- **R-44** Lazımsız zoom, süni kamera silkələnməsi və səbəbsiz keçid yoxdur. Kamera məkanda fiziki və motivasiyalı hərəkət edir; statik, "canlandırılmış şəkil" kimi kadr yoxdur; Akifin üzü yaxın planda aydın görünür (D-70, `canon/style.md`).
+- **R-44** Lazımsız zoom, süni kamera silkələnməsi və səbəbsiz keçid yoxdur. Kamera səbəblə hərəkət edir və ya səbəblə sabit qalır (D-89); sabit kamerada insanlar canlıdır, «canlandırılmış şəkil» yoxdur; Akifin üzü yaxın planda aydın görünür (D-70, `canon/style.md`).
 - **R-45** Danışan personajın həmişə göstərilməsi məcburi deyil: reaksiyalar və vacib detallar göstərilə bilər.
 - **R-46** Continuity məlumatları hər kadr üçün saxlanılır və növbəti kadrın promptuna ötürülür: personajların mövqeləri, baxış istiqamətləri, əllərindəki əşyalar, avtomobilin vəziyyəti və yeri, qarajdakı əşyaların mövqeləri, geyim, işığın istiqaməti, səhnənin əvvəl və son vəziyyəti.
 - **R-47** Texniki qayda (testlərdən): bir klipdə yalnız bir danışan personaj olur, çünki çox danışanlı kadrda ağız sinxronu pozulur. Personaj adları video promptuna yazılmır (model onları ekrana yazı kimi çıxarır), təsvir istifadə olunur.
@@ -327,6 +327,8 @@ Mənbə: istifadəçinin 2026-12-19 21:02 qərarları. Ziddiyyət olanda bu böl
 - **R-324** Yeni versiya köhnəsi ilə müqayisə edilir; daha yaxşı deyilsə, köhnəsi qalır.
 - **R-325** Təsdiqlənmiş kadr və pulsuz düzələn klip üçün yenidən ödənilmir; uğursuz prompt dəyişmədən göndərilmir; limitdə dayanılır; planlaşdırılmış və faktiki xərc müqayisə olunur.
 - **R-326** Yeni söhbət bu sistemi `CLAUDE.md`, `akif-production` skill-i və kodun özü vasitəsilə tətbiq edir.
+- **R-327** Hər klipin kartı World State Lock-dan keçir: unikal ID, tək təsvir, maşının öz tərəfləri, mövqe və kamera ziddiyyətləri, danışanın üzü, montaj aralığı (D-89).
+- **R-328** İlk kreditdən əvvəl bütün seriyanın pulsuz animatic-i hazırlanır və baxılır (D-89).
 
 ### 22.16 Kadr spesifikasiyası və davamlılıq (istifadəçi, 2026-12-29, D-87)
 - **R-330** Hər klipin texniki kartı: məqsəd, seriyadakı saniyələri, qonşu kliplər, səhnənin vəziyyəti, kamera, işıq, səslər, başlanğıc və son vəziyyət. Naməlum ölçü uydurulmur.
