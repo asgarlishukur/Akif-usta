@@ -50,7 +50,8 @@ def _asr():
 
 
 # the model sometimes writes a short Azerbaijani line in Arabic letters
-PLAIN = dict(zip("بەسدۆنمىشقاغترلگحكجپزوهےیآئ", "besdonmisqagtrlghkcpzuheiae")) | dict(zip("əıöüğşçx", "eiougscx"))
+PLAIN = dict(zip("بەسدۆنمىشقاغترلگحكجپزوهےیآئ", "besdonmisqagtrlghkcpzuheiae")) | dict(zip("əıöüğşçx", "eiougsch")) | dict(
+    zip("абвгдежзийклмнопрстуфхцчшщыэюяөүғқһҹәғ", "abvgdejziyklmnoprstufhccssieuaoughhceg"))
 
 
 def letters(x: np.ndarray, pad: float = 0.2) -> list[tuple[str, float]]:
@@ -79,6 +80,13 @@ def match(line: list, clip: list, start: float, length: float, slack: float = 1.
             starts.append(t)
             new = False
     return {"likeness": round(hit, 2), "pairs": pairs, "words": starts}
+
+
+def best_match(x: np.ndarray, clip: list, start: float, in_track: list) -> dict:
+    """The recogniser mishears short lines now and then: it hears the recording alone and between its neighbours, the better one counts."""
+    n = len(x) / SR
+    near = [(c, round(t - start, 3)) for c, t in in_track if start - .05 <= t <= start + n + .05]
+    return max((match(k, clip, start, n) for k in (letters(x), near)), key=lambda m: m["likeness"])
 
 
 def speech_span(x: np.ndarray, floor: float = -44) -> tuple[float, float]:

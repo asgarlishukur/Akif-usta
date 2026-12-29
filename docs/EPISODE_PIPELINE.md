@@ -39,7 +39,7 @@ If it is unknown whether a request went out, look it up at the provider first. N
 
 ## Quality gates
 - **technical** size, frame rate, length, frozen frames.
-- **speech** the clip's own sound against the recording (same words?), stray voices.
+- **speech** the clip's own sound against the recording: letters from a speech recogniser, heard alone and in context. Under `words_min` = look at it, under `words_fail` = fail. Stray voices are listed.
 - **lips** the right person's mouth moves during a line and the others' stay still; delay.
 - **identity** face likeness to the approved pictures. Clothes, hands, props and continuity: the session looks at the contact sheet.
 - **camera** real travel without the people's movement: neither static nor flying.
@@ -53,3 +53,12 @@ The vertical version is a full-frame crop on the speaker, no bars. The outro is 
 `finish` listens to the finished file again and refuses to report success when a line is off the lips, the length, loudness or size is wrong.
 
 It calls no provider and publishes nothing.
+
+## Lessons from the first full episode
+
+- The model says the same words at its own pace. The approved recording is moved word by word onto the lips; the clip's own voice is never used.
+- After a prop is gone in the story, its reference picture must not be attached any more: the model puts it back.
+- "Past the door frame" makes the frame wipe over the face. Say where the door is instead: open, outside the picture.
+- The best part of a rejected take may still be used: add a clip without lines and with `use: takes/...`, give it its own verdict.
+- A safety refusal can be a false alarm. It is refunded: book it with `failed --credits 0`, reword, reserve again.
+- Sounds without voices may come from the takes (`kind: file` with `from` and `seconds`): tyres, foil, doors.

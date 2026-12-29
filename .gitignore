@@ -11,3 +11,4 @@ data/
 *.wav
 *.egg-info/
 .akif-storage/
+*.whl

@@ -75,17 +75,34 @@ def speech(seed: int, seconds: float) -> "np.ndarray":
     return x
 
 
-def test_line_is_found_and_words_follow_a_longer_pause():
+def spoken(text: str, at: float, step: float = .1) -> list:
+    """What the recogniser returns: every letter with its second."""
+    return [(c, round(at + i * step, 3)) for i, c in enumerate(text)]
+
+
+def test_words_start_where_the_lips_start_them():
     x = speech(1, 2)
-    clip = np.zeros(6 * S.SR, np.float32)
-    h = S.SR
-    clip[int(1.3 * h):int(1.3 * h) + h] = x[:h]
-    clip[int(2.45 * h):int(2.45 * h) + h] = x[h:]            # the model paused 150 ms longer
-    r = S.align(x, clip, 1.0)
-    p = S.place(x, r["path"], 1.0)
-    assert len(p) == 2
-    assert p[0][2] - p[0][0] == pytest.approx(1.3, abs=.03)
-    assert p[1][2] - p[1][0] == pytest.approx(1.45, abs=.03)
+    line = spoken("salam necesen usta", .05)                                # 1.75 s
+    clip = spoken("salam ", 1.3) + spoken("necesen usta", 2.2)              # the actor paused 300 ms longer
+    m = S.match(line, clip, 1.0, 2.0)
+    assert m["likeness"] > .8 and len(m["words"]) == 3
+    p = S.place(x, m)
+    second = next(q for q in p if q[0] == pytest.approx(.65, abs=.03))
+    assert second[2] == pytest.approx(2.2, abs=.06) and p[0][2] == pytest.approx(1.3, abs=.06)
+    for q, r in zip(p, p[1:]):
+        assert r[2] >= q[2] + q[3] - .002                                   # words never overlap
+    for a, b, _, n in p[1:-1]:
+        assert .84 <= n / (b - a) <= 1.26                                   # the voice is never rushed or dragged
+    assert S.match(line, spoken("tamam basqa bir sey", 1.3), 1.0, 2.0)["likeness"] < .35
+
+
+@ff
+def test_lay_keeps_the_recording_and_leftovers_are_found():
+    x, h = speech(1, 2), S.SR
+    y, t0 = S.lay(x, [[0, 1, 1.3, 1.0], [1, 2, 2.45, 1.0]], h)
+    assert t0 == 1.3 and np.allclose(y[2000:h - 2000], x[2000:h - 2000]) and np.allclose(y[int(1.2 * h):int(2 * h)], x[int(1.05 * h):int(1.85 * h)])
+    clip = np.zeros(6 * h, np.float32)
+    clip[int(1.3 * h):int(1.3 * h) + len(y)] = y
     assert S.leftovers(clip, [(1.3, 3.5)]) == []
     clip[5 * h:5 * h + h // 2] = .2
     assert len(S.leftovers(clip, [(1.3, 3.5)])) == 1
@@ -119,7 +136,7 @@ def plan(tmp_path):
          "sounds": [{"kind": "relay", "shot": "a", "at": 2.6, "times": 1}]}
     (tmp_path / "plan.yaml").write_text(yaml.safe_dump(d))
     rep = {"seconds": 6, "cuts": [3.0], "verdict": "LOOK", "faces": [], "issues": [], "lines": [
-        {"id": "1", "who": "X", "from": .6, "to": 2.5, "place": [[0, 2, .6]]}, {"id": "2", "who": "X", "from": 3.2, "to": 5.2, "place": [[0, 2, 3.2]]}]}
+        {"id": "1", "who": "X", "from": .6, "to": 2.5, "place": [[0, 2, .6, 2]]}, {"id": "2", "who": "X", "from": 3.2, "to": 5.2, "place": [[0, 2, 3.2, 2]]}]}
     (tmp_path / "work/A-v1.json").write_text(json.dumps(rep))
     return tmp_path / "plan.yaml"
 

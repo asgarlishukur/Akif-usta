@@ -73,16 +73,26 @@ def check(clip: str | Path, lines: list[dict], masters: dict, seconds: float, cf
     assign(people, masters, cfg["name_floor"])
 
     said = S.letters(voice)
+    mixed = np.zeros(int(seconds * S.SR) + S.SR * 2, np.float32)
+    for l in lines:
+        x = S.pcm(l["file"])
+        k = int(l["at"] * S.SR)
+        mixed[k:k + len(x)] += x[:len(mixed) - k]
+    track = S.letters(mixed)
     done, busy = [], []
     for l in lines:
         x = S.pcm(l["file"])
-        m = S.match(S.letters(x), said, l["at"], len(x) / S.SR)
+        m = S.best_match(x, said, l["at"], track)
         if m["likeness"] < cfg["words_min"]:
-            add("FAIL", "speech", f"{l['id']}: the clip says something else ({m['likeness']:.0%} of the sounds match): the lips form other words")
+            add("FAIL" if m["likeness"] < cfg["words_fail"] else "LOOK", "speech",
+                f"{l['id']}: only {m['likeness']:.0%} of the recording's sounds were recognised in the clip; the lips may form other words")
         put = S.place(x, m) if len(m["pairs"]) > 3 else [[0.0, len(x) / S.SR, l["at"], len(x) / S.SR]]
         a, b = put[0][2], put[-1][2] + put[-1][3]
         busy.append((a, b))
-        off = [abs(float(np.interp(p[0], [q[0] for q in put] + [put[-1][1]], [q[2] for q in put] + [b])) - p[1]) for p in m["pairs"]]
+        off = []
+        for t, c in m["pairs"]:
+            q = next((q for q in reversed(put) if q[0] <= t), put[0])
+            off.append(abs(q[2] + (t - q[0]) * q[3] / (q[1] - q[0]) - c))
         fa, fb = int(a * P.FPS), int(np.ceil(b * P.FPS))
         seen = []
         for p in people:
@@ -111,7 +121,7 @@ def check(clip: str | Path, lines: list[dict], masters: dict, seconds: float, cf
             others = [s[2].code or "somebody" for s in moving if s[2] is not sp and s[0] > cfg["listener_share"] * act]
             if others:
                 add("LOOK", "lips", f"{l['id']}: {', '.join(others)} also moves the lips")
-            k, best, now = sync(series(sp, n), speech, fa - 8, fb + 8)
+            k, best, now = sync(series(sp, n), speech, max(fa - 8, sp.frames[0]), min(fb + 8, sp.frames[-1]))
             rec |= {"speaker": sp.code, "activity": round(act * 100, 1), "lag_ms": round(k * 1000 / P.FPS), "r": round(best, 2), "r_now": round(now, 2)}
             if abs(k) * 1000 / P.FPS > cfg["lag_look_ms"] and best > .45 and best - now > .25:
                 add("LOOK", "lips", f"{l['id']}: lips may be {k * 1000 / P.FPS:+.0f} ms off")

@@ -2,6 +2,7 @@
 qc:
   repeats_max: 2            # equal neighbouring frames
   words_min: 0.75           # share of the recording's sounds heard in the clip in the same order
+  words_fail: 0.35
   fit_ms: 120               # lips against the re-timed recording, word by word
   mouth_moving: 0.009       # spread of the inner lip gap: speakers 0.016-0.035, listeners 0.000-0.006
   listener_share: 0.6
@@ -10,7 +11,7 @@ qc:
   name_floor: 0.30          # below this a face stays unnamed (profile, far away)
   identity_min: {default: 0.45}
   camera_min: 0.0025        # shift + zoom per second without the people: rejected static clip 0.0005, approved slow moves from 0.0034
-  camera_max: 0.15          # travel per second: the rejected "flying" walk had 0.15 and more
+  camera_max: 0.35          # travel per second: fast moves are only pointed out, the eye decides whether they have a reason
 edit:
   lufs: -14
   room_tone_db: -56
