@@ -6,7 +6,9 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import subprocess
+import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -135,14 +137,10 @@ def loud(x: np.ndarray, path: Path, lufs: float) -> None:
 
 def window(shot: dict, rep: dict, half: float = 202.5) -> np.ndarray:
     """Centre x of the full-frame vertical crop for every frame of a shot: on the speaker, still unless he moves, gliding when the talk
-    changes sides inside one take. `x` in the plan (one centre or [second in the clip, centre] points) wins."""
+    changes sides inside one take. `x` in the plan wins: one centre, or [second in the clip, centre] points for the time they cover."""
     a, n = shot["from"], shot["n"]
-    if shot.get("x") is not None:
-        if isinstance(shot["x"], (int, float)):
-            return np.full(n, float(shot["x"]))
-        pts = np.array(shot["x"], float)
-        c = np.interp((a + np.arange(n)) / FPS, pts[:, 0], pts[:, 1])
-        return _smooth(c, [a + 0, a + n], a)
+    if isinstance(shot.get("x"), (int, float)):
+        return np.full(n, float(shot["x"]))
     cx = {}
     for i, f in enumerate(rep["faces"]):
         for fr, b in zip(f["frames"], f["boxes"]):
@@ -163,6 +161,10 @@ def window(shot: dict, rep: dict, half: float = 202.5) -> np.ndarray:
         seg[:] = np.interp(np.arange(len(seg)), np.where(ok)[0], seg[ok]) if ok.any() else P.W / 2
         if np.ptp(np.percentile(seg, [3, 97])) < 70:           # small sway: the window stands still
             seg[:] = np.median(seg)
+    if shot.get("x"):                                          # points by hand: automatic again outside their time
+        pts, t = np.array(shot["x"], float), (a + np.arange(n)) / FPS
+        on = (t >= pts[0, 0] - .5 / FPS) & (t <= pts[-1, 0] + .5 / FPS)
+        target[on] = np.interp(t[on], pts[:, 0], pts[:, 1])
     return np.clip(_smooth(target, edges, a), half, P.W - half)
 
 
@@ -200,10 +202,10 @@ def _tape(img: np.ndarray, k: int) -> np.ndarray:
     return np.clip(x, 0, 255).astype(np.uint8)
 
 
-def render(plan: Plan, tl: dict, reports: dict, out: Path) -> dict[str, Path]:
+def render(plan: Plan, tl: dict, reports: dict, out: Path, kinds: tuple = ("16x9", "9x16")) -> dict[str, Path]:
     import cv2
-    files = {"16x9": out / "picture-16x9.mp4", "9x16": out / "picture-9x16.mp4"}
-    w = {"16x9": _writer(files["16x9"], WIDE), "9x16": _writer(files["9x16"], TALL)}
+    files = {k: out / f"picture-{k}.mp4" for k in kinds}
+    w = {k: _writer(files[k], WIDE if k == "16x9" else TALL) for k in kinds}
     back = {k: [] for k in w}            # small copies of what the viewer has just seen, for the rewind
     has_rewind = any(s.get("rewind") for s in tl["shots"])
 
@@ -225,7 +227,10 @@ def render(plan: Plan, tl: dict, reports: dict, out: Path) -> dict[str, Path]:
         fr = P.frames(plan.raw(s["clip"]))[s["from"]:s["from"] + s["n"]]
         cx = window(s, reports[s["clip"]])
         for img, x in zip(fr, cx):
-            put("16x9", cv2.resize(img, WIDE, interpolation=cv2.INTER_LANCZOS4), has_rewind)
+            if "16x9" in w:
+                put("16x9", cv2.resize(img, WIDE, interpolation=cv2.INTER_LANCZOS4), has_rewind)
+            if "9x16" not in w:
+                continue
             z = 1920 / P.H
             M = np.array([[z, 0, 540 - x * z], [0, z, 0]], np.float32)
             t = cv2.warpAffine(img, M, TALL, flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REPLICATE)
@@ -243,13 +248,17 @@ def finish(plan: Plan, out: Path) -> dict:
     from ..assembly.qc import validate_export
     from ..outro import append, load
     out.mkdir(parents=True, exist_ok=True)
+    keep, tmp = out, tempfile.TemporaryDirectory()        # the project folder is a slow network drive: work on the local disk
+    out = Path(tmp.name)
     reports = {s["clip"]: json.loads(plan.report(s["clip"]).read_text()) for s in plan.d["edit"] if "clip" in s}
     tl = timeline(plan, reports)
     if want := plan.d.get("story_seconds"):
         if abs(tl["seconds"] - want) > 1 / FPS:
             raise PlanError(f"the cut is {tl['seconds']:.2f} s, the plan says {want}")
     loud(mix(plan, tl), out / "sound.wav", plan.cfg["edit"]["lufs"])
-    pics, name, res = render(plan, tl, reports, out), plan.d["id"], {"files": {}, "checks": {}, "timeline": tl}
+    with ThreadPoolExecutor(2) as pool:
+        pics = {k: f for r in pool.map(lambda k: render(plan, tl, reports, out, (k,)), ("16x9", "9x16")) for k, f in r.items()}
+    name, res = plan.d["id"], {"files": {}, "checks": {}, "timeline": tl}
     outro = load(plan.series / "outro.yaml")
 
     def one(k: str) -> None:
@@ -271,7 +280,13 @@ def finish(plan: Plan, out: Path) -> dict:
         list(pool.map(one, pics))
     res["dialogue"] = heard(plan, tl, Path(res["files"]["16x9"]))
     res["ok"] = all(c["ok"] for c in res["checks"].values()) and all(abs(d["off_ms"]) <= plan.cfg["edit"]["tolerance_ms"] for d in res["dialogue"])
-    (out / "final.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
+    for f in res["files"].values():
+        shutil.copyfile(f, keep / Path(f).name)
+    for k in pics:
+        shutil.copyfile(out / f"{name}-{k}-story.mp4", keep / f"{name}-{k}-story.mp4")
+    res["files"] = {k: str(keep / Path(f).name) for k, f in res["files"].items()}
+    tmp.cleanup()
+    (keep / "final.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))
     return res
 
 

@@ -24,7 +24,7 @@ Statuslar: ✅ lokal hazır və test olunub · 🧪 canlı yoxlanmayıb · 🎭 
 | 9 Pilot (80 san) | ⚪ | — | 16:9 test və təsdiqlər |
 
 ## Seriya zənciri (2026-12-29, D-78)
-- **İşləyir:** `akif.episode`: bir plan faylı, kredit limiti (dublikat və limit bloku), avtomatik keyfiyyət yoxlaması (dodaq, danışıq, kimlik, kamera), montaj, tam ekran 9:16, outro, yekun yoxlama. Köhnə kliplərlə 0 kreditlik tam sınaq keçib. Bələdçi: `docs/EPISODE_PIPELINE.md`.
+- **İşləyir:** `akif.episode`: bir plan faylı, kredit limiti (dublikat və limit bloku), avtomatik keyfiyyət yoxlaması (dodaq, danışıq, kimlik, kamera), montaj, tam ekran 9:16, outro, yekun yoxlama. Köhnə kliplərlə 0 kreditlik tam sınaq keçib və ilk tam seriya bu zəncirlə hazırlanıb (istifadəçinin baxışını gözləyir). Bələdçi: `docs/EPISODE_PIPELINE.md`.
 - **Pilot:** seriya 1 istehsaldadır. Generasiya yalnız Claude sessiyasından (Higgsfield MCP), GitHub Actions-dan yox. Yayım avtomatik deyil.
 
 ## Universal outro (2026-12-29, D-76)

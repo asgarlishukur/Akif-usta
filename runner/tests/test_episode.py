@@ -116,6 +116,8 @@ def test_window_follows_the_speaker_and_stands_still_for_small_sway():
     c = window({"from": 0, "n": 96}, rep)
     assert np.ptp(c[:48]) < 1 and c[0] == pytest.approx(504, abs=3) and c[60] == pytest.approx(800, abs=1)
     assert window({"from": 0, "n": 4, "x": 10}, rep)[0] == 10
+    c = window({"from": 0, "n": 96, "x": [[2.0, 300], [2.9, 300]]}, rep)       # by hand from the cut on, then the speaker again
+    assert c[40] == pytest.approx(504, abs=3) and c[50] == pytest.approx(300, abs=1) and c[90] == pytest.approx(800, abs=1)
 
 
 @pytest.fixture
