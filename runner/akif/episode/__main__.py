@@ -10,16 +10,19 @@
     python -m akif.episode verdict PLAN CLIP PASS|RETAKE --note "..."      the reviewer's decision on LOOK points
     python -m akif.episode finish  PLAN                 cut, sound, 16:9, 9:16, outro, final checks
 
-It calls no provider and publishes nothing.
+It calls no provider and publishes nothing. After each step that changes something the owner's Telegram status is updated
+(akif.telegram_status); without a bot token, or when Telegram fails, the step works the same.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import shutil
+import sys
 
 from ..outro import OutroBlocked
 from ..regen.references import ReferenceBlocked as RefError
+from ..telegram_status import update as telegram
 from .ledger import Blocked, Ledger
 from .plan import Plan, PlanError
 
@@ -53,6 +56,10 @@ def main(argv: list[str] | None = None) -> None:
         if c == "verdict":
             s.add_argument("verdict", choices=["PASS", "RETAKE"])
     a = p.parse_args(argv)
+
+    def tell() -> None:
+        telegram(a.plan, log=lambda m: print(m, file=sys.stderr))   # stdout stays the step's own output
+
     try:
         plan = Plan(a.plan)
         work, takes = plan.file(plan.d.get("work", "work")), plan.file(plan.d.get("takes", "takes"))
@@ -103,10 +110,14 @@ def main(argv: list[str] | None = None) -> None:
             if bad and not plan.d.get("accept_flaws"):
                 raise Blocked("not ready: " + ", ".join(f"{r['clip']} ({r['next']})" for r in bad))
             from .edit import finish
+            tell()
             r = finish(plan, work.parent / plan.d.get("final", "final"))
             print("READY FOR THE OWNER" if r["ok"] else "FINAL CHECK FAILED", json.dumps({k: r[k] for k in ("files", "checks", "dialogue")}, indent=1))
             if not r["ok"]:
+                tell()
                 raise SystemExit(1)
+        if a.cmd not in ("status", "request"):
+            tell()
     except (Blocked, PlanError, OutroBlocked, RefError) as e:
         raise SystemExit(f"BLOCKED: {e}")
 

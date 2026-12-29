@@ -13,6 +13,7 @@ Code: `runner/akif/episode/`. Numbers: `config/episode.yaml`. Everything about a
 | Key | Meaning |
 |---|---|
 | `cap_credits`, `approved` | the owner's cap and approval. The ledger never passes the cap |
+| `credits_before` | optional: approved credits already spent before the ledger (reference pictures). Only shown in the Telegram status, on top of `cap_credits` |
 | `ids`, `temporary` | provider ids; people, cars and rooms of this episode (merged into the registry in memory, never into the canon) |
 | `faces` | approved face pictures per character, for the identity gate |
 | `lines` | id, who, recording |
@@ -37,6 +38,12 @@ python -m akif.episode verdict PLAN CLIP PASS|RETAKE --note "why"
 python -m akif.episode finish  PLAN                 # cut, sound, 16:9, 9:16, outro, final checks
 ```
 If it is unknown whether a request went out, look it up at the provider first. Never send it a second time to find out.
+
+## Telegram status
+Every step that changes something updates one pinned message in the owner's bot by itself (`akif.telegram_status`): stages, clips, credits.
+A new stage also sends one short message. 🔄 = repeated or repaired by itself; ❌ = production has stopped and needs the owner. By hand: `python -m akif.telegram_status PLAN [--note "..."] [--dry-run]`.
+The session needs the bot token in `~/.config/akif/telegram_token` or `TELEGRAM_BOT_TOKEN`, never in the repo or in shared files.
+Without it, or when Telegram is down, production goes on. The chat id and message id are in `telegram.json` next to the ledger (private).
 
 ## Quality gates
 - **technical** size, frame rate, length, frozen frames.
