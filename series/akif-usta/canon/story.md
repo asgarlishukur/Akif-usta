@@ -28,8 +28,11 @@ Nəhayət məcbur olub düşür və təkərin üstündə isinmək üçün yatan 
 | Həftə 1 planı | PROPOSED | 6 Shorts: Təzə detal; İvan/Andrey/Saşa; Ramiz su döyüşü; Tofiq eşitmir; Patron Şupçelnik; Qulu müəllim gəlir. Uzun video + "Yağışlı axşam" (pişik mənşəyi) + "İcarəyə verilir" (cliffhanger). |
 | Üç gün (Ep 1, Higgsfield) | PROPOSED (2026-12-18, istifadəçi təsdiqi gözlənilir) | Akif telefonla müştəriyə "az-az üç gün" deyir; Seymur maşını işə salıb "hazırdı" deyir, sonra "dükanda bircə maşın var axı". Şupçelnik hakim kimi baxır. Akif: "...İki gün." ~50 san, yalnız dükan içi. |
 
-### 90 saniyəlik yeni ssenarilər — PROPOSED (2026-12-29, D-84, istifadəçinin təsdiqi gözlənilir)
-Tam mətnlər private storage-dədir (`epizodlar/90-saniye/`). Sıra: Plyonka (BMW), Kirvə (Range Rover), Səsli idarə (Çin krossoveri), Qadın sürüb (Corolla), Mənə sərindi (Prius taksi, köhnə adı "Kondisioner"), Zaryad (elektromobil), Diaqnoz (süni intellekt, köhnə adı "Sualı düz ver"), Alman Usta (W124), Təzə detal (Camry). Təsdiqdən sonra yuxarıdakı 48 saniyəlik versiyaları əvəz edir. Müvəqqəti personajlar və yeni bioqrafik detallar təsdiqə qədər kanon deyil.
+### 90 saniyəlik ssenarilər (2026-12-29, D-84, D-85)
+Tam mətnlər private storage-dədir (`epizodlar/90-saniye/`).
+- **APPROVED (istifadəçi, 2026-12-29), mətn dəyişdirilmir:** Plyonka (BMW), Kirvə (Range Rover), Qadın sürüb (Corolla), Zaryad (elektromobil), Diaqnoz (süni intellekt, köhnə adı "Sualı düz ver"), Alman Usta (W124). Əvvəlki versiyaları əvəz edir. İlk istehsal: "Kirvə".
+- **İstehsal planından çıxarılıb (istifadəçi, 2026-12-29):** Səsli idarə (Çin krossoveri), Mənə sərindi (Prius taksi, köhnə adı "Kondisioner"), Təzə detal (Camry). Mətnlər silinmir.
+- Bu seriyaların müvəqqəti personajları daimi deyil. "Alman Usta"dakı "A.U. 2004" yazısı seriyanın təsdiqlənmiş mətnindədir, ayrıca bioqrafik kanon kimi təsdiqlənməyib.
 
 ## Universal outro (hər seriyanın sonu)
 - APPROVED konsept (istifadəçinin brifi, 2026-12-29, D-72): Akif və Seymur Akifin emalatxanasında yan-yana, kameraya baxır, Şupçelnik Akifin qucağındadır. Akif: "Kanala abunə ol!" Seymur: "Davamını qaçırma!" Kamera yavaşca Şupçelnikin üzünə yaxınlaşır, o, yuxulu gözlərini açır, kameraya baxır, bir dəfə tənbəl "Miyauu" edir və laqeyd üzlə qalır.
