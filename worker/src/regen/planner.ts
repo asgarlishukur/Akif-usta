@@ -11,7 +11,7 @@ export interface Segment { idx: number; character_id: string; start_ms: number; 
 
 export interface PlanInput {
   kind: CorrectionKind;
-  character?: { id: string; scope: "PERMANENT" | "EPISODE"; voice_ref_status: string } | null;
+  character?: { id: string; scope: "PERMANENT" | "EPISODE"; voice_ref_status: string; voice_ref_available?: boolean } | null;
   segment_idx: number[];                  // target lines (resolved by the caller)
   segments: Segment[];                    // all lines of the base version
   has_source_audio: boolean;
@@ -27,6 +27,8 @@ export interface PlanInput {
     gain_db?: number;
     shot_ms?: number;                     // length of the affected shot inside the scene, if known
     method?: string;                      // owner explicitly picked this alternative
+    shift_ms?: number;                    // LIPSYNC timing shift chosen by the owner
+    sfx_asset_id?: string;                // SFX: effect to add
   };
   scene_cost: { credits: number; azn: number };
   remaining: { credits: number; azn_auto: number; azn_hard: number };
@@ -74,7 +76,8 @@ function paidCap(cfg: RegenConfig, method: string, capability: string, preserves
   const status = cap?.status ?? "UNAVAILABLE";
   const price = cap?.price ?? null;
   return {
-    method, capability, paid: true, unit: cap?.unit ?? null, est: price, price_status: price == null ? "UNKNOWN" : "KNOWN",
+    // a paid capability without a declared unit is priced in AZN (never silently unbudgeted)
+    method, capability, paid: true, unit: cap?.unit ?? "AZN", est: price, price_status: price == null ? "UNKNOWN" : "KNOWN",
     feasible: status === "VERIFIED", reason: status === "VERIFIED" ? undefined : status === "UNVERIFIED" ? "capability_unverified" : "provider_missing",
     preserves,
   };
@@ -118,7 +121,11 @@ export function plan(cfg: RegenConfig, q: PlanInput): Plan {
 
   const permanentIdentity = q.character?.scope === "PERMANENT" && q.params.identity_change;
   if (permanentIdentity && !q.params.identity_authorized) notes.push("permanent_identity_needs_authorization");
-  if (q.character?.scope === "PERMANENT" && q.character.voice_ref_status !== "APPROVED") notes.push("voice_reference_pending");
+  // A synthesized voice needs an APPROVED reference whose file actually exists in storage.
+  const voiceRefIssue = q.character?.scope !== "PERMANENT" ? undefined
+    : q.character.voice_ref_status !== "APPROVED" ? "voice_reference_pending"
+    : !q.character.voice_ref_available ? "voice_reference_file_missing" : undefined;
+  if (voiceRefIssue) notes.push(voiceRefIssue);
   if (overlapping) notes.push("overlapping_dialogue");
   if (localRisk === "room_tone_fill") notes.push("mixed_track_only");
 
@@ -127,11 +134,13 @@ export function plan(cfg: RegenConfig, q: PlanInput): Plan {
     const upload = local("replace_segment_upload");
     if (!q.params.upload) { upload.feasible = false; upload.reason = upload.reason ?? "needs_owner_recording"; }
     options.push(upload);
-    const tts = paidCap(cfg, "replace_segment_tts", "audio_tts", keepAll);
-    if (localBlock) { tts.feasible = false; tts.reason = localBlock; }
-    if (q.character?.scope === "PERMANENT" && q.character.voice_ref_status !== "APPROVED") { tts.feasible = false; tts.reason = tts.reason ?? "voice_reference_pending"; }
-    options.push(tts);
-    options.push(paidCap(cfg, "higgsfield_audio_only", "higgsfield_audio_only", keepAll));
+    // Generated takes still have to be spliced into the scene: same local limits + an available voice reference.
+    for (const [m, cap] of [["replace_segment_tts", "audio_tts"], ["higgsfield_audio_only", "higgsfield_audio_only"]]) {
+      const o = paidCap(cfg, m, cap, keepAll);
+      if (o.feasible && localBlock) { o.feasible = false; o.reason = localBlock; }
+      if (o.feasible && voiceRefIssue) { o.feasible = false; o.reason = voiceRefIssue; }
+      options.push(o);
+    }
     // Never replace approved video just because a voice is wrong: video regeneration is offered, not chosen.
     options.push({ ...videoRegen(cfg, "shot_regen", shotSec), fallback: true });
     options.push({ ...fullRegen, fallback: true });
@@ -159,10 +168,17 @@ export function plan(cfg: RegenConfig, q: PlanInput): Plan {
       options.push(free("denoise", "local_ffmpeg", ["video"], { feasible: q.has_source_audio, reason: q.has_source_audio ? undefined : "source_audio_unavailable" }));
       break;
     case "SFX":
-      options.push(free("sfx_mix", "local_ffmpeg", ["video", "dialogue"], { feasible: q.has_source_audio, reason: q.has_source_audio ? undefined : "source_audio_unavailable" }));
+      options.push(free("sfx_mix", "local_ffmpeg", ["video", "dialogue"], {
+        feasible: q.has_source_audio && !!q.params.sfx_asset_id,
+        reason: !q.has_source_audio ? "source_audio_unavailable" : !q.params.sfx_asset_id ? "needs_sfx_file" : undefined }));
       break;
     case "LIPSYNC":
-      options.push(local("timing_shift"));
+      {
+        // Only the owner can see the mouth: a shift needs an amount chosen from the preview (no video analysis yet).
+        const o = local("timing_shift");
+        if (o.feasible && !q.params.shift_ms) { o.feasible = false; o.reason = "needs_shift_amount"; }
+        options.push(o);
+      }
       options.push(paidCap(cfg, "lipsync_local", "lipsync_local", ["audio", "other_shots"]));
       options.push({ ...videoRegen(cfg, "shot_regen", shotSec), fallback: true });
       options.push({ ...fullRegen, fallback: true });

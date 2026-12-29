@@ -1,11 +1,21 @@
 name: ci
+# Runs on pull_request (not pull_request_target): fork PRs get no secrets and a read-only token (R-300).
 on:
   push: {branches: [main]}
   pull_request:
 permissions: {contents: read}
+concurrency: {group: "ci-${{ github.ref }}", cancel-in-progress: true}
 jobs:
+  hygiene:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: No secrets or media committed
+        run: python3 .github/scripts/repo_hygiene.py
   worker:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults: {run: {working-directory: worker}}
     steps:
       - uses: actions/checkout@v4
@@ -25,6 +35,7 @@ jobs:
       - run: npx vitest run
   runner:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     defaults: {run: {working-directory: runner}}
     steps:
       - uses: actions/checkout@v4

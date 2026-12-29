@@ -21,6 +21,13 @@ describe("internal API", () => {
 });
 
 describe("selective regeneration API", () => {
+  it("the runner can only register DRAFT assets", async () => {
+    const sha = "a".repeat(64);
+    expect((await call("/api/assets/register", { id: "a_x", sha256: sha, r2_key: "media/x.wav", kind: "audio", status: "APPROVED" })).status).toBe(200);
+    const { env } = await import("cloudflare:test");
+    expect((await (env as any).DB.prepare("SELECT status FROM assets WHERE id='a_x'").first()).status).toBe("DRAFT");
+    expect((await call("/api/assets/register", { id: "a_y", sha256: "nope", r2_key: "k", kind: "audio" })).status).toBe(400);
+  });
   it("refuses audio-first (Mode B) versions while mode_b_enabled is false", async () => {
     const r = await call("/api/versions/create", { scene_id: "EP09_SCB", mode: "B" });
     expect(r.status).toBe(400);

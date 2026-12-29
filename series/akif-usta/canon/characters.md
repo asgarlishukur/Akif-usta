@@ -2,6 +2,7 @@
 
 > Texniki reyestr (kodlar, boylar, referans statusları): `../characters.yaml`. Daimi personajlar (D-34): AKIF_USTA, SEYMUR, SHUPCHELNIK, ALEXANDER_DMITRIEV; 2026-12-28-dən ELOVSET (D-64).
 > Səs referansları: Akif və Seymur **APPROVED** (2026-12-28, bax `audio.md`); Şupçelnik və Aleksandr **PENDING** (istifadəçi təsdiqləyənə qədər uydurulmur).
+> Bütün daimi personajlar üçün (R-230): orijinal reference sheet-lər qorunur, kimlik sürüşməsi yoxdur, baş-boyun birləşməsi təbii, danışarkən və profil dönüşündə üz həndəsəsi dəyişmir.
 
 ## Akif Usta — APPROVED (kod: AKIF_USTA)
 - **Rol:** dükan sahibi, usta. 48 yaş (istifadəçi, 2026-12-28, D-66). Görünüş dəyişmir, referanslar əsasdır.
@@ -66,6 +67,8 @@
 - Müştəri, qonaq, kuryer və s. **epizod üzrə** yaradılır, daimi qeydiyyat tələb etmir. Yaş, cins, görünüş, bədən, geyim, saç, səs tembri, xarakter, peşə ssenariyə görə dəyişir.
 - Epizod boyu eyni üz, geyim, səs və görünüş. Əlaqəsiz epizodlarda eyni müştəri lazımsız təkrarlanmır.
 - Danışıq təbii Azərbaycan dilidir (ssenari başqa dil istəməsə), türk tələffüzü və robot səsi yoxdur.
+- Görünüş epizoddan epizoda dəyişə bilər; daimi reference sheet tələb olunmur, daimi personaja təşviq olunana qədər (D-45, R-232).
+- Səsləri təbii, axıcı, danışıq tərzində; eyni epizodda eyni səs.
 - Müvəqqəti personaj yalnız istifadəçinin açıq təsdiqi ilə daimi olur.
 - **Rauf — PROPOSED:** ~40 yaş, arıq, bığlı, tünd göy pencək. "Təzə detal" epizodunda; avtomobili `vehicles.md`-də.
 

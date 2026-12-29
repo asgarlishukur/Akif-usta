@@ -69,14 +69,14 @@ const press = (data: string) => hook({ callback_query: { id: "cq", data, message
 const say = (text: string) => hook({ message: { chat: { id: 777 }, text } });
 
 describe("scene card and correction menus", () => {
-  it("scene card has the 12 correction buttons and the cost; Telegram being unreachable is not an error", async () => {
+  it("scene card has the 12 correction buttons (+ compare, clip upload, last approved) and the cost; Telegram being unreachable is not an error", async () => {
     const v = await scene();
     expect((await sendSceneCard(env as any, v)).ok).toBe(true);
     const m = await lastMsg();
     expect(m.text).toContain(v);
     expect(m.text).toContain("10 kredit");
     expect(buttons(m).map(b => b.text)).toEqual(["✅ Təsdiq", "🎙 Səsi dəyiş", "🗣 Tələffüz", "👄 Lip-sync", "🎭 Emosiya", "🔊 Səs", "🖼 Görüntü", "⏱ Vaxt",
-      "🔄 Səhnəni yenidən", "✏️ Öz düzəlişim", "↩️ Əvvəlki versiya", "⏸ Pauza"]);
+      "🔄 Səhnəni yenidən", "✏️ Öz düzəlişim", "↩️ Əvvəlki versiya", "⏸ Pauza", "🔍 Əvvəl/Sonra", "📥 Klip yüklə", "↩️ Son təsdiqlənmiş"]);
     expect(buttons(m).every(b => b.callback_data.length <= 64)).toBe(true);
     expect((await db().prepare("SELECT COUNT(*) AS n FROM tg_outbox WHERE state='PENDING'").first<{ n: number }>())!.n).toBeGreaterThan(0); // no token in tests
   });

@@ -1,0 +1,14 @@
+# Higgsfield scene package generator (PROJECT_SPEC R-270..R-272, D-48). Generation stays manual.
+default_model:
+  name: "Higgsfield Muse Video 2.0"
+  mode: Generate
+  seconds: 10
+  resolution: "720p (model-controlled)"
+  aspect: "16:9"              # D-41 master format; the 9:16 test was a style/acting reference only
+  max_image_refs: 3           # observed in the successful test
+  max_audio_refs: 2
+  price_key: muse-video-2.0   # credits.yaml (observed, historical; not a guaranteed price)
+telegram_max_chars: 4096
+turkish_markers: ["tamam", "şimdi", "çok", "yapmak", "bakalım", "abi", "iyor", "değil", "nasılsın", "güzel"]
+always_negative: "no on-screen text, no subtitles, no logos, no watermarks; nobody else talks; no extra people walking into frame"
+safe_area: "main subjects close to the centre third of a 16:9 frame, heads and hands well inside the frame, clear headroom; the two main characters never at opposite edges, so a centred 9:16 crop keeps the speaker and his listener; nothing important near the left or right edge"

@@ -1,0 +1,12 @@
+# Titles, descriptions, tags, thumbnails (PROJECT_SPEC R-120..R-127, R-290). Local and free.
+series_name: "Akif Usta"
+numbering: {long: "Bölüm {n}", short: "#{n}"}
+title_max: {long: 90, short: 60}          # YouTube limit is 100; shorter reads better on phones
+hashtags: {short: ["#AkifUsta", "#Shorts", "#komediya"], long: ["#AkifUsta", "#komediya"]}
+base_tags: ["Akif Usta", "azərbaycan komediya", "usta", "avtoservis", "Bakı", "yumor"]
+banned_public_words: ["AI", "A.I.", "süni intellekt", "AI-generated", "neural", "neyron", "generasiya olunub"]
+disclosure: {youtube_contains_synthetic_media: true}   # platform flag (R-123), not text in the description
+thumbnail:
+  candidates: 6
+  min_gap_s: 2.0
+  text_words: [2, 4]
