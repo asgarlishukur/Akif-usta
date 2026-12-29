@@ -137,6 +137,21 @@ problems:
   when: [repeated_prop]
   ask: Əlavə olunan referanslar əşyaların məhz bu andakı vəziyyətini göstərirmi (rəng, forma, yanır / sönüb, var / yoxdur)?
 
+- id: held-prop-vanishes
+  category: vehicles
+  problem: Personajın əlindəki əşya növbəti kadrda yoxa çıxır (sürücü telefonla danışırdı, bir kadr sonra əlində telefon yoxdur).
+  where: ["Kirvə 90 s, klip P v1, 4-cü kadr, 10,3-12 s"]
+  cause: {known: "no", text: "Promptda «each with a phone at his ear» yazılmışdı, model bunu bir nəfər üçün yerinə yetirmədi."}
+  fix: Həmin hissə kəsildi, yerinə E klipinin 4,0-6,0 s səssiz baxışı qoyuldu (0 kredit).
+  result: Hazır montajda səhnə davamlıdır (kadr yoxlaması), istifadəçinin rəyi gözlənilir.
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: "both in one picture from the side ... each with a phone at his ear"
+  rule: Əldə tutulan əşya hər kadrda, hər adam üçün ayrıca yazılır (kim, hansı əldə). Kəsimdən əvvəlki və sonrakı kadr yan-yana yoxlanır.
+  check: "Preflight sual verir; klipdə «physics» və «prop-look» meyarları."
+  when: [phone+multi_shot, repeated_prop+multi_shot]
+  ask: Hər kadrda kimin əlində nə var və hansı əldədir? Kadrdan kadra itmir?
+
 - id: prop-look-changes
   category: vehicles
   problem: Təkrar görünən əşyanın rəngi və forması kliplər arasında dəyişir (tort ağ / krem, şam qızılı / rəngli).
@@ -477,7 +492,7 @@ problems:
   where: ["Kirvə 90 s, klip E v1, T v1", "Kirvə 90 s montajı, telefon səhnəsi"]
   cause: {known: "yes", text: "Hər addıma vaxt ayrılmamışdı; montaj ara addımları kəsmişdi."}
   fix: "P klipinin addımları bərpa olundu: yığır, qulağına aparır, telefon çalır, ekrana baxır, cavab verir, baxışırlar (0 kredit)."
-  result: P klipində hər addımın öz anı var (5,0-12 s). Yeni montajın istifadəçi rəyi gözlənilir.
+  result: P klipində hər addımın öz anı var (5,25-10,25 s; sonrası qüsurludur). Yeni montajın istifadəçi rəyi gözlənilir.
   status: UNPROVEN
   good_prompt: "takes his phone, dials with one thumb and puts it to his ear ... Something buzzes in his vest pocket. Surprised, he feels for it, pulls out his own ringing phone, looks at the screen ... and only then answers"
   bad_prompt: "(E) səhnə telefon artıq qulaqda ikən başlayır və 2,5 s-də cavab verilir"
