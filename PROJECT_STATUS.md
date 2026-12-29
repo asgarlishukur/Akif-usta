@@ -54,3 +54,6 @@ Son yenilənmə: 2026-12-19 · Cari faza: **Phase 1 (core) + Phase 4S (seçici b
 | Cloudflare açarları yoxdur | Deploy və real D1 testi gözləyir |
 | Telegram bot token yoxdur | Phase 2 real testi gözləyir |
 | Google kartı | Flow abunəsi → Phase 2Q və sonrası |
+
+## Epizod 1 "Plyonka" (2026-12-29)
+- Ssenari, referans şəkilləri və səslər hazırdır (GOLDEN VOICE REFERENCE, D-77). Kliplər bir-bir çəkilir, hər biri ayrıca təsdiqlə.

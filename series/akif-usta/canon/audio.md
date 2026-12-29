@@ -17,7 +17,14 @@
 - Hər ikisi: danışıq axıcı və iti, mətndə "..." yoxdur; aşağı tezliklər kəsilir, səs səviyyəsi bərabərləşdirilir.
 - Əvvəlki səslər ("Akif Usta" və Seymurun klonlanmış səsi) rədd edilib: qalın, yavaş, axıcı deyil. Köhnə Higgsfield səs referansları (AKIF_VOICE, SEYMUR_VOICE) yeni videolarda istifadə olunmur.
 - Səs ID-ləri və etalon yazılar yalnız private yaddaşdadır.
-- [TEST] Hazır dialoq yazısı videoya audio referans kimi verilir, dodaqlar ona uyğunlaşdırılır; nəticə hələ yoxlanmayıb.
+- Hazır dialoq yazısı videoya audio referans kimi verilir, dodaqlar ona uyğunlaşdırılır; montajda təsdiqlənmiş orijinal yazı qalır (D-71).
+
+## GOLDEN VOICE REFERENCE (istifadəçi təsdiqi 2026-12-29, D-77) — APPROVED
+- Etalon yazılar private storage-dədir (`GOLDEN_VOICE_REFERENCE`): **GV-01 Akif** ("Barış"), **GV-02 Seymur** ("Tural"), **GV-03 "Plyonka" müştərisi** ("İbrahim", yalnız bu epizod üçün, daimi personaj deyil).
+- Hər yeni replika bu yazılarla müqayisə olunur: tembr, hündürlük, temp. İstifadəçi cüzi fərqləri hələlik qəbul edir; səsin özü və ya temp nəzərə çarpan dərəcədə dəyişibsə, replika istifadə edilmir.
+- Etalon fayllar silinmir və üzərinə yazılmır. Akif və Seymurun səsi istifadəçinin icazəsi olmadan dəyişdirilmir.
+- Qalan bütün personajlar üçün yalnız Azərbaycan səsləri seçilir, türk səsi yox.
+- Tələffüz və yazılış: "dalni" ("dalnı" yox; rus dilindəki kimi yumşaq "l"), "arjinal" ("orijinal" yox).
 
 ## Səs referansları və düzəlişlər (2026-12-19, D-34, D-36)
 - Akif və Seymurun səs referansı **APPROVED** (yuxarıdakı bölmə). Şupçelnik və Aleksandrın səs referansı **PENDING**.
