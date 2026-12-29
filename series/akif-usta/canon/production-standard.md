@@ -7,7 +7,7 @@ Mənbəyi "dərs" olan bəndlər istifadəçinin sözü yox, birinci seriyadan �
 ## 1. İş qaydası
 - İstifadəçi yalnız **ssenarini** və **hazır videonu** təsdiqləyir. Aralıq kliplər, xırda təsdiqlər və lazımsız sınaqlar yoxdur (D-78).
 - Ssenari təsdiqlənmədən generasiya başlamır və kredit xərclənmir.
-- Hər seriyanın kredit limiti ayrıca təsdiqlənir: hədəf **55**, maksimum **71**. Limit seriyadan seriyaya özü keçmir.
+- Hər seriyanın kredit limiti ayrıca təsdiqlənir: hədəf **55**, maksimum **71**. Aşmaq üçün ayrıca təsdiq alınır. Limit seriyadan seriyaya özü keçmir.
 - Yalnız alınmayan klip təkrarlanır: klip başına ən çox bir dəfə, sorğu dəyişdirilərək, limit daxilində. Yaxşı kliplər saxlanılır.
 - İstehsal yalnız büdcə limiti və ya kritik problem olanda dayanır. Kredit qənaətinə görə keyfiyyət qurban verilmir.
 - Aylıq 300 AZN limitinə bütün xidmətlər daxildir. Hər ödənişli addımdan sonra xərc və qalıq yazılır.
@@ -51,6 +51,8 @@ Mənbəyi "dərs" olan bəndlər istifadəçinin sözü yox, birinci seriyadan �
 - Videoda danışanda bədən də oynayır: iş görür, əşyaya toxunur, həmsöhbətə baxır. Danışmayanlar da canlıdır, amma ağızları tərpənmir. Hərəkət şişirdilmir.
 - Prompt qısadır: vəziyyət və istək yazılır, saniyə-saniyə mimika yox.
 
+- Replikalar ayrılmış saniyəyə **təbii** sığır. Danışıq süni sürətləndirilmir: sığmırsa, söz və ya kadr dəyişir. (Akifin təsdiqlənmiş səsinin öz tempi GOLDEN VOICE-dəki kimi qalır, ondan artıq sürət verilmir.)
+
 ## 7. Kamera (`style.md`, D-70)
 - Kamera məkanda fiziki, səbəbli və insan addımı sürətində hərəkət edir; ön və arxa plan bir-birinə görə yerini dəyişir.
 - Statik "canlandırılmış şəkil" də, uçan, fırlanan və ya sürətli kamera da yoxdur. Kəskin zoom yoxdur, yaxınlaşma rəvandır.
@@ -61,11 +63,16 @@ Mənbəyi "dərs" olan bəndlər istifadəçinin sözü yox, birinci seriyadan �
 - Yalnız **Muse Video 2.0**, 720p, 16:9 (D-74). Model istifadəçinin ayrıca icazəsi olmadan dəyişmir. Wan 2.7 yoxdur, süni kadr interpolasiyası yoxdur, təsdiqlənmiş açılış kadrına toxunulmur.
 - Bir klipdə bir danışan əsas qaydadır. Bir neçə danışan lazımdırsa, bu, ssenari ilə birlikdə istifadəçiyə yazılır və icazə alınır.
 - Eyni səhnənin əvvəlki klipi video referans kimi verilmir.
+- Bir neçə nəfər danışanda hər kəs öz kadrında, növbə ilə danışır; replikalar üst-üstə düşmür, səslər və dodaqlar qarışmır.
+- Seriyanın maşınının modeli, rəngi, diskləri və detalları, müvəqqəti personajların üzü və geyimi bütün səhnələrdə eynidir: hər biri üçün bir referans hazırlanır və hər klipə o əlavə olunur.
+- Əşyaların fizikası təbiidir: çəki, sürtünmə, tarazlıq. Heç nə uçmur, sürüşmür, öz-özünə yox olmur.
 - Dərs: rekvizit hekayədən çıxandan sonra referansı da çıxarılır; əks halda model onu geri qaytarır.
 - Dərs: "qapı çərçivəsindən keçib" kimi hərəkət yazılmır, çərçivə üzü örtür. Qapının açıq və kadrdan kənarda olduğu yazılır.
 - Dərs: təhlükəsizlik rədd cavabı səhv ola bilər; kredit qayıdır, sorğu başqa sözlə yazılır.
 
 ## 9. Montaj, səs fonu, musiqi
+- **Keyfiyyət yoxlamasından keçməyən klip final montaja daxil edilmir.**
+- Sürprizi kamera açır: finaldakı zarafat nə hookda, nə də kadrın əvvəlində görünür.
 - Kadrda təsdiqlənmiş səs yazısı qalır və dodaqlara söz-söz oturdulur; klipin öz danışığı istifadə olunmur.
 - Fonda sakit, real qaraj və həyət səsi. Yad danışıq, mırıltı, süni effekt yoxdur.
 - Musiqi yalnız SERIES_MUSIC_01-dir: keçidlərdə qısa səs, danışığın altında çox zəif fon. Ən güclü zarafatda susur, outronun üstünə qoyulmur (D-80).
