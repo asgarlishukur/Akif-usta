@@ -19,7 +19,7 @@ Statuslar: ✅ lokal hazır və test olunub · 🧪 canlı yoxlanmayıb · 🎭 
 | 5 Montaj | ✅ lokal | Kəsmə, keçidlər, subtitr (AZ hərfləri), musiqi ducking, room tone, -16 LUFS, QC | ⚪ real epizod materialı |
 | 6 Smart Adaptive Crop | ✅ lokal | YuNet üz aşkarlama (stilizə üzlərdə yoxlanıb), A/B/C/D, hamar hərəkət, manual override | ⚠️ pişik avtomatik tanınmır → manual keyframe |
 | 7 Başlıq, description, thumbnail | ✅ lokal | AZ başlıqlar, nömrələmə, hashtag, kadr seçimi | |
-| 8 Publishing | ✅ | Real YouTube private upload (D-89), dublikat qoruması, bərpa, thumbnail | OAuth tətbiqi "Testing" rejimindədir: açar 7 gündən bir yenilənir |
+| 8 Publishing | ✅ | Real YouTube private upload (D-90), dublikat qoruması, bərpa, thumbnail | OAuth tətbiqi "Testing" rejimindədir: açar 7 gündən bir yenilənir |
 | E2E dry run | ✅ | 13 xəta ssenarisi + real kliplərlə media axını | |
 | 9 Pilot (80 san) | ⚪ | — | 16:9 test və təsdiqlər |
 

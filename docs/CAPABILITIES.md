@@ -39,5 +39,5 @@ Statuslar:
 | Smart Adaptive Crop | REAL (üz) / MANUAL (pişik) | OpenCV YuNet stilizə üzləri tapır; pişik üçün detektor yoxdur → manual keyframe |
 | Paket generatoru (bir səhnə = bir kopyalanan mesaj) | REAL | Higgsfield generasiyası manual qalır |
 | Başlıq, description, tag, thumbnail kadr seçimi | REAL | Şablon əsaslı, LLM yoxdur |
-| YouTube publish | REAL | `python -m akif.publish.youtube` (yalnız private, D-89): "Plyonka" ilə real yoxlanılıb. Test və CI-da `MockYouTube` |
+| YouTube publish | REAL | `python -m akif.publish.youtube` (yalnız private, D-90): "Plyonka" ilə real yoxlanılıb. Test və CI-da `MockYouTube` |
 | E2E dry run | REAL (mock provider-lərlə) | 13 xəta ssenarisi + real kliplərlə media axını |

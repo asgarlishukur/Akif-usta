@@ -1,4 +1,4 @@
-# YouTube publishing (PROJECT_SPEC R-130..R-133, R-295). Active since the owner connected the channel (D-89).
+# YouTube publishing (PROJECT_SPEC R-130..R-133, R-295). Active since the owner connected the channel (D-90).
 # OAuth values come from the environment or from ~/.config/akif/youtube.json (chmod 600), never from this file.
 enabled: true                          # private uploads only, started by hand for each video
 client_id_env: YOUTUBE_CLIENT_ID
