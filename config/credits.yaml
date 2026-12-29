@@ -1,9 +1,10 @@
 # Generation credits (Credit Controller, R-75..R-80). Separate from AZN. D-30: Higgsfield only, manual.
-plan: higgsfield_pending           # plan not bought yet; credits_month is the hard cap placeholder until it is
-credits_month: 10000
+plan: higgsfield_ultra             # 3000 credits a month
+credits_month: 3000
 credit_ratio: 1.30
 prices:                            # observed benchmarks, not guaranteed price lists (see regen.yaml)
   muse-video-2.0: {per_generation: 10, seconds: 10, resolution: 720p, aspect: "9:16", confidence: observed, date: 2026-12-19}
+# Quoted 2026-12-29: 1 credit per second (4-30 s, 720p, 16:9). A provider discount may end 2027-01-03: quote again for every episode.
 retired:                           # Google Flow removed by D-30, kept for history
   veo-3.1-lite:     {per_generation: 5, durations: [4, 6, 8], resolution: 720p}
   omni-flash-1.2:   {per_second: {360p: 1, 720p: 3}, max_seconds: 10}
