@@ -93,6 +93,8 @@ def test_words_start_where_the_lips_start_them():
         assert r[2] >= q[2] + q[3] - .002                                   # words never overlap
     for a, b, _, n in p[1:-1]:
         assert .84 <= n / (b - a) <= 1.26                                   # the voice is never rushed or dragged
+    q = S.place(x, m, end=p[-1][2] + p[-1][3] - .05)
+    assert q[-1][2] + q[-1][3] == pytest.approx(p[-1][2] + p[-1][3] - .05, abs=.003) and q[0] == p[0]
     assert S.match(line, spoken("tamam basqa bir sey", 1.3), 1.0, 2.0)["likeness"] < .35
 
 

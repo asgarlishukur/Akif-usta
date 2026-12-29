@@ -86,7 +86,7 @@ def check(clip: str | Path, lines: list[dict], masters: dict, seconds: float, cf
         if m["likeness"] < cfg["words_min"]:
             add("FAIL" if m["likeness"] < cfg["words_fail"] else "LOOK", "speech",
                 f"{l['id']}: only {m['likeness']:.0%} of the recording's sounds were recognised in the clip; the lips may form other words")
-        put = S.place(x, m) if len(m["pairs"]) > 3 else [[0.0, len(x) / S.SR, l["at"], len(x) / S.SR]]
+        put = S.place(x, m, end=seconds) if len(m["pairs"]) > 3 else [[0.0, len(x) / S.SR, l["at"], len(x) / S.SR]]
         a, b = put[0][2], put[-1][2] + put[-1][3]
         busy.append((a, b))
         off = []

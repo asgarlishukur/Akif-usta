@@ -48,6 +48,8 @@ def timeline(plan: Plan, reports: dict[str, dict]) -> dict:
     for p, q in zip(says, says[1:]):
         if q["at"] < p["at"] + p["n"] - 0.12:
             raise PlanError(f"{p['id']} and {q['id']} talk over each other")
+    if says and max(x["at"] + x["n"] for x in says) > t / FPS + .02:
+        raise PlanError("the last line runs over the end of the story")
     return {"frames": t, "seconds": t / FPS, "shots": shots, "says": says}
 
 

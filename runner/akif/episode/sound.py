@@ -94,10 +94,11 @@ def speech_span(x: np.ndarray, floor: float = -44) -> tuple[float, float]:
     return (float(on[0]), float(on[-1]) + .01) if len(on) else (0.0, len(x) / SR)
 
 
-def place(line: np.ndarray, m: dict, slow: float = 1.25, fast: float = 0.85) -> list[list[float]]:
+def place(line: np.ndarray, m: dict, slow: float = 1.25, fast: float = 0.85, end: float | None = None) -> list[list[float]]:
     """[from, to, second in the clip, length there] for every word group: each word starts where the lips start it.
 
-    A word may be spoken up to 15 % faster or 25 % slower than recorded (pitch untouched); what is left becomes a pause."""
+    A word may be spoken up to 15 % faster or 25 % slower than recorded (pitch untouched); what is left becomes a pause.
+    `end` = the end of the clip: a last word that would run over it is spoken a little faster, together with the words before it."""
     p = np.array(m["pairs"], float)
     s0, s1 = speech_span(line)
     to = lambda t: float(np.interp(t, p[:, 0], p[:, 1]) + (t - np.clip(t, p[0, 0], p[-1, 0])))
@@ -120,6 +121,11 @@ def place(line: np.ndarray, m: dict, slow: float = 1.25, fast: float = 0.85) -> 
     out[0][2] -= s0 - out[0][0]
     out[0][3] += s0 - out[0][0]
     out[-1][3] += out[-1][1] - s1
+    if end and (over := out[-1][2] + out[-1][3] - end) > 0:
+        k = next((i for i in range(len(out) - 1, -1, -1) if over <= .12 * (end + over - out[i][2])), 0)
+        z = (end - out[k][2]) / (end + over - out[k][2])
+        for q in out[k:][::-1]:
+            q[2], q[3] = out[k][2] + (q[2] - out[k][2]) * z, q[3] * z
     return [[round(float(v), 3) for v in q] for q in out]
 
 
