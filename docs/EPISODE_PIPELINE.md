@@ -22,6 +22,7 @@ Code: `runner/akif/episode/`. Numbers: `config/episode.yaml`. Everything about a
 | `edit` | shots: `clip`, `in`, `out` (seconds in the clip), `say` (lines heard); `rewind: seconds`; optional `x` for the vertical window; optional `light: {in, out, rgb}` lets a lamp's colour fill the picture at the edge of a shot, to hide a cut; optional `place: {line: [[from, to, second in the clip, length], ...]}` lays a line by hand, e.g. to shorten a pause instead of speeding up the voice |
 | `sounds` | `relay` (indicator clicks) or `file`, placed relative to a shot |
 | music | the approved cues of SERIES_MUSIC_01 (D-80, private storage), as `sounds` of kind `file`: `db: 0` in a gap, about `-4` under speech; none over the strongest joke or the outro |
+| `lines.<id>.seconds` | planned length of a line whose recording does not exist yet: `board` can then check the cards before the voices are paid for; `preflight` still refuses |
 | `story_seconds` | length without the outro (84 since D-84); the cut must match it |
 | `formats` | optional, default `["16x9"]` |
 | `accept_flaws` | list of known faults; only when the cap is used up, and then told to the owner |

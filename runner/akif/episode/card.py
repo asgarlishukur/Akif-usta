@@ -199,7 +199,9 @@ def view(shot: dict, card: dict, place: dict) -> dict:
             k = turn(nose, minus(cam, p))                                    # where the camera is, seen from the driver's seat
             side = "front" if abs(k) < 20 else "rear" if abs(k) > 160 else "RIGHT side" if k > 0 else "LEFT side"
             w = cross(nose, d)
-            out["cars"][n] = {"side": side, "nose": None if side in ("front", "rear") else "RIGHT" if w > 0 else "LEFT"}
+            slant = w / max(math.hypot(*nose) * math.hypot(*d), 1e-9)          # 0: the car stands along the line of sight
+            ends = "almost straight away from us" if nose[0] * d[0] + nose[1] * d[1] > 0 else "almost straight towards us"
+            out["cars"][n] = {"side": side, "nose": None if side in ("front", "rear") else f"to the {'RIGHT' if w > 0 else 'LEFT'} of the picture" if abs(slant) > .35 else ends}
     for b in card["beats"]:
         if shot["from"] - 1e-6 <= b["from"] < shot["to"] - 1e-6:
             was = at_second(card, b["from"])
@@ -487,7 +489,8 @@ def describe(card: dict, st: dict, only: set[str] | None = None) -> list[str]:
             bits += [str(st[f"{n}.clothes"])] if "clothes" in keys and st[f"{n}.clothes"] != "as in the references" else []
             f = st.get(f"{n}.faces")
             bits += [f"facing {name(card, f)}"] if "faces" in keys and isinstance(f, str) else []
-            bits.append(holds(card, st, n))
+            if only is not None or holds(card, st, n) != "left hand hanging, right hand hanging":      # the usual is not worth words
+                bits.append(holds(card, st, n))
         else:
             if "rests_on" in keys:
                 bits.append(f"on the {name(card, st[f'{n}.rests_on'])}")
@@ -529,7 +532,7 @@ def prompt(card: dict, scene: dict, lines: list[dict], place: dict) -> str:
         named = [n for k in ("left", "centre", "right") for n in listed(s.get(k))]
         for n, car in v["cars"].items():
             if n in named or abs(v["angle"].get(n, 180)) <= HALF_VIEW[c["lens"]]:
-                t.append(f"We see {name(card, n)} from the {car['side']}." if car["nose"] is None else f"We see the {car['side']} of {name(card, n)}, its nose points to the {car['nose']} of the picture.")
+                t.append(f"We see {name(card, n)} from the {car['side']}." if car["nose"] is None else f"We see the {car['side']} of {name(card, n)}, its nose points {car['nose']}.")
         t += [f"({b['from']:g}-{b['to']:g} s) {cap(b['does'].rstrip('.'))}." for b in card["beats"] if s["from"] - .05 <= b["from"] < s["to"] - .05]
         t += [f"{cap(name(card, m['thing']))} moves towards the {m['to']} of the picture." for m in v["moves"] if m["to"]]
         p.append(" ".join(t))
@@ -542,7 +545,7 @@ def prompt(card: dict, scene: dict, lines: list[dict], place: dict) -> str:
             k = next((i for i, s in enumerate(card["shots"], 1) if s["from"] <= l["at"] < s["to"]), 1)
             look = n.get("looks_at")
             p.append(f"{cap(name(card, l['who']))}, shot {k}, from {l['at']:g} to {n.get('to')} s, {n.get('feeling')}, {n.get('pace')}, looking {'into the lens' if look == 'lens' else 'at ' + name(card, look)}: \"{l['text']}\"")
-            p += [f"Meanwhile {name(card, c)}: {r.rstrip('.')}, mouth closed." for c, r in n.get("others", {}).items() if c in T]
+            p += [f"Meanwhile {name(card, c)}: {r.rstrip('.')}, mouth closed." for c, r in n.get("others", {}).items() if c in T and c not in listed(card["shots"][k - 1].get("out"))]
         p += ["", "Lip movements match these words precisely and stop when each line ends. Only the one who speaks moves his lips; everyone else keeps his mouth closed, but stays alive: he breathes, "
                   "blinks and follows the action with his eyes. Between the lines nobody moves the lips as in speech. No music, no other voices, no on-screen text, no logos added. Copy the audio from @Audio1 as is."]
     else:

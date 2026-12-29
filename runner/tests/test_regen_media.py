@@ -207,3 +207,9 @@ def test_storage_rejects_path_like_ids(tmp_path):
         s.get("../secret", tmp_path)
     with pytest.raises(ValueError):
         s.get("*", tmp_path)
+
+
+def test_many_people_get_a_short_height_chain():
+    p = [{"code": str(h), "prompt_description": f"person {h}", "identity": {"height_cm": h}} for h in (170, 165, 180, 175)]
+    block = identity_block({"permanent": p, "language_rule": "x"}, [c["code"] for c in p])
+    assert block.count("cm taller") == 3 and "180 cm vs 175 cm" in block and "180 cm vs 165 cm" not in block
