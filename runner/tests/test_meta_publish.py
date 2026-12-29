@@ -92,3 +92,104 @@ def test_private_upload_recovery_and_no_duplicates(tmp_path):
 def test_real_uploader_refuses_without_owner_connection(tmp_path):
     with pytest.raises(NotConfigured):
         real_uploader(tmp_path / "missing.yaml")
+
+
+# --- real uploader against a fake HTTP server object (no network) ---
+from akif.publish import youtube as Y  # noqa: E402
+
+META = {"title": "Plyonka", "description": "d", "tags": ["a"], "privacy": "private"}
+
+
+class Resp:
+    def __init__(self, code, body=None, headers=None):
+        self.status_code, self._b, self.headers = code, body, headers or {}
+
+    def json(self):
+        if self._b is None:
+            raise ValueError
+        return self._b
+
+
+class FakeGoogle:
+    """Keeps the received bytes like YouTube does. drops: chunk numbers whose answer is lost after arriving."""
+    def __init__(self, privacy="private", drops=(), dead_after=None):
+        self.privacy, self.drops, self.dead_after = privacy, set(drops), dead_after
+        self.got, self.starts, self.chunks, self.start_body = b"", 0, 0, None
+
+    def request(self, method, url, headers=None, data=None, params=None, **kw):
+        if url == Y.TOKEN_URL:
+            return Resp(200, {"access_token": "AT"})
+        if url.endswith("/videos"):
+            self.starts += 1
+            self.start_body = Y.json.loads(data)
+            return Resp(200, {}, {"Location": "https://upload/SECRET-SESSION"})
+        total = int(headers["Content-Range"].rsplit("/", 1)[1])
+        if data:
+            if self.dead_after is not None and self.chunks >= self.dead_after:
+                raise Y.requests.ConnectionError("https://upload/SECRET-SESSION")
+            first = int(headers["Content-Range"].split()[1].split("-")[0])
+            assert first == len(self.got)
+            self.got += data
+            self.chunks += 1
+            if self.chunks in self.drops:
+                raise Y.requests.ConnectionError("https://upload/SECRET-SESSION")
+        if len(self.got) == total:
+            return Resp(200, {"id": "VID", "snippet": {"channelId": "C", "channelTitle": "T"}, "status": {"privacyStatus": self.privacy}})
+        return Resp(308, None, {"Range": f"bytes=0-{len(self.got) - 1}"} if self.got else {})
+
+
+@pytest.fixture
+def clip(tmp_path, monkeypatch):
+    monkeypatch.setattr(Y, "CHUNK", 400)
+    v = tmp_path / "v.mp4"
+    v.write_bytes(bytes(range(250)) * 4)
+    return v
+
+
+def yt(g):
+    return Y.YouTube("ID", "SEC", "REF", http=g, sleep=lambda s: None)
+
+
+def test_real_upload_is_private_survives_lost_answers_and_never_repeats(clip, tmp_path):
+    g, jobs = FakeGoogle(drops=(1, 3)), tmp_path / "jobs.json"
+    r = publish(Y.LocalJobs(jobs), yt(g), "EP01", "long", clip, META)
+    assert r["status"] == "WAITING_FOR_MANUAL_PUBLICATION" and r["video_id"] == "VID" and r["channel_title"] == "T"
+    assert g.got == clip.read_bytes() and g.start_body["status"]["privacyStatus"] == "private"
+    assert g.start_body["status"]["containsSyntheticMedia"] is True
+    again = publish(Y.LocalJobs(jobs), yt(g), "EP01", "long", clip, META)   # a new process reads the same file
+    assert again["status"] == "skipped" and again["video_id"] == "VID" and g.starts == 1
+
+
+def test_broken_upload_resumes_the_same_session_and_leaks_nothing(clip, tmp_path):
+    g, jobs = FakeGoogle(dead_after=1), tmp_path / "jobs.json"
+    r = publish(Y.LocalJobs(jobs), yt(g), "EP01", "long", clip, META)
+    assert r["status"] == "failed" and r["resumable"] and "SECRET" not in str(r)
+    g.dead_after = None
+    r = publish(Y.LocalJobs(jobs), yt(g), "EP01", "long", clip, META)
+    assert r["video_id"] == "VID" and g.starts == 1 and g.got == clip.read_bytes()
+    assert "SEC" not in repr(yt(g)) and "REF" not in repr(yt(g))
+
+
+def test_real_uploader_refuses_other_privacy_and_reports_a_public_answer(clip, tmp_path):
+    g = FakeGoogle()
+    for m in ({**META, "privacy": "public"}, {**META, "privacy": "unlisted"}, {"title": "x"}):
+        with pytest.raises(ValueError):
+            yt(g).start(clip, m)
+    assert g.starts == 0
+    jobs = Y.LocalJobs(tmp_path / "jobs.json")
+    with pytest.raises(Y.NotPrivate):
+        publish(jobs, yt(FakeGoogle(privacy="public")), "EP01", "long", clip, META)
+    assert next(iter(jobs.jobs.values()))["external_id"] == "VID"           # recorded: no second upload
+
+
+def test_real_uploader_keys_come_from_env_or_private_file_and_job_file_stays_out_of_repo(tmp_path):
+    none = tmp_path / "none.json"
+    with pytest.raises(NotConfigured):
+        real_uploader(env={}, secrets_file=none)
+    env = {"YOUTUBE_CLIENT_ID": "a", "YOUTUBE_CLIENT_SECRET": "b", "YOUTUBE_REFRESH_TOKEN": "c"}
+    assert real_uploader(env=env, secrets_file=none).client_id == "a"
+    f = tmp_path / "k.json"
+    f.write_text(Y.json.dumps(env))
+    assert real_uploader(env={}, secrets_file=f).refresh_token == "c"
+    with pytest.raises(ValueError):
+        Y.LocalJobs(Y.ROOT / "jobs.json")

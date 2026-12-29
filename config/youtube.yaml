@@ -1,0 +1,11 @@
+# YouTube publishing (PROJECT_SPEC R-130..R-133, R-295). Active since the owner connected the channel (D-89).
+# OAuth values come from the environment or from ~/.config/akif/youtube.json (chmod 600), never from this file.
+enabled: true                          # private uploads only, started by hand for each video
+client_id_env: YOUTUBE_CLIENT_ID
+client_secret_env: YOUTUBE_CLIENT_SECRET
+refresh_token_env: YOUTUBE_REFRESH_TOKEN
+scopes: ["https://www.googleapis.com/auth/youtube.upload"]
+default_privacy: private               # never public by code; auto_public stays false (CLAUDE.md §2.3)
+category_id: "23"                      # Comedy
+made_for_kids: false
+contains_synthetic_media: true         # R-123 disclosure
