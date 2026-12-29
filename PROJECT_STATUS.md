@@ -32,6 +32,10 @@ Statuslar: ✅ lokal hazır və test olunub · 🧪 canlı yoxlanmayıb · 🎭 
 - **İşləyir (testlərlə):** `preflight`, yoxlama vərəqi, `compare`, `track`, avtomatik öyrənmə, `costs`, `deliver`, 5 dəqiqəlik yoxlamanın özü başlaması.
 - **Hələ sübut olunmayıb:** təkrar xərcin nə qədər azalması yalnız növbəti seriyada ölçüləcək.
 
+## Kadr spesifikasiyası və davamlılıq (2026-12-29, D-87, R-330…R-337)
+- **İşləyir (testlərlə və «Kirvə»nin real materialı ilə, 0 kredit):** texniki kart, `board`, `card`, prompt generatoru, məkan sxemi, davamlılıq / kamera / fizika / dialoq kilidləri, saniyəlik yoxlama şəkilləri, hər kəsimin yoxlanması, `scope`.
+- **Hələ sübut olunmayıb:** kartdan yaranan promptla hələ heç bir klip generasiya olunmayıb. İlk nəticə növbəti seriyada görünəcək.
+
 ## Universal outro (2026-12-29, D-76)
 - **Hazır və kilidli:** GOLDEN OUTRO MASTER, 6 saniyə, 16:9 və 9:16 (private storage). Hər seriyaya `python -m akif.outro append` ilə qoşulur, 0 kredit. Real epizod parçasında hər iki formatda yoxlanılıb.
 

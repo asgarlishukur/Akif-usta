@@ -59,6 +59,11 @@ def tags(scene: dict, patterns: dict[str, str], retake: bool = False) -> set[str
     return t
 
 
+def concerns(lesson: dict, episode: str) -> bool:
+    """A rule about one story stays with that story. In the journal nothing is general before somebody has said so (`scope`)."""
+    return lesson.get("scope", "episode") != "episode" or lesson.get("episode") == episode
+
+
 def applies(when: list[str], have: set[str]) -> bool:
     """One entry is enough; `a+b` needs both."""
     return any(set(w.split("+")) <= have for w in when)
@@ -132,6 +137,15 @@ class Journal:
         e |= {"status": "WORKED", "fix": how, "rule": how, "result": result, "good_prompt": prompt, "solved_at": _now()}
         e.pop("change", None)
         self._save()
+
+    def scope(self, id: str, scope: str, rule: str | None) -> dict | None:
+        """general: a rule for every episode, in words without this story. episode: only this story."""
+        self.read()
+        e = next((e for e in self.entries if e["id"] == id), None)
+        if e:
+            e |= {"scope": scope} | ({"rule": rule} if rule else {})
+            self._save()
+        return e
 
     def good(self, episode: str, clip: str, tags: set[str], prompt: str, file: str) -> None:
         """A clip that passed with its first request: the next scene of this kind starts from its prompt."""

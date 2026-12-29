@@ -2,6 +2,8 @@
 
     python -m akif.episode status    PLAN                 what is done, what comes next, credits left
     python -m akif.episode start     PLAN --why "..."     first step of every work round, free re-edits too: status and 5-minute watch
+    python -m akif.episode board     PLAN                 all technical cards: continuity, camera, physics, actions, dialogue, story time (D-87)
+    python -m akif.episode card      PLAN CLIP            one card: faults, the prompt written from it, the state for the next clip, a sketch of the map
     python -m akif.episode preflight PLAN CLIP            compulsory: canon, lessons, golden examples, prompt, physics, dialogue (D-86)
     python -m akif.episode request   PLAN CLIP            the checked request (JSON) for the price quote and the generation
     python -m akif.episode reserve   PLAN CLIP --quote 11 [--reason "..."] [--owner-ok "..."]   needs a passed preflight; cap, doubles, retake rule
@@ -15,6 +17,7 @@
     python -m akif.episode fixed     PLAN CLIP --how "..." --result "..."    the free repair of a FIX is done and looked at
     python -m akif.episode feedback  PLAN CLIP PASS|FIX|FAIL --criterion ID --text "..."   the owner's own words about a clip
     python -m akif.episode lessons   PLAN                 what this episode taught, what is still open
+    python -m akif.episode scope     PLAN J-007 general|episode [--rule "..."]   is this lesson for every episode or only for this story?
     python -m akif.episode costs     PLAN                 planned against real credits
     python -m akif.episode finish    PLAN                 cut, sound, 16:9, outro, final checks, review sheet of the whole video
     python -m akif.episode deliver   PLAN                 closes the final sheet: only then may the owner see the video
@@ -31,7 +34,7 @@ import sys
 
 import yaml
 
-from . import costs as C, memory as M, preflight as F, review as R
+from . import card as K, costs as C, memory as M, preflight as F, review as R
 from ..outro import OutroBlocked
 from ..regen.references import ReferenceBlocked as RefError
 from ..telegram_status import update as telegram
@@ -71,6 +74,8 @@ def permit(plan: Plan, led: Ledger, clip: str, params: dict, owner_ok: str | Non
         raise Blocked(f"clip {clip}: the request changed after the preflight, run it again")
     if p["digest"] != M.digest(plan.series):
         raise Blocked(f"clip {clip}: the canon or the memory changed after the preflight, run it again")
+    if p.get("card") != K.stamp(plan.cards(), clip):
+        raise Blocked(f"clip {clip}: its card or a neighbour's card changed after the preflight, run it again")
     old = [clip] if led.takes(clip) or plan.clips[clip].get("use") else [r] if (r := plan.clips[clip].get("replaces")) else []
     if not old and (t := plan.twins(clip)):
         raise Blocked(f"clip {clip}: {', '.join(t)} already shows this moment. Write `replaces: {t[0]}` in the plan, then both are compared")
@@ -80,6 +85,46 @@ def permit(plan: Plan, led: Ledger, clip: str, params: dict, owner_ok: str | Non
             raise Blocked(f"clip {c}: check and judge the existing take before another one is paid for")
         if row["next"] in ("ready", "fix") and not owner_ok:
             raise Blocked(f"clip {c}: the existing take is {row['verdict']}. Use it, repair it for free, or quote the owner's order with --owner-ok")
+
+
+def board(plan: Plan, cards: dict, work, only: list[str]) -> list[str]:
+    """Checks the cards against the map, the physics, the dialogue and each other, and prints what is wrong. Free."""
+    maps, faults, story = K.places(plan.series), [], []
+    for c in only:
+        s, lines = plan.scene(c), plan.lines(c)
+        bad = K.check(cards, c, s, lines, F.dialogue(s | {"prompt": s["prompt"] or " "}, lines, plan.cfg["preflight"], F.spoken_seconds)[2], maps, plan.cfg["card"])
+        k = cards[c]
+        print(f"{'OK ' if not bad else 'BAD'} {c}: {k.get('purpose', '')} | story {k.get('story')} | after {k.get('after')} | {len(k.get('shots', []))} shots, {len(k.get('beats', []))} actions")
+        print("".join(f"      - {b}\n" for b in bad), end="")
+        faults += bad
+        if not K.shape(k, s, maps):
+            story.append((k["story"][0], k["story"][1], c))
+            try:
+                K.sketch(k, maps[k["map"]], work / f"{c}.map.jpg")
+            except (KeyError, TypeError, ValueError):
+                pass
+    story.sort()
+    for x, y in zip(story, story[1:]):
+        if len(only) > 1 and x[1] > y[0] + .05:
+            faults.append("story")
+            print(f"BAD story: {x[2]} and {y[2]} fill the same seconds ({y[0]:g}-{x[1]:g} s)")
+        elif len(only) > 1 and y[0] > x[1] + .05:
+            print(f"    story: nothing is planned at {x[1]:g}-{y[0]:g} s")
+    return faults
+
+
+def neighbour_takes(plan: Plan, clip: str) -> dict:
+    """The takes that stand before and after this clip in the story, as far as they exist."""
+    a, b = K.neighbours(plan.cards(), clip)
+    a = plan.cards()[clip].get("after") or a                 # footage without a card counts too
+    out = {}
+    for k, c in (("before", a), ("after", b[0] if b else plan.cards()[clip].get("before"))):
+        if c in plan.clips:
+            try:
+                out[k] = plan.raw(c)
+            except PlanError:
+                pass
+    return out
 
 
 def learn(plan: Plan, clip: str, take, review: dict, prompt: str, first: bool) -> list[str]:
@@ -92,7 +137,7 @@ def learn(plan: Plan, clip: str, take, review: dict, prompt: str, first: bool) -
             out.append(f"{e['id']}: solved, kept as a rule")
     for f in review["faults"]:
         e = j.problem(episode=ep, clip=clip, take=take, criterion=f["criterion"], result_was=f["result"], problem=f["problem"], cause=f["cause"],
-                      tags=sorted(have), sha=M.sha(prompt), prompt=prompt, source="review")
+                      tags=sorted(have), sha=M.sha(prompt), prompt=prompt, source="review", second=f["second"], repair_idea=f["repair"])
         out.append(f"{e['id']}: {f['criterion']} {f['result']}, open")
     if first and review["verdict"] == "PASS" and not review["faults"]:
         j.good(ep, clip, have, prompt, str(plan.raw(clip)))
@@ -113,11 +158,15 @@ def boxes(items: list[str]) -> dict:
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = p.add_subparsers(dest="cmd", required=True)
-    for c in ("status", "start", "preflight", "request", "reserve", "sent", "done", "failed", "check", "compare", "track", "verdict", "fixed", "feedback", "lessons", "costs",
+    for c in ("status", "start", "board", "card", "scope", "preflight", "request", "reserve", "sent", "done", "failed", "check", "compare", "track", "verdict", "fixed", "feedback", "lessons", "costs",
               "finish", "deliver"):
         s = sub.add_parser(c)
         s.add_argument("plan")
-        if c not in ("status", "start", "lessons", "costs", "finish", "deliver"):
+        if c == "scope":
+            s.add_argument("entry")
+            s.add_argument("scope", choices=("general", "episode"))
+            s.add_argument("--rule")
+        elif c not in ("status", "start", "board", "lessons", "costs", "finish", "deliver"):
             s.add_argument("clip")
         for o, t, need in {"reserve": [("quote", float, True), ("reason", str, False), ("owner-ok", str, False)], "sent": [("id", str, True)],
                            "done": [("file", str, True), ("credits", float, False)], "failed": [("credits", float, True), ("why", str, True)],
@@ -157,6 +206,19 @@ def main(argv: list[str] | None = None) -> None:
             for r in state(plan, led):
                 print(" ".join(f"{k}={v}" for k, v in r.items()))
             print(f"credits: {led.spent():g} used, {led.left():g} left of {led.cap:g}")
+        elif a.cmd in ("card", "board"):
+            work.mkdir(parents=True, exist_ok=True)
+            cards = plan.cards()
+            if a.cmd == "card" and a.clip not in cards:
+                raise Blocked(f"clip {a.clip}: no technical card")
+            faults = board(plan, cards, work, [a.clip] if a.cmd == "card" else list(cards))
+            if a.cmd == "card" and (s := plan.scene(a.clip))["prompt"]:
+                print("\nPROMPT\n" + s["prompt"], "\nTHE NEXT CLIP STARTS WITH\n" + yaml.safe_dump(K.end(cards[a.clip]), allow_unicode=True, sort_keys=True, width=180), sep="\n")
+            if a.cmd == "board" and (left := plan.without_card()):
+                faults.append("no card")
+                print("without a card:", ", ".join(left))
+            if faults:
+                raise SystemExit(1)
         elif a.cmd == "request":
             print(json.dumps(plan.build(a.clip), ensure_ascii=False, indent=1))
         elif a.cmd == "preflight":
@@ -197,6 +259,8 @@ def main(argv: list[str] | None = None) -> None:
             s, out = plan.scene(a.clip), plan.report(a.clip)
             m = {c: v for c, v in plan.masters().items() if c in s["characters"]}
             r = check(plan.raw(a.clip), plan.lines(a.clip), m, s["duration"], plan.cfg["qc"], out)
+            if card := plan.cards().get(a.clip):
+                r["issues"] += R.cut_issues(card, r["cuts"])
             out.write_text(json.dumps(r, ensure_ascii=False))
             print(r["verdict"], json.dumps({k: r[k] for k in ("identity", "cuts")}))
             for l in r["lines"]:
@@ -204,7 +268,14 @@ def main(argv: list[str] | None = None) -> None:
             for i in r["issues"]:
                 print("  -", i["level"], i["gate"], i["text"])
             mem, old = M.load(plan.series), plan.older(a.clip)
-            sheet = R.template(mem["criteria"], M.tags(s, mem["tags"]), r["issues"], "clip", R.file_sha(plan.raw(a.clip)), old and old.name)
+            planned = []
+            if card:
+                near = neighbour_takes(plan, a.clip)
+                planned = R.planned(card, {k: f.name for k, f in near.items()})
+                if q := R.fastest_of(plan.raw(a.clip), r["cuts"]):
+                    planned.append({"crit": "frame-by-frame", "at": f"{q[0]:g}-{q[1]:g} s", "text": "The second with the most movement"})
+                print("look at:", *R.clip_pictures(plan.raw(a.clip), r["cuts"], card, near, out.with_suffix("")), sep="\n  ")
+            sheet = R.template(mem["criteria"], M.tags(s, mem["tags"]), r["issues"], "clip", R.file_sha(plan.raw(a.clip)), old and old.name, planned)
             R.write(out.with_suffix(".review.yaml"), sheet)
             print("fill in, then verdict:", out.with_suffix(".review.yaml"))
         elif a.cmd == "compare":
@@ -261,10 +332,15 @@ def main(argv: list[str] | None = None) -> None:
                 print(f"{e['id']}: open" + (", our own review had missed it" if missed else ""))
             else:
                 M.Journal(plan.journal()).good(plan.d["id"], a.clip, M.tags(plan.scene(a.clip), mem["tags"]) | {"owner"}, prompt_of(plan, a.clip), str(take))
+        elif a.cmd == "scope":
+            e = M.Journal(plan.journal()).scope(a.entry, a.scope, a.rule)
+            if not e:
+                raise Blocked(f"{a.entry}: no such entry")
+            print(f"{a.entry}: {a.scope}. {e['rule']}")
         elif a.cmd == "lessons":
             for e in M.Journal(plan.journal()).entries:
                 if e["episode"] == plan.d["id"]:
-                    print(f"{e['id']} {e['status']} {e['clip']} [{e['criterion']}] {e['problem']} · cause: {e['cause']}" + (f" · rule: {e['rule']}" if e["rule"] else "") +
+                    print(f"{e['id']} {e['status']} ({e.get('scope', 'general or this episode only?')}) {e['clip']} [{e['criterion']}] {e['problem']} · cause: {e['cause']}" + (f" · rule: {e['rule']}" if e["rule"] else "") +
                           "".join(f" · did not help: {x}" for x in e["failed_fixes"]))
         elif a.cmd == "costs":
             print(C.show(C.table(plan, led, verdicts())))
@@ -276,9 +352,11 @@ def main(argv: list[str] | None = None) -> None:
             tell()
             r = finish(plan, work.parent / plan.d.get("final", "final"))
             reports = {s["clip"]: json.loads(plan.report(s["clip"]).read_text()) for s in plan.d["edit"] if "clip" in s}
-            issues = R.episode_issues(plan, r["timeline"], reports, r)
+            pics = work.parent / plan.d.get("final", "final") / "final.cuts.jpg"
+            issues = R.episode_issues(plan, r["timeline"], reports, r, R.cut_pictures(r["files"]["16x9"], r["timeline"], pics))
+            print("every cut, side by side:", pics)
             sheet = work.parent / plan.d.get("final", "final") / "final.review.yaml"
-            R.write(sheet, R.template(M.load(plan.series)["criteria"], {"always"}, issues, "episode", R.file_sha(r["files"]["16x9"]), None))
+            R.write(sheet, R.template(M.load(plan.series)["criteria"], {"always"}, issues, "episode", R.file_sha(r["files"]["16x9"]), None, R.cut_rows(r["timeline"])))
             for i in issues:
                 print("  -", i["gate"], i["text"])
             print("watch it, fill in, then deliver:", sheet)
@@ -296,6 +374,8 @@ def main(argv: list[str] | None = None) -> None:
                 if not plan.d.get("accept_flaws"):
                     raise Blocked("open faults in clips of the cut: " + ", ".join(f"{e['id']} ({e['clip']}, {e['criterion']})" for e in left))
                 print("tell the owner, known flaws:", *plan.d["accept_flaws"], sep="\n  - ")
+            if new := [e["id"] for e in j.entries if e["episode"] == plan.d["id"] and e["status"] == "WORKED" and "scope" not in e]:
+                raise Blocked(f"new lessons: {', '.join(new)}. Say for each one with `scope` whether it is for every episode or only for this story")
             c = C.table(plan, led, verdicts())
             j.costs(plan.d["id"], {k: c[k] for k in ("planned", "estimate", "cap", "spent", "wasted", "first_take_share")})
             clip_notes = {s["clip"]: json.loads(plan.report(s["clip"]).read_text()).get("review", {}) for s in plan.d["edit"] if "clip" in s}
@@ -306,7 +386,7 @@ def main(argv: list[str] | None = None) -> None:
             if w := [f"{k}: {x}" for k, n in clip_notes.items() for x in n.get("waved", [])]:
                 print("machine alarms that the review overruled:", *w, sep="\n  - ")
             print(C.show(c))
-        if a.cmd not in ("status", "start", "request", "lessons", "costs", "compare", "track"):
+        if a.cmd not in ("status", "start", "board", "card", "scope", "request", "lessons", "costs", "compare", "track"):
             tell()
     except (Blocked, PlanError, OutroBlocked, RefError) as e:
         raise SystemExit(f"BLOCKED: {e}")

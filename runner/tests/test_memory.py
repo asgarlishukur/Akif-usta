@@ -1,4 +1,5 @@
 """Production memory (D-86): lessons, compulsory preflight, PASS / FIX / FAIL review, learning, costs. Free: no provider, no model download."""
+import copy
 import json
 import re
 from pathlib import Path
@@ -30,6 +31,21 @@ RISE_GOOD = ("AT THE START the SUV lies on its belly as in the low reference. AT
              "slowly. The wheels stay on the ground. The cake stays on the same spot of the bonnet.")
 
 
+CARD = {
+    "purpose": "Two mechanics find out who has repaired the door", "story": [0, 6], "after": None, "before": None, "setting": "in the repair yard", "map": "yard",
+    "light": {"source": "soft daylight", "from": "gate", "weather": "dry"},
+    "things": {"AKIF_USTA": {"kind": "person", "call": "the mechanic", "at": [4.6, 4], "faces": "SEYMUR", "pose": "standing at the bench", "left": "on the bench", "right": "empty", "clothes": "grey flat cap"},
+               "SEYMUR": {"kind": "person", "call": "the apprentice", "at": [5.4, 4], "faces": "AKIF_USTA", "pose": "standing upright", "left": "hanging", "right": "hanging",
+                          "clothes": "white t-shirt, one oil smudge on the cheek and nothing on the nose"}},
+    "shots": [{"from": 0, "to": 3, "size": "medium close-up", "left": "AKIF_USTA", "right": "SEYMUR",
+               "camera": {"at": [4.8, 1.5], "height": "at eye level", "aims": [5, 4], "lens": 50, "focus": "AKIF_USTA", "background": "the yard softly blurred", "move": "moving in", "speed": "slowly"}},
+              {"from": 3, "to": 6, "size": "wide shot", "left": "AKIF_USTA", "right": "SEYMUR", "behind": ["akif_garage"],
+               "camera": {"at": [5.3, 0], "height": "at eye level", "aims": [5, 4], "lens": 35, "focus": "SEYMUR", "background": "the yard softly blurred", "move": "travelling sideways", "speed": "slowly"}}],
+    "beats": [{"from": 0, "to": .5, "who": ["AKIF_USTA"], "does": "the mechanic turns to the apprentice"}, {"from": .5, "to": 3, "who": ["AKIF_USTA"], "does": "the mechanic asks and waits"},
+              {"from": 3, "to": 6, "who": ["SEYMUR"], "does": "the apprentice looks away, caught"}],
+    "lines": {"1": {"to": 1.9, "feeling": "warm and sly", "pace": "slowly", "looks_at": "SEYMUR", "others": {"SEYMUR": "blinks and looks at the floor"}}}, "sounds": []}
+
+
 def scene(prompt=GOOD, **k):
     return {"prompt": prompt, "duration": 6, "characters": ["AKIF_USTA", "SEYMUR"], "speakers": ["AKIF_USTA"], "dialogue_audio": "d/a", **k}
 
@@ -47,6 +63,7 @@ def test_every_problem_has_all_nine_facts():
     for p in MEM["problems"]:
         for k in ("problem", "where", "cause", "fix", "result", "rule", "check", "when", "status"):
             assert p.get(k), (p["id"], k)
+        assert p["scope"] in ("general", "series") or p["scope"] == "episode" and p["episode"], p["id"]
         assert "good_prompt" in p and "bad_prompt" in p, p["id"]
         assert p["cause"]["known"] in ("yes", "likely", "no") and p["status"] in ("PROVEN", "UNPROVEN", "REJECTED"), p["id"]
         for r in p.get("forbid", []) + [x for q in p.get("require", []) for x in q["any"]]:
@@ -65,7 +82,7 @@ def test_criteria_name_real_gates_and_say_what_no_machine_can_check():
     for c in MEM["criteria"]:
         assert c["how"] in ("auto", "eye", "owner") and c["level"] in ("clip", "episode")
         assert all(f'"{g}"' in code for g in c.get("gates", [])), c["id"]
-    assert {c["cat"] for c in MEM["criteria"]} == {"characters", "vehicles", "dialogue", "camera", "edit"}
+    assert {c["cat"] for c in MEM["criteria"]} == {"characters", "vehicles", "dialogue", "camera", "edit", "card"}
     assert [c for c in MEM["criteria"] if c["how"] == "owner"] and [c for c in MEM["criteria"] if c["how"] == "eye"]
 
 
@@ -174,10 +191,14 @@ def test_a_fault_needs_its_cause_and_decides_the_verdict():
     with pytest.raises(Blocked, match="cause"):
         R.judge(s, "FAIL", "s")
     r |= {"cause": "unknown", "known": False}
+    with pytest.raises(Blocked, match="second"):
+        R.judge(s, "FAIL", "s")
+    r |= {"second": 3.2, "repair": "write the contact with the ground into the card"}
     with pytest.raises(Blocked, match="says FAIL"):
         R.judge(s, "PASS", "s")
     f = R.judge(s, "FAIL", "s")["faults"]
-    assert f == [{"criterion": "wheels", "result": "FAIL", "problem": "the wheel floats at 3.2 s", "cause": "unknown (known: no)"}]
+    assert f == [{"criterion": "wheels", "result": "FAIL", "problem": "the wheel floats at 3.2 s", "cause": "unknown (known: no)", "second": "3.2",
+                  "repair": "write the contact with the ground into the card"}]
 
 
 def test_a_new_take_has_to_beat_the_old_one():
@@ -246,10 +267,9 @@ def ep(tmp_path, monkeypatch):
     assert refs["references"]
     (tmp_path / "ids.json").write_text(json.dumps({"images": {k: f"id-{k}" for k in keys}, "audio": {"d/a": "id-a"}}))
     (tmp_path / "ep").mkdir()
-    s = scene()
-    asks = [l["id"] for l in lessons(s) if l.get("ask")]
-    s["check"] = {"start_state": "both stand at the bench, the mechanic on the left", "end_state": "unchanged, the apprentice looks at the mechanic",
-                  "answers": {i: f"answered for this scene, point number {n}" for n, i in enumerate(asks)}}
+    s = {k: v for k, v in scene().items() if k != "prompt"} | {"card": copy.deepcopy(CARD)}
+    asks = [l["id"] for l in lessons(scene()) if l.get("ask")]
+    s["check"] = {"answers": {i: f"answered for this scene, point number {n}" for n, i in enumerate(asks)}}
     (tmp_path / "ep/A.json").write_text(json.dumps(s))
     d = {"id": "t", "series": "akif-usta", "model": yaml.safe_load((SERIES / "references.yaml").read_text())["model"]["id"], "cap_credits": 20, "planned_credits": 6, "ids": ["../ids.json"],
          "faces": {}, "journal": "../shared/journal.json", "lines": {"1": {"who": "AKIF_USTA", "file": "1.wav", "text": "Bunu kim düzəltdi?"}},
@@ -283,7 +303,7 @@ def reviewed(ep, clip="A", bad=None, better=None):
     s["sha"] = R.file_sha(p.raw(clip))
     for r in s["criteria"]:
         if r["id"] == bad:
-            r |= {"result": "FAIL", "seen": "the mechanic's moustache is black at 2 s", "cause": "his moustache is not described", "known": "likely"}
+            r |= {"result": "FAIL", "seen": "the mechanic's moustache is black at 2 s", "cause": "his moustache is not described", "known": "likely", "second": 2.0, "repair": "describe the moustache in the card"}
     if better:
         s["compare"] |= {"better": better, "why": "looked at both side by side, criterion by criterion, in the compare picture"}
         (ep.parent / "work" / f"{p.raw(clip).stem}.compare.jpg").write_bytes(b"x")
@@ -301,7 +321,7 @@ def test_no_credit_is_reserved_without_a_passed_preflight(ep, monkeypatch):
     with pytest.raises(SystemExit, match="run preflight first"):
         main(["reserve", str(ep), "A", "--quote", "6"])
     main(["preflight", str(ep), "A"])
-    edit(ep.parent / "A.json", lambda d: d.update(prompt=d["prompt"].replace("slowly in", "gently in")))
+    edit(ep.parent / "A.json", lambda d: d["card"].update(purpose="Two mechanics wonder"))
     with pytest.raises(SystemExit, match="request changed"):
         main(["reserve", str(ep), "A", "--quote", "6"])
     main(["preflight", str(ep), "A"])
@@ -351,7 +371,7 @@ def test_the_memory_writes_itself_from_failure_to_rule(ep, capsys):
     assert f"check.changes.{e['id']}" in out
 
     def repair(d):
-        d["prompt"] = d["prompt"].replace("Only these two people.", "Only these two people. The mechanic's moustache is light grey like his beard and never black, the apprentice has a thin brown one, keep both faces apart.")
+        d["card"]["things"]["AKIF_USTA"]["clothes"] = "grey flat cap, the moustache is light grey like his beard and never black, his is thick, the other one is thin and brown, keep both faces apart"
         d["check"]["changes"] = {e["id"]: "both moustaches are described, colour by colour"}
     edit(ep.parent / "A.json", repair)
     generate(ep, take=b"film two", reason="moustache")
@@ -361,9 +381,14 @@ def test_the_memory_writes_itself_from_failure_to_rule(ep, capsys):
     assert (e["status"], e["rule"]) == ("WORKED", "both moustaches are described, colour by colour") and "light grey" in e["good_prompt"] and len(e["bad"]) == 1
     # another episode of the same kind now gets the lesson, and may not send the failed prompt
     j = M.Journal(ep.parent.parent / "shared/journal.json")
-    assert j.failed_prompt(GOOD, .985)[1] == 1.0
+    assert j.failed_prompt(e["bad"][0]["prompt"], .985)[1] == 1.0
     r = F.run(Plan(ep), "A", j, False)
     assert [x["id"] for x in r["learned"]] == [e["id"]]
+    # another story gets it only after somebody has said that it is general
+    edit(ep, lambda d: d.update(id="other"))
+    assert F.run(Plan(ep), "A", j, False)["learned"] == []
+    main(["scope", str(ep), e["id"], "general", "--rule", "features that could be mixed up are described person by person"])
+    assert F.run(Plan(ep), "A", M.Journal(j.path), False)["learned"][0]["rule"].startswith("features")
 
 
 def test_what_did_not_help_never_becomes_a_rule(tmp_path):
@@ -379,7 +404,7 @@ def test_the_older_take_stays_when_the_new_one_is_not_better(ep):
     generate(ep)
     reviewed(ep)
     main(["verdict", str(ep), "A", "PASS"])
-    edit(ep.parent / "A.json", lambda d: d.update(prompt=d["prompt"].replace("in the yard", "in the wide yard")))
+    edit(ep.parent / "A.json", lambda d: d["card"].update(setting="in the wide repair yard"))
     main(["preflight", str(ep), "A"])
     main(["reserve", str(ep), "A", "--quote", "6", "--reason", "x", "--owner-ok", "owner: try once more"])
     main(["sent", str(ep), "A", "--id", "r2"])
@@ -422,7 +447,7 @@ def test_a_fix_is_repaired_for_free_before_it_counts(ep):
     generate(ep)
     reviewed(ep)
     f = Plan(ep).report("A").with_suffix(".review.yaml")
-    edit(f, lambda s: next(r for r in s["criteria"] if r["id"] == "clothes").update(result="FIX", seen="a second smudge on the nose", cause="the model adds it", known="likely"))
+    edit(f, lambda s: next(r for r in s["criteria"] if r["id"] == "clothes").update(result="FIX", seen="a second smudge on the nose", cause="the model adds it", known="likely", second="0-6", repair="paint it out in the edit"))
     main(["verdict", str(ep), "A", "FIX"])
     led = Ledger(ep.parent / "ledger.json", 20)
     assert state(Plan(ep), led)[0]["next"] == "fix"
@@ -466,6 +491,7 @@ def test_a_free_re_edit_shows_as_work_and_starts_the_watch_by_itself(ep, monkeyp
 def test_a_new_session_is_led_to_the_memory():
     guide, skill = (ROOT / "CLAUDE.md").read_text(), (ROOT / ".claude/skills/akif-production/SKILL.md").read_text()
     for text in (guide, skill):
+        assert "akif.episode board" in text and "docs/shot-card-example.yaml" in text
         assert "akif.episode preflight" in text and "memory/problems.yaml" in text and "akif.episode verdict" in text and "akif.episode feedback" in text
     assert skill.startswith("---\nname: akif-production\ndescription: ")
     for f in re.findall(r"`(series/akif-usta/memory/\w+\.yaml|docs/\w+\.md)`", guide + skill):

@@ -7,6 +7,8 @@ Mənbəyi "dərs" olan bəndlər istifadəçinin sözü yox, birinci seriyadan �
 Yoxlanan forması: `../memory/quality.yaml` (meyarlar) və `../memory/problems.yaml` (keçmiş səhvlər). Burada yazılan qaydanı sistem orada tətbiq edir (D-86).
 
 ## 1. İş qaydası
+- Kadr spesifikasiyası və davamlılıq protokolu (istifadəçi, 2026-12-29, D-87): ilk kreditdən əvvəl hər klipin texniki kartı olur (səhnənin vəziyyəti, kamera, saniyəlik hərəkətlər, dialoq, fizika, qonşu klip) və bütün kartlar bir-biri ilə yoxlanır. Kamera dəyişəndə məkan dəyişmir. Məkanın sxemi: `../memory/places.yaml`.
+- İstifadəçi ssenariyə və yaradıcılığa baxır, texniki istehsal və keyfiyyət sistemin məsuliyyətidir (istifadəçi, 2026-12-29).
 - İstifadəçi rejissor, montajçı və keyfiyyət nəzarətçisi deyil: səhvi sistem özü tapır, səbəbini yazır və təkrar etmir (istifadəçi, 2026-12-29). Bir seriyaya 200-dən çox kredit qəbuledilməzdir.
 - Əvvəl pulsuz montaj və səs düzəlişi, sonra bir klipin təkrarı. Bir klip kifayətdirsə, bütün video yenidən yaradılmır. Təsdiqlənmiş kadrlar maksimum işlədilir.
 - Yeni klip köhnəsi ilə yan-yana müqayisə edilir. Açıq daha yaxşı deyilsə, köhnəsi qalır.

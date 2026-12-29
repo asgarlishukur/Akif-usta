@@ -327,3 +327,13 @@ Mənbə: istifadəçinin 2026-12-19 21:02 qərarları. Ziddiyyət olanda bu böl
 - **R-324** Yeni versiya köhnəsi ilə müqayisə edilir; daha yaxşı deyilsə, köhnəsi qalır.
 - **R-325** Təsdiqlənmiş kadr və pulsuz düzələn klip üçün yenidən ödənilmir; uğursuz prompt dəyişmədən göndərilmir; limitdə dayanılır; planlaşdırılmış və faktiki xərc müqayisə olunur.
 - **R-326** Yeni söhbət bu sistemi `CLAUDE.md`, `akif-production` skill-i və kodun özü vasitəsilə tətbiq edir.
+
+### 22.16 Kadr spesifikasiyası və davamlılıq (istifadəçi, 2026-12-29, D-87)
+- **R-330** Hər klipin texniki kartı: məqsəd, seriyadakı saniyələri, qonşu kliplər, səhnənin vəziyyəti, kamera, işıq, səslər, başlanğıc və son vəziyyət. Naməlum ölçü uydurulmur.
+- **R-331** Hərəkətlər, pauzalar və dialoq saniyə-saniyə planlaşdırılır, boş saniyə qalmır.
+- **R-332** Davamlılıq: klipin sonu növbətinin başlanğıcıdır, səbəbsiz fərq bloklanır. 180 dərəcə qaydası və hərəkətin istiqaməti hesablanır.
+- **R-333** Fizika: təmas, çəki, təkərlər, asqı, əllər, maye, külək. Mürəkkəb avtomobil texnikası generasiyadan əvvəl ayrıca yoxlanır.
+- **R-334** Dialoq: kim, nə vaxt, hansı duyğu və temp, hara baxır, qalanlar səssiz nə edir.
+- **R-335** Prompt kartdan yaranır. Bütün seriyanın kartları uyğun olmadan kredit rezerv olunmur.
+- **R-336** Klipdən sonra hər planlaşdırılmış an və hər birləşmə ayrıca yoxlanır; səhvin saniyəsi, səbəbi və düzəliş üsulu yazılır. Hazır videoda hər kəsim yoxlanır, açıq səhvlə video təqdim edilmir.
+- **R-337** Ümumi qaydalar bir seriyaya aid qaydalardan ayrı saxlanılır.

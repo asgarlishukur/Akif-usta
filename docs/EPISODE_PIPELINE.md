@@ -7,7 +7,7 @@ Code: `runner/akif/episode/`. Numbers: `config/episode.yaml`. Everything about a
 1. An approved script and an approved credit cap (the owner's own words; price shown first).
 2. Approved voice recordings, one file per line; one track per clip with the lines at their start times.
 3. Pictures of temporary people and cars (this episode only), uploaded, their provider ids in a JSON file next to the plan.
-4. One scene JSON per clip (`references.py` format) and `plan.yaml`. Copy the last episode's plan and change it.
+4. One scene file per clip (references as in `references.py`, plus the technical card instead of a prompt, see below) and `plan.yaml`. Copy the last episode's plan and change it.
 
 ## plan.yaml
 | Key | Meaning |
@@ -29,6 +29,8 @@ Code: `runner/akif/episode/`. Numbers: `config/episode.yaml`. Everything about a
 ## Steps (run from `runner/`)
 ```
 python -m akif.episode start     PLAN --why "..."    # first step of every work round, free re-edits too: status + 5-minute watch
+python -m akif.episode board     PLAN                # all technical cards at once, before the first credit (D-87)
+python -m akif.episode card      PLAN CLIP           # one card: faults, the prompt written from it, where the next clip starts, a sketch
 python -m akif.episode preflight PLAN CLIP           # compulsory: lessons, golden examples, prompt, references, physics, dialogue
 python -m akif.episode request   PLAN CLIP           # checked request; quote exactly this with the provider
 python -m akif.episode reserve   PLAN CLIP --quote N # blocks: no passed preflight, cap, open operation, same request again, third take, other model
@@ -39,11 +41,40 @@ python -m akif.episode check     PLAN CLIP           # gates, contact sheet, lip
 python -m akif.episode compare   PLAN CLIP           # when an older version of this moment exists
 python -m akif.episode verdict   PLAN CLIP PASS|FIX|FAIL
 python -m akif.episode fixed     PLAN CLIP --how "..." --result "..."     # after the free repair of a FIX
+python -m akif.episode scope     PLAN J-007 general|episode --rule "..."    # is this lesson for every episode or only for this story?
 python -m akif.episode costs     PLAN
 python -m akif.episode finish    PLAN                # cut, sound, 16:9, outro, final checks, final review sheet
 python -m akif.episode deliver   PLAN                # only after this the owner sees the video
 ```
 If it is unknown whether a request went out, look it up at the provider first. Never send it a second time to find out.
+
+## The technical card (D-87)
+Every clip that is generated has a `card` in its scene file (YAML or JSON). Complete example: `docs/shot-card-example.yaml`. **Nobody types a prompt: the code writes it from the card**, with the wording that has worked.
+A clip without a card, or an episode in which another clip still has none, does not pass the preflight.
+
+| Part | Content |
+|---|---|
+| `purpose`, `story`, `after`, `before` | why the clip exists, its seconds in the finished story, the clips around it |
+| `map`, `light` | the place in `series/<id>/memory/places.yaml`; light source, where it comes from, weather |
+| `things` | scene state: `person` (at, faces, pose, left and right hand, clothes with stains), `car` (at, faces, height, bonnet, doors, windows, engine), `prop` (exactly one of `at` point, `rests_on` THING.part, `in` PERSON.right). `call` and `short` are its words in the prompt, `ref` its reference, `words` the text for a state |
+| `shots` | seconds, size, who is left, centre, right (or `out`), landmarks `behind`, camera: at, height, aims, lens, focus, background, move, speed; optional `foreground` (shoulder), `crosses` (reason to cross the line) |
+| `beats` | the second-by-second map: from, to, who, does, `set` (what is different afterwards, e.g. `SUV.height: normal`) |
+| `lines` | per line: to (end second), feeling, pace, looks_at, `others` (silent reaction of everybody else) |
+| `physics` | entries of the kind suspension, lift, tow (these need `verified`: how it was looked up), liquid, air |
+| `continuity`, `jump`, `last_frame` | reasons for differences from the clip before; a jump in time; the last picture of the approved clip before as a reference, or why not |
+
+A thing that goes on from the clip before is written empty (`KAMIL: {}`): its state is taken from the end of that clip.
+**Locks**, all computed: nothing changes between two clips without a reason; left and right as this camera really sees them; the camera sees who is named, nothing solid stands in front, it stays on one side of the line;
+movements keep their direction over a cut; the visible side of a car; a car rolls along its nose; suspension takes time; a prop is in one place and changes hands only through somebody; actions cover every second; one line = one speaker with a silent rest.
+The map is a sketch from the approved canon. Exact measures are not known, so it is never used as metres.
+A passed preflight ends when the card or a neighbour's card changes.
+
+**After the clip** `check` turns the card into rows of the review sheet (first frame, every action, last frame, difficult moments, joins) and makes four pictures in `work/`:
+`.beats.jpg` a row per action, `.fast.jpg` every frame of the difficult moments and of the fastest second, `.joins.jpg` next to the neighbours, `.last.png` for the next clip. A FIX or FAIL needs the exact `second`, the `cause` and the `repair`.
+`finish` makes `final.cuts.jpg` and asks about every single cut, colour jumps, picture quality, fluency and rhythm. `deliver` refuses while anything is FIX, FAIL or UNCHECKED.
+
+**General and episode rules**: `scope` in `problems.yaml` (general, series, episode) and `cases` for the form a rule takes in one story. A lesson the journal has learned stays with its episode until `scope ... general` says otherwise, in words without that story;
+`deliver` waits until every new lesson has a scope.
 
 ## Production memory and quality control (D-86)
 **What is known** is in `series/<id>/memory/`: `problems.yaml` (every fault: where, cause and how sure we are, repair, result, good and failed prompt, rule, check),
@@ -53,8 +84,7 @@ If it is unknown whether a request went out, look it up at the provider first. N
 **Before**: `preflight` finds out what the scene contains (tags) and applies only the matching lessons: words that failed are blocked, words that repaired a fault are required,
 the rest becomes questions. The scene file answers them in a `check` block, which is never sent to the provider:
 ```json
-"check": {"start_state": "who and what is where", "end_state": "the same at the end = start of the next shot",
-          "answers": {"<lesson id>": "how this scene deals with it"}, "changes": {"J-007": "what is different from the failed take"}}
+"check": {"answers": {"<lesson id>": "how this scene deals with it"}, "changes": {"J-007": "what is different from the failed take"}}
 ```
 It also measures the recording (at most 5.8 syllables a second, gaps, no line over a cut), shot times and shot sizes, and compares the prompt with every failed one.
 Every line in the plan needs its `text`. A pass is bound to the exact request and to the canon and memory of that moment.

@@ -3,8 +3,17 @@
 # how   auto   kod ölçür (gates: qc.py-dəki yoxlama adları). İşarə varsa, sessiya ayrıca cavab yazır
 #       eye    kod ölçə bilmir: Claude sessiyası kadrlara baxıb nə gördüyünü yazır. Baxılmayıbsa PASS verilmir
 #       owner  nə kod, nə sessiya etibarlı yoxlaya bilir (qulaq, tələffüz, gülməlilik): həmişə «yoxlanmayıb» kimi istifadəçiyə yazılır
+#        planned: true = hər an üçün ayrıca sətir. Klipdə texniki kartdan (D-87), hazır videoda kəsimlərdən yaranır
 # level clip / episode (hazır video). when = problems.yaml-dəki etiketlər. usual = adi nəticə: FAIL (yeni generasiya) və ya FIX (pulsuz montaj)
 criteria:
+
+# Texniki kart: söz verilən kadr ilə alınan kadr (D-87)
+- {id: start-frame, cat: card, level: clip, how: eye, planned: true, when: [always], usual: FAIL, text: "İlk kadr kartdakı başlanğıc vəziyyətdir"}
+- {id: action-map, cat: card, level: clip, how: eye, planned: true, when: [always], usual: FAIL, text: "Bu saniyələrdə məhz bu hərəkət görünür"}
+- {id: end-frame, cat: card, level: clip, how: eye, planned: true, when: [always], usual: FAIL, text: "Son kadr kartdakı son vəziyyətdir"}
+- {id: frame-by-frame, cat: card, level: clip, how: eye, planned: true, when: [always], usual: FAIL, text: "Sürətli və ya mürəkkəb hərəkət kadr-kadr baxılıb: heç nə sıçramır, əyilmir, itmir (`.fast.jpg`)"}
+- {id: planned-cuts, cat: card, level: clip, how: auto, gates: [cuts], when: [always], usual: FIX, text: "Klipin içindəki kəsimlər kartdakı saniyələrdədir, artıq və ya çatışmayan plan yoxdur"}
+- {id: neighbour, cat: card, level: clip, how: eye, planned: true, when: [always], usual: FAIL, text: "Qonşu kliplə birləşmədə mövqe, əşya, geyim, işıq və istiqamət eynidir (`.joins.jpg`)"}
 
 # Personajlar
 - {id: identity, cat: characters, level: clip, how: auto, gates: [identity], when: [people], usual: FAIL, text: "Üz təsdiqlənmiş master şəklə oxşayır"}
@@ -46,9 +55,12 @@ criteria:
 - {id: shot-sizes, cat: edit, level: episode, how: auto, gates: [sizes], when: [always], usual: FIX, text: "Eyni ölçülü üç kadr ardıcıl gəlmir, ümumi, orta və yaxın planlar növbələşir"}
 - {id: last-silence, cat: edit, level: episode, how: auto, gates: [ending], when: [always], usual: FIX, text: "Son replikadan sonra, outrodan əvvəl ən azı 1 s sakit reaksiya var"}
 - {id: silent-lips-final, cat: edit, level: episode, how: auto, gates: [silent], when: [always], usual: FIX, text: "Montajda qalan hissələrdə mənasız dodaq hərəkəti yoxdur"}
-- {id: continuity, cat: edit, level: episode, how: eye, when: [always], usual: FIX, text: "Hər kəsimdə yer, tərəf, geyim, əşya, işıq və maşının vəziyyəti davam edir"}
+- {id: continuity, cat: edit, level: episode, how: eye, planned: true, when: [always], usual: FIX, text: "Hər kəsimdə yer, tərəf, geyim, əşya, işıq və maşının vəziyyəti davam edir"}
 - {id: story-order, cat: edit, level: episode, how: eye, when: [always], usual: FIX, text: "Hadisələrin ardıcıllığı məntiqlidir, heç bir addım buraxılmayıb"}
 - {id: comic-rhythm, cat: edit, level: episode, how: eye, when: [always], usual: FIX, text: "Reaksiya və pauzalara vaxt var, zarafatlar tələsmir, güclü zarafatdan sonra boş kadr yoxdur"}
+- {id: colours, cat: edit, level: episode, how: auto, gates: [colour], when: [always], usual: FIX, text: "Kəsimlərdə işıq və rəng sıçramır"}
+- {id: fluency, cat: edit, level: episode, how: eye, when: [always], usual: FIX, text: "Hekayə axıcıdır: tanımayan tamaşaçı nə baş verdiyini və niyə baş verdiyini başa düşür"}
+- {id: picture-quality, cat: edit, level: episode, how: eye, when: [always], usual: FIX, text: "Görüntü bütün videoda aydındır: bulanıqlıq, piksel, titrəmə və üz əyilməsi yoxdur"}
 - {id: transitions, cat: edit, level: episode, how: eye, when: [always], usual: FIX, text: "Keçidlər təbiidir, qısa və kəskin tikə yoxdur, hook final zarafatını açmır"}
 - {id: effects, cat: edit, level: episode, how: owner, when: [always], usual: FIX, text: "Səs effektləri və musiqi hadisəyə uyğundur, dialoqu basmır"}
 - {id: funny, cat: edit, level: episode, how: owner, when: [always], usual: FIX, text: "Video gülməlidir və maraqlıdır"}

@@ -10,6 +10,11 @@
 # failed_fixes = sınanıb və alınmayıb. HEÇ VAXT qayda deyil, təkrar təklif edilmir.
 # when     səhnə etiketlərindən biri uyğundursa dərs bu səhnəyə aiddir (`tags` və kodda hesablananlar: always, vehicles, silent, speakers, two_people,
 #          two_speakers, multi_shot, retake, personaj kodu)
+# scope    general   hər seriyaya, hər hekayəyə aid ümumi qayda (məsələn: əşya qoyulduğu səthlə təmasını itirmir)
+#          series    AKİF USTA-nın daimi personaj və məkanlarına aid qayda
+#          episode   yalnız bir hekayəyə aiddir (`episode: <id>`), başqa seriyada tətbiq olunmur
+# cases    ümumi qaydanın bir hekayədəki konkret forması (məsələn: tort kapotda), yalnız həmin seriyada göstərilir
+# by_card  sualın cavabı texniki kartdadır (D-87), ayrıca yazılmır
 # forbid   promptda olarsa sorğu bloklanır · require: promptda yoxdursa bloklanır · ask: cavabı səhnə faylında (`check.answers`) yazılmalıdır
 # good_prompt / bad_prompt = promptun həlledici hissəsi. Tam promptlar private layihə fayllarında, klipin yanındadır.
 # bad_sha = uğursuz promptun izi: həmin prompt bir daha göndərilə bilməz.
@@ -36,6 +41,7 @@ problems:
 # ---------- avtomobil və fizika ----------
 - id: suspension-front-only
   category: vehicles
+  scope: general
   problem: Pnevmatik asqı işləyəndə yalnız maşının qabağı qalxır, həddindən artıq hündür olur, maşının proporsiyası dəyişir.
   where: ["Kirvə 90 s, klip K v1, 3,1-5,7 s"]
   cause: {known: likely, text: "Prompt sıçrayış istəyirdi («bir güclü təkanla atılır», «təkərin üstündə böyük boşluq», «başlarının üstünə»). Model bunu yalnız görünən qabaq təkərin yanında icra etdi."}
@@ -57,6 +63,7 @@ problems:
 
 - id: vehicle-state-needs-reference
   category: vehicles
+  scope: general
   problem: Maşının vəziyyəti dəyişməli idi (yatır, qalxır), amma kadrda dəyişiklik görünmədi.
   where: ["Kirvə 48 s, klip 5 v1"]
   cause: {known: "yes", text: "Yatmış vəziyyət yalnız sözlə yazılmışdı, referans maşını normal hündürlükdə göstərirdi."}
@@ -76,6 +83,7 @@ problems:
 
 - id: prop-leaves-its-place
   category: vehicles
+  scope: general
   problem: Kapotun üstündəki tort havaya uçur kimi görünür, kapotdan ayrı hərəkət edir.
   where: ["Kirvə 90 s, klip K v1, 3,1-5,7 s"]
   cause: {known: likely, text: "Prompt tortu kişilərin başından yuxarı göndərirdi və onun kapotda sabit qaldığı yer yazılmamışdı."}
@@ -87,11 +95,14 @@ problems:
   rule: Üstünə əşya qoyulan səth tərpənəndə əşya həmin səthin eyni nöqtəsində qalır, onunla eyni sürətlə hərəkət edir, uçmur, sürüşmür. Bu, promptda yazılır.
   check: Preflight «same spot» və ya oxşar ifadə tələb edir; klipdən sonra `track` əşya ilə səthin bir-birinə görə sürüşməsini ölçür.
   when: [prop_on_vehicle+vehicle_rise]
+  cases:
+    - {episode: kirve, rule: "Tort kapotun ortasındadır və bütün seriya boyu orada qalır."}
   require:
-    - {any: ["same (?:spot|place|point) (?:of|on) the bonnet", "never (?:slides|leaves) "], say: "əşya eyni nöqtədə qalır (stays on the same spot of the bonnet)"}
+    - {any: ["same (?:spot|place|point) (?:of|on) (?:the|its) \\w+", "never (?:slides|leaves) "], say: "əşya eyni nöqtədə qalır (stays on the same spot of the surface)"}
 
 - id: steering-wheel-wrong-person
   category: vehicles
+  scope: general
   problem: Sükan sərnişinin qabağında göründü.
   where: ["Kirvə 48 s, klip 1 v1"]
   cause: {known: "yes", text: "Kimin sükan arxasında, kimin yaxın pəncərədə olduğu qarışıq yazılmışdı, maşının hansı tərəfinin göründüyü deyilməmişdi."}
@@ -108,6 +119,7 @@ problems:
 
 - id: vehicle-side-flips
   category: vehicles
+  scope: general
   problem: Eyni səhnənin qonşu kadrlarında maşının başqa tərəfi görünür, maşın əks istiqamətə baxır.
   where: ["Kirvə 90 s, klip T v1, 7,4-12 s"]
   cause: {known: likely, text: "Üçüncü kadrın baxış tərəfi maşına görə yox, yalnız adamlara görə yazılmışdı."}
@@ -119,10 +131,12 @@ problems:
   rule: Hər kadrda maşının hansı tərəfinin göründüyü və burnunun hansı yana baxdığı yazılır. Kamera bir xəttin bir tərəfində qalır.
   check: "Preflight sual verir. Klipdə qonşu kadrla yan-yana göz yoxlaması."
   when: [vehicle_interior+multi_shot, vehicle_moves+multi_shot]
+  by_card: true
   ask: Hər kadrda maşının hansı tərəfi görünür və burnu hansı yana baxır? Kadrdan kadra dəyişmir?
 
 - id: removed-prop-returns
   category: vehicles
+  scope: general
   problem: Hekayədə çıxarılmış əşya (plyonka) növbəti kadrda yerinə qayıtdı.
   where: ["Plyonka, klip 3B v1"]
   cause: {known: "yes", text: "Həmin yerin köhnə vəziyyətini göstərən referans hələ sorğuya əlavə olunurdu."}
@@ -139,6 +153,7 @@ problems:
 
 - id: held-prop-vanishes
   category: vehicles
+  scope: general
   problem: Personajın əlindəki əşya növbəti kadrda yoxa çıxır (sürücü telefonla danışırdı, bir kadr sonra əlində telefon yoxdur).
   where: ["Kirvə 90 s, klip P v1, 4-cü kadr, 10,3-12 s"]
   cause: {known: "no", text: "Promptda «each with a phone at his ear» yazılmışdı, model bunu bir nəfər üçün yerinə yetirmədi."}
@@ -150,10 +165,12 @@ problems:
   rule: Əldə tutulan əşya hər kadrda, hər adam üçün ayrıca yazılır (kim, hansı əldə). Kəsimdən əvvəlki və sonrakı kadr yan-yana yoxlanır.
   check: "Preflight sual verir; klipdə «physics» və «prop-look» meyarları."
   when: [phone+multi_shot, repeated_prop+multi_shot]
+  by_card: true
   ask: Hər kadrda kimin əlində nə var və hansı əldədir? Kadrdan kadra itmir?
 
 - id: prop-look-changes
   category: vehicles
+  scope: general
   problem: Təkrar görünən əşyanın rəngi və forması kliplər arasında dəyişir (tort ağ / krem, şam qızılı / rəngli).
   where: ["Kirvə 90 s, klip B v1", "Kirvə 48 s, klip 5 v2 (şam)"]
   cause: {known: "yes", text: "Əşya yalnız sözlə, hər klipdə bir az fərqli yazılmışdı, referansı yox idi."}
@@ -169,6 +186,7 @@ problems:
 
 - id: wrong-sign
   category: vehicles
+  scope: series
   problem: Emalatxanada səhv lövhə göründü.
   where: ["Kirvə 48 s, klip 1 v1"]
   cause: {known: "yes", text: "Qonşu dükanın lövhəsini göstərən bucaq referans kimi əlavə olunmuşdu."}
@@ -185,6 +203,7 @@ problems:
 # ---------- dialoq, dodaq, səs ----------
 - id: silent-lips-move
   category: dialogue
+  scope: general
   problem: Danışmayan personajın dodaqları replika varmış kimi tərpənir.
   where: ["Kirvə 90 s: K, G, F, E, T (yoxlama işarələmişdi, amma ümumi qeydlə keçirilmişdi)", "Kirvə 48 s: 1, 5, 7"]
   cause: {known: likely, text: "Bəzisi təbəssümdür, bəzisi yad ağız hərəkəti. Əsas səbəb proses idi: işarə olunan anlar bir-bir baxılmadan «bütün kadrlara baxıldı» yazılıb keçirilmişdi."}
@@ -201,6 +220,7 @@ problems:
 
 - id: silent-people-frozen
   category: dialogue
+  scope: general
   problem: Danışmayan personajlar donub qalır.
   where: ["Outro, 7-ci versiya"]
   cause: {known: "yes", text: "Promptda onların nə etdiyi yazılmamışdı, yalnız ağızlarının bağlı qalması istənirdi."}
@@ -218,6 +238,7 @@ problems:
 
 - id: lips-off-the-line
   category: dialogue
+  scope: general
   problem: Ağız səsdən əvvəl bağlanır və ya söz dodaqdan yüzlərlə millisaniyə aralı düşür.
   where: ["Kirvə 90 s, klip T v1, 1-ci kadr, 2,6-3,2 s", "Kirvə 90 s, klip Q v2 (bir söz 547 ms)"]
   cause: {known: "no", text: "Model replikanı öz sürəti ilə oynayır; dəqiq səbəb məlum deyil."}
@@ -235,6 +256,7 @@ problems:
 
 - id: rushed-speech
   category: dialogue
+  scope: general
   problem: Danışıq tələsik səslənir, replika ayrılmış vaxta sıxılıb.
   where: ["Kirvə 48 s, bir neçə replika", "Kirvə 90 s, klip P (telefon səhnəsi)"]
   cause: {known: "yes", text: "Tempi generasiyadan əvvəl ölçülmürdü; uzun replika qısa kadra yazılırdı."}
@@ -250,6 +272,7 @@ problems:
 
 - id: turkish-speech
   category: dialogue
+  scope: series
   problem: Personaj türk tələffüzü ilə danışır.
   where: ["Su pompası sınağı (Seedance 2.6 Flash)", "Outro v3, «Patrondan soruş»", "Yusifin ilk səsi"]
   cause: {known: "yes", text: "Başqa model; ElevenLabs sorğusunda dil kodu yox idi; uzun ingilis səs göstərişi."}
@@ -267,6 +290,7 @@ problems:
 
 - id: laugh-added-later
   category: dialogue
+  scope: general
   problem: Kadrda gülüş görünür, səsi yoxdur; sonradan əlavə olunan gülüş başqasının səsi kimi eşidilir.
   where: ["Çirkli pompa v2, v3, v4, v5"]
   cause: {known: "yes", text: "Gülüş replikadan ayrı yazılmışdı."}
@@ -283,6 +307,7 @@ problems:
 
 - id: artificial-acting
   category: dialogue
+  scope: general
   problem: Aktyorluq süni çıxır, personaj ifadə lövhəsini hərfi təkrarlayır.
   where: ["Outro v3"]
   cause: {known: "yes", text: "Saniyə-saniyə mimika göstərişləri və ifadə lövhəsinin çoxlu üzləri."}
@@ -299,6 +324,7 @@ problems:
 # ---------- personajlar ----------
 - id: face-from-generated-still
   category: characters
+  scope: general
   problem: Akifin üzü şişmiş, qızarmış və yaşlı çıxdı.
   where: ["Outro v4"]
   cause: {known: "yes", text: "Üz referansı generasiya olunmuş klipdən götürülmüş kadr idi."}
@@ -313,6 +339,7 @@ problems:
 
 - id: features-bleed
   category: characters
+  scope: general
   problem: Bir personajın əlaməti digərinə keçdi (Akifin bığı qara oldu).
   where: ["Kirvə 90 s, klip A v1"]
   cause: {known: likely, text: "Kadrda həm boz bığlı usta, həm qara bığlı sürücü var idi; fərqləri promptda yazılmamışdı."}
@@ -329,6 +356,7 @@ problems:
 
 - id: people-swap-sides
   category: characters
+  scope: general
   problem: Qonşu kadrlarda personajlar yerlərini dəyişdi.
   where: ["Kirvə 90 s, klip Q v1"]
   cause: {known: "yes", text: "Kimin solda, kimin sağda olduğu yazılmamışdı."}
@@ -347,6 +375,7 @@ problems:
 
 - id: extra-smudge
   category: characters
+  scope: series
   problem: Seymurun burnunda artıq yağ ləkəsi yaranır.
   where: ["Plyonka 2B, 3B, 5", "Kirvə 48 s klip 4", "Kirvə 90 s G, A v1"]
   cause: {known: likely, text: "Model ləkəni üzün ortasına da çəkir; təmiz burun açıq yazılmayanda tez-tez olur."}
@@ -364,6 +393,7 @@ problems:
 
 - id: charm-lost
   category: characters
+  scope: series
   problem: Akif adi, ciddi usta kimi çıxdı, şirinliyi itdi.
   where: ["Çirkli pompa v1"]
   cause: {known: "yes", text: "«Completely serious», «dry» kimi sözlər."}
@@ -379,6 +409,7 @@ problems:
 
 - id: extra-person
   category: characters
+  scope: general
   problem: Kameranın qabağından tanınmayan əlavə adam keçdi.
   where: ["Outro v3-v4 arası sınaq"]
   cause: {known: likely, text: "«glides past» ifadəsi keçən adam kimi başa düşüldü, kadrda kimlərin olduğu sayla yazılmamışdı."}
@@ -396,6 +427,7 @@ problems:
 
 - id: things-appear-late
   category: characters
+  scope: general
   problem: Pişik kadrda qəfil peyda oldu, miyoldaması və ağzı süni idi.
   where: ["Outro v3"]
   cause: {known: "yes", text: "Sonra lazım olan personaj ilk kadrda yox idi."}
@@ -412,6 +444,7 @@ problems:
 # ---------- kamera və rejissorluq ----------
 - id: static-photograph
   category: camera
+  scope: general
   problem: Video canlandırılmış fotoşəkil kimi görünür, kamera donub.
   where: ["Təzə detal pilotu, bütün kliplər"]
   cause: {known: "yes", text: "«Camera completely locked» yazılırdı, hər kadr hazır şəkildən başlayırdı."}
@@ -428,6 +461,7 @@ problems:
 
 - id: flying-camera
   category: camera
+  scope: general
   problem: Kamera uçur, çox sürətli hərəkət edir.
   where: ["Çirkli pompa v1"]
   cause: {known: "yes", text: "On saniyəlik gəzən izləmə kadrı istənmişdi."}
@@ -443,6 +477,7 @@ problems:
 
 - id: door-frame-wipe
   category: camera
+  scope: general
   problem: Qapı çərçivəsi danışanın üzünü örtür.
   where: ["Plyonka, klip 4 v1"]
   cause: {known: "yes", text: "Kameraya «qapı çərçivəsinin yanından» keçmək yazılmışdı."}
@@ -459,6 +494,7 @@ problems:
 
 - id: portraits-in-a-row
   category: camera
+  scope: general
   problem: Eyni ölçülü yaxın planlar ardıcıl gəlir, səhnə danışan başlar kimi görünür.
   where: ["Kirvə 90 s, klip P v1 (üç dənə medium close-up)", "Kirvə 48 s"]
   cause: {known: "yes", text: "Kadr ölçüləri plan yazılanda bir-biri ilə müqayisə olunmurdu."}
@@ -473,6 +509,7 @@ problems:
 
 - id: joke-action-unseen
   category: camera
+  scope: general
   problem: Zarafatı daşıyan hərəkət aydın görünmədi, tamaşaçı başa düşmədi.
   where: ["Plyonka, klip 5 (dönüş siqnalı)", "Kirvə finalı (kim kimi yedəyə alıb)"]
   cause: {known: "yes", text: "Hərəkətin öz kadrı və vaxtı yox idi."}
@@ -488,6 +525,7 @@ problems:
 
 - id: rushed-sequence
   category: camera
+  scope: general
   problem: Ardıcıl hərəkətlər (nömrəni yığmaq, çalmaq, cavab vermək) bir-birinin üstünə düşür, komik pauza qalmır.
   where: ["Kirvə 90 s, klip E v1, T v1", "Kirvə 90 s montajı, telefon səhnəsi"]
   cause: {known: "yes", text: "Hər addıma vaxt ayrılmamışdı; montaj ara addımları kəsmişdi."}
@@ -503,6 +541,7 @@ problems:
 
 - id: two-rooms
   category: camera
+  scope: general
   problem: Son kadr başqa qaraja keçdi, otaq dəyişdi.
   where: ["Çirkli pompa v1"]
   cause: {known: "yes", text: "Rekvizit şəkli otağın başqa versiyasını da göstərirdi."}
@@ -518,6 +557,7 @@ problems:
 # ---------- montaj və proses ----------
 - id: new-take-not-compared
   category: process
+  scope: general
   problem: Yeni klip köhnəsi ilə yan-yana müqayisə edilmədən qəbul edildi, halbuki köhnəsi daha yaxşı idi.
   where: ["Kirvə 90 s: K köhnə 5-in, T və E isə P-nin yerinə qoyuldu"]
   cause: {known: "yes", text: "Müqayisə addımı yox idi; yeni klip avtomatik montaja düşürdü."}
@@ -532,6 +572,7 @@ problems:
 
 - id: generic-approval
   category: process
+  scope: general
   problem: Qüsurlu klip «kadrlara baxıldı, əla» qeydi ilə PASS aldı.
   where: ["Kirvə 90 s: K, E, T", "Kirvə 48 s: 2"]
   cause: {known: "yes", text: "Yoxlama istənilən qeydi qəbul edirdi, meyarlar ayrı-ayrı soruşulmurdu."}
@@ -546,6 +587,7 @@ problems:
 
 - id: model-changed
   category: process
+  scope: general
   problem: İcazəsiz başqa model və süni kadr interpolasiyası işlədildi; dodaq və hərəkət pozuldu.
   where: ["Outro, Wan 2.7 klipi"]
   cause: {known: "yes", text: "Model istifadəçidən soruşulmadan dəyişdirilmişdi."}
@@ -560,6 +602,7 @@ problems:
 
 - id: earlier-take-as-reference
   category: process
+  scope: general
   problem: Əvvəlki çəkiliş video referans kimi verildi, model səhvləri ilə birlikdə hamısını təkrarladı.
   where: ["Outro v8"]
   cause: {known: "yes", text: "Muse video referansı bütöv köçürür."}
@@ -574,6 +617,7 @@ problems:
 
 - id: status-looks-stopped
   category: process
+  scope: general
   problem: Pulsuz yenidən montaj gedəndə Telegram «təsdiqinizi gözləyir» göstərirdi, 5 dəqiqəlik yoxlama isə işləmirdi. İstifadəçi elə bildi ki, iş dayanıb.
   where: ["Kirvə 90 s, son pulsuz montaj"]
   cause: {known: "yes", text: "Yoxlama əl ilə başladılırdı, status isə köhnə hazır fayla baxırdı."}

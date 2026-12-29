@@ -6,10 +6,11 @@ every prompt. What a machine cannot judge becomes a question that the scene file
 """
 from __future__ import annotations
 
+import json
 import re
 from pathlib import Path
 
-from . import memory as M
+from . import card as K, memory as M
 from .ledger import key
 
 VOWELS = "aeəıioöuüAEƏIİOÖUÜ"
@@ -94,15 +95,15 @@ def lint(scene: dict, lessons: list[dict]) -> list[str]:
     return out
 
 
-def questions(scene: dict, lessons: list[dict], open_: list[dict]) -> list[str]:
+def questions(scene: dict, lessons: list[dict], open_: list[dict], last_frame: str | None = None) -> list[str]:
     """What only the session can judge: it has to be answered in writing, for this scene."""
     out, c = [], scene.get("check", {})
     answers = c.get("answers", {})
-    for k in ("start_state", "end_state"):
-        if len(str(c.get(k, ""))) < 20:
-            out.append(f"check.{k}: who and what is where, facing which way, holding what")
+    given = scene.get("card", {}).get("last_frame", "")
+    if last_frame and len(str(given)) < 20 and given not in scene.get("vehicles", []):
+        out.append(f"card.last_frame: the approved clip before this one ends with {last_frame}. Upload that picture as a reference (its code here and in `vehicles`), or write why it does not help")
     for l in lessons:
-        if l.get("ask") and len(str(answers.get(l["id"], ""))) < 20:
+        if l.get("ask") and not l.get("by_card") and len(str(answers.get(l["id"], ""))) < 20:
             out.append(f"check.answers.{l['id']}: {l['ask']}")
     given = [M.norm(str(v)) for v in answers.values()]
     if len(set(given)) < len(given):
@@ -116,26 +117,54 @@ def questions(scene: dict, lessons: list[dict], open_: list[dict]) -> list[str]:
 def run(plan, clip: str, journal: M.Journal, retake: bool, seconds=spoken_seconds) -> dict:
     scene, mem, cfg = plan.scene(clip), M.load(plan.series), plan.cfg["preflight"]
     have = M.tags(scene, mem["tags"], retake)
-    lessons = [l for l in mem["problems"] if M.applies(l["when"], have)]
+    ep = plan.d["id"]
+    lessons = [l for l in mem["problems"] if M.applies(l["when"], have) and M.concerns(l, ep)]
+    cards, card, talk = plan.cards(), [], dialogue(scene, plan.lines(clip), cfg, seconds)
+    if clip not in cards:
+        card.append("this clip has no technical card (D-87): `card` in the scene file instead of a prompt")
+    else:
+        card += K.check(cards, clip, scene, plan.lines(clip), talk[2], K.places(plan.series), plan.cfg["card"])
+    if left := [c for c in plan.without_card() if c != clip]:
+        card.append(f"clips without a technical card: {', '.join(left)}. Continuity is planned for the whole episode before the first credit")
+    read = [str(f.relative_to(plan.root)) for f in relevant(plan.series, scene)]
+    if not scene["prompt"]:                             # nothing to judge further before the card is complete
+        return {"clip": clip, "ok": False, "key": None, "card": None, "digest": M.digest(plan.series), "tags": sorted(have), "block": card or ["there is no prompt"], "ask": [], "notes": [],
+                "dialogue": [], "lessons": [], "learned": [], "golden": [], "good_prompts": [], "read": read}
     request = plan.build(clip)                          # raises for a missing, unapproved or unknown reference
     text, notes = scene["prompt"], []
-    block = lint(scene, lessons)
-    for part in (staging(scene, cfg), dialogue(scene, plan.lines(clip), cfg, seconds)[:2]):
+    if len(text) > cfg["prompt_long"]:
+        notes.append(f"the prompt has {len(text)} letters, the longest that worked had about 3300: leave out what the picture does not need")
+    block = card + lint(scene, lessons)
+    for part in (staging(scene, cfg), talk[:2]):
         block += part[0]
         notes += part[1]
     if hit := next((l for l in mem["problems"] if M.sha(text) in l.get("bad_sha", [])), None):
         block.append(f"[{hit['id']}] exactly this prompt failed before")
     if hit := journal.failed_prompt(text, cfg["same_prompt"]):
         block.append(f"[{hit[0]['id']}] {hit[1]:.1%} of this prompt is the one that failed ({hit[0]['problem']}): change what caused it")
-    ask = questions(scene, lessons, journal.open(plan.d["id"], clip))
+    ask = questions(scene, lessons, journal.open(ep, clip), last_frame(plan, cards, clip))
     golden = sorted(((len(set(g["tags"]) & have), g) for g in mem["golden"]), key=lambda x: -x[0])
     good = sorted(((len(set(g["tags"]) & have), g) for g in journal.d["good"]), key=lambda x: -x[0])
-    worked = [e for e in journal.entries if e["status"] == "WORKED" and len(set(e["tags"]) & have - {"always", "people", "speakers"}) >= 2]
-    return {"clip": clip, "ok": not (block or ask), "key": key(request), "digest": M.digest(plan.series), "tags": sorted(have), "block": block, "ask": ask, "notes": notes,
-            "dialogue": dialogue(scene, plan.lines(clip), cfg, seconds)[2], "lessons": [{k: l[k] for k in ("id", "status", "rule")} for l in lessons],
+    worked = [e for e in journal.entries if e["status"] == "WORKED" and M.concerns(e, ep) and len(set(e["tags"]) & have - {"always", "people", "speakers"}) >= 2]
+    return {"clip": clip, "ok": not (block or ask), "key": key(request), "card": K.stamp(cards, clip) if clip in cards else None, "digest": M.digest(plan.series), "tags": sorted(have), "block": block, "ask": ask, "notes": notes,
+            "dialogue": talk[2], "lessons": [{k: l[k] for k in ("id", "status", "rule")} for l in lessons] +
+                       [{"id": f"{l['id']}, this episode only", "status": l["status"], "rule": c["rule"]} for l in lessons for c in l.get("cases", []) if c["episode"] == ep],
             "learned": [{k: e[k] for k in ("id", "problem", "rule")} for e in worked[-5:]], "golden": [g for n, g in golden[:3] if n],
             "good_prompts": [{"episode": g["episode"], "clip": g["clip"], "file": g["file"]} for n, g in good[:2] if n > 2],
-            "read": [str(f.relative_to(plan.root)) for f in relevant(plan.series, scene)]}
+            "read": read}
+
+
+def last_frame(plan, cards: dict, clip: str) -> str | None:
+    """The saved last picture of the clip before, once that clip is approved and the action goes on from it."""
+    a = cards.get(clip, {}).get("after")
+    if not a or a not in plan.clips or cards[clip].get("jump"):
+        return None
+    try:
+        r = plan.report(a)
+    except ValueError:                                  # not generated yet
+        return None
+    f = r.with_suffix(".last.png")
+    return str(f) if f.exists() and json.loads(r.read_text()).get("review", {}).get("verdict") in ("PASS", "FIX") else None
 
 
 def relevant(series: Path, scene: dict) -> list[Path]:

@@ -10,6 +10,7 @@ from pathlib import Path
 
 import yaml
 
+from . import card as K
 from ..regen.identity import load_registry
 from ..regen.references import build_request, load_references
 
@@ -41,7 +42,42 @@ class Plan:
         if "scene" not in c:                    # finished footage without a request, e.g. a piece of another take
             from .picture import info
             return {"prompt": "", "characters": c.get("characters", []), "duration": info(self.raw(clip))["duration"]}
-        return json.loads(self.file(c["scene"]).read_text())
+        s = yaml.safe_load(self.file(c["scene"]).read_text())           # JSON or YAML
+        if "card" in s:
+            if s.get("prompt"):
+                raise PlanError(f"clip {clip}: the prompt is written from the card, remove `prompt` from the scene file")
+            s["card"] = self.cards()[clip]
+            place = K.places(self.series)
+            s["prompt"] = "" if K.shape(s["card"], s, place) else self.words(clip, s, place)
+        return s
+
+    def words(self, clip: str, s: dict, place: dict) -> str:
+        try:
+            return K.prompt(s["card"], s, self.lines(clip), place[s["card"]["map"]])
+        except (KeyError, TypeError, ValueError, AttributeError):       # the preflight names what is wrong with the card
+            return ""
+
+    def cards(self) -> dict[str, dict]:
+        """The technical cards of all clips that have one, completed with what continues from the clip before (D-87)."""
+        raw = {}
+        for c, v in self.clips.items():
+            if "scene" in v and self.file(v["scene"]).exists() and (k := yaml.safe_load(self.file(v["scene"]).read_text()).get("card")):
+                raw[c] = k
+        try:
+            return {c: K.inherit(raw, c) for c in raw}
+        except K.CardError as e:
+            raise PlanError(str(e)) from None
+
+    def without_card(self) -> list[str]:
+        """Clips that still have to be generated and have no card."""
+        cards, out = self.cards(), []
+        for c in self.d.get("order", self.clips):
+            if c not in cards:
+                try:
+                    self.raw(c)
+                except PlanError:
+                    out.append(c)
+        return out
 
     def seconds(self) -> int:
         return sum(self.scene(c)["duration"] for c in self.clips)

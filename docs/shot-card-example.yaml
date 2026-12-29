@@ -1,0 +1,43 @@
+# Example of a scene file with a technical card (D-87). Guide: docs/EPISODE_PIPELINE.md, "The technical card". No prompt is written here: the code writes it from the card.
+# Points are map units of series/<id>/memory/places.yaml: order and direction, not metres.
+duration: 8
+characters: [KAMIL, SAHIB]
+speakers: [KAMIL]
+vehicles: [RANGE_LOW_TEMP, RANGE_TEMP, TRUCK_TEMP, CAKE_TEMP]
+location: YAGLI_DONGE_EXTERIOR
+view: from_garage
+dialogue_audio: kirve/dialogue_K
+model: muse_video_2_0
+card:
+  purpose: "A parked black SUV rises by itself and takes a birthday cake out of reach just as two friends blow out the candle"
+  story: [45, 53]
+  after: null
+  before: null
+  setting: "in the repair yard"
+  map: yard
+  light: {source: "soft overcast daylight", from: gate, weather: "dry, no wind"}
+  things:
+    SUV: {kind: car, ref: [RANGE_LOW_TEMP, RANGE_TEMP], call: "the black SUV", at: [7.7, 7], faces: [5.7, 7], height: low, bonnet: closed, doors: closed, windows: closed, engine: "off",
+          words: {low: "lies low on its belly exactly as in the low reference, bonnet at hip height", normal: "stands at its normal height as in the normal reference, bonnet at chest height"}}
+    CAKE: {kind: prop, ref: CAKE_TEMP, call: "the cream cake with one gold candle in the shape of the number 10", short: "the cake", rests_on: SUV.bonnet, candle: "burning with one small flame"}
+    TRUCK: {kind: car, ref: TRUCK_TEMP, call: "the white tow truck", at: [8.7, 9], faces: [5.7, 9], height: normal, bonnet: closed, doors: closed, windows: closed, engine: "off", beacon: "orange, turning"}
+    KAMIL: {kind: person, call: "the driver in the orange vest", at: [6.7, 6.2], faces: CAKE, pose: "bent down over the cake", left: "on his knee", right: "on his knee", clothes: "big dark moustache, open orange vest over a dark green shirt"}
+    SAHIB: {kind: person, call: "the owner in the bordeaux polo", at: [7.4, 6.0], faces: CAKE, pose: "bent down over the cake", left: "on his knee", right: "on his knee", clothes: "short groomed beard and no big moustache, bordeaux-red polo, beige chinos"}
+  shots:
+    - {from: 0, to: 4.6, size: "medium wide shot", left: KAMIL, right: SAHIB, centre: CAKE, behind: [akif_garage],
+       camera: {at: [6.9, 3], height: "at the height of the headlight", aims: [7.1, 6.4], lens: 35, focus: CAKE, background: "the yard softly blurred", move: "moving sideways", speed: slowly}}
+    - {from: 4.6, to: 8, size: "medium shot", left: KAMIL, right: SAHIB,
+       camera: {at: [6.7, 3.8], height: "at the height of the eyes", aims: [7.0, 6.2], lens: 50, focus: KAMIL, background: "the yard softly blurred", move: "moving closer", speed: slowly}}
+  beats:
+    - {from: 0, to: 1.2, who: [KAMIL, SAHIB], does: "the two friends nod to each other and draw a deep breath together"}
+    - {from: 1.2, to: 3.6, who: [KAMIL, SAHIB], does: "they blow with all their might while the SUV under the cake rises; their breath meets only the bare edge of the bonnet, the candle keeps burning", set: {SUV.height: normal}}
+    - {from: 3.6, to: 4.6, who: [KAMIL, SAHIB], does: "still bent, they lift their eyes to the flame"}
+    - {from: 4.6, to: 5.8, who: [KAMIL, SAHIB], does: "they straighten up little by little, puzzled", set: {KAMIL.pose: "standing upright", SAHIB.pose: "standing upright", KAMIL.left: hanging, KAMIL.right: hanging, SAHIB.left: hanging, SAHIB.right: hanging}}
+    - {from: 5.8, to: 7.4, who: [KAMIL], does: "the driver turns to his friend and asks", set: {KAMIL.faces: SAHIB}}
+    - {from: 7.4, to: 8, who: [SAHIB], does: "the owner slowly shrugs"}
+  lines:
+    5-kamil: {to: 7.06, feeling: "shaken, like a man whose holiday has been spoiled", pace: "slowly and naturally", looks_at: SAHIB, others: {SAHIB: "stares at the candle, breathes and blinks"}}
+  physics:
+    - {kind: suspension, of: SUV, verified: "approved clip 5 v2: about 2.4 s from the low to the normal reference, the tyre comes out of the wheel arch, tyres stay on the asphalt"}
+  sounds: ["soft hiss of the air suspension under the rise"]
+check: {answers: {"removed-prop-returns": "low and normal pictures of the car, cake with its burning candle: exactly this moment", "prop-look-changes": "the cake has its own reference and the same sentence in R and N", "features-bleed": "moustache, beard and shirt colours are written for each man", "joke-action-unseen": "1.2-3.6 s in the medium wide shot, final state seen until 5.8 s"}}

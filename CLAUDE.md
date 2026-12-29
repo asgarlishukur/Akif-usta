@@ -7,11 +7,11 @@ Bu fayl Claude-un bu repo-da necə işlədiyini müəyyən edir. Tələblər: `P
 İstehsal yaddaşı: `series/akif-usta/memory/problems.yaml` (keçmiş səhvlər, səbəb, düzəliş, qayda), `series/akif-usta/memory/quality.yaml` (PASS / FIX / FAIL meyarları), `series/akif-usta/memory/golden.yaml` (uğurlu nümunələr). Video, ssenari, səs və montaj işindən əvvəl `akif-production` skill-ini (`.claude/skills/akif-production/SKILL.md`) oxu.
 
 1. İşin birinci addımı, pulsuz düzəliş olsa belə: `python -m akif.episode start PLAN --why "..."` (status və 5 dəqiqəlik Telegram yoxlaması özü başlayır).
-2. Hər generasiyadan əvvəl: `python -m akif.episode preflight PLAN KLIP`. Keçməyibsə kredit rezerv olunmur. Çıxan dərslər və oxunacaq kanon faylları həqiqətən oxunur.
+2. İlk kreditdən əvvəl hər klipin texniki kartı yazılır (D-87, `docs/EPISODE_PIPELINE.md`, nümunə `docs/shot-card-example.yaml`): səhnənin vəziyyəti, kamera, saniyəlik hərəkətlər, dialoq, fizika. `python -m akif.episode board PLAN` bütün kartları bir-biri ilə yoxlayır. Prompt əl ilə yazılmır, kartdan yaranır. Sonra hər generasiyadan əvvəl: `python -m akif.episode preflight PLAN KLIP`. Keçməyibsə kredit rezerv olunmur. Çıxan dərslər və oxunacaq kanon faylları həqiqətən oxunur.
 3. Hər klipdən sonra: `check`, köhnə versiya varsa `compare`, sonra vərəqi doldur və `python -m akif.episode verdict PLAN KLIP PASS|FIX|FAIL`. Baxılmayan meyar UNCHECKED qalır.
 4. İstifadəçinin klip haqqında hər sözü dərhal: `python -m akif.episode feedback PLAN KLIP PASS|FIX|FAIL --criterion ID --text "..."`. İstifadəçinin xatırlatması gözlənilmir.
 5. Sonda: `finish`, videoya bax, `deliver`. `deliver` keçmədən video istifadəçiyə göstərilmir.
-6. İş bitəndə jurnaldakı yeni WORKED dərslər `problems.yaml`-a köçürülür və commit olunur. İşləməyən düzəliş qayda kimi yazılmır, `failed_fixes`-ə düşür.
+6. Hər yeni dərs üçün `scope`: ümumi qayda, yoxsa yalnız bu seriya. İş bitəndə jurnaldakı yeni WORKED dərslər `problems.yaml`-a köçürülür və commit olunur. İşləməyən düzəliş qayda kimi yazılmır, `failed_fixes`-ə düşür.
 
 ## 1. İstifadəçi ilə iş
 

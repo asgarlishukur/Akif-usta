@@ -20,6 +20,8 @@ edit:
   room_tone_db: -56
   rushed: 0.93              # a word laid shorter than this share of its recording is sped up too much (D-81: 6 %)
   story_seconds: 84         # without the outro (D-84)
+  light_jump: 15            # percent of brightness, last picture against the next one: the top tenth of 35 cuts in three episodes (2026-12-29), an indicator only
+  tint_jump: 12             # the same for the colour (LAB)
   last_silence: 1.0         # seconds without speech before the outro
   tolerance_ms: 120         # dialogue against lips
 preflight:                  # before a generation (D-86)
@@ -28,7 +30,13 @@ preflight:                  # before a generation (D-86)
   line_tail: 0.2            # seconds left in the clip after the last word
   speech_share: 0.75        # above this there is hardly room for reactions (a note, not a block)
   shot_min: 0.8             # seconds
+  prompt_long: 4200         # letters of the scene text
   same_prompt: 0.985        # share of equal words: this close to a failed prompt nothing has really changed
+card:                       # the technical card of a clip (D-87)
+  same_spot: 0.3            # map units: this close counts as the same place
+  beat_min: 0.4             # seconds of one action
+  beat_max: 3.5
+  rise_min: 1.5             # air suspension from low to normal height: the approved rise takes 2.4 s, the rejected jump was under 1 s
 review:                     # after a generation (D-86)
   note_min: 15              # letters: what was seen, per criterion
 memory:
