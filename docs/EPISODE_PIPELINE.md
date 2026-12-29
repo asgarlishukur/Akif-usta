@@ -45,6 +45,13 @@ A new stage also sends one short message. 🔄 = repeated or repaired by itself;
 The session needs the bot token in `~/.config/akif/telegram_token` or `TELEGRAM_BOT_TOKEN`, never in the repo or in shared files.
 Without it, or when Telegram is down, production goes on. The chat id and message id are in `telegram.json` next to the ledger (private).
 
+### Five-minute watch (D-83)
+Start it in the background when production of an episode starts, with a time limit of two hours: `python -m akif.telegram_watch PLAN`.
+Every 5 minutes: all well = one plain success message, the previous one is deleted. A problem = its own message that stays, and another one when it is solved.
+- Exit 3 = a NEW problem (printed): find the cause, repair it inside the usual rules (never send a request twice to find out, cap and retakes as always), start the watch again. It then reports "solved" by itself.
+- Exit 0 with "watch time is over" = start it again. "episode ready" = done.
+- It runs only while the producing session is awake. Before ending a turn with the episode unfinished, schedule a wake-up for yourself and tell the owner that the 5-minute messages pause.
+
 ## Quality gates
 - **technical** size, frame rate, length, frozen frames.
 - **speech** the clip's own sound against the recording: letters from a speech recogniser, heard alone and in context. Under `words_min` = look at it, under `words_fail` = fail. Stray voices are listed.
