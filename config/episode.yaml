@@ -36,7 +36,7 @@ card:                       # the technical card of a clip (D-87)
   same_spot: 0.3            # map units: this close counts as the same place
   beat_min: 0.4             # seconds of one action
   beat_max: 3.5
-  rise_min: 1.5             # air suspension from low to normal height: the approved rise takes 2.4 s, the rejected jump was under 1 s
+  rise_min: 1.5             # air suspension from low to normal height: the approved rise takes about 1.8 s, the rejected jump was under 1 s
 review:                     # after a generation (D-86)
   note_min: 15              # letters: what was seen, per criterion
 memory:

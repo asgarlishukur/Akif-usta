@@ -60,7 +60,7 @@ Yoxlanan forması: `../memory/quality.yaml` (meyarlar) və `../memory/problems.y
 - Səs göstərişi bir-iki sözlük olur (dərs: uzun göstəriş nitqi yavaşladır və türk tələffüzünə çəkir).
 - Gülüş və ah replika ilə bir yerdə yazılır, sonradan yapışdırılmır; gülüş bir az alçaq olur.
 - Videoda danışanda bədən də oynayır: iş görür, əşyaya toxunur, həmsöhbətə baxır. Danışmayanlar da canlıdır, amma ağızları tərpənmir. Hərəkət şişirdilmir.
-- Prompt qısadır: vəziyyət və istək yazılır, saniyə-saniyə mimika yox.
+- Prompt qısadır: vəziyyət və istək yazılır, saniyə-saniyə mimika yox. (Texniki kart hərəkətləri və reaksiyaları saniyə üzrə planlaşdırır, D-87; orada da qaş və göz əzələsi yox, nə baş verdiyi və nə hiss edildiyi yazılır.)
 
 - Replikalar ayrılmış saniyəyə **təbii** sığır. Danışıq süni sürətləndirilmir: sığmırsa, söz və ya kadr dəyişir. (Akifin təsdiqlənmiş səsinin öz tempi GOLDEN VOICE-dəki kimi qalır, ondan artıq sürət verilmir.)
 
@@ -114,3 +114,15 @@ Yoxlanan forması: `../memory/quality.yaml` (meyarlar) və `../memory/problems.y
 ## 11. Təqdimat
 - Ssenari, plan və hesabat çatda **bir toxunuşla kopyalanan bir mətn** kimi verilir, yalnız fayl və ya link kimi yox.
 - İstifadəçiyə klip yox, tam hazır seriya göstərilir.
+
+## 12. Etalon seriya: GR-05 «Kirvə» (istifadəçi qəbul edib, 2026-12-29)
+İstifadəçi bütün seriyanı qəbul edib. Aşağıdakı prinsipləri Claude həmin videodan çıxarıb; hekayəni kopyalamaq üçün deyil, keyfiyyəti təkrarlamaq üçündür.
+- Hook hadisənin ən yaxşı anıdır və final zarafatını açmır.
+- Final sürprizi bir-bir açır (maşın, kəndir, evakuator), sonra hamısını bir ümumi planda göstərir.
+- Ümumi, orta və yaxın plan növbələşir, kamera zarafatın cavabına doğru gedir.
+- Bir işin hər addımı ayrıca görünür.
+- Zərbə sözündən sonra təxminən 2 saniyə səssiz baxış qalır.
+- Danışmayanlar yalnız göz və mimika ilə reaksiya verir.
+- Hər yerdə sakit həyət səsi var, hər hərəkətin öz səsi var. Ən güclü zarafatın və outronun altında musiqi yoxdur.
+- Hər kəsimdə əldəki əşya, maşının istiqaməti və yer yoxlanır. Yeni klip açıq daha yaxşı deyilsə, köhnəsi qalır.
+- Məhdudiyyət: maşının qalxması təxminən 1,8 saniyədir və yalnız qabaq yarısı görünür. Növbəti belə səhnədə bütün kuzov görünməlidir.
