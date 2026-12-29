@@ -47,12 +47,14 @@ def identity_block(reg: dict, codes: list[str], temporary: list[dict] | None = N
         desc = ", ".join(str(i[k]) for k in ("age", "gender", "build", "look", "clothing", "hair") if i.get(k))
         lines.append(f"- {desc} (same face, clothes and voice in every shot of this episode).")
     hs = [(c["prompt_description"].split(" with ")[0], c["identity"].get("height_cm")) for c in people if c.get("identity", {}).get("height_cm")]
-    for i in range(len(hs)):
-        for j in range(i + 1, len(hs)):
-            (a, ha), (b, hb) = hs[i], hs[j]
-            if ha != hb:
-                tall, short, d = (a, b, ha - hb) if ha > hb else (b, a, hb - ha)
-                lines.append(f"- Keep real proportions: {tall} is exactly {d} cm taller than {short} ({max(ha, hb)} cm vs {min(ha, hb)} cm).")
+    pairs = [(hs[i], hs[j]) for i in range(len(hs)) for j in range(i + 1, len(hs))]
+    if len(hs) > 3:                                     # a chain by height says the same in fewer words
+        by = sorted(hs, key=lambda x: x[1])
+        pairs = list(zip(by, by[1:]))
+    for (a, ha), (b, hb) in pairs:
+        if ha != hb:
+            tall, short, d = (a, b, ha - hb) if ha > hb else (b, a, hb - ha)
+            lines.append(f"- Keep real proportions: {tall} is exactly {d} cm taller than {short} ({max(ha, hb)} cm vs {min(ha, hb)} cm).")
     if any(c.get("identity", {}).get("species") == "cat" for c in people):
         lines.append("- The cat only makes natural cat sounds, never words.")
     lines.append(f"- Speech: {reg['language_rule']}")

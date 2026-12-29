@@ -84,7 +84,7 @@ class Plan:
 
     def lines(self, clip: str) -> list[dict]:
         out = [{"id": i, "at": float(at), "who": self.d["lines"][i]["who"], "file": str(self.file(self.d["lines"][i]["file"])),
-                "text": self.d["lines"][i].get("text", "")} for i, at in self.clips[clip].get("lines", {}).items()]
+                "text": self.d["lines"][i].get("text", ""), "planned": self.d["lines"][i].get("seconds")} for i, at in self.clips[clip].get("lines", {}).items()]
         return sorted(out, key=lambda l: l["at"])
 
     def raw(self, clip: str) -> Path:

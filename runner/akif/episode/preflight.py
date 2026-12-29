@@ -26,6 +26,8 @@ def letters(text: str) -> str:
 
 def spoken_seconds(path: str) -> float:
     from . import sound as S
+    if not Path(path).exists():
+        raise ValueError(f"{Path(path).name}: no recording yet. Write the planned length as `seconds` under this line in the plan")
     a, b = S.speech_span(S.pcm(path))
     return b - a
 
@@ -35,7 +37,11 @@ def dialogue(scene: dict, lines: list[dict], cfg: dict, seconds=spoken_seconds) 
     block, notes, rows = [], [], []
     text, cut = letters(scene["prompt"]), M.shots(scene["prompt"])
     for l in lines:
-        n = seconds(l["file"])
+        if l.get("planned") and not Path(l["file"]).exists():      # the cards are checked before the voices are paid for
+            n = float(l["planned"])
+            block.append(f"{l['id']}: no recording yet, {n:g} s is only the planned length")
+        else:
+            n = seconds(l["file"])
         end, rate = l["at"] + n, syllables(l["text"]) / max(n, .1)
         rows.append({"id": l["id"], "from": round(l["at"], 2), "to": round(end, 2), "syllables_per_second": round(rate, 1)})
         if not l["text"]:

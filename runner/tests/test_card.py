@@ -124,8 +124,26 @@ def test_the_visible_side_of_a_car_is_written_into_the_prompt():
     c = rise()
     c["shots"][1]["right"] = ["SEYMUR", "SUV"]
     v = K.view(c["shots"][1], c, MAPS["yard"])["cars"]["SUV"]
-    assert v == {"side": "LEFT side", "nose": "LEFT"}                 # nose to the left wall, seen from the gate
+    assert v == {"side": "LEFT side", "nose": "to the LEFT of the picture"}                 # nose to the left wall, seen from the gate
     assert "the LEFT side of the black SUV, its nose points to the LEFT" in K.prompt(c, {"duration": 6}, LINES, MAPS["yard"])
+
+
+def test_a_car_that_faces_the_camera_gets_no_left_or_right_nose():
+    c = rise()
+    x, y = c["things"]["SUV"]["at"]
+    c["things"]["SUV"]["faces"] = [x, 0]
+    c["shots"][1]["camera"] |= {"at": [x + 1.5, y - 3], "aims": [x + 1, y]}
+    assert K.view(c["shots"][1], c, MAPS["yard"])["cars"]["SUV"]["nose"] == "almost straight towards us"
+
+
+def test_the_prompt_leaves_out_what_the_picture_does_not_show():
+    c, usual = card(), "left hand hanging, right hand hanging"
+    c["things"]["SEYMUR"] |= {"left": "hanging", "right": "hanging"}
+    assert usual not in K.prompt(c, {"duration": 6}, LINES, MAPS["yard"]).split("AT THE END")[0]
+    said = K.prompt(c, {"duration": 6}, LINES, MAPS["yard"]).count("Meanwhile")
+    for s in c["shots"]:
+        s["out"] = ["SEYMUR", "AKIF_USTA"]
+    assert K.prompt(c, {"duration": 6}, LINES, MAPS["yard"]).count("Meanwhile") < said
 
 
 # ---------- continuity ----------
@@ -311,3 +329,14 @@ def test_a_lesson_about_one_story_stays_with_it(ep):
     assert not M.concerns({"scope": "episode", "episode": "x"}, "y") and not M.concerns({"episode": "x"}, "y")
     cake = next(p for p in MEM["problems"] if p["id"] == "prop-leaves-its-place")
     assert cake["scope"] == "general" and "tort" not in cake["rule"].lower() and cake["cases"][0]["episode"] == "kirve"
+
+
+def test_the_board_works_before_the_voices_are_recorded(tmp_path):
+    from akif.episode import preflight as F
+    cfg = {"syllables_max": 5.8, "line_tail": .2, "line_gap": .2, "speech_share": .75}
+    line = {"id": "a", "at": 1.0, "who": "SEYMUR", "file": str(tmp_path / "a.wav"), "text": "Baxaq.", "planned": 0.8}
+    block, _, rows = F.dialogue({"prompt": "Baxaq.", "duration": 5}, [line], cfg)
+    assert rows[0]["to"] == 1.8
+    assert block == ["a: no recording yet, 0.8 s is only the planned length"]          # still no credit without the real voice
+    with pytest.raises(ValueError, match="planned length"):
+        F.dialogue({"prompt": "Baxaq.", "duration": 5}, [line | {"planned": None}], cfg)
