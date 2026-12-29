@@ -1,0 +1,88 @@
+# Daimi istehsal standartı — APPROVED (istifadəçinin tapşırığı, 2026-12-29, D-81)
+
+İstifadəçinin birinci seriyanın sonuna qədər verdiyi bütün kommentlərin, düzəlişlərin və təsdiqlərin bir siyahısı. **Bütün gələcək seriyalara** aiddir.
+Hər ssenaridən, səs yazısından, video sorğusundan və montajdan əvvəl oxunur. Təfərrüat göstərilən fayllardadır; ziddiyyət olsa, istifadəçinin son sözü üstündür.
+Mənbəyi "dərs" olan bəndlər istifadəçinin sözü yox, birinci seriyadan çıxan texniki nəticədir.
+
+## 1. İş qaydası
+- İstifadəçi yalnız **ssenarini** və **hazır videonu** təsdiqləyir. Aralıq kliplər, xırda təsdiqlər və lazımsız sınaqlar yoxdur (D-78).
+- Ssenari təsdiqlənmədən generasiya başlamır və kredit xərclənmir.
+- Hər seriyanın kredit limiti ayrıca təsdiqlənir: hədəf **55**, maksimum **71**. Limit seriyadan seriyaya özü keçmir.
+- Yalnız alınmayan klip təkrarlanır: klip başına ən çox bir dəfə, sorğu dəyişdirilərək, limit daxilində. Yaxşı kliplər saxlanılır.
+- İstehsal yalnız büdcə limiti və ya kritik problem olanda dayanır. Kredit qənaətinə görə keyfiyyət qurban verilmir.
+- Aylıq 300 AZN limitinə bütün xidmətlər daxildir. Hər ödənişli addımdan sonra xərc və qalıq yazılır.
+- Mövcud zəncirdən istifadə olunur (`python -m akif.episode`), yenidən qurulmur. Referans, açar və məlumat istifadəçidən ikinci dəfə istənmir.
+- YouTube-da avtomatik yayım yoxdur.
+
+## 2. Personajlar (`characters.md`, `../references.yaml`)
+- Üz, bədən, geyim yalnız təsdiqlənmiş MASTER referanslardandır. Generasiya olunmuş və ya rədd edilmiş kliplərin kadrları referans olmur.
+- **Akif:** yeganə düzgün üz MASTER şəklin yuxarı-sol pozasıdır. Şirin, isti, bic təbəssümlü. Şişmiş, yorğun, qızarmış, yaşlı və ya qaşqabaqlı üz yoxdur. Eynək, qələm, saat yoxdur; boynunda nazik köhnə pambıq dəsmal var, şərf deyil. Adi, ciddi "usta" obrazına çevrilmir.
+- **Seymur:** 179 sm, çox arıq, buruq saç, böyük qulaqlar. Yağ ləkəsi **yalnız sol yanağında, bir dənə**; burnunda və ya başqa yerdə əlavə ləkə olmur (birinci seriyada təkrarlanan qüsur). Futbolka təmiz ağdır.
+- **Şupçelnik:** nadir görünür, hər seriyada məcburi deyil. Görünəndə təbii pişikdir, danışmır, süni miyoldama yoxdur.
+- Başlar referansdakı kimidir, bədən normal yetkin bədəndir. Üz danışanda və dönəndə dəyişmir.
+- Müvəqqəti personajın üzü, geyimi və səsi seriya boyu eynidir; başqa seriyaya səbəbsiz keçmir.
+
+## 3. Məkan və görüntü (`locations.md`, `style.md`)
+- Qaraj, həyət və çay küncü yalnız təsdiqlənmiş referanslardandır. Bir otağın bir versiyası olur.
+- Neytral, bir az soyuq gün işığı; canlı, təbii rənglər. Narıncı/sepiya, solğun "qocamoca" ton yoxdur.
+- Fon dolu, yaşanmış, bulanıq və bir az canlıdır; boş və ya rəsm kimi deyil. Plastik dəri, yazı, loqo, su nişanı yoxdur.
+- İşıq, maşın, rekvizit və yerlər kadrdan kadra uyğundur. Sonra lazım olan hər şey ilk kadrdan görünür.
+
+## 4. Ssenari (Creative Direction, Screenwriter Knowledge)
+- **48 saniyə hekayə** + hazır outro. Outro faylı **6 saniyədir**, istifadəçi onu 2026-12-29-da yenidən təsdiqləyib; kəsilmir və yenidən yaradılmır.
+- Açılış hadisənin ən vurucu anıdır, sonra əvvələ qayıdılır və həmin səhnəyə təbii çatılır. İkinci dəfə səhnə yeni məlumatla davam edir. Hook final zarafatını açmır. Hook üçün ayrıca klip yaradılmır.
+- Əvvələ keçid hər seriyada başqadır. Hər 10-15 saniyədə yeni nəsə olur. Salamlaşma, uzun giriş, boş replika yoxdur.
+- Seriya müstəqil baxılır, mövzusu maşındır, hadisə həmin seriyada bitir, məntiqi möhkəmdir. Mem başlanğıcdır, zarafat deyil.
+- **Akif** pulgir göstərilmir: hər seriyada başqa xasiyyəti açılır, tamaşaçı onu sevməlidir. **Seymur** müstəqil komik personajdır, sadəlövhdür, axmaq deyil; bəzən ən güclü zarafat və ya hadisənin səbəbi odur.
+- Zarafat izah olunmur. Güclü zarafatdan sonra zəif replika yoxdur. Süni duyğu (göz yaşı) yoxdur.
+- Ən azı 3 hook və 3 final variantı düşünülür. Məqsəd: "bunu filankəsə göndərim" reaksiyası.
+- Trend iddiası yalnız yoxlanılıbsa yazılır.
+
+## 5. Dil və tələffüz
+- Təmiz Azərbaycan dili, təbii Bakı danışığı: "gələcəm", "gələcəyəm" yox. **Türkcə söz, şəkilçi və ya tələffüz qətiyyən yoxdur.**
+- Lüğət: "dalni" (yumşaq rus "l"-i), "arjinal", "BMW" = "be-em-ve". Yeni düzəliş bura və `audio.md`-yə yazılır.
+- Avtomatik dil tanıma sübut deyil. Tələffüz haqqında son söz istifadəçinindir.
+
+## 6. Səs və aktyorluq (`audio.md`)
+- Akif və Seymurun təsdiqlənmiş səsləri dəyişmir. Qalanlar üçün yalnız Azərbaycan səsləri; bir seriyada hər kəsin səsi fərqlidir.
+- Mətn oxunmur, **yaşanır**: nəfəs, duruxma, pauza, zarafat ritmi. Temp canlı və axıcıdır. Diktor, teatr və robot tonu yoxdur.
+- Səs göstərişi bir-iki sözlük olur (dərs: uzun göstəriş nitqi yavaşladır və türk tələffüzünə çəkir).
+- Gülüş və ah replika ilə bir yerdə yazılır, sonradan yapışdırılmır; gülüş bir az alçaq olur.
+- Videoda danışanda bədən də oynayır: iş görür, əşyaya toxunur, həmsöhbətə baxır. Danışmayanlar da canlıdır, amma ağızları tərpənmir. Hərəkət şişirdilmir.
+- Prompt qısadır: vəziyyət və istək yazılır, saniyə-saniyə mimika yox.
+
+## 7. Kamera (`style.md`, D-70)
+- Kamera məkanda fiziki, səbəbli və insan addımı sürətində hərəkət edir; ön və arxa plan bir-birinə görə yerini dəyişir.
+- Statik "canlandırılmış şəkil" də, uçan, fırlanan və ya sürətli kamera da yoxdur. Kəskin zoom yoxdur, yaxınlaşma rəvandır.
+- Ümumi, orta və yaxın planlar mənalı keçidlə növbələşir. Akifin olduğu hər səhnədə aydın yaxın planı var.
+- Replikada deyilən və ya zarafatı daşıyan hərəkət replikadan **əvvəl 1-2 saniyə aydın görünür**; lazım olsa, ona ayrıca kadr verilir.
+
+## 8. Generasiya
+- Yalnız **Muse Video 2.0**, 720p, 16:9 (D-74). Model istifadəçinin ayrıca icazəsi olmadan dəyişmir. Wan 2.7 yoxdur, süni kadr interpolasiyası yoxdur, təsdiqlənmiş açılış kadrına toxunulmur.
+- Bir klipdə bir danışan əsas qaydadır. Bir neçə danışan lazımdırsa, bu, ssenari ilə birlikdə istifadəçiyə yazılır və icazə alınır.
+- Eyni səhnənin əvvəlki klipi video referans kimi verilmir.
+- Dərs: rekvizit hekayədən çıxandan sonra referansı da çıxarılır; əks halda model onu geri qaytarır.
+- Dərs: "qapı çərçivəsindən keçib" kimi hərəkət yazılmır, çərçivə üzü örtür. Qapının açıq və kadrdan kənarda olduğu yazılır.
+- Dərs: təhlükəsizlik rədd cavabı səhv ola bilər; kredit qayıdır, sorğu başqa sözlə yazılır.
+
+## 9. Montaj, səs fonu, musiqi
+- Kadrda təsdiqlənmiş səs yazısı qalır və dodaqlara söz-söz oturdulur; klipin öz danışığı istifadə olunmur.
+- Fonda sakit, real qaraj və həyət səsi. Yad danışıq, mırıltı, süni effekt yoxdur.
+- Musiqi yalnız SERIES_MUSIC_01-dir: keçidlərdə qısa səs, danışığın altında çox zəif fon. Ən güclü zarafatda susur, outronun üstünə qoyulmur (D-80).
+- Son replikadan sonra, outrodan əvvəl ən azı **1 saniyə sakit reaksiya** qalır (birinci seriyada çatmırdı).
+- 9:16 tam ekran kəsimdir. Bulanıq zolaqlar **yoxdur**. Üz, əl və zarafatı daşıyan əşya kəsilmir.
+
+## 10. Göstərməzdən əvvəl yoxlama
+- [ ] Hər replikada dodaqlar səslə kadr-kadr tutuşdurulub; düzgün adam danışır.
+- [ ] Üzlər MASTER ilə başda, ortada, sonda eynidir; Seymurda bir ləkə var.
+- [ ] Türk tələffüzü, artıq söz, yad səs yoxdur; lüğətdəki sözlər düzgündür.
+- [ ] Kamera nə donur, nə qaçır; danışmayanlar canlıdır.
+- [ ] Rekvizit, geyim, maşın və işıq kadrlar arasında uyğundur.
+- [ ] Zarafatı daşıyan hərəkət səssiz də başa düşülür.
+- [ ] Hekayə 48 saniyədir, sonda sakit an var, outro toxunulmayıb.
+- [ ] 16:9 və 9:16 tam keyfiyyətdə, üstəgəl telefon üçün yüngül nüsxə (10-12 MB-dan az).
+- [ ] Qüsurlar gizlədilmir, hər meyar ayrıca qiymətləndirilir. Xərc və qalıq yazılıb.
+
+## 11. Təqdimat
+- Ssenari, plan və hesabat çatda **bir toxunuşla kopyalanan bir mətn** kimi verilir, yalnız fayl və ya link kimi yox.
+- İstifadəçiyə klip yox, tam hazır seriya göstərilir.
