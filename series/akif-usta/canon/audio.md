@@ -6,10 +6,11 @@
   Sonra səs tembri ElevenLabs speech-to-speech ilə Akif/Seymur səsinə çevrilə bilər.
 - ElevenLabs: 2026-12-28-dən daimi səslər `eleven_v4` ilə yaradılır (aşağıdakı bölmə); əvvəlki `eleven_v3` qaydasını əvəz edir. multilingual_v2 rədd edilib; "Creative" (stability 0) süni səslənir, stability ~0.5.
 
-## Musiqi
-- Situasiya fon musiqisi (tema mahnısı deyil), bütün video boyu, danışıqdan ~6-13 dB aşağı, boşluqlarda qalxır; səhnə dönüşlərində swell.
-- Üslub: saz/ud/akkordeon tonlu qısa əhval-ruhiyyə kuları (söhbət, əsəbi, pıçıltı/plan, xoşbəxt, ürəyəyatan), 2 san crossfade.
-- Miks: səslər loudnorm -16 LUFS; musiqi -3 dB + sidechaincompress (threshold 0.05, ratio 3); səssiz kadrlarda brown-noise room tone.
+## Musiqi — APPROVED (istifadəçi 2026-12-29, D-80)
+- Serialın daimi musiqisi **SERIES_MUSIC_01**-dir: sitkom üslubunda qısa keçid səsləri (pizzikato, klarnet, faqot) və danışığın altında çox zəif, oynaq fon. Motiv orijinaldır və bütün seriyalarda eynidir.
+- Yerləri: giriş motivi, səhnə keçidləri, zarafatın vurğusu; gərginlikdə yüksəlir, nəsə tərs gedəndə düşür. Ən güclü zarafatda musiqi susur.
+- Səviyyə: boşluqlarda danışıqdan ~5-10 dB, danışığın altında ~13-17 dB aşağı. Outronun üstünə musiqi qoyulmur.
+- Fayllar private storage-dədir, üzərinə yazılmır. Əvvəlki saz/ud/akkordeon üslubu (2026-12-15) bununla əvəz olunur.
 
 ## Daimi səslər (istifadəçi təsdiqi 2026-12-28, D-61) — APPROVED
 - **Akif:** ElevenLabs səsi "Barış": yaşlı, mehriban, bir az istehzalı dayı səsi; `eleven_v4`, stability 0.5, montajda temp x1.12.

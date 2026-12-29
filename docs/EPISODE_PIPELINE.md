@@ -20,6 +20,7 @@ Code: `runner/akif/episode/`. Numbers: `config/episode.yaml`. Everything about a
 | `order` | hardest clip first |
 | `edit` | shots: `clip`, `in`, `out` (seconds in the clip), `say` (lines heard); `rewind: seconds`; optional `x` for the vertical window |
 | `sounds` | `relay` (indicator clicks) or `file`, placed relative to a shot |
+| music | the approved cues of SERIES_MUSIC_01 (D-80, private storage), as `sounds` of kind `file`: `db: 0` in a gap, about `-4` under speech; none over the strongest joke or the outro |
 | `story_seconds` | length without the outro; the cut must match it |
 | `accept_flaws` | list of known faults; only when the cap is used up, and then told to the owner |
 
