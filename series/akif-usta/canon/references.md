@@ -36,6 +36,7 @@ Texniki reyestr: `../references.yaml`. Hər video sorğusuna uyğun referanslar�
 | AKIF_VOICE_MASTER, SEYMUR_VOICE_MASTER | "Barış" və "Tural" nümunə replikaları | APPROVED |
 | GOLDEN_REFERENCE_01 | 75222.mp4: Akif və Seymur, 10 san. Yalnız xarakter, mimika və üslub üçün; otağı və səsi əsas deyil | APPROVED |
 | AKIF_SMILE_01 | GR-04: Akifin mehriban, bic təbəssümü, istifadəçinin seçdiyi iki an (2026-12-28). Qaş çatmaq və gözü çox qıymaq yoxdur. Səhnədə istənəndə ümumi ifadə lövhəsini əvəz edir | APPROVED |
+| GR-05 | Bütöv seriya «Kirvə», 90 san, 16:9: hekayə axını, komediya ritmi, kamera, aktyorluq, səs, montaj üçün etalon. Private saxlanılır, dəyişdirilmir, video referans kimi göndərilmir. Rədd edilmiş K, T (3-cü kadr), P (4-cü kadr) və E-nin əvvəli rədd edilmiş qalır | APPROVED |
 | TOYOTA_CAMRY | Gümüşü Camry (müvəqqəti müştəri maşını), yalnız maşın, otaq yox | APPROVED |
 
 ### Şəkillərdəki məlum səhvlər (prompt düzəldir, şəkil dəyişdirilmir)
