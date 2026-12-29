@@ -24,7 +24,8 @@
 - Hər yeni replika bu yazılarla müqayisə olunur: tembr, hündürlük, temp. İstifadəçi cüzi fərqləri hələlik qəbul edir; səsin özü və ya temp nəzərə çarpan dərəcədə dəyişibsə, replika istifadə edilmir.
 - Etalon fayllar silinmir və üzərinə yazılmır. Akif və Seymurun səsi istifadəçinin icazəsi olmadan dəyişdirilmir.
 - Qalan bütün personajlar üçün yalnız Azərbaycan səsləri seçilir, türk səsi yox.
-- Tələffüz və yazılış: "dalni" ("dalnı" yox; rus dilindəki kimi yumşaq "l"), "arjinal" ("orijinal" yox).
+- Tələffüz və yazılış: "dalni" ("dalnı" yox; rus dilindəki kimi yumşaq "l"), "arjinal" ("orijinal" yox). "BMW" danışıqda "be-em-ve" (BMV) deyilir, "be-em-dablyu" yox; səsləndirmədə "Be-em-ve" yazılır.
+- Kadrda deyilən hərəkət (məsələn, "sağı yandırıb, sola döndü") replikadan əvvəl 1-2 saniyə aydın görünməlidir.
 
 ## Səs referansları və düzəlişlər (2026-12-19, D-34, D-36)
 - Akif və Seymurun səs referansı **APPROVED** (yuxarıdakı bölmə). Şupçelnik və Aleksandrın səs referansı **PENDING**.
