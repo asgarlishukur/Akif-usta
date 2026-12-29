@@ -2,6 +2,17 @@
 
 Bu fayl Claude-un bu repo-da necə işlədiyini müəyyən edir. Tələblər: `PROJECT_SPEC.md`. Arxitektura: `ARCHITECTURE.md`. Qərarlar: `DECISIONS.md`. Vəziyyət: `PROJECT_STATUS.md`.
 
+## 0. Hər yeni söhbət: əvvəl bunlar (D-86, məcburi)
+
+İstehsal yaddaşı: `series/akif-usta/memory/problems.yaml` (keçmiş səhvlər, səbəb, düzəliş, qayda), `series/akif-usta/memory/quality.yaml` (PASS / FIX / FAIL meyarları), `series/akif-usta/memory/golden.yaml` (uğurlu nümunələr). Video, ssenari, səs və montaj işindən əvvəl `akif-production` skill-ini (`.claude/skills/akif-production/SKILL.md`) oxu.
+
+1. İşin birinci addımı, pulsuz düzəliş olsa belə: `python -m akif.episode start PLAN --why "..."` (status və 5 dəqiqəlik Telegram yoxlaması özü başlayır).
+2. Hər generasiyadan əvvəl: `python -m akif.episode preflight PLAN KLIP`. Keçməyibsə kredit rezerv olunmur. Çıxan dərslər və oxunacaq kanon faylları həqiqətən oxunur.
+3. Hər klipdən sonra: `check`, köhnə versiya varsa `compare`, sonra vərəqi doldur və `python -m akif.episode verdict PLAN KLIP PASS|FIX|FAIL`. Baxılmayan meyar UNCHECKED qalır.
+4. İstifadəçinin klip haqqında hər sözü dərhal: `python -m akif.episode feedback PLAN KLIP PASS|FIX|FAIL --criterion ID --text "..."`. İstifadəçinin xatırlatması gözlənilmir.
+5. Sonda: `finish`, videoya bax, `deliver`. `deliver` keçmədən video istifadəçiyə göstərilmir.
+6. İş bitəndə jurnaldakı yeni WORKED dərslər `problems.yaml`-a köçürülür və commit olunur. İşləməyən düzəliş qayda kimi yazılmır, `failed_fixes`-ə düşür.
+
 ## 1. İstifadəçi ilə iş
 
 - İstifadəçi ilə **Azərbaycan dilində**, sadə və addım-addım danışılır. İstifadəçi iPad/Mac istifadə edir və kod yazmır.

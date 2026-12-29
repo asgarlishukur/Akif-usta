@@ -7,11 +7,15 @@ All well: one plain success message; the previous plain success message is delet
 A problem: its own message, never deleted, updated in place while it lasts, and a separate message when it is solved.
 The watch repairs nothing itself and spends nothing: on a NEW problem the loop ends with exit code 3 and prints it, so the
 producing session repairs it and starts the watch again.
+
+Nobody has to start it by hand: every step of `akif.episode` calls `ensure()`, which starts it in the background when none is
+running (`--stay`: it then keeps going after a new problem, and the next step prints the open problems).
 """
 from __future__ import annotations
 
 import argparse
 import json
+import subprocess
 import sys
 import time
 from datetime import datetime, timezone
@@ -59,7 +63,7 @@ def problems(plan: dict, root: Path, now: float) -> dict[str, str]:
             out[f"stalled {name}"] = f"Klip {clip}: çəkiliş {GENERATING} dəqiqədən çoxdur bitmir"
         elif e["state"] == "DONE" and now - _time(e["done_at"]) > UNCHECKED * 60:
             qc = _json(work / f"{name}.json", {})
-            if not qc or (qc.get("verdict") == "LOOK" and not qc.get("review")):
+            if not qc or ((qc.get("qa") or qc.get("verdict") == "LOOK") and not qc.get("review")):
                 out[f"unchecked {name}"] = f"Klip {clip}: çəkilib, amma yoxlanması yubanır"
     if not out:
         base = work.parent
@@ -122,10 +126,29 @@ def check(api: Api, plan: dict, root: Path, now: float | None = None, log=print)
     return new
 
 
+def ensure(path: str | Path, spawn=subprocess.Popen, now: float | None = None) -> bool:
+    """Starts the background watch unless one has checked in lately. True when it was started. Never raises (R-105)."""
+    try:
+        path, now = Path(path).resolve(), time.time() if now is None else now
+        plan = yaml.safe_load(path.read_text())
+        beat = path.parent / Path(plan["ledger"]).parent / "telegram_watch.beat"
+        if not token() or ready(plan, path.parent) or now - _mtime(beat) < EVERY * 1.5:
+            return False
+        beat.parent.mkdir(parents=True, exist_ok=True)
+        beat.touch()
+        spawn([sys.executable, "-m", "akif.telegram_watch", str(path), "--stay"], cwd=Path(__file__).resolve().parents[1], start_new_session=True,
+              stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        return True
+    except Exception as e:
+        print(f"telegram watch: {type(e).__name__}, not started", file=sys.stderr)
+        return False
+
+
 def main(argv: list[str] | None = None, sleep=time.sleep, clock=time.time) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("plan")
     ap.add_argument("--once", action="store_true")
+    ap.add_argument("--stay", action="store_true", help="go on after a new problem (background use)")
     ap.add_argument("--minutes", type=float, default=115, help="the loop ends after this long; start it again if still producing")
     a = ap.parse_args(argv)
     t = token()
@@ -141,8 +164,9 @@ def main(argv: list[str] | None = None, sleep=time.sleep, clock=time.time) -> in
         began = clock()
         try:
             plan = yaml.safe_load(path.read_text())
+            (path.parent / Path(plan["ledger"]).parent / "telegram_watch.beat").touch()
             new = check(api, plan, path.parent, clock(), log)
-            if new:
+            if new and not a.stay:
                 print("NEW PROBLEM: " + "; ".join(new) + ". Repair it, then start the watch again.")
                 return NEW_PROBLEM
             if ready(plan, path.parent):

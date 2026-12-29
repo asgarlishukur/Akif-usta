@@ -318,3 +318,12 @@ Mənbə: istifadəçinin 2026-12-19 21:02 qərarları. Ziddiyyət olanda bu böl
 - **R-310** Bütün pulsuz işlərdən sonra mövcud icazəli footage və mock provider-lərlə tam simulyasiya: epizod → Brief → ssenari → səhnə planı → büdcə təsdiqi → generasiya paketi → manual footage qəbulu → keyfiyyət yoxlaması → seçici düzəliş → montaj → Adaptive Crop → metadata → private publish simulyasiyası.
 - **R-311** Xəta ssenariləri: səs referansı yoxdur, video faylı yoxdur, etibarsız Telegram callback, dublikat təsdiq, uğursuz generasiya, kəsilmiş workflow, büdcə aşımı, gözlənilməz kredit sərfi, yanlış media müddəti, personaj kimliyi uyğunsuzluğu, uğursuz səs əvəzi, uğursuz upload, restart-dan sonra Resume.
 - **R-312** Mock inteqrasiyalar production-ready kimi təqdim edilmir.
+
+### 22.15 İstehsal yaddaşı və keyfiyyət sistemi (istifadəçi, 2026-12-29, D-86)
+- **R-320** Hər problem üçün saxlanılır: təsvir, seriya və klip, səbəb və onun nə qədər dəqiq olduğu, düzəliş, nəticə, uğurlu prompt, uğursuz prompt, məcburi qayda, təkrarın qarşısını alan yoxlama. Uğursuz yanaşma qayda kimi yazılmır.
+- **R-321** Yaddaş hər verdikt, düzəliş və istifadəçi rəyindən sonra avtomatik yenilənir.
+- **R-322** Hər generasiyadan əvvəl məcburi yoxlama: kanon, qaydalar, səhnəyə uyğun keçmiş səhvlər, uğurlu nümunələr, prompt, referanslar, fiziki mümkünlük, dialoqun müddəti. Yalnız səhnəyə uyğun qaydalar tətbiq olunur. Keçməyibsə kredit rezerv olunmur.
+- **R-323** Hər klip montajdan əvvəl PASS, FIX və ya FAIL alır. Yoxlanmayan meyar yoxlanmış kimi göstərilmir.
+- **R-324** Yeni versiya köhnəsi ilə müqayisə edilir; daha yaxşı deyilsə, köhnəsi qalır.
+- **R-325** Təsdiqlənmiş kadr və pulsuz düzələn klip üçün yenidən ödənilmir; uğursuz prompt dəyişmədən göndərilmir; limitdə dayanılır; planlaşdırılmış və faktiki xərc müqayisə olunur.
+- **R-326** Yeni söhbət bu sistemi `CLAUDE.md`, `akif-production` skill-i və kodun özü vasitəsilə tətbiq edir.

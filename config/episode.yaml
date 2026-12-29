@@ -6,6 +6,8 @@ qc:
   fit_ms: 120               # lips against the re-timed recording, word by word
   mouth_moving: 0.009       # spread of the inner lip gap: speakers 0.016-0.035, listeners 0.000-0.006
   listener_share: 0.6
+  silent_moving: 0.009      # the same limit for a mouth that has no line
+  mouth_rests: 0.004        # still mouth during speech: the clip the owner rejected 0.0030-0.0034, twelve good lines from 0.0049
   lag_look_ms: 130          # an indicator only, the lips are then looked at frame by frame
   speaker_face_min: 0.16
   name_floor: 0.30          # below this a face stays unnamed (profile, far away)
@@ -16,4 +18,18 @@ edit:
   formats: ["16x9"]         # the series is horizontal only (D-84); a plan may ask for more with `formats`
   lufs: -14
   room_tone_db: -56
+  rushed: 0.93              # a word laid shorter than this share of its recording is sped up too much (D-81: 6 %)
+  story_seconds: 84         # without the outro (D-84)
+  last_silence: 1.0         # seconds without speech before the outro
   tolerance_ms: 120         # dialogue against lips
+preflight:                  # before a generation (D-86)
+  syllables_max: 5.8        # a second; 4-5 is calm speech, above 5.8 the owner heard it as rushed
+  line_gap: 0.2             # seconds between two lines
+  line_tail: 0.2            # seconds left in the clip after the last word
+  speech_share: 0.75        # above this there is hardly room for reactions (a note, not a block)
+  shot_min: 0.8             # seconds
+  same_prompt: 0.985        # share of equal words: this close to a failed prompt nothing has really changed
+review:                     # after a generation (D-86)
+  note_min: 15              # letters: what was seen, per criterion
+memory:
+  journal: ../../rejissor/production-journal.json   # from the plan file; private, shared by all episodes. Next to the ledger when that folder is missing

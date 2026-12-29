@@ -4,7 +4,12 @@
 Hər ssenaridən, səs yazısından, video sorğusundan və montajdan əvvəl oxunur. Təfərrüat göstərilən fayllardadır; ziddiyyət olsa, istifadəçinin son sözü üstündür.
 Mənbəyi "dərs" olan bəndlər istifadəçinin sözü yox, birinci seriyadan çıxan texniki nəticədir.
 
+Yoxlanan forması: `../memory/quality.yaml` (meyarlar) və `../memory/problems.yaml` (keçmiş səhvlər). Burada yazılan qaydanı sistem orada tətbiq edir (D-86).
+
 ## 1. İş qaydası
+- İstifadəçi rejissor, montajçı və keyfiyyət nəzarətçisi deyil: səhvi sistem özü tapır, səbəbini yazır və təkrar etmir (istifadəçi, 2026-12-29). Bir seriyaya 200-dən çox kredit qəbuledilməzdir.
+- Əvvəl pulsuz montaj və səs düzəlişi, sonra bir klipin təkrarı. Bir klip kifayətdirsə, bütün video yenidən yaradılmır. Təsdiqlənmiş kadrlar maksimum işlədilir.
+- Yeni klip köhnəsi ilə yan-yana müqayisə edilir. Açıq daha yaxşı deyilsə, köhnəsi qalır.
 - İstifadəçi yalnız **ssenarini** və **hazır videonu** təsdiqləyir. Aralıq kliplər, xırda təsdiqlər və lazımsız sınaqlar yoxdur (D-78).
 - Ssenari təsdiqlənmədən generasiya başlamır və kredit xərclənmir.
 - Hər seriyanın kredit limiti ayrıca təsdiqlənir. 55/71 limiti 48 saniyəlik format üçün idi; 90 saniyəlik seriyanın limitini istifadəçi hələ təsdiqləməyib, smeta təxminən 95, təkrarlarla 125-ə qədərdir (D-84). Aşmaq üçün ayrıca təsdiq alınır. Limit seriyadan seriyaya özü keçmir.
@@ -69,7 +74,10 @@ Mənbəyi "dərs" olan bəndlər istifadəçinin sözü yox, birinci seriyadan �
 - Eyni səhnənin əvvəlki klipi video referans kimi verilmir.
 - Bir neçə nəfər danışanda hər kəs öz kadrında, növbə ilə danışır; replikalar üst-üstə düşmür, səslər və dodaqlar qarışmır.
 - Seriyanın maşınının modeli, rəngi, diskləri və detalları, müvəqqəti personajların üzü və geyimi bütün səhnələrdə eynidir: hər biri üçün bir referans hazırlanır və hər klipə o əlavə olunur.
-- Əşyaların fizikası təbiidir: çəki, sürtünmə, tarazlıq. Heç nə uçmur, sürüşmür, öz-özünə yox olmur.
+- Əşyaların fizikası təbiidir: çəki, sürtünmə, tarazlıq. Heç nə uçmur, sürüşmür, öz-özünə yox olmur. Kapotun üstündəki əşya kapotun eyni nöqtəsində qalır və yalnız onunla birlikdə qalxır (istifadəçi, "Kirvə").
+- **Pnevmatik asqı** (istifadəçi, "Kirvə"): yalnız qabaq yox, bütün kuzov yerə paralel və tədricən, normal hündürlüyünə qədər qalxır. Təkərlər yerdə qalır, maşın həddindən artıq hündür olmur, proporsiyası dəyişmir.
+- **Telefon səhnəsi** (istifadəçi, "Kirvə"): nömrə yığılır, zəng çalır, cavab verilir, reaksiya gəlir. Heç bir addım buraxılmır, komik pauzaya vaxt qalır.
+- Danışmayanların ağzı bağlıdır, onlar mimika ilə reaksiya verir. Səs olmayan yerdə mənasız dodaq hərəkəti qətiyyən olmur (istifadəçi, "Kirvə").
 - Dərs: rekvizit hekayədən çıxandan sonra referansı da çıxarılır; əks halda model onu geri qaytarır.
 - Dərs: "qapı çərçivəsindən keçib" kimi hərəkət yazılmır, çərçivə üzü örtür. Qapının açıq və kadrdan kənarda olduğu yazılır.
 - Dərs ("Kirvə"): maşının vəziyyəti dəyişirsə (yatır, qalxır), başlanğıc vəziyyətin öz referansı verilir və sorğuda başlanğıc və son vəziyyət ayrıca yazılır. Yalnız söz kifayət etmir.

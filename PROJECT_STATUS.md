@@ -28,6 +28,10 @@ Statuslar: ✅ lokal hazır və test olunub · 🧪 canlı yoxlanmayıb · 🎭 
 - **Seriya 1:** hazırdır, yekun təsdiq gözlənilir. **Seriya 2 (Kirvə):** 90 saniyəlik 16:9 versiya son keyfiyyət düzəlişindən keçdi, yekun təsdiq gözlənilir (D-82). Daimi standart: `canon/production-standard.md` (D-81).
 - **Qeyd:** Generasiya yalnız Claude sessiyasından (Higgsfield MCP), GitHub Actions-dan yox. Yayım avtomatik deyil.
 
+## İstehsal yaddaşı və keyfiyyət sistemi (2026-12-29, D-86, R-320…R-326)
+- **İşləyir (testlərlə):** `preflight`, yoxlama vərəqi, `compare`, `track`, avtomatik öyrənmə, `costs`, `deliver`, 5 dəqiqəlik yoxlamanın özü başlaması.
+- **Hələ sübut olunmayıb:** təkrar xərcin nə qədər azalması yalnız növbəti seriyada ölçüləcək.
+
 ## Universal outro (2026-12-29, D-76)
 - **Hazır və kilidli:** GOLDEN OUTRO MASTER, 6 saniyə, 16:9 və 9:16 (private storage). Hər seriyaya `python -m akif.outro append` ilə qoşulur, 0 kredit. Real epizod parçasında hər iki formatda yoxlanılıb.
 

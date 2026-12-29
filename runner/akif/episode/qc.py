@@ -1,7 +1,8 @@
 """Quality gates of one generated clip. Free and local; numbers come from clips the owner approved or rejected (see `config/episode.yaml`).
 
 FAIL  = generate again (a fault the edit cannot repair)
-LOOK  = the machine is not sure: the reviewing Claude session decides from the pictures it saves next to the report
+LOOK  = the machine is not sure: the reviewing Claude session decides from the pictures it saves next to the report. It is never
+        the last word: every mark gets its own answer in the review sheet (`review.py`)
 FREE  = a fault, but the edit repairs it at no cost
 """
 from __future__ import annotations
@@ -49,6 +50,45 @@ def sync(mouth: np.ndarray, speech: np.ndarray, a: int, b: int, reach: int = 8) 
         r.append(float(np.corrcoef(x, y)[0, 1]) if g.sum() > .7 * len(idx) and x.std() > 0 and y.std() > 0 else -1.0)
     k = int(np.argmax(r))
     return k - reach, r[k], r[reach]
+
+
+def silent_motion(mouth: np.ndarray, busy: list[tuple[float, float]], limit: float, win: int = 15) -> list[tuple[float, float]]:
+    """Seconds in which a mouth opens and closes as in speech although this person has no line. A smile is one slow change: the
+    slope is taken out, and the mouth has to change direction at least twice."""
+    n, hit = len(mouth), []
+    m = mouth.copy()
+    for a, b in busy:
+        m[max(0, int((a - .2) * P.FPS)):int((b + .25) * P.FPS) + 1] = np.nan
+    for i in range(0, n - win + 1):
+        w = m[i:i + win]
+        if np.isnan(w).any():
+            continue
+        s = np.convolve(w, np.ones(3) / 3, "valid")
+        t = np.arange(len(s))
+        r = s - np.polyval(np.polyfit(t, s, 1), t)
+        d = np.sign(np.diff(s)[np.abs(np.diff(s)) > limit / 4])
+        if r.std() > limit and (np.diff(d) != 0).sum() >= 2:
+            hit.append(i)
+    out: list[list[int]] = []
+    for i in hit:
+        if out and i <= out[-1][1] + 6:
+            out[-1][1] = i + win
+        else:
+            out.append([i, i + win])
+    return [(round(a / P.FPS, 2), round(b / P.FPS, 2)) for a, b in out]
+
+
+def resting(mouth: np.ndarray, speech: np.ndarray, a: int, b: int, limit: float, win: int = 13) -> list[tuple[float, float]]:
+    """Moments inside a line where the voice goes on but the speaker's mouth has stopped (half a second and more)."""
+    out: list[list[int]] = []
+    for i in range(max(0, a), min(b, len(mouth)) - win + 1):
+        w = mouth[i:i + win]
+        if not np.isnan(w).any() and w.std() < limit and (speech[i:i + win] > -34).mean() >= .8:
+            if out and i <= out[-1][1]:
+                out[-1][1] = i + win
+            else:
+                out.append([i, i + win])
+    return [(round(x / P.FPS, 2), round(y / P.FPS, 2)) for x, y in out]
 
 
 def check(clip: str | Path, lines: list[dict], masters: dict, seconds: float, cfg: dict, out: str | Path | None = None) -> dict:
@@ -120,21 +160,25 @@ def check(clip: str | Path, lines: list[dict], masters: dict, seconds: float, cf
                 add("LOOK", "lips", f"{l['id']}: the speaker's face was not recognised")
             others = [s[2].code or "somebody" for s in moving if s[2] is not sp and s[0] > cfg["listener_share"] * act]
             if others:
-                add("LOOK", "lips", f"{l['id']}: {', '.join(others)} also moves the lips")
+                add("LOOK", "silent", f"{l['id']}: {', '.join(others)} also moves the lips")
             k, best, now = sync(series(sp, n), speech, max(fa - 8, sp.frames[0]), min(fb + 8, sp.frames[-1]))
             rec |= {"speaker": sp.code, "activity": round(act * 100, 1), "lag_ms": round(k * 1000 / P.FPS), "r": round(best, 2), "r_now": round(now, 2)}
             if abs(k) * 1000 / P.FPS > cfg["lag_look_ms"] and best > .45 and best - now > .25:
                 add("LOOK", "lips", f"{l['id']}: lips may be {k * 1000 / P.FPS:+.0f} ms off")
+            for x, y in resting(series(sp, n), speech, fa, fb, cfg["mouth_rests"]):
+                add("LOOK", "lips", f"{l['id']}: the voice goes on at {x:.1f}-{y:.1f} s, but the mouth has stopped")
             if act > 0 and (h := sp.height() / P.H) < cfg["speaker_face_min"]:
                 add("LOOK", "framing", f"{l['id']}: the speaker's face is small ({h:.0%} of the height)")
         done.append(rec)
 
     for a, b in S.leftovers(voice, busy):
         add("FREE", "speech", f"extra sound at {a:.1f}-{b:.1f} s (the edit does not use the clip's sound)")
-        for p in people:
-            seg = series(p, n)[int(a * P.FPS):int(b * P.FPS) + 1]
-            if (~np.isnan(seg)).sum() > 3 and np.nanstd(seg) > cfg["mouth_moving"]:
-                add("LOOK", "lips", f"{p.code or 'somebody'} talks at {a:.1f}-{b:.1f} s without a line")
+    quiet = []
+    for p in people:
+        mine = [(r["from"], r["to"]) for r in done if p.code in (None, r["who"])]      # a face without a name may be anybody
+        for a, b in silent_motion(series(p, n), mine, cfg["silent_moving"]):
+            quiet.append({"who": p.code, "from": a, "to": b})
+            add("LOOK", "silent", f"{p.code or 'somebody'} moves the lips at {a:.1f}-{b:.1f} s without a line")
 
     identity = {}
     for code in masters:
@@ -160,8 +204,8 @@ def check(clip: str | Path, lines: list[dict], masters: dict, seconds: float, cf
             add("LOOK", "camera", f"{s['from']}-{s['to']} s: the camera flies")
 
     levels = {x["level"] for x in issues}
-    rep = {"clip": Path(clip).name, "verdict": "RETAKE" if "FAIL" in levels else "LOOK" if "LOOK" in levels else "PASS", "seconds": round(n / P.FPS, 2),
-           "cuts": [round(c / P.FPS, 3) for c in cut], "lines": done, "identity": identity, "camera": cam, "issues": issues,
+    rep = {"qa": 2, "clip": Path(clip).name, "verdict": "FAIL" if "FAIL" in levels else "LOOK" if "LOOK" in levels else "PASS", "seconds": round(n / P.FPS, 2),
+           "cuts": [round(c / P.FPS, 3) for c in cut], "lines": done, "identity": identity, "silent": quiet, "camera": cam, "issues": issues,
            "faces": [{"who": p.code, "score": p.score, "frames": p.frames, "boxes": [[round(v) for v in b] for b in p.boxes]} for p in people]}
     if out:
         sheet(fr, cut, Path(out).with_suffix(".jpg"))

@@ -37,7 +37,11 @@ class Plan:
         return self.d["clips"]
 
     def scene(self, clip: str) -> dict:
-        return json.loads(self.file(self.clips[clip]["scene"]).read_text())
+        c = self.clips[clip]
+        if "scene" not in c:                    # finished footage without a request, e.g. a piece of another take
+            from .picture import info
+            return {"prompt": "", "characters": c.get("characters", []), "duration": info(self.raw(clip))["duration"]}
+        return json.loads(self.file(c["scene"]).read_text())
 
     def seconds(self) -> int:
         return sum(self.scene(c)["duration"] for c in self.clips)
@@ -48,13 +52,46 @@ class Plan:
         return sorted(out, key=lambda l: l["at"])
 
     def raw(self, clip: str) -> Path:
-        """The take the edit uses: `use` in the plan, else the newest one."""
+        """The take the edit uses: `use` in the plan, else the newest one that did not fail and did not lose the comparison (D-86)."""
         if u := self.clips[clip].get("use"):
             return self.file(u)
         takes = sorted(self.file(self.d.get("takes", "takes")).glob(f"{clip}-v*.mp4"), key=lambda p: int(p.stem.rsplit("-v", 1)[1]))
         if not takes:
             raise PlanError(f"clip {clip}: no take yet")
+        for t in reversed(takes):
+            r = self.file(self.d.get("work", "work")) / f"{t.stem}.json"
+            v = json.loads(r.read_text()).get("review", {}) if r.exists() else {}
+            if v.get("verdict") not in ("FAIL", "RETAKE") and v.get("kept") != "old":
+                return t
         return takes[-1]
+
+    def older(self, clip: str) -> Path | None:
+        """What this take has to beat: the take before it, or the clip it replaces (`replaces: <clip>` in the plan)."""
+        now = self.raw(clip)
+        if r := self.clips[clip].get("replaces"):
+            return self.raw(r)
+        if self.clips[clip].get("use"):              # chosen by hand from finished footage
+            return None
+        name, _, n = now.stem.rpartition("-v")
+        return now.with_name(f"{name}-v{int(n) - 1}.mp4") if name and n.isdigit() and int(n) > 1 and now.with_name(f"{name}-v{int(n) - 1}.mp4").exists() else None
+
+    def twins(self, clip: str) -> list[str]:
+        """Other clips that already show one of this clip's lines: the same moment under another name."""
+        text = lambda c: {" ".join(l["text"].lower().split()) for l in self.lines(c)} - {""}
+        out = []
+        for c in self.clips:
+            if c != clip and text(c) & text(clip):
+                try:
+                    self.raw(c)
+                    out.append(c)
+                except PlanError:
+                    pass
+        return out
+
+    def journal(self) -> Path:
+        """The private journal shared by all episodes, else one next to the ledger."""
+        p = self.file(self.d.get("journal", self.cfg["memory"]["journal"]))
+        return p if p.parent.exists() else self.file(self.d.get("ledger", "ledger.json")).with_name("production-journal.json")
 
     def report(self, clip: str) -> Path:
         return self.file(self.d.get("work", "work")) / f"{self.raw(clip).stem}.json"
@@ -73,6 +110,8 @@ class Plan:
                 continue
             if s["clip"] not in d["clips"]:
                 raise PlanError(f"edit {s['id']}: unknown clip {s['clip']}")
+            if (r := d["clips"][s["clip"]].get("replaces")) and r not in d["clips"]:
+                raise PlanError(f"clip {s['clip']}: replaces unknown clip {r}")
             if not 0 <= s["in"] < s["out"]:
                 raise PlanError(f"edit {s['id']}: bad in/out")
             for l in s.get("say", []):
