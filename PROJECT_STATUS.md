@@ -25,7 +25,7 @@ Statuslar: ✅ lokal hazır və test olunub · 🧪 canlı yoxlanmayıb · 🎭 
 
 ## Seriya zənciri (2026-12-29, D-78)
 - **İşləyir:** `akif.episode`: bir plan faylı, kredit limiti (dublikat və limit bloku), avtomatik keyfiyyət yoxlaması (dodaq, danışıq, kimlik, kamera), montaj, tam ekran 9:16, outro, yekun yoxlama. Köhnə kliplərlə 0 kreditlik tam sınaq keçib və ilk tam seriya bu zəncirlə hazırlanıb (istifadəçinin baxışını gözləyir). Bələdçi: `docs/EPISODE_PIPELINE.md`.
-- **Seriya 1:** hazırdır, yekun təsdiq gözlənilir. **Seriya 2 (Kirvə):** hazırdır, yekun təsdiq gözlənilir (D-82). Daimi standart: `canon/production-standard.md` (D-81).
+- **Seriya 1:** hazırdır, yekun təsdiq gözlənilir. **Seriya 2 (Kirvə):** 90 saniyəlik 16:9 versiya hazırdır, yekun təsdiq gözlənilir (D-82). Daimi standart: `canon/production-standard.md` (D-81).
 - **Qeyd:** Generasiya yalnız Claude sessiyasından (Higgsfield MCP), GitHub Actions-dan yox. Yayım avtomatik deyil.
 
 ## Universal outro (2026-12-29, D-76)
