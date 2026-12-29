@@ -13,6 +13,7 @@ qc:
   camera_min: 0.0025        # shift + zoom per second without the people: rejected static clip 0.0005, approved slow moves from 0.0034
   camera_max: 0.35          # travel per second: fast moves are only pointed out, the eye decides whether they have a reason
 edit:
+  formats: ["16x9"]         # the series is horizontal only (D-84); a plan may ask for more with `formats`
   lufs: -14
   room_tone_db: -56
   tolerance_ms: 120         # dialogue against lips

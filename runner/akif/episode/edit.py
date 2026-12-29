@@ -272,9 +272,12 @@ def finish(plan: Plan, out: Path) -> dict:
     if want := plan.d.get("story_seconds"):
         if abs(tl["seconds"] - want) > 1 / FPS:
             raise PlanError(f"the cut is {tl['seconds']:.2f} s, the plan says {want}")
+    kinds = tuple(plan.d.get("formats") or plan.cfg["edit"]["formats"])
+    if "16x9" not in kinds or set(kinds) - {"16x9", "9x16"}:
+        raise PlanError(f"formats: 16x9 is the master, 9x16 is optional, not {list(kinds)}")
     loud(mix(plan, tl), out / "sound.wav", plan.cfg["edit"]["lufs"])
     with ThreadPoolExecutor(2) as pool:
-        pics = {k: f for r in pool.map(lambda k: render(plan, tl, reports, out, (k,)), ("16x9", "9x16")) for k, f in r.items()}
+        pics = {k: f for r in pool.map(lambda k: render(plan, tl, reports, out, (k,)), kinds) for k, f in r.items()}
     name, res = plan.d["id"], {"files": {}, "checks": {}, "timeline": tl}
     outro = load(plan.series / "outro.yaml")
 

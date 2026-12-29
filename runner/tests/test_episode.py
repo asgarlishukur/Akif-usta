@@ -186,6 +186,17 @@ def test_plan_errors_are_caught_before_anything_runs(plan, tmp_path):
         Plan(plan)
 
 
+@ff
+def test_only_horizontal_is_made_unless_the_plan_asks(plan, tmp_path):
+    from akif.episode.edit import finish
+    p = Plan(plan)
+    assert p.cfg["edit"]["formats"] == ["16x9"]
+    p.d.pop("story_seconds", None)
+    p.d["formats"] = ["9x16"]
+    with pytest.raises(PlanError, match="16x9 is the master"):
+        finish(p, tmp_path / "f")
+
+
 def test_calibrated_gates_are_in_the_config():
     c = yaml.safe_load((Path(__file__).resolve().parents[2] / "config/episode.yaml").read_text())
     assert .0005 < c["qc"]["camera_min"] < .0034 and .006 < c["qc"]["mouth_moving"] < .016

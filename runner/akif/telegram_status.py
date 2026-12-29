@@ -110,7 +110,7 @@ def stages(plan: dict, root: Path) -> list[tuple[str, str, str]]:
     final = _json(final_dir(plan, root) / "final.json", {})
     formats = [f for f in ("16x9", "9x16") if (final_dir(plan, root) / f"{plan['id']}-{f}.mp4").exists()]
     checks = final.get("checks", {})
-    built = len(formats) == 2 and final.get("ok") is True
+    built = bool(formats) and set(checks) <= set(formats) and final.get("ok") is True
     if built:
         clips = dict.fromkeys(clips, "done")
         done = total
@@ -129,7 +129,7 @@ def stages(plan: dict, root: Path) -> list[tuple[str, str, str]]:
         ("Ssenari", "done" if plan.get("approved") else "run", ""),
         ("Səslər", "done" if lines and voices == len(lines) else "run", "" if voices == len(lines) else f"{voices}/{len(lines)}"),
         ("Video kliplər", c_state, note),
-        ("Montaj, 16:9 və 9:16, outro", m_state, "yoxlamadan keçmədi, düzəldilir" if fixing else ""),
+        ("Montaj, outro", m_state, "yoxlamadan keçmədi, düzəldilir" if fixing else ""),
         ("Final video: sənin təsdiqin", "run" if built else "todo", "baxmağını gözləyir" if built else ""),
     ]
 
