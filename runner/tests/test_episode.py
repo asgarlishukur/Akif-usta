@@ -12,7 +12,7 @@ pytest.importorskip("cv2")
 
 from akif.episode import sound as S  # noqa: E402
 from akif.episode.__main__ import main, state  # noqa: E402
-from akif.episode.edit import heard, loud, mix, render, timeline, window  # noqa: E402
+from akif.episode.edit import flare, heard, loud, mix, render, timeline, window  # noqa: E402
 from akif.episode.ledger import Blocked, Ledger  # noqa: E402
 from akif.episode.picture import cuts, frames, info  # noqa: E402
 from akif.episode.plan import Plan, PlanError  # noqa: E402
@@ -145,6 +145,15 @@ def plan(tmp_path):
     return tmp_path / "plan.yaml"
 
 
+def test_a_lamp_hides_the_cut_only_at_its_edges():
+    img = np.full((4, 4, 3), 60, np.uint8)
+    out = {"out": .25, "rgb": [255, 150, 40]}
+    assert (flare(img, 0, 48, out) == img).all() and (flare(img, 10, 48, None) == img).all()
+    assert flare(img, 47, 48, out)[0, 0].tolist() == [40, 150, 255]          # BGR, fully covered on the last frame
+    assert flare(img, 0, 48, {"in": .25})[0, 0].tolist() == [40, 150, 255]
+    assert 60 < flare(img, 45, 48, out)[0, 0, 2] <= 255
+
+
 @ff
 def test_cut_sound_and_both_formats_end_to_end(plan, tmp_path):
     p, rep = Plan(plan), {"A": json.loads((tmp_path / "work/A-v1.json").read_text())}
@@ -180,3 +189,11 @@ def test_plan_errors_are_caught_before_anything_runs(plan, tmp_path):
 def test_calibrated_gates_are_in_the_config():
     c = yaml.safe_load((Path(__file__).resolve().parents[2] / "config/episode.yaml").read_text())
     assert .0005 < c["qc"]["camera_min"] < .0034 and .006 < c["qc"]["mouth_moving"] < .016
+
+
+def test_a_line_laid_by_hand_wins_over_the_measured_place():
+    line = {"id": "l", "who": "X", "from": 1.0, "to": 2.0, "place": [[0, 1, 1.0, 1.0]]}
+    shot = {"id": "s", "clip": "A", "in": 0, "out": 3, "say": ["l"], "place": {"l": [[0, .4, 1.5, .4], [.6, 1, 1.9, .4]]}}
+    p = type("P", (), {"d": {"edit": [shot]}})()
+    says = timeline(p, {"A": {"seconds": 4, "lines": [line]}})["says"]
+    assert [(s["at"], s["n"]) for s in says] == [(1.5, .8)]

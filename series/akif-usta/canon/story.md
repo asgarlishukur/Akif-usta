@@ -23,7 +23,7 @@ Nəhayət məcbur olub düşür və təkərin üstündə isinmək üçün yatan 
 | Ad | Status | Qısa |
 |---|---|---|
 | Seriya 1: Plyonka (BMW) | Ssenari APPROVED (2026-12-29), seriya hazırdır, yekun "təsdiq" gözlənilir | Müştəri povorotnikin plyonkasını 15 ildir açmayıb; Akif onu cərrah kimi çıxarır, müştəri sağı yandırıb sola dönür. |
-| Seriya 2: Kirvə (Range Rover) | Ssenari APPROVED (istifadəçi, 2026-12-29), istehsaldadır | Sahib evakuatorçu ilə qohum olub; onuncu evakuasiyanı tortla qeyd edirlər. |
+| Seriya 2: Kirvə (Range Rover) | 90 saniyəlik ssenari APPROVED (istifadəçi, 2026-12-29), 90 saniyəlik 16:9 video hazırdır, yekun təsdiq gözlənilir | Sahib evakuatorçu ilə qohum olub; onuncu evakuasiyanı tortla qeyd edirlər. |
 | Təzə detal | Ssenari hazır (25 plan, istifadəçi baxışı gözlənilir) | Maşın podyomnikdə, Akif altında ayaq üstə işləyir; sonda müştəri Rauf köhnə nasosunu istəyib maşınla gedir, Akif əsl təzə detal taxır. |
 | Həftə 1 planı | PROPOSED | 6 Shorts: Təzə detal; İvan/Andrey/Saşa; Ramiz su döyüşü; Tofiq eşitmir; Patron Şupçelnik; Qulu müəllim gəlir. Uzun video + "Yağışlı axşam" (pişik mənşəyi) + "İcarəyə verilir" (cliffhanger). |
 | Üç gün (Ep 1, Higgsfield) | PROPOSED (2026-12-18, istifadəçi təsdiqi gözlənilir) | Akif telefonla müştəriyə "az-az üç gün" deyir; Seymur maşını işə salıb "hazırdı" deyir, sonra "dükanda bircə maşın var axı". Şupçelnik hakim kimi baxır. Akif: "...İki gün." ~50 san, yalnız dükan içi. |

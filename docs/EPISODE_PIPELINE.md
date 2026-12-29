@@ -19,7 +19,7 @@ Code: `runner/akif/episode/`. Numbers: `config/episode.yaml`. Everything about a
 | `lines` | id, who, recording |
 | `clips` | scene file, start second of every line, optional `use` to choose a take |
 | `order` | hardest clip first |
-| `edit` | shots: `clip`, `in`, `out` (seconds in the clip), `say` (lines heard); `rewind: seconds`; optional `x` for the vertical window |
+| `edit` | shots: `clip`, `in`, `out` (seconds in the clip), `say` (lines heard); `rewind: seconds`; optional `x` for the vertical window; optional `light: {in, out, rgb}` lets a lamp's colour fill the picture at the edge of a shot, to hide a cut; optional `place: {line: [[from, to, second in the clip, length], ...]}` lays a line by hand, e.g. to shorten a pause instead of speeding up the voice |
 | `sounds` | `relay` (indicator clicks) or `file`, placed relative to a shot |
 | music | the approved cues of SERIES_MUSIC_01 (D-80, private storage), as `sounds` of kind `file`: `db: 0` in a gap, about `-4` under speech; none over the strongest joke or the outro |
 | `story_seconds` | length without the outro; the cut must match it |

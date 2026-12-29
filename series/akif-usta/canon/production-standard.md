@@ -68,12 +68,19 @@ Mənbəyi "dərs" olan bəndlər istifadəçinin sözü yox, birinci seriyadan �
 - Əşyaların fizikası təbiidir: çəki, sürtünmə, tarazlıq. Heç nə uçmur, sürüşmür, öz-özünə yox olmur.
 - Dərs: rekvizit hekayədən çıxandan sonra referansı da çıxarılır; əks halda model onu geri qaytarır.
 - Dərs: "qapı çərçivəsindən keçib" kimi hərəkət yazılmır, çərçivə üzü örtür. Qapının açıq və kadrdan kənarda olduğu yazılır.
+- Dərs ("Kirvə"): maşının vəziyyəti dəyişirsə (yatır, qalxır), başlanğıc vəziyyətin öz referansı verilir və sorğuda başlanğıc və son vəziyyət ayrıca yazılır. Yalnız söz kifayət etmir.
+- Dərs ("Kirvə"): maşın içi kadrda sükanın kimin qabağında olduğu və hansı pəncərədən baxıldığı yazılır. Lövhəsi olan referans yalnız o lövhə lazım olanda verilir.
 - Dərs: təhlükəsizlik rədd cavabı səhv ola bilər; kredit qayıdır, sorğu başqa sözlə yazılır.
 
 ## 9. Montaj, səs fonu, musiqi
 - **Keyfiyyət yoxlamasından keçməyən klip final montaja daxil edilmir.**
 - Sürprizi kamera açır: finaldakı zarafat nə hookda, nə də kadrın əvvəlində görünür.
 - Kadrda təsdiqlənmiş səs yazısı qalır və dodaqlara söz-söz oturdulur; klipin öz danışığı istifadə olunmur.
+- Dərs ("Kirvə"): səs dodağa oturdulanda ən çox 6% sürətlənir. Sığmırsa, əvvəl sözlər arasındakı pauza qısaldılır, sonra son söz növbəti kadrın üstünə keçirilir.
+- Dərs ("Kirvə"): kiçik ləkə qüsuru kadr-kadr, pulsuz təmizlənə bilər; klip buna görə yenidən çəkilmir.
+- Dərs ("Kirvə", 90 saniyə): köhnə klipləri təzələrlə birləşdirəndə hər iki dostun kadrın hansı tərəfində durduğu sorğuda açıq yazılır ("solda", "sağda", "yerini dəyişmir"); yoxsa qonşu kadrlarda yerlərini dəyişirlər.
+- Dərs ("Kirvə", 90 saniyə): təkrar görünən əşyanın (tort, şam) rəngi və forması hər sorğuda eyni sözlərlə və referansla verilir.
+- Dərs ("Kirvə", 90 saniyə): replikanın tempi istehsaldan əvvəl ölçülür: saniyədə 5,8 hecadan yuxarı tələsik eşidilir, 4-5 heca sakit danışıqdır. Pıçıltının altında musiqi və radio çox zəif olur.
 - Fonda sakit, real qaraj və həyət səsi. Yad danışıq, mırıltı, süni effekt yoxdur.
 - Musiqi yalnız SERIES_MUSIC_01-dir: keçidlərdə qısa səs, danışığın altında çox zəif fon. Ən güclü zarafatda susur, outronun üstünə qoyulmur (D-80).
 - Son replikadan sonra, outrodan əvvəl ən azı **1 saniyə sakit reaksiya** qalır (birinci seriyada çatmırdı).

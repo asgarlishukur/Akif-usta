@@ -34,10 +34,10 @@ def timeline(plan: Plan, reports: dict[str, dict]) -> dict:
         a, b = round(s["in"] * FPS), round(s["out"] * FPS)
         if b > round(reports[s["clip"]]["seconds"] * FPS):
             raise PlanError(f"edit {s['id']}: the clip ends before {s['out']} s")
-        shots.append({"id": s["id"], "clip": s["clip"], "from": a, "n": b - a, "at": t, "x": s.get("x")})
+        shots.append({"id": s["id"], "clip": s["clip"], "from": a, "n": b - a, "at": t, "x": s.get("x"), "light": s.get("light")})
         for l in reports[s["clip"]]["lines"]:
             if l["id"] in s.get("say", []):
-                p = l["place"]
+                p = s.get("place", {}).get(l["id"], l["place"])
                 says.append({"id": l["id"], "who": l["who"], "place": p, "at": round(p[0][2] - a / FPS + t / FPS, 4), "n": round(p[-1][2] + p[-1][3] - p[0][2], 3)})
         t += b - a
     said = {(x["id"]) for x in says}
@@ -204,6 +204,20 @@ def _tape(img: np.ndarray, k: int) -> np.ndarray:
     return np.clip(x, 0, 255).astype(np.uint8)
 
 
+def flare(img: np.ndarray, i: int, n: int, light: dict | None) -> np.ndarray:
+    """A lamp's colour fills the picture at the start (`in` seconds) or the end (`out` seconds) of a shot: a cut hidden in the light."""
+    if not light:
+        return img
+    a = max(1 - i / (light["in"] * FPS) if light.get("in") else 0, 1 - (n - 1 - i) / (light["out"] * FPS) if light.get("out") else 0)
+    if a <= 0:
+        return img
+    a = a * a * (3 - 2 * a)
+    glow = np.array(light.get("rgb", [255, 150, 40])[::-1], np.float32)
+    x = img.astype(np.float32)
+    x += (glow - x) * a * .55 + glow * a * .75            # light adds to the picture before it covers it
+    return np.clip(x * (1 - a ** 4) + glow * a ** 4, 0, 255).astype(np.uint8)
+
+
 def render(plan: Plan, tl: dict, reports: dict, out: Path, kinds: tuple = ("16x9", "9x16")) -> dict[str, Path]:
     import cv2
     files = {k: out / f"picture-{k}.mp4" for k in kinds}
@@ -228,7 +242,8 @@ def render(plan: Plan, tl: dict, reports: dict, out: Path, kinds: tuple = ("16x9
             continue
         fr = P.frames(plan.raw(s["clip"]))[s["from"]:s["from"] + s["n"]]
         cx = window(s, reports[s["clip"]])
-        for img, x in zip(fr, cx):
+        for i, (img, x) in enumerate(zip(fr, cx)):
+            img = flare(img, i, s["n"], s.get("light"))
             if "16x9" in w:
                 put("16x9", cv2.resize(img, WIDE, interpolation=cv2.INTER_LANCZOS4), has_rewind)
             if "9x16" not in w:
