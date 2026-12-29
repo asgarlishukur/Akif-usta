@@ -37,7 +37,7 @@ def timeline(plan: Plan, reports: dict[str, dict]) -> dict:
         shots.append({"id": s["id"], "clip": s["clip"], "from": a, "n": b - a, "at": t, "x": s.get("x"), "light": s.get("light")})
         for l in reports[s["clip"]]["lines"]:
             if l["id"] in s.get("say", []):
-                p = l["place"]
+                p = s.get("place", {}).get(l["id"], l["place"])
                 says.append({"id": l["id"], "who": l["who"], "place": p, "at": round(p[0][2] - a / FPS + t / FPS, 4), "n": round(p[-1][2] + p[-1][3] - p[0][2], 3)})
         t += b - a
     said = {(x["id"]) for x in says}

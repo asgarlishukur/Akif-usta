@@ -189,3 +189,11 @@ def test_plan_errors_are_caught_before_anything_runs(plan, tmp_path):
 def test_calibrated_gates_are_in_the_config():
     c = yaml.safe_load((Path(__file__).resolve().parents[2] / "config/episode.yaml").read_text())
     assert .0005 < c["qc"]["camera_min"] < .0034 and .006 < c["qc"]["mouth_moving"] < .016
+
+
+def test_a_line_laid_by_hand_wins_over_the_measured_place():
+    line = {"id": "l", "who": "X", "from": 1.0, "to": 2.0, "place": [[0, 1, 1.0, 1.0]]}
+    shot = {"id": "s", "clip": "A", "in": 0, "out": 3, "say": ["l"], "place": {"l": [[0, .4, 1.5, .4], [.6, 1, 1.9, .4]]}}
+    p = type("P", (), {"d": {"edit": [shot]}})()
+    says = timeline(p, {"A": {"seconds": 4, "lines": [line]}})["says"]
+    assert [(s["at"], s["n"]) for s in says] == [(1.5, .8)]
