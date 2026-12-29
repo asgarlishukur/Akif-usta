@@ -37,6 +37,12 @@ python -m akif.episode finish  PLAN                 # cut, sound, 16:9, 9:16, ou
 ```
 If it is unknown whether a request went out, look it up at the provider first. Never send it a second time to find out.
 
+## Telegram status
+Every step that changes something updates one pinned message in the owner's bot by itself (`akif.telegram_status`): stages, clips, credits.
+A new stage also sends one short message. By hand: `python -m akif.telegram_status PLAN [--note "..."] [--dry-run]`.
+The session needs the bot token in `~/.config/akif/telegram_token` or `TELEGRAM_BOT_TOKEN`, never in the repo or in shared files.
+Without it, or when Telegram is down, production goes on. The chat id and message id are in `telegram.json` next to the ledger (private).
+
 ## Quality gates
 - **technical** size, frame rate, length, frozen frames.
 - **speech** the clip's own sound against the recording: letters from a speech recogniser, heard alone and in context. Under `words_min` = look at it, under `words_fail` = fail. Stray voices are listed.
