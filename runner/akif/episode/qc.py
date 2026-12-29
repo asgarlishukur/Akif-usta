@@ -91,8 +91,9 @@ def resting(mouth: np.ndarray, speech: np.ndarray, a: int, b: int, limit: float,
     return [(round(x / P.FPS, 2), round(y / P.FPS, 2)) for x, y in out]
 
 
-def check(clip: str | Path, lines: list[dict], masters: dict, seconds: float, cfg: dict, out: str | Path | None = None) -> dict:
-    """lines: [{id, who, file, at}] as sent. masters: {code: [face vectors]}."""
+def check(clip: str | Path, lines: list[dict], masters: dict, seconds: float, cfg: dict, out: str | Path | None = None, fixed: bool = False) -> dict:
+    """lines: [{id, who, file, at}] as sent. masters: {code: [face vectors]}.
+    fixed: the card plans a camera that stands still, so a still picture is no fault (D-89)."""
     issues: list[dict] = []
 
     def add(level: str, gate: str, text: str):
@@ -198,7 +199,7 @@ def check(clip: str | Path, lines: list[dict], masters: dict, seconds: float, cf
         sec = s["to"] - s["from"]
         net = (s["shift"] + abs(s["zoom"])) / max(sec, .1)
         s["net"] = round(net, 4)
-        if sec >= 1.5 and net < cfg["camera_min"]:
+        if sec >= 1.5 and net < cfg["camera_min"] and not fixed:
             add("LOOK", "camera", f"{s['from']}-{s['to']} s: the camera hardly travels")
         if s["travel"] / max(sec, .1) > cfg["camera_max"]:
             add("LOOK", "camera", f"{s['from']}-{s['to']} s: the camera flies")

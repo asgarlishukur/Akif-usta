@@ -64,9 +64,12 @@ Yoxlanan forması: `../memory/quality.yaml` (meyarlar) və `../memory/problems.y
 
 - Replikalar ayrılmış saniyəyə **təbii** sığır. Danışıq süni sürətləndirilmir: sığmırsa, söz və ya kadr dəyişir. (Akifin təsdiqlənmiş səsinin öz tempi GOLDEN VOICE-dəki kimi qalır, ondan artıq sürət verilmir.)
 
-## 7. Kamera (`style.md`, D-70)
-- Kamera məkanda fiziki, səbəbli və insan addımı sürətində hərəkət edir; ön və arxa plan bir-birinə görə yerini dəyişir.
-- Statik "canlandırılmış şəkil" də, uçan, fırlanan və ya sürətli kamera da yoxdur. Kəskin zoom yoxdur, yaxınlaşma rəvandır.
+## 7. Kamera (`style.md`, D-70, D-89)
+- Kamera hərəkəti məcburi deyil: zarafat üzdə, pauzada və ya tablodadırsa, kamera sabit qalır. Hərəkət edirsə, fiziki, səbəbli və insan addımı sürətindədir; ön və arxa plan bir-birinə görə yerini dəyişir.
+- Bir klip = bir fasiləsiz plan; plan dəyişikliyi montajda edilir.
+- Danışanın üzü kameraya baxır. Vacib reaksiya montajda qalan saniyələrin içindədir.
+- Hər personaj və əşya bir ID ilə klipdən-klipə izlənir; maşının sağı-solu sürücüyə görə yazılır, ekrana görə yox.
+- "Canlandırılmış şəkil" də, uçan, fırlanan və ya sürətli kamera da yoxdur. Kəskin zoom yoxdur, yaxınlaşma rəvandır.
 - Ümumi, orta və yaxın planlar mənalı keçidlə növbələşir. Akifin olduğu hər səhnədə aydın yaxın planı var.
 - Replikada deyilən və ya zarafatı daşıyan hərəkət replikadan **əvvəl 1-2 saniyə aydın görünür**; lazım olsa, ona ayrıca kadr verilir.
 

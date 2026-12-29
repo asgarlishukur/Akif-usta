@@ -453,11 +453,11 @@ problems:
   status: PROVEN
   good_prompt: "medium close-up, the camera moving slowly in"
   bad_prompt: "the camera is completely locked, start from the exact composition of the image"
-  rule: Hər kadrda kameranın real, səbəbli hərəkəti yazılır.
+  rule: Hər kadrda kameranın nə etdiyi və səbəbi yazılır. Sabit kamera olar (D-89), onda insanların canlı hərəkəti yazılır; hazır şəkildən başlayan donmuş kadr olmaz.
   check: Preflight hər kadrda «camera» sözünü axtarır; `check` kameranın yolunu ölçür.
   when: [always]
   require:
-    - {any: ["\\bcamera\\b", "\\bdolly", "travelling"], say: "kameranın hərəkəti"}
+    - {any: ["\\bcamera\\b", "\\bdolly", "travelling"], say: "kameranın nə etdiyi"}
 
 - id: flying-camera
   category: camera

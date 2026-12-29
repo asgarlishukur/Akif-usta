@@ -13,6 +13,7 @@ card:
   story: [45, 53]
   after: null
   before: null
+  several_shots: "made before D-89; a new clip has one continuous shot"
   setting: "in the repair yard"
   map: yard
   light: {source: "soft overcast daylight", from: gate, weather: "dry, no wind"}

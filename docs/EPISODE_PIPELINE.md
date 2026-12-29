@@ -23,6 +23,7 @@ Code: `runner/akif/episode/`. Numbers: `config/episode.yaml`. Everything about a
 | `sounds` | `relay` (indicator clicks) or `file`, placed relative to a shot |
 | music | the approved cues of SERIES_MUSIC_01 (D-80, private storage), as `sounds` of kind `file`: `db: 0` in a gap, about `-4` under speech; none over the strongest joke or the outro |
 | `lines.<id>.seconds` | planned length of a line whose recording does not exist yet: `board` can then check the cards before the voices are paid for; `preflight` still refuses |
+| `objects` | WORLD STATE LOCK (D-89): one unique id for every person, car and thing of the episode |
 | `story_seconds` | length without the outro (84 since D-84); the cut must match it |
 | `formats` | optional, default `["16x9"]` |
 | `accept_flaws` | list of known faults; only when the cap is used up, and then told to the owner |
@@ -58,7 +59,7 @@ A clip without a card, or an episode in which another clip still has none, does 
 | `purpose`, `story`, `after`, `before` | why the clip exists, its seconds in the finished story, the clips around it |
 | `map`, `light` | the place in `series/<id>/memory/places.yaml`; light source, where it comes from, weather |
 | `things` | scene state: `person` (at, faces, pose, left and right hand, clothes with stains), `car` (at, faces, height, bonnet, doors, windows, engine), `prop` (exactly one of `at` point, `rests_on` THING.part, `in` PERSON.right). `call` and `short` are its words in the prompt, `ref` its reference, `words` the text for a state |
-| `shots` | seconds, size, who is left, centre, right (or `out`), landmarks `behind`, camera: at, height, aims, lens, focus, background, move, speed; optional `foreground` (shoulder), `crosses` (reason to cross the line) |
+| `shots` | seconds, size, who is left, centre, right (or `out`), landmarks `behind`, camera: at, height, aims, lens, focus, background, move, speed, why; optional `foreground` (shoulder), `crosses` (reason to cross the line) |
 | `beats` | the second-by-second map: from, to, who, does, `set` (what is different afterwards, e.g. `SUV.height: normal`) |
 | `lines` | per line: to (end second), feeling, pace, looks_at, `others` (silent reaction of everybody else) |
 | `physics` | entries of the kind suspension, lift, tow (these need `verified`: how it was looked up), liquid, air |
@@ -67,7 +68,16 @@ A clip without a card, or an episode in which another clip still has none, does 
 A thing that goes on from the clip before is written empty (`KAMIL: {}`): its state is taken from the end of that clip.
 **Locks**, all computed: nothing changes between two clips without a reason; left and right as this camera really sees them; the camera sees who is named, nothing solid stands in front, it stays on one side of the line;
 movements keep their direction over a cut; the visible side of a car; a car rolls along its nose; suspension takes time; a prop is in one place and changes hands only through somebody; actions cover every second; one line = one speaker with a silent rest.
-The map is a sketch from the approved canon. Exact measures are not known, so it is never used as metres.
+The map is a sketch from the approved canon. Its `metres` scale is an estimate: good enough to find people or cars standing inside each other, never a measure of the real place.
+
+**World State Lock (D-89)**
+- One generation is one continuous shot; cuts belong to the edit. More shots need a reason in `several_shots`.
+- `camera.move: fixed` is allowed with `camera.why`: what the viewer watches instead. `camera.to` and `aims_to` say where a moving camera ends.
+- `plan.objects` gives every thing one id. A thing has the same `call` in every clip. `unseen: true` = it exists but this picture does not show it; `enters` in a shot = who comes in later; `letters` = a writing that belongs to the thing and may be seen; `known: true` = the reference already shows this detail, the prompt does not repeat it.
+- A car's sides are its own (driver's seat): `{CAR.right_headlight}`, `{CAR.left_wing}`. The code works out on which side of the picture this camera sees them; nobody types it.
+- Found by computing: people, cars and cameras inside each other, somebody called `out` who stands in the picture, a speaker with the back of the head to the camera, a needed action outside the edit (`keep: [from, to]` in the action; `keep: false` = only a handle for the cut).
+- The prompt of a one-shot card is short: only what this picture shows. Everything else stays in the card and in the production document.
+- Before the first credit, draw the whole episode as a free animatic from the cards and look at every clip: it finds what no rule knows yet.
 A passed preflight ends when the card or a neighbour's card changes.
 
 **After the clip** `check` turns the card into rows of the review sheet (first frame, every action, last frame, difficult moments, joins) and makes four pictures in `work/`:
@@ -118,7 +128,7 @@ Every 5 minutes: all well = one plain success message, the previous one is delet
 - **speech** the clip's own sound against the recording: letters from a speech recogniser, heard alone and in context. Under `words_min` = look at it, under `words_fail` = fail. Stray voices are listed.
 - **lips** the right person's mouth moves during a line and the others' stay still; delay.
 - **identity** face likeness to the approved pictures. Clothes, hands, props and continuity: the session looks at the contact sheet.
-- **camera** real travel without the people's movement: neither static nor flying.
+- **camera** real travel without the people's movement: not flying, and still only when the card plans a fixed camera.
 
 The machine marks `FAIL`, `LOOK` (needs eyes) or `FREE` (the edit repairs it). It never passes a clip alone: the review sheet does.
 After a FAIL: find the cause, change the request; one retake per clip, inside the cap. The hardest clip failing twice stops the production.

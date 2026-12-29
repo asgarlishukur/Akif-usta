@@ -41,7 +41,7 @@ criteria:
 - {id: voice, cat: dialogue, level: episode, how: owner, when: [always], usual: FIX, text: "Tələffüz təmiz Azərbaycan dilidir, səs canlı və emosionaldır, Bakı danışığı təbiidir"}
 
 # Kamera və rejissorluq
-- {id: camera, cat: camera, level: clip, how: auto, gates: [camera], when: [always], usual: FAIL, text: "Kamera nə donub, nə uçur"}
+- {id: camera, cat: camera, level: clip, how: auto, gates: [camera], when: [always], usual: FAIL, text: "Kamera kartdakı kimidir: planlı sabit və ya səbəbli hərəkət, uçmur; sabit kadrda insanlar canlıdır"}
 - {id: camera-path, cat: camera, level: clip, how: eye, when: [always], usual: FAIL, text: "Kameranın yolu fiziki mümkündür, səbəblidir, üzü heç nə örtmür"}
 - {id: framing, cat: camera, level: clip, how: auto, gates: [framing], when: [speakers], usual: FAIL, text: "Danışanın üzü kifayət qədər iri və aydındır"}
 - {id: action-seen, cat: camera, level: clip, how: eye, when: [always], usual: FAIL, text: "Zarafatı və ya hadisəni daşıyan hərəkət səssiz də aydın başa düşülür"}

@@ -32,7 +32,7 @@ RISE_GOOD = ("AT THE START the SUV lies on its belly as in the low reference. AT
 
 
 CARD = {
-    "purpose": "Two mechanics find out who has repaired the door", "story": [0, 6], "after": None, "before": None, "setting": "in the repair yard", "map": "yard",
+    "purpose": "Two mechanics find out who has repaired the door", "story": [0, 6], "after": None, "before": None, "several_shots": "a test of the cut inside a clip", "setting": "in the repair yard", "map": "yard",
     "light": {"source": "soft daylight", "from": "gate", "weather": "dry"},
     "things": {"AKIF_USTA": {"kind": "person", "call": "the mechanic", "at": [4.6, 4], "faces": "SEYMUR", "pose": "standing at the bench", "left": "on the bench", "right": "empty", "clothes": "grey flat cap"},
                "SEYMUR": {"kind": "person", "call": "the apprentice", "at": [5.4, 4], "faces": "AKIF_USTA", "pose": "standing upright", "left": "hanging", "right": "hanging",
@@ -273,7 +273,7 @@ def ep(tmp_path, monkeypatch):
     (tmp_path / "ep/A.json").write_text(json.dumps(s))
     d = {"id": "t", "series": "akif-usta", "model": yaml.safe_load((SERIES / "references.yaml").read_text())["model"]["id"], "cap_credits": 20, "planned_credits": 6, "ids": ["../ids.json"],
          "faces": {}, "journal": "../shared/journal.json", "lines": {"1": {"who": "AKIF_USTA", "file": "1.wav", "text": "Bunu kim düzəltdi?"}},
-         "clips": {"A": {"scene": "A.json", "lines": {"1": .5}}}, "edit": [{"id": "a", "clip": "A", "in": 0, "out": 5}]}
+         "clips": {"A": {"scene": "A.json", "lines": {"1": .5}}}, "objects": {"AKIF_USTA": "P1", "SEYMUR": "P2"}, "edit": [{"id": "a", "clip": "A", "in": 0, "out": 6}]}
     (tmp_path / "shared").mkdir()
     p = tmp_path / "ep/plan.yaml"
     p.write_text(yaml.safe_dump(d))
