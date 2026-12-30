@@ -27,11 +27,11 @@ def card(**k):
     return copy.deepcopy(CARD) | k
 
 
-def faults(c, others=None, scene=None, lines=LINES, spoken=SPOKEN, seconds=6):
+def faults(c, others=None, scene=None, lines=LINES, spoken=SPOKEN, seconds=6, objects=None, cuts=None):
     cast = [n for n, t in c["things"].items() if t["kind"] == "person"]
     refs = [r for t in c["things"].values() for r in K.listed(t.get("ref"))]
     cards = {"A": c, **(others or {})}
-    return K.check(cards, "A", {"characters": cast, "vehicles": refs, "duration": seconds, **(scene or {})}, lines, spoken, MAPS, CFG["card"])
+    return K.check(cards, "A", {"characters": cast, "vehicles": refs, "duration": seconds, **(scene or {})}, lines, spoken, MAPS, CFG["card"], objects or {n: f"ID-{n}" for k in cards.values() for n in k["things"]}, cuts)
 
 
 def rise(**k):
@@ -340,3 +340,97 @@ def test_the_board_works_before_the_voices_are_recorded(tmp_path):
     assert block == ["a: no recording yet, 0.8 s is only the planned length"]          # still no credit without the real voice
     with pytest.raises(ValueError, match="planned length"):
         F.dialogue({"prompt": "Baxaq.", "duration": 5}, [line | {"planned": None}], cfg)
+
+
+# ---------- one world, one shot, one edit (D-89) ----------
+
+def garage(**k):
+    """One shot, one car, two people: the shape every new clip has."""
+    c = rise()
+    del c["several_shots"], c["things"]["CAKE"]
+    c["beats"][2].pop("set")
+    c["physics"] = []
+    c["shots"] = [c["shots"][1] | {"from": 0, "to": 6}]
+    return c | k
+
+
+def test_one_object_has_one_id_and_one_description():
+    c = garage()
+    ids = {n: f"ID-{n}" for n in c["things"]}
+    assert not [f for f in faults(c, objects=ids) if "id" in f.split()]
+    assert any("SUV: no id" in f for f in faults(c, objects={n: i for n, i in ids.items() if n != "SUV"}))
+    assert any("have the same id" in f for f in faults(c, objects=ids | {"SUV": ids["SEYMUR"]}))
+    other = garage(after="A")
+    other["things"]["SUV"]["call"] = "the grey SUV"
+    assert any("one object has one description" in f for f in faults(c, others={"B": other}))
+
+
+def test_the_cars_own_side_is_kept_apart_from_the_side_of_the_picture():
+    c = garage()
+    x, y = c["things"]["SUV"]["at"]
+    c["things"]["SUV"]["faces"] = [x, 0]                             # nose to the camera: the car's right is our left
+    c["shots"][0]["camera"] |= {"at": [x, 0], "aims": [x, y]}
+    assert "LEFT" in K.screen(c, MAPS["yard"], c["shots"][0])["SUV.right_headlight"]
+    c["shots"][0]["camera"]["at"] = [x, y + 4]                       # from behind it changes sides, nobody has to remember it
+    assert "RIGHT" in K.screen(c, MAPS["yard"], c["shots"][0])["SUV.right_headlight"]
+    c = garage()
+    c["beats"][0]["does"] = "the mechanic covers the left headlight"
+    assert any("write the car's own part" in f for f in faults(c))
+    c["beats"][0]["does"] = "the mechanic covers {SUV.rihgt_headlight}"
+    assert any("no such thing or part" in f for f in faults(c))
+
+
+def test_nobody_stands_inside_somebody_else():
+    c = garage()
+    c["things"]["SEYMUR"]["at"] = [c["things"]["AKIF_USTA"]["at"][0] + .02, 4]
+    assert any("inside each other" in f for f in faults(c))
+    c = garage()
+    c["things"]["SEYMUR"]["at"] = list(c["things"]["SUV"]["at"])
+    assert any("SEYMUR stands inside SUV" in f for f in faults(c))
+    c = garage()
+    c["shots"][0]["camera"]["at"] = list(c["things"]["AKIF_USTA"]["at"])
+    assert any("the camera stands" in f for f in faults(c))
+
+
+def test_somebody_called_out_may_not_stand_in_the_picture():
+    c = garage()
+    s = c["shots"][0]
+    s |= {"left": [n for n in K.listed(s["left"]) if n != "AKIF_USTA"], "out": ["AKIF_USTA"]}
+    assert any("AKIF_USTA is called `out`" in f for f in faults(c))
+
+
+def test_the_speaker_shows_his_face():
+    c = garage()
+    assert not any("back of the head" in f for f in faults(c))
+    c["things"]["AKIF_USTA"]["faces"] = [4.6, 9]
+    assert any("back of the head" in f for f in faults(c))
+
+
+def test_an_action_that_matters_is_inside_the_edit():
+    c = garage()
+    c["beats"][2]["keep"] = [4, 5.5]
+    assert any("the edit shows only" in f for f in faults(c, cuts=[(0, 5)]))
+    assert not any("the edit" in f for f in faults(c, cuts=[(0, 5.6)]))
+    assert any("the clip is only" in f for f in faults(c, cuts=[(0, 7)]))
+    c["beats"][2]["keep"] = False                                    # a handle for the cut, nobody will miss it
+    assert not any("the edit" in f for f in faults(c, cuts=[(0, 4)]))
+
+
+def test_one_generation_is_one_shot_and_a_fixed_camera_has_a_reason():
+    c = card()
+    del c["several_shots"]
+    assert any("shots in one generation" in f for f in faults(c))
+    c = garage()
+    c["shots"][0]["camera"]["move"] = "fixed"
+    assert any("a fixed camera needs its reason" in f for f in faults(c))
+    c["shots"][0]["camera"]["why"] = "the joke is in the still faces"
+    assert not any("fixed camera" in f for f in faults(c)) and K.fixed_camera(c)
+    t = K.prompt(c, {"duration": 6}, LINES, MAPS["yard"])
+    assert t.startswith("ONE CONTINUOUS SHOT") and "standing quietly on one spot" in t
+
+
+def test_a_writing_on_a_thing_is_not_forbidden_text():
+    c = garage()
+    c["things"]["PLATE"] = {"kind": "prop", "call": "the engraved plate", "rests_on": "SUV.bonnet", "letters": "A.B. 2001"}
+    t = K.prompt(c, {"duration": 6}, LINES, MAPS["yard"])
+    assert "no on-screen text" not in t.lower() and "A.B. 2001" in t and "No subtitles or captions" in t

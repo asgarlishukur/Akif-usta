@@ -7,7 +7,8 @@ places:
   yard:
     title: "YAĞLI DÖNGƏ həyəti. Darvazadan içəri baxanda: x soldan sağa, y darvazadan (0) arxa sıraya (10)"
     references: [YAGLI_DONGE_EXTERIOR, AKIF_TEA_CORNER_01]
-    size: [10, 10]
+    size: [10, 13.5]           # y 10 = qarajın jalüzü, 10-dan sonra qarajın içi: kamera oradan həyətə baxa bilir
+    metres: 2.5                # bir vahid təxminən neçə metrdir: yalnız adamlar və maşınlar bir-birinin içində durmasın deyə
     landmarks:
       gate: {at: [5, 0], call: "the open green iron gate"}
       guard_booth: {at: [3.4, 0.2], call: "the guard booth"}
@@ -28,6 +29,7 @@ places:
     title: "Akif Ustanın dükanının içi. Jalüz qapıdan içəri baxanda: x soldan sağa, y girişdən (0) arxa divara (10)"
     references: [AKIF_GARAGE_INTERIOR]
     size: [10, 10]
+    metres: 1
     landmarks:
       shutter_door: {at: [3, 0], call: "the open roller door to the yard"}
       pit: {at: [5, 5], call: "the inspection pit"}

@@ -48,6 +48,9 @@ class Plan:
                 raise PlanError(f"clip {clip}: the prompt is written from the card, remove `prompt` from the scene file")
             s["card"] = self.cards()[clip]
             place = K.places(self.series)
+            if not K.shape(s["card"], s, place):
+                s["camera_fixed"] = K.fixed_camera(s["card"])
+                s["no_close"] = sorted(set(s.get("characters", [])) - {x["camera"]["focus"] for x in s["card"]["shots"]} - set(s.get("speakers", [])))
             s["prompt"] = "" if K.shape(s["card"], s, place) else self.words(clip, s, place)
         return s
 
@@ -67,6 +70,10 @@ class Plan:
             return {c: K.inherit(raw, c) for c in raw}
         except K.CardError as e:
             raise PlanError(str(e)) from None
+
+    def cuts(self, clip: str) -> list[tuple[float, float]]:
+        """The pieces of this clip the edit shows."""
+        return [(s["in"], s["out"]) for s in self.d["edit"] if s.get("clip") == clip]
 
     def without_card(self) -> list[str]:
         """Clips that still have to be generated and have no card."""

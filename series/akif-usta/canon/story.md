@@ -32,7 +32,8 @@ Nəhayət məcbur olub düşür və təkərin üstündə isinmək üçün yatan 
 Tam mətnlər private storage-dədir (`epizodlar/90-saniye/`).
 - **APPROVED (istifadəçi, 2026-12-29), mətn dəyişdirilmir:** Plyonka (BMW), Kirvə (Range Rover), Qadın sürüb (Corolla), Zaryad (elektromobil), Diaqnoz (süni intellekt, köhnə adı "Sualı düz ver"), Alman Usta (W124). Əvvəlki versiyaları əvəz edir. İlk istehsal: "Kirvə".
 - **İstehsal planından çıxarılıb (istifadəçi, 2026-12-29):** Səsli idarə (Çin krossoveri), Mənə sərindi (Prius taksi, köhnə adı "Kondisioner"), Təzə detal (Camry). Mətnlər silinmir.
-- Bu seriyaların müvəqqəti personajları daimi deyil. "Alman Usta"dakı "A.U. 2004" yazısı seriyanın təsdiqlənmiş mətnindədir, ayrıca bioqrafik kanon kimi təsdiqlənməyib.
+- Bu seriyaların müvəqqəti personajları daimi deyil.
+- **APPROVED (istifadəçi, 2026-12-30):** Akif 2004-cü ildə Fikrət dayının W124-ünün motorunu kapital təmir edib və içinə "A.U. Kapital remont. 2004" yazıb ("Alman Usta"). Fikrət dayı və üç qoca bu seriyanın müvəqqəti personajlarıdır.
 
 ## Universal outro (hər seriyanın sonu)
 - APPROVED konsept (istifadəçinin brifi, 2026-12-29, D-72): Akif və Seymur Akifin emalatxanasında yan-yana, kameraya baxır, Şupçelnik Akifin qucağındadır. Akif: "Kanala abunə ol!" Seymur: "Davamını qaçırma!" Kamera yavaşca Şupçelnikin üzünə yaxınlaşır, o, yuxulu gözlərini açır, kameraya baxır, bir dəfə tənbəl "Miyauu" edir və laqeyd üzlə qalır.

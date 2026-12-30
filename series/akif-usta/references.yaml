@@ -19,6 +19,8 @@ model:
 direction:
   # Kept short on purpose (owner, D-71): long lists of facial micro-instructions made the acting look artificial.
   camera: "A real film scene, not an animated photograph. The camera physically travels through the space, slowly and for a reason, with parallax."
+  # Owner, 2026-12-29 (D-89): no compulsory movement. Used when the card's camera stands on one spot and says why.
+  camera_fixed: "A real film scene, not an animated photograph. The camera stands quietly on one spot and lets the actors play. The people live all the time: they breathe, blink, shift their weight, and the light and the background are alive too."
   # Scenes whose camera the owner directed differently. The scene names the code; everything else still applies.
   camera_exceptions:
     OUTRO_01:                      # owner's brief, D-72, dolly-in D-75
@@ -30,8 +32,13 @@ direction:
     - "Natural, understated acting, like good actors in a quiet scene: small honest reactions, relaxed faces, normal eyes. No cartoon grimaces, no eye rolling, no exaggerated gestures."
   characters:
     AKIF_USTA:
-      - "The mechanic's face is clearly visible in a close shot. Warm, kind, a little sly, with a small real smile."
-  retired_phrases: ["tripod", "static camera", "static shot", "static medium", "static wide", "static close", "camera does not move", "completely static", "completely calm camera", "completely locked", "camera locked", "locked camera", "locked frame", "locked-off", "the frame is still", "no orbit", "no camera movement"]
+      - "The mechanic is warm, kind, a little sly, with a small real smile."
+  close:                             # added only when the shot is about this face, else it contradicts the framing
+    AKIF_USTA: "The mechanic's face is clearly visible in a close shot."
+  # Allowed only for a scene whose card says why the camera stands still (D-89).
+  fixed_phrases: ["tripod", "static camera", "static shot", "static medium", "static wide", "static close", "camera does not move", "no orbit", "no camera movement"]
+  # Never: these words made the PEOPLE freeze too.
+  retired_phrases: ["completely static", "completely calm camera", "completely locked", "camera locked", "locked camera", "locked frame", "locked-off", "the frame is still"]
 
 references:
   AKIF_MASTER:
@@ -42,7 +49,7 @@ references:
       - {key: akif/sheet, use: "turnaround sheet: exact face, head-to-body proportions, clothes"}
       - {key: akif/expressions, use: "warm, sly and laughing expressions of the same man"}
     voice: {key: akif/voice, status: APPROVED}
-    notes: ["The mechanic has no glasses, no pencil, no watch, no scarf. He is warm, sly and affectionate, never stern."]
+    notes: ["The mechanic has no glasses, no pencil, no watch. The pink-red cotton work rag always hangs around his neck, its straight ends on his chest. He is warm, sly and affectionate, never stern."]
   SEYMUR_MASTER:
     kind: character
     character: SEYMUR
