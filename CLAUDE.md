@@ -18,6 +18,7 @@ Bu fayl Claude-un bu repo-da necə işlədiyini müəyyən edir. Tələblər: `P
 - İstifadəçi ilə **Azərbaycan dilində**, sadə və addım-addım danışılır. İstifadəçi iPad/Mac istifadə edir və kod yazmır.
 - Claude avtonom işləyir (D-26): pulsuz development işləri üçün təsdiq istənmir. İstifadəçiyə yalnız hesab, API key, biznes qərarı və ya əlavə xərc lazım olanda müraciət olunur. Ödənişli addımlar büdcə və approval qaydaları ilə icra olunur.
 - İstifadəçidən kod yazmaq, faylı əl ilə dəyişmək və ya texniki problem həll etmək istənmir.
+- Telegram (D-91): hər iş başlayan kimi `python -m akif.telegram_notify started "..."` (seriyada `akif.episode start` bunu özü edir). İstifadəçidən cavab gözləyən hər sual və kart eyni anda `ask KEY "..."` ilə Telegram-a da gedir, cavab gələndə `answered KEY`. Mətnlər Azərbaycan dilində. Çatmayıbsa, istifadəçiyə deyilir.
 - Hər ödənişli və ya kreditli addımdan sonra xərc bildirilir: həmin addım + ümumi (AZN və Flow krediti ayrı).
 - Real API testinin təxmini xərci **əvvəlcədən** göstərilir.
 - Yeni daimi personaj, avtomobil və ya çatışmayan vacib məlumat özbaşına uydurulmur: təklif yazılır, təsdiq gözlənilir.

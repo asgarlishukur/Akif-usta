@@ -114,7 +114,15 @@ becomes the rule, when it fails it is listed as "did not help". `feedback` does 
 Every step that changes something updates one pinned message in the owner's bot by itself (`akif.telegram_status`): stages, clips, credits.
 A new stage also sends one short message. 🔄 = repeated or repaired by itself; ❌ = production has stopped and needs the owner. By hand: `python -m akif.telegram_status PLAN [--note "..."] [--dry-run]`.
 The session needs the bot token in `~/.config/akif/telegram_token` or `TELEGRAM_BOT_TOKEN`, never in the repo or in shared files.
-Without it, or when Telegram is down, production goes on. The chat id and message id are in `telegram.json` next to the ledger (private).
+Without it, or when Telegram is down, production goes on, but the step prints `TELEGRAM IS OFF`: repair it at once, the owner relies on it.
+The owner's chat is kept once for all episodes in the private `telegram/` folder; the message id is in `telegram.json` next to the ledger.
+
+### Start and questions (D-91)
+- `start --why "..."` sends "İş başladı" once per round, so write `--why` in Azerbaijani, for the owner. Not delivered = tried again at the next step.
+- Whenever the owner is asked something (decision card or message), send it to Telegram in the same step:
+  `python -m akif.telegram_notify ask KEY "question" --option "A" --option "B" --about "title" --episode PLAN_ID --link THREAD_URL`.
+  While it is open, the 5-minute watch says what it waits for. When the answer comes: `answered KEY --answer "..."`.
+- Work outside an episode: `python -m akif.telegram_notify started "title" --why "..."`.
 
 ### Five-minute watch (D-83)
 It starts by itself with `start` and with every step that changes something, in the background, one per episode. By hand: `python -m akif.telegram_watch PLAN`.

@@ -24,7 +24,8 @@ from pathlib import Path
 
 import yaml
 
-from .telegram_status import BAKU, Api, _json, find_chat, final_dir, http_api, stages, token
+from .telegram_notify import questions
+from .telegram_status import BAKU, Api, _json, final_dir, http_api, owner_chat, stages, token
 
 EVERY = 300
 # Minutes. Real requests took 1-4 minutes and checks a few; these are clearly longer.
@@ -81,8 +82,11 @@ def check(api: Api, plan: dict, root: Path, now: float | None = None, log=print)
     folder = root / Path(plan["ledger"]).parent
     store = folder / "telegram_watch.json"
     st = _json(store, {})
-    chat = _json(folder / "telegram.json", {}).get("chat") or st.get("chat") or find_chat(api)
+    chat = owner_chat(api, _json(folder / "telegram.json", {}).get("chat") or st.get("chat"))
     found = problems(plan, root, now)
+    asked = questions(plan["id"])
+    if asked:                    # waiting for the owner is not a fault of the production
+        found.pop("idle", None)
     known: dict = st.setdefault("open", {})
     new = [k for k in found if k not in known]
     if not chat:
@@ -118,7 +122,9 @@ def check(api: Api, plan: dict, root: Path, now: float | None = None, log=print)
                                     "text": f"{body}\nBaşlayıb: {known[k]['since']}, son yoxlama: {clock}"})
     if not found and not known:
         now_at = next((f"{label}{' — ' + n if n else ''}" for label, s, n in stages(plan, root) if s != "done"), "hazırdır")
-        if mid := send(f"✅ {clock} · {title}\nHər şey qaydasındadır. {escape(now_at)}", quiet=True):
+        text = (f"❓ {clock} · {title}\nCavabını gözləyirəm: " + escape("; ".join(q["text"] for q in asked.values())) if asked
+                else f"✅ {clock} · {title}\nHər şey qaydasındadır. {escape(now_at)}")
+        if mid := send(text, quiet=True):
             old, st["success"] = st.get("success"), mid   # only the plain success message is ever deleted
             save()
             if old:

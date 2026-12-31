@@ -29,6 +29,9 @@ TAKES_MAX = 2   # like akif.episode.ledger: after this many bad takes the clip n
 BAKU = timezone(timedelta(hours=4))
 ICON = {"todo": "▫️", "run": "⏳", "retake": "🔄", "done": "✅", "fail": "❌"}
 TOKEN_FILE = Path.home() / ".config" / "akif" / "telegram_token"
+SHARED = Path(os.environ.get("AKIF_TELEGRAM_DIR", "/mnt/project-files/akif-usta/telegram"))   # private: owner's chat, open questions
+NO_TOKEN = ("TELEGRAM IS OFF, the owner sees nothing: this session has no bot token. Put it into ~/.config/akif/telegram_token "
+            "(see the project memory, telegram-status), then run the step again.")
 
 
 def http_api(token: str) -> Api:
@@ -175,10 +178,23 @@ def find_chat(api: Api) -> str | None:
     return chats.pop() if len(chats) == 1 else None
 
 
+def owner_chat(api: Api, known: str | None = None) -> str | None:
+    """The owner's chat, remembered for every later episode and session: Telegram itself forgets /start after a day."""
+    saved = _json(SHARED / "owner.json", {}).get("chat")
+    chat = known or saved or find_chat(api)
+    if chat and chat != saved and not saved:
+        try:
+            SHARED.mkdir(parents=True, exist_ok=True)
+            (SHARED / "owner.json").write_text(json.dumps({"chat": chat}))
+        except OSError:
+            pass
+    return chat
+
+
 def sync(api: Api, plan: dict, root: Path, note: str = "", fail: str = "", log=print) -> bool:
     store = root / Path(plan["ledger"]).parent / "telegram.json"
     state = _json(store, {})
-    chat = state.get("chat") or find_chat(api)
+    chat = owner_chat(api, state.get("chat"))
     if not chat:
         log("telegram: no owner chat yet (press Start in the bot)")
         return False
@@ -227,7 +243,7 @@ def update(path: str | Path, note: str = "", fail: str = "", log=print) -> None:
     try:
         t = token()
         if not t:
-            log("telegram: no bot token, status skipped")
+            log(NO_TOKEN)
             return
         path = Path(path)
         ok = sync(http_api(t), yaml.safe_load(path.read_text()), path.parent, note, fail, log)

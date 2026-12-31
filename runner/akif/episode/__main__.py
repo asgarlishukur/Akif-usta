@@ -37,6 +37,7 @@ import yaml
 from . import card as K, costs as C, memory as M, preflight as F, review as R
 from ..outro import OutroBlocked
 from ..regen.references import ReferenceBlocked as RefError
+from .. import telegram_notify, telegram_status
 from ..telegram_status import update as telegram
 from ..telegram_watch import ensure
 from .ledger import Blocked, Ledger, key
@@ -197,8 +198,23 @@ def main(argv: list[str] | None = None) -> None:
                 work_round.parent.mkdir(parents=True, exist_ok=True)
                 work_round.write_text(json.dumps({"open": open_, "why": why or (old.get("why") if old.get("open") else None)}, ensure_ascii=False))
 
+        def say_started() -> None:
+            """Tells the owner once per round that work has begun. Not delivered = tried again at the next step (D-91)."""
+            try:
+                r = json.loads(work_round.read_text())
+                if r.get("told"):
+                    return
+                t = telegram_status.token()
+                if not t:
+                    print(telegram_status.NO_TOKEN)
+                elif telegram_notify.started(telegram_status.http_api(t), plan.d.get("title", plan.d["id"]), r.get("why") or ""):
+                    work_round.write_text(json.dumps(r | {"told": True}, ensure_ascii=False))
+            except Exception as e:   # R-105
+                print(f"telegram: {type(e).__name__}, start message not sent", file=sys.stderr)
+
         if a.cmd in CHANGES:                    # whoever forgets `start` still gets the right status and the watch
             note_round(True, a.why if a.cmd == "start" else None)
+            say_started()
             if ensure(a.plan):
                 print("telegram: 5-minute watch started", file=sys.stderr)
             tell() if a.cmd in ("start", "check") else None
