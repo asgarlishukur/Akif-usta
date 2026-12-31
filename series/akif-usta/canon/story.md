@@ -38,7 +38,7 @@ Tam mətnlər private storage-dədir (`epizodlar/90-saniye/`).
 
 ### Yeni strategiyanın ssenariləri (2027-01-01, D-92)
 Tam mətnlər private storage-dədir (`epizodlar/yeni-strategiya/`). Personajları müvəqqətidir.
-- **Axırıncı kimdi?** Hekayə APPROVED (istifadəçi, 2027-01-01), uzunluq və kredit limiti hələ seçilməyib. Akif yalançı növbə düzəldir və öz dükanına girmək üçün həmin növbədə durmalı olur.
+- **Axırıncı kimdi?** Hekayə APPROVED (istifadəçi, 2027-01-01), yığcam variant (təxminən 3 dəqiqə) istifadəçinin seçimidir. Video çəkilib, istifadəçinin rəyi gözlənilir. Akif yalançı növbə düzəldir və öz dükanına girmək üçün həmin növbədə durmalı olur.
 - **Mən yoxam.** PROPOSED. İki dost on iki il bir-birindən gizlənir, çünki hərəsi özünü borclu bilir.
 
 ## Universal outro (hər seriyanın sonu)

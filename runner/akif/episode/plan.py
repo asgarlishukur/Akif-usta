@@ -6,6 +6,7 @@ of the episode and the cut. Paths are relative to the plan file. See docs/EPISOD
 from __future__ import annotations
 
 import json
+import pickle
 from pathlib import Path
 
 import yaml
@@ -17,6 +18,19 @@ from ..regen.references import build_request, load_references
 ROOT = Path(__file__).resolve().parents[3]
 
 
+_SEEN: dict = {}
+_LOADER = getattr(yaml, "CSafeLoader", yaml.SafeLoader)
+
+
+def read(p: Path) -> dict:
+    """A YAML file, parsed once for each version of it: a long episode reads every card hundreds of times."""
+    f = p.stat()
+    k = (str(p), f.st_mtime_ns, f.st_size)
+    if k not in _SEEN:
+        _SEEN[k] = pickle.dumps(yaml.load(p.read_text(), _LOADER))
+    return pickle.loads(_SEEN[k])
+
+
 class PlanError(ValueError):
     pass
 
@@ -25,7 +39,7 @@ class Plan:
     def __init__(self, path: str | Path, root: Path = ROOT):
         self.path, self.root = Path(path).resolve(), root
         self.dir = self.path.parent
-        self.d = yaml.safe_load(self.path.read_text())
+        self.d = read(self.path)
         self.series = root / "series" / self.d["series"]
         self.cfg = yaml.safe_load((root / "config" / "episode.yaml").read_text())
         self.check()
@@ -42,7 +56,7 @@ class Plan:
         if "scene" not in c:                    # finished footage without a request, e.g. a piece of another take
             from .picture import info
             return {"prompt": "", "characters": c.get("characters", []), "duration": info(self.raw(clip))["duration"]}
-        s = yaml.safe_load(self.file(c["scene"]).read_text())           # JSON or YAML
+        s = read(self.file(c["scene"]))           # JSON or YAML
         if "card" in s:
             if s.get("prompt"):
                 raise PlanError(f"clip {clip}: the prompt is written from the card, remove `prompt` from the scene file")
@@ -72,7 +86,7 @@ class Plan:
         """The technical cards of all clips that have one, completed with what continues from the clip before (D-87)."""
         raw = {}
         for c, v in self.clips.items():
-            if "scene" in v and self.file(v["scene"]).exists() and (k := yaml.safe_load(self.file(v["scene"]).read_text()).get("card")):
+            if "scene" in v and self.file(v["scene"]).exists() and (k := read(self.file(v["scene"])).get("card")):
                 raw[c] = k
         try:
             return {c: K.inherit(raw, c) for c in raw}
@@ -127,11 +141,12 @@ class Plan:
         return now.with_name(f"{name}-v{int(n) - 1}.mp4") if name and n.isdigit() and int(n) > 1 and now.with_name(f"{name}-v{int(n) - 1}.mp4").exists() else None
 
     def twins(self, clip: str) -> list[str]:
-        """Other clips that already show one of this clip's lines: the same moment under another name."""
+        """Other clips that already show one of this clip's lines: the same moment under another name. A running line of the story
+        that is really said twice is declared in the plan: `repeats: [other clip]`."""
         text = lambda c: {" ".join(l["text"].lower().split()) for l in self.lines(c)} - {""}
         out = []
         for c in self.clips:
-            if c != clip and text(c) & text(clip):
+            if c != clip and c not in map(str, self.clips[clip].get("repeats", [])) and text(c) & text(clip):
                 try:
                     self.raw(c)
                     out.append(c)

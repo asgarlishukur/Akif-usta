@@ -49,7 +49,7 @@ criteria:
 - {id: technical, cat: camera, level: clip, how: auto, gates: [technical], when: [always], usual: FAIL, text: "Ölçü, müddət, kadr sürəti düzgündür, donmuş kadr yoxdur"}
 
 # Montaj və səs (hazır video)
-- {id: length, cat: edit, level: episode, how: auto, gates: [length], when: [always], usual: FIX, text: "84 s hekayə + toxunulmamış 6 s outro, 16:9"}
+- {id: length, cat: edit, level: episode, how: auto, gates: [length], when: [always], usual: FIX, text: "Hekayə planda razılaşdırılan uzunluqdadır (yeni seriyalar 120-180 s, D-92) + toxunulmamış 6 s outro, 16:9"}
 - {id: dialogue-place, cat: edit, level: episode, how: auto, gates: [dialogue], when: [always], usual: FIX, text: "Hər replika hazır faylda dodaqların yerindədir və aydın eşidilir"}
 - {id: speech-pace, cat: edit, level: episode, how: auto, gates: [pace], when: [always], usual: FIX, text: "Heç bir replika 6 %-dən çox sürətləndirilməyib"}
 - {id: shot-sizes, cat: edit, level: episode, how: auto, gates: [sizes], when: [always], usual: FIX, text: "Eyni ölçülü üç kadr ardıcıl gəlmir, ümumi, orta və yaxın planlar növbələşir"}

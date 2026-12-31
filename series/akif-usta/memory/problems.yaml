@@ -629,3 +629,78 @@ problems:
   rule: Hər iş dövrü, pulsuz düzəliş də daxil, `start` ilə başlayır və `deliver` ilə bitir.
   check: Kod özü başladır.
   when: [retake]
+
+- id: too-much-speech-in-one-clip
+  category: dialogue
+  scope: general
+  problem: "10 saniyəlik klipdə iki nəfər üç replika deyirdi, model sözlərin çoxunu öz mətni ilə əvəz etdi (tanınma 14-38 %)."
+  where: ["Axırıncı kimdi?"]
+  cause: {known: "likely", text: "Bir klipdə 8 saniyə danışıq və iki danışan."}
+  fix: "Klip ikiyə bölündü: uzun tapşırıq bir üzlə, iki qısa replika ayrıca."
+  result: "Yeni kliplərdə sözlərin 93-96 %-i tanındı."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Uzun replika tək üzlə ayrıca klipdir. İki danışanlı klipdə yalnız qısa replikalar olur, danışıq klipin yarısından çoxunu tutmur."
+  check: "Maşın: speech; preflight-də danışıq uzunluğu."
+  when: [speakers]
+
+- id: driver-side-comes-from-camera
+  category: vehicles
+  scope: general
+  problem: "Avtomobil sağ sükanlı çıxdı."
+  where: ["Axırıncı kimdi?"]
+  cause: {known: "yes", text: "Kamera maşının sağ tərəfində idi, sürücünün pəncərəsi isə bizə yaxın istənmişdi."}
+  fix: "Kamera o biri tərəfə keçdi, maşının burnu kadrın sol tərəfinə baxır."
+  result: "İkinci çəkilişdə sükan solda idi."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Sürücü bizə yaxın pəncərədədirsə, maşının burnu kadrda sola baxmalıdır. Kart yazılanda kameranın hansı tərəfdə durduğu yoxlanır."
+  check: "Gözlə: side; 4 saylı klip kimi referanssız maşınlarda da."
+  when: [vehicle_interior]
+
+- id: line-lost-after-a-moved-cut
+  category: process
+  scope: general
+  problem: "Klipin başı 0,05 saniyə qısaldılanda siyahıçının təsdiqlənmiş repliyi montajdan səssizcə düşdü, bütün yoxlamalar yaşıl qaldı."
+  where: ["Axırıncı kimdi?"]
+  cause: {known: "yes", text: "Montaj siyahısı yalnız kəsimdən sonra başlayan replikaları götürürdü, yoxlama isə yalnız siyahıdakıları axtarırdı."}
+  fix: "Replika qaytarıldı, kod indi itmiş təsdiqli repliyi bloklayır."
+  result: "Hazır faylda replika tapıldı, test əlavə olundu."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Kəsim dəyişəndən sonra hər klipin bütün təsdiqli replikaları hazır videoda axtarılır."
+  check: "Kod bloklayır (`unsaid`)."
+  when: [always]
+
+- id: silent-clip-noise-as-loud-as-speech
+  category: process
+  scope: general
+  problem: "Səssiz kadrlarda klipin öz fon səsi danışıq qədər uca idi."
+  where: ["Axırıncı kimdi?"]
+  cause: {known: "yes", text: "Sakit klipin səsi 12-14 dB qaldırılmışdı, hazır faylın səviyyəsi kadr-kadr ölçülməmişdi."}
+  fix: "Fon 13-15 dB endirildi, həyət havası bir az qaldırıldı."
+  result: "Danışıq təxminən -16 dB, sakit kadrlar -28...-39 dB."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Montajdan sonra hər kadrın səs səviyyəsi yarım saniyə addımla ölçülür. Danışıqsız fon danışıqdan ən azı 10 dB zəifdir, mühərrik və musiqi istisnadır."
+  check: "Səviyyə cədvəli."
+  when: [always]
+
+- id: standing-thing-not-named
+  category: process
+  scope: general
+  problem: "Eyni yerin qonşu kadrlarında motosiklet, çörək və qutu gah var, gah yox, gah başqadır."
+  where: ["Axırıncı kimdi?"]
+  cause: {known: "likely", text: "Hər klipin kartı bütün iri əşyaları adla saymırdı."}
+  fix: "Pulsuz tam düzəliş yoxdur, kadr yaxınlaşdırıldı."
+  result: "Yalnız qismən gizləndi."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Bir yerdə duran bütün iri əşyalar həmin yerin hər kartında adla və yeri ilə yazılır."
+  check: "Gözlə: neighbour."
+  when: [always]
