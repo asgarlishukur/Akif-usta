@@ -36,10 +36,10 @@ Tam mətnlər private storage-dədir (`epizodlar/90-saniye/`).
 - Bu seriyaların müvəqqəti personajları daimi deyil.
 - **APPROVED (istifadəçi, 2026-12-30):** Akif 2004-cü ildə Fikrət dayının W124-ünün motorunu kapital təmir edib və içinə "A.U. Kapital remont. 2004" yazıb ("Alman Usta"). Fikrət dayı və üç qoca bu seriyanın müvəqqəti personajlarıdır.
 
-### Yeni strategiyanın ssenariləri (2027-01-01, D-92) — PROPOSED
+### Yeni strategiyanın ssenariləri (2027-01-01, D-92)
 Tam mətnlər private storage-dədir (`epizodlar/yeni-strategiya/`). Personajları müvəqqətidir.
-- **Axırıncı kimdi?** Akif yalançı növbə düzəldir və öz dükanına girmək üçün həmin növbədə durmalı olur.
-- **Mən yoxam.** İki dost on iki il bir-birindən gizlənir, çünki hərəsi özünü borclu bilir.
+- **Axırıncı kimdi?** Hekayə APPROVED (istifadəçi, 2027-01-01), uzunluq və kredit limiti hələ seçilməyib. Akif yalançı növbə düzəldir və öz dükanına girmək üçün həmin növbədə durmalı olur.
+- **Mən yoxam.** PROPOSED. İki dost on iki il bir-birindən gizlənir, çünki hərəsi özünü borclu bilir.
 
 ## Universal outro (hər seriyanın sonu)
 - APPROVED konsept (istifadəçinin brifi, 2026-12-29, D-72): Akif və Seymur Akifin emalatxanasında yan-yana, kameraya baxır, Şupçelnik Akifin qucağındadır. Akif: "Kanala abunə ol!" Seymur: "Davamını qaçırma!" Kamera yavaşca Şupçelnikin üzünə yaxınlaşır, o, yuxulu gözlərini açır, kameraya baxır, bir dəfə tənbəl "Miyauu" edir və laqeyd üzlə qalır.
