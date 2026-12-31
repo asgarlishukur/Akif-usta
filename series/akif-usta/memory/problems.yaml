@@ -696,8 +696,8 @@ problems:
   problem: "Eyni yerin qonşu kadrlarında motosiklet, çörək və qutu gah var, gah yox, gah başqadır."
   where: ["Axırıncı kimdi?"]
   cause: {known: "likely", text: "Hər klipin kartı bütün iri əşyaları adla saymırdı."}
-  fix: "Pulsuz tam düzəliş yoxdur, kadr yaxınlaşdırıldı."
-  result: "Yalnız qismən gizləndi."
+  fix: "Kadrlar pulsuz yaxınlaşdırıldı: səhv əşya çərçivədən kənarda qaldı."
+  result: "Motosiklet, çörək və qutu ziddiyyəti artıq görünmür."
   status: UNPROVEN
   good_prompt: null
   bad_prompt: null
