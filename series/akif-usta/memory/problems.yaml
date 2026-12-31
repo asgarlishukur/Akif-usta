@@ -629,3 +629,48 @@ problems:
   rule: Hər iş dövrü, pulsuz düzəliş də daxil, `start` ilə başlayır və `deliver` ilə bitir.
   check: Kod özü başladır.
   when: [retake]
+
+- id: gone-object-comes-back
+  category: characters
+  scope: general
+  problem: Personajdan ayrılmış əşya (faranın üstünə qoyulan cib dəsmalı) sonrakı kliplərdə yenidən onun cibində göründü.
+  where: ["Alman Usta 5A, 3B, 4A"]
+  cause: {known: "yes", text: "Referans vərəqində əşya var, «cib boşdur» sözü onu yalnız kiçildir."}
+  fix: "Kliplər kadr-kadr pulsuz təmizləndi, növbəti kartlarda səthin özü təsvir olundu."
+  result: Yeni ifadə ilə 5B, 6D və 6E-də dəsmal görünmədi (3 klipdən 3-ü).
+  status: PROVEN
+  good_prompt: "plain jacket front without any pocket handkerchief"
+  bad_prompt: "breast pocket empty and flat"
+  rule: Referans vərəqində olan, amma artıq personajda olmayan əşya üçün boş səth təsvir edilir (nə var), «boşdur» yazılmır.
+  check: Klipdən sonra həmin yer böyüdülüb baxılır.
+  when: [repeated_prop]
+
+- id: mark-moves-to-another-face
+  category: characters
+  scope: general
+  problem: Bir personajın yağ ləkəsi başqa adamın yanağında, yaxın planda isə öz burnunda da yarandı.
+  where: ["Alman Usta 3A, 2"]
+  cause: {known: "yes", text: "Kartda digər adamın yanağının təmiz olduğu yazılmamışdı; böyük yaxın planda qadağa tam işləmir."}
+  fix: "Kadrdakı hər adam üçün ləkənin olub-olmadığı yazıldı, artıq ləkə izlənib pulsuz silindi."
+  result: Sonrakı kliplərdə ləkə başqa adama keçmədi; yaxın planda burun ayrıca yoxlanır.
+  status: PROVEN
+  good_prompt: "clean cheeks without any smudge"
+  bad_prompt: null
+  rule: Bir nəfərin üzündə işarə varsa, kadrdakı qalan hər kəsin yanağının təmiz olduğu yazılır.
+  check: Bütün üzlər yaxından baxılır, xüsusilə Seymurun burnu.
+  when: [two_people]
+
+- id: background-row-missing
+  category: vehicles
+  scope: general
+  problem: Ümumi planda görünən maşın cərgəsi növbəti yaxın planlarda yox idi, həyət boş göründü.
+  where: ["Alman Usta 7B, 7C"]
+  cause: {known: "yes", text: "Məkan referansı boş həyət idi, cərgə bu kliplərin kartında əşya kimi yazılmamışdı."}
+  fix: "Qonşu klipdən adamsız arxa plan yığıldı və aktyorların arxasına maska ilə qoyuldu, 0 kredit."
+  result: Pulsuz düzəliş işlədi, kart qaydası hələ generasiyada sınanmayıb. İki klip təkrar çəkilmədən düzəldi; saç və əl kənarları böyüdüləndə təmizdir.
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: Qonşu kadrda arxa planda duran hər şey bu klipin kartında da əşya kimi yazılır və öz şəkil referansını alır.
+  check: Hər birləşmədə arxa plan da müqayisə olunur.
+  when: [always]
