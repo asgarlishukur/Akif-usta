@@ -18,6 +18,7 @@ import json
 import subprocess
 import sys
 import time
+import uuid
 from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
@@ -132,17 +133,31 @@ def check(api: Api, plan: dict, root: Path, now: float | None = None, log=print)
     return new
 
 
+def _beat(path: Path, plan: dict) -> Path:
+    return path.parent / Path(plan["ledger"]).parent / "telegram_watch.beat"
+
+
+def _read_beat(beat: Path) -> tuple[float, str]:
+    """(last sign of life, id of the watch that gave it). Kept as text: on the shared folder touch() does not renew the file time."""
+    d = _json(beat, {})
+    return (float(d.get("at", 0)), str(d.get("by", ""))) if isinstance(d, dict) else (0.0, "")
+
+
+def _write_beat(beat: Path, at: float, by: str) -> None:
+    beat.parent.mkdir(parents=True, exist_ok=True)
+    beat.write_text(json.dumps({"at": at, "by": by}))
+
+
 def ensure(path: str | Path, spawn=subprocess.Popen, now: float | None = None) -> bool:
     """Starts the background watch unless one has checked in lately. True when it was started. Never raises (R-105)."""
     try:
         path, now = Path(path).resolve(), time.time() if now is None else now
         plan = yaml.safe_load(path.read_text())
-        beat = path.parent / Path(plan["ledger"]).parent / "telegram_watch.beat"
-        if not token() or ready(plan, path.parent) or now - _mtime(beat) < EVERY * 1.5:
+        beat, me = _beat(path, plan), uuid.uuid4().hex
+        if not token() or ready(plan, path.parent) or now - _read_beat(beat)[0] < EVERY * 1.5:
             return False
-        beat.parent.mkdir(parents=True, exist_ok=True)
-        beat.touch()
-        spawn([sys.executable, "-m", "akif.telegram_watch", str(path), "--stay"], cwd=Path(__file__).resolve().parents[1], start_new_session=True,
+        _write_beat(beat, now, me)
+        spawn([sys.executable, "-m", "akif.telegram_watch", str(path), "--stay", "--id", me], cwd=Path(__file__).resolve().parents[1], start_new_session=True,
               stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         return True
     except Exception as e:
@@ -155,12 +170,14 @@ def main(argv: list[str] | None = None, sleep=time.sleep, clock=time.time) -> in
     ap.add_argument("plan")
     ap.add_argument("--once", action="store_true")
     ap.add_argument("--stay", action="store_true", help="go on after a new problem (background use)")
+    ap.add_argument("--id", help=argparse.SUPPRESS)
     ap.add_argument("--minutes", type=float, default=115, help="the loop ends after this long; start it again if still producing")
     a = ap.parse_args(argv)
     t = token()
     if not t:
         print("telegram: no bot token, watch not started")
         return 0
+    me, first = a.id or uuid.uuid4().hex, True
     api, path, end = http_api(t), Path(a.plan), clock() + a.minutes * 60
 
     def log(m):
@@ -170,7 +187,12 @@ def main(argv: list[str] | None = None, sleep=time.sleep, clock=time.time) -> in
         began = clock()
         try:
             plan = yaml.safe_load(path.read_text())
-            (path.parent / Path(plan["ledger"]).parent / "telegram_watch.beat").touch()
+            at, by = _read_beat(_beat(path, plan))
+            if by != me and clock() - at < EVERY * 1.5 and (a.id or not first):   # started by hand = takes over from the running one
+                print("another watch is running for this episode, this one ends")
+                return 0
+            _write_beat(_beat(path, plan), clock(), me)
+            first = False
             new = check(api, plan, path.parent, clock(), log)
             if new and not a.stay:
                 print("NEW PROBLEM: " + "; ".join(new) + ". Repair it, then start the watch again.")
