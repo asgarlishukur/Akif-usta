@@ -90,7 +90,7 @@ def permit(plan: Plan, led: Ledger, clip: str, params: dict, owner_ok: str | Non
 
 def board(plan: Plan, cards: dict, work, only: list[str]) -> list[str]:
     """Checks the cards against the map, the physics, the dialogue and each other, and prints what is wrong. Free."""
-    maps, faults, story = K.places(plan.series), [], []
+    maps, faults, story = plan.places(), [], []
     for c in only:
         s, lines = plan.scene(c), plan.lines(c)
         bad = K.check(cards, c, s, lines, F.dialogue(s | {"prompt": s["prompt"] or " "}, lines, plan.cfg["preflight"], F.spoken_seconds)[2], maps, plan.cfg["card"], plan.d.get("objects"), plan.cuts(c))

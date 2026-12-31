@@ -47,12 +47,20 @@ class Plan:
             if s.get("prompt"):
                 raise PlanError(f"clip {clip}: the prompt is written from the card, remove `prompt` from the scene file")
             s["card"] = self.cards()[clip]
-            place = K.places(self.series)
+            place = self.places()
             if not K.shape(s["card"], s, place):
                 s["camera_fixed"] = K.fixed_camera(s["card"])
                 s["no_close"] = sorted(set(s.get("characters", [])) - {x["camera"]["focus"] for x in s["card"]["shots"]} - set(s.get("speakers", [])))
             s["prompt"] = "" if K.shape(s["card"], s, place) else self.words(clip, s, place)
         return s
+
+    def places(self) -> dict:
+        """The fixed map of the series, plus what only this episode needs (`temporary.places`): a new place, or one more reference of a known one."""
+        maps = K.places(self.series)
+        for n, p in self.d.get("temporary", {}).get("places", {}).items():
+            old = maps.get(n, {})
+            maps[n] = {**old, **p, "references": [*old.get("references", []), *p.get("references", [])], "landmarks": {**old.get("landmarks", {}), **p.get("landmarks", {})}}
+        return maps
 
     def words(self, clip: str, s: dict, place: dict) -> str:
         try:
