@@ -62,7 +62,7 @@ Bu fayl Claude-un bu repo-da necə işlədiyini müəyyən edir. Tələblər: `P
 - Bir generasiya = bir fasiləsiz plan, kəsik montajda edilir; hər obyektin `plan.objects`-də ID-si var; maşının tərəfi `{CAR.right_headlight}` kimi yazılır; ilk kreditdən əvvəl pulsuz animatic baxılır (D-89).
 - Generasiya qaydaları və keyfiyyət yoxlaması (D-74, `canon/style.md`, STRICT): model istifadəçinin ayrıca təsdiqi olmadan dəyişdirilmir, Wan 2.7 istifadə edilmir, süni kadr interpolasiyası yoxdur, təsdiqlənmiş açılış kadrına toxunulmur. Lip-sync və hərəkət hər klipdə kadr-kadr yoxlanılmadan nəticə "hazır" adlandırılmır.
 - Hər promptda safe-area qaydası: əsas subyektlər mərkəzdə, kənarlarda kritik detal yoxdur.
-- Seriya 90 saniyədir: 84 saniyə hekayə + 6 saniyə outro, format yalnız 16:9 (D-84). Hər hazır seriyanın son addımı `python -m akif.outro append`-dir (D-67). `BLOCKED` cavabı varsa, outro əl ilə əvəz edilmir. Outro GOLDEN OUTRO MASTER-dir (D-76): yenidən generasiya edilmir, faylları dəyişdirilmir və silinmir.
+- Yeni seriya təxminən 120-180 saniyədir, hekayə tələb edərsə uzun, + 6 saniyə outro, format yalnız 16:9 (D-92). Artıq təsdiqlənmiş 90 saniyəlik ssenarilər dəyişmir (D-84). Hər hazır seriyanın son addımı `python -m akif.outro append`-dir (D-67). `BLOCKED` cavabı varsa, outro əl ilə əvəz edilmir. Outro GOLDEN OUTRO MASTER-dir (D-76): yenidən generasiya edilmir, faylları dəyişdirilmir və silinmir.
 - Seriya istehsalı yalnız `python -m akif.episode` ilə gedir (D-78, `docs/EPISODE_PIPELINE.md`): bir plan faylı, kredit limiti, keyfiyyət yoxlaması, montaj, outro. Yeni seriya üçün ayrıca skript yazılmır.
 - Əvvəlki kadrın `end_state`-i növbəti kadrın `start_state`-idir.
 
