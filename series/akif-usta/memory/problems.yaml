@@ -734,3 +734,18 @@ problems:
   rule: "Bir səhnənin bütün baxış şəkillərində hər əşyanın eni, hündürlüyü, rəngi və başı birinci şəkillə ölçülüb tutuşdurulur, sonra video sifariş edilir."
   check: "Şəkillərdə en/hündürlük nisbəti."
   when: [always]
+
+- id: own-review-missed-height-hand-and-loose-prop
+  category: process
+  scope: general
+  problem: "Öz yoxlamamız üç qüsuru buraxdı: əldən kənarda dayanan süpürgə sapı, kəsimdə əlin yerinin sıçraması, son kadrda boy fərqinin artması."
+  where: ["Tanış qiyməti, pilot"]
+  cause: {known: "likely", text: "Vərəqi klipi düzəldən sessiya doldurdu, boy və əllər iki kadr yan-yana qoyulub ölçülmədi."}
+  fix: "Sap həmin planın başqa kadrlarında görünən divarla əvəz olundu, kəsimin arasına qısa reaksiya planı qoyuldu, Seymur otağı ilə birlikdə qapı dirəyinin arxasında aşağı salındı (pulsuz)."
+  result: "Başqa sessiyanın təkrar yoxlaması keçdi, boy fərqi təxminən 33 sm-dən 23 sm-ə endi."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Hər kəsimdə iki qonşu kadr yan-yana qoyulur: boy maketlə ölçülür, əllərin yeri və kimin nəyi tutduğu yazılır. İki nəfərlik kadrda ayaqlar görünür. Hazır parçaya onu düzəltməyən sessiya baxır."
+  check: "Kəsim şəkilləri və maket."
+  when: [always]
