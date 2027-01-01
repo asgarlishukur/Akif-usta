@@ -809,3 +809,63 @@ problems:
   rule: "Oxunmalı olan hər yazı kadrda boş çəkilir və montajda qoyulur. Oxunması vacibdirsə, ayrıca detal kadrı planlaşdırılır."
   check: "Yazı kadr-kadr baxılır: əl, qol yazının önündədir."
   when: [multi_shot]
+
+- id: long-dialogue-in-one-angle
+  category: story
+  scope: general
+  problem: "Mağaza dialoqu eyni iki plana qayıdırdı və monoton göründü."
+  where: ["Tanış qiyməti, mağaza"]
+  cause: {known: "likely", text: "Montajda yalnız danışan göstərilirdi, dinləyənin üzü və vacib əşya yox idi."}
+  fix: "Etiketin yaxın planı, Akifin sönən təbəssümü və bir-bir gələn mesajlar qoyuldu (pulsuz)."
+  result: "Planlar növbələşir, istifadəçi 2-ci versiyanı təsdiqlədi."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Eyni plana qayıtmazdan əvvəl sözü dinləyənin reaksiyası və ya hekayə üçün vacib əşya göstərilir."
+  check: "Dialoq səhnəsinin bütün planları bir vərəqdə yan-yana baxılır."
+  when: [two_speakers+multi_shot]
+
+- id: silent-standing-person-has-nothing-to-do
+  category: acting
+  scope: general
+  problem: "Danışmayan aşpaz ümumi planlarda əlləri yanında dayanır, yalnız başı tərpənir."
+  where: ["Tanış qiyməti, yeməkxana"]
+  cause: {known: "likely", text: "Kartda ona heç bir iş yazılmamışdı."}
+  fix: "Donuq plan çıxarıldı, replikanın əvvəli və sonu dinləyənin üzündə verildi (pulsuz)."
+  result: "Donuqluq azaldı, tam getmədi. İstifadəçi versiyanı belə təsdiqlədi."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Kadrda ayaq üstə duran hər susan personaja kartda kiçik, səbəbli iş yazılır (dəsmal, qələm, kağız)."
+  check: "Hər klipdə susanların hərəkəti yarım saniyədən bir ölçülür."
+  when: [silent+multi_shot]
+
+- id: face-insert-hides-the-walk
+  category: continuity
+  scope: general
+  problem: "Personaj bir masadan digərinə keçəndə araya üz planı salınmışdı, keçid süni göründü."
+  where: ["Tanış qiyməti, yeməkxana"]
+  cause: {known: "likely", text: "Hərəkətin ortası tamaşaçıdan gizlədilirdi."}
+  fix: "Qalxma və kadrdan çıxma saxlanıldı, ümumi plan onu eyni istiqamətdə çatanda tutdu (pulsuz)."
+  result: "Keçid bütöv görünür, kənar yoxlama PASS, istifadəçi təsdiqlədi."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Yer dəyişən personajın qalxması və çıxması göstərilir, növbəti plan onu eyni istiqamətdə çatanda tutur."
+  check: "Keçid 0,1 saniyədən bir kadrlarla baxılır."
+  when: [silent+multi_shot]
+
+- id: silent-rooms-and-swaying-inserts
+  category: audio
+  scope: general
+  problem: "Bəzi kliplərin öz səsi yox idi, yaxın planlara isə süni yırğalanma əlavə edilmişdi."
+  where: ["Tanış qiyməti, bütün video"]
+  cause: {known: "yes", text: "Klipin boş səsi yerində qalmışdı; yırğalanmanı montaj özü əlavə etmişdi."}
+  fix: "Hər məkana fasiləsiz fon, addım, stul və qab səsləri qoyuldu, yırğalanma götürüldü (pulsuz)."
+  result: "Fon fasiləsizdir, dialoqdan ən azı 10 dB aşağıdır. İstifadəçi versiyanı təsdiqlədi."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Hər məkanın fasiləsiz səs fonu və əşya səsləri olur. Yaxın planlara süni hərəkət əlavə edilmir."
+  check: "Hər planda sakit anların səsi ölçülür, kamera hərəkəti ayrıca yoxlanır."
+  when: [silent+multi_shot]

@@ -42,3 +42,4 @@
 | 2027-01-01 | story.md: "Axırıncı kimdi?" hekayəsi APPROVED, dəyişikliksiz. | İstifadəçi: "Axirinci kimdi duzeldek"; dəyişiklik istəyib-istəmədiyi sualına "Yox" |
 | 2027-01-01 | vehicles.md: Akifin motosikletinin görünüşü APPROVED (köhnə, lyulkalı). story.md: "Axırıncı kimdi?" yığcam variantda çəkilib, rəy gözlənilir. Siyahıçı, stəkansatan və iki sürücü yalnız bu seriyanın müvəqqəti personajlarıdır. | İstifadəçinin 2027-01-01 kart seçimi: "Yığcam, 3 dəqiqə" |
 | 2027-01-01 | references.md: MOTOSIKLET_MASTER (lyulkalı, solğun qırmızı, dörd tərəfdən görünüş) APPROVED. | İstifadəçi: "Motosikletin görünüşü uyğundur. Mövcud səhnələri saxla." |
+| 2027-01-01 | `../memory/`: "Tanış qiyməti" 2-ci versiya (4:05) istifadəçi tərəfindən təsdiqləndi (GR-06), dörd yeni dərs. | İstifadəçi: "Əlavə düzəliş etmə. Mövcud versiyanı təsdiqləyirəm." |

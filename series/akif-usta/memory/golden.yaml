@@ -14,3 +14,4 @@ golden:
 - {id: kirve-F-final, by: QA, tags: [vehicle_moves, tow], what: "Yedəyə alma: Range, kəndir, evakuator və ümumi plan bir hərəkətdə"}
 - {id: kirve-1-v2, by: QA, tags: [vehicle_interior, vehicle_moves], what: "Evakuator içi: sürücü bizə yaxın, sükan yalnız onda"}
 - {id: plyonka-4-v2, by: QA, tags: [doorway, speakers], what: "Qapı kadrdan kənarda, üz son sözə qədər aydın"}
+- {id: GR-06, by: OWNER, tags: [multi_shot, two_people], what: "Bütöv seriya «Tanış qiyməti», 4:05 (istifadəçi: «Mövcud versiyanı təsdiqləyirəm»): hekayə, montaj ritmi, məkan səsləri. Qalan kiçik qüsurlar nümunə deyil: aşpazın ümumi plandakı duruşu, 0:24, 0:46, 2:25"}
