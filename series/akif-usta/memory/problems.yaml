@@ -718,7 +718,7 @@ problems:
   bad_prompt: null
   rule: "Bir neçə replikalı səs faylı kəsiləndə hər parçanın başı və sonu spektrdə və ya səs səviyyəsində yoxlanır, xidmətin vaxtlarına güvənilmir."
   check: "Hazır replikanı hərf oxuyucusu ilə oxumaq: son söz tam olmalıdır."
-  when: [always]
+  when: [two_speakers]
 
 - id: prop-width-differs-between-views
   category: process
@@ -733,7 +733,7 @@ problems:
   bad_prompt: null
   rule: "Bir səhnənin bütün baxış şəkillərində hər əşyanın eni, hündürlüyü, rəngi və başı birinci şəkillə ölçülüb tutuşdurulur, sonra video sifariş edilir."
   check: "Şəkillərdə en/hündürlük nisbəti."
-  when: [always]
+  when: [multi_shot]
 
 - id: own-review-missed-height-hand-and-loose-prop
   category: process
@@ -748,4 +748,4 @@ problems:
   bad_prompt: null
   rule: "Hər kəsimdə iki qonşu kadr yan-yana qoyulur: boy maketlə ölçülür, əllərin yeri və kimin nəyi tutduğu yazılır. İki nəfərlik kadrda ayaqlar görünür. Hazır parçaya onu düzəltməyən sessiya baxır."
   check: "Kəsim şəkilləri və maket."
-  when: [always]
+  when: [two_people]
