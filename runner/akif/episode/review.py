@@ -27,7 +27,18 @@ HOW = """# Review sheet. Look at the contact sheet, the lip strips and single fr
 
 
 def file_sha(f: Path) -> str:
-    return hashlib.sha256(Path(f).read_bytes()).hexdigest()[:16]
+    """The picture and sound of a film, whatever its container says: the shared folder adds an origin stamp to an mp4 after it is written."""
+    d = Path(f).read_bytes()
+    i, media = 0, []
+    while i + 16 <= len(d) and d[4:8] == b"ftyp":
+        n = int.from_bytes(d[i:i + 4], "big")
+        n = int.from_bytes(d[i + 8:i + 16], "big") if n == 1 else n or len(d) - i
+        if n < 8:
+            break
+        if d[i + 4:i + 8] == b"mdat":
+            media.append(d[i:i + n])
+        i += n
+    return hashlib.sha256(b"".join(media) or d).hexdigest()[:16]
 
 
 def template(criteria: list[dict], tags: set[str], issues: list[dict], level: str, sha: str, against: str | None, planned: list[dict] | None = None) -> dict:

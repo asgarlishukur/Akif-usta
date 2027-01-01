@@ -704,3 +704,33 @@ problems:
   rule: "Bir yerdə duran bütün iri əşyalar həmin yerin hər kartında adla və yeri ilə yazılır."
   check: "Gözlə: neighbour."
   when: [always]
+
+- id: line-end-cut-by-service-times
+  category: audio
+  scope: general
+  problem: "Replikanın son səsi kəsilmişdi («gəlməyəcək» sözünün sonu), əvvəlinə isə əvvəlki replikanın quyruğu düşmüşdü."
+  where: ["Tanış qiyməti, pilot"]
+  cause: {known: "yes", text: "Səs xidmətinin verdiyi parça vaxtları həqiqi səsdən 0,3 saniyəyə qədər erkəndir, kəsim isə yalnız onlara əsaslanırdı."}
+  fix: "Parçaların başı və sonu spektrdən oxunub əl ilə yazıldı, replikalar yenidən kəsildi (pulsuz)."
+  result: "Hazır filmdə bütün sözlər tam oxunur, replikalar dodaqla 105 ms içindədir."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Bir neçə replikalı səs faylı kəsiləndə hər parçanın başı və sonu spektrdə və ya səs səviyyəsində yoxlanır, xidmətin vaxtlarına güvənilmir."
+  check: "Hazır replikanı hərf oxuyucusu ilə oxumaq: son söz tam olmalıdır."
+  when: [always]
+
+- id: prop-width-differs-between-views
+  category: process
+  scope: general
+  problem: "Lövhə son kadrda birinci kadrdakından təxminən beşdə bir enlidir, süpürgənin başı və rəngi də fərqli idi."
+  where: ["Tanış qiyməti, pilot"]
+  cause: {known: "likely", text: "Son kadrın baxış şəklində lövhə artıq enli idi, kart isə ölçünü yazmırdı."}
+  fix: "Süpürgə rənglənib başı 10 % yaxınlaşdırma ilə kadrdan çıxarıldı; lövhənin eni qaldı və istifadəçiyə deyildi."
+  result: "Süpürgə bütün kadrlarda eynidir, lövhənin fərqi qalır."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Bir səhnənin bütün baxış şəkillərində hər əşyanın eni, hündürlüyü, rəngi və başı birinci şəkillə ölçülüb tutuşdurulur, sonra video sifariş edilir."
+  check: "Şəkillərdə en/hündürlük nisbəti."
+  when: [always]
