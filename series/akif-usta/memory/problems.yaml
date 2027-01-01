@@ -749,3 +749,33 @@ problems:
   rule: "Hər kəsimdə iki qonşu kadr yan-yana qoyulur: boy maketlə ölçülür, əllərin yeri və kimin nəyi tutduğu yazılır. İki nəfərlik kadrda ayaqlar görünür. Hazır parçaya onu düzəltməyən sessiya baxır."
   check: "Kəsim şəkilləri və maket."
   when: [two_people]
+
+- id: wheels-slower-than-road
+  category: vehicles
+  scope: general
+  problem: "Motosiklet yolda sürətlə gedir, amma təkərin şüaları kadrda cəmi 5 dərəcə fırlanır, təkər yoldan yavaş görünür."
+  where: ["Tanış qiyməti, motosiklet"]
+  cause: {known: "likely", text: "Model şüaları aydın çəkir və fırlanmanı yolun sürətindən ayrı verir."}
+  fix: "Kadrlar motosikletə görə sabitləndi, təkərin içi 17 kadrın ortası ilə əvəz olundu: şüalar real sürətdəki kimi bulanıq oldu (pulsuz)."
+  result: "Təkər yolun sürəti ilə uyğun görünür."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Gedən maşının hər klipində təkərin fırlanması yolun axma sürəti ilə ölçülüb tutuşdurulur. Uyğun deyilsə, şüalar montajda bulanıqlaşdırılır, yenidən çəkilmir."
+  check: "Təkərin kadrlararası bucağı və səki daşının kadrlararası yerdəyişməsi."
+  when: [vehicle_moves]
+
+- id: retouched-patch-comes-alive
+  category: process
+  scope: general
+  problem: "Baxış şəklində artıq diz qara ləkə ilə örtülmüşdü, video modeli həmin ləkəni yarımşəffaf dizə çevirdi."
+  where: ["Tanış qiyməti, motosiklet"]
+  cause: {known: "likely", text: "Ləkənin nə olduğu bilinmirdi, model onu özü izah etdi."}
+  fix: "Həmin yerə arxa təkərin qanadı çəkildi və motosikletlə birlikdə hərəkət etdirildi (pulsuz)."
+  result: "Lyulkanın kənarından heç nə çıxmır."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Baxış şəklindən silinən hissənin yerinə orada həqiqətən olan əşya çəkilir, formasız ləkə qalmır."
+  check: "Silinən yer 4 dəfə böyüdülüb baxılır."
+  when: [multi_shot]
