@@ -43,3 +43,4 @@
 | 2027-01-01 | vehicles.md: Akifin motosikletinin görünüşü APPROVED (köhnə, lyulkalı). story.md: "Axırıncı kimdi?" yığcam variantda çəkilib, rəy gözlənilir. Siyahıçı, stəkansatan və iki sürücü yalnız bu seriyanın müvəqqəti personajlarıdır. | İstifadəçinin 2027-01-01 kart seçimi: "Yığcam, 3 dəqiqə" |
 | 2027-01-01 | references.md: MOTOSIKLET_MASTER (lyulkalı, solğun qırmızı, dörd tərəfdən görünüş) APPROVED. | İstifadəçi: "Motosikletin görünüşü uyğundur. Mövcud səhnələri saxla." |
 | 2027-01-01 | `../memory/`: "Tanış qiyməti" 2-ci versiya (4:05) istifadəçi tərəfindən təsdiqləndi (GR-06), dörd yeni dərs. | İstifadəçi: "Əlavə düzəliş etmə. Mövcud versiyanı təsdiqləyirəm." |
+| 2027-01-02 | characters.md, `../characters.yaml`: Əlövsət 30 yaşındadır (əvvəl 33-38), görünüşü dəyişmir; daimi səsi "Azad", 2 yarımton aşağı. | İstifadəçi: "Əlövsət 30 yaşındadır… uyğun səsi özün seç və davam et… daimi kanonda qorunsun." |

@@ -30,6 +30,7 @@ tags:
   doorway: "door frame|doorway|open door|driver's door"
   crowd: "\\bpass(?:es|ing)? (?:by|in front)|glid\\w+ past|slides past"
   laugh: "\\blaugh|\\bchuckl|\\bgiggl"
+  drink: "\\b(?:sips?|drinks?|tea)\\b"
   cat: "\\b(?:tom)?cat\\b"
   smudge: "\\bsmudge\\b"
   close: "close-up"
@@ -326,14 +327,14 @@ problems:
   category: characters
   scope: general
   problem: Akifin üzü şişmiş, qızarmış və yaşlı çıxdı.
-  where: ["Outro v4"]
-  cause: {known: "yes", text: "Üz referansı generasiya olunmuş klipdən götürülmüş kadr idi."}
+  where: ["Outro v4", "Seymur maşın alır 1, klip 1B plan 2 və 1D plan 2: kadr şəklində Akif foto kimi real idi, video onu təkrarladı"]
+  cause: {known: "yes", text: "Üz referansı generasiya olunmuş klipdən götürülmüş kadr idi. 2027-01-02: eyni səhv kadr şəkli ilə də olur."}
   fix: Yalnız MASTER şəklin yuxarı-sol pozası üz referansı oldu.
   result: Sonrakı kliplərdə üz düzgündür.
   status: PROVEN
   good_prompt: "the only correct face: exact features, skin tone, lively eyes and sweet smile"
   bad_prompt: null
-  rule: Üz referansı yalnız təsdiqlənmiş MASTER şəkildəndir. Generasiya olunmuş klipin kadrı üz referansı olmur.
+  rule: Üz referansı yalnız təsdiqlənmiş MASTER şəkildəndir. Generasiya olunmuş klipin kadrı üz referansı olmur. Hər kadr şəkli videodan əvvəl master üzlə yan-yana baxılır, foto kimi real üz olan şəkil göndərilmir.
   check: Reyestrdən kənar və təsdiqlənməmiş referansı sorğu qurucusu bloklayır.
   when: [always]
 
@@ -869,3 +870,80 @@ problems:
   rule: "Hər məkanın fasiləsiz səs fonu və əşya səsləri olur. Yaxın planlara süni hərəkət əlavə edilmir."
   check: "Hər planda sakit anların səsi ölçülür, kamera hərəkəti ayrıca yoxlanır."
   when: [silent+multi_shot]
+
+# ---------- «Seymur maşın alır» 1, istifadəçinin 2027-01-02 qeydləri ----------
+
+- id: measuring-tool-stays-on-one-panel
+  category: direction
+  scope: general
+  problem: "Boya ölçən cihaz iki ölçmədə eyni qapıda qaldı, kartda isə ikinci yer arxa qanad idi."
+  where: ["Seymur maşın alır 1"]
+  cause: {known: "likely", text: "Plan qısadır və kadr dardır: model əli yalnız bir qədər sürüşdürdü."}
+  fix: "Pulsuz düzəlmir. Yeni planda hər ölçmə ayrıca yer və ayrıca kadr şəkli ilə verilir."
+  result: "Hələ çəkilməyib."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Ölçmə və yoxlama hərəkətində alət kartdakı hər ayrı hissəyə toxunur, hissələrin adı və aralarındakı sərhəd kadrda görünür."
+  check: "Hər toxunuş anı ayrıca kadrda baxılır: hansı hissədir, sərhədi keçibmi."
+  when: [vehicles]
+
+- id: listeners-look-at-the-sky
+  category: acting
+  scope: general
+  problem: "Planın əvvəlində dinləyən iki adam heç bir səbəb olmadan yuxarı baxırdı."
+  where: ["Seymur maşın alır 1"]
+  cause: {known: "likely", text: "Kartda yalnız danışanın işi yazılmışdı, dinləyənlərin baxışı ilk saniyədə boş qalmışdı."}
+  fix: "Kamera sabit idi: dinləyənlərin öz sonrakı, aşağı baxan hərəkəti həmin saniyələrə qoyuldu (pulsuz)."
+  result: "Hər ikisi planın əvvəlindən diz çökmüş ustaya baxır, birləşmədə sıçrayış yoxdur."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Kadrdakı hər adamın baxış yeri planın birinci saniyəsindən yazılır. Səbəbsiz yuxarı və ya boşluğa baxış olmur."
+  check: "Hər planın ilk saniyəsi 0,2 saniyədən bir baxılır: kim hara baxır və niyə."
+  when: [silent+multi_shot]
+
+- id: sound-of-one-lips-of-another
+  category: audio
+  scope: general
+  problem: "Çayı bir nəfər içirdi, ləzzət səsi isə klipin öz səsindən gəlib o biri adamın açıq ağzına düşürdü."
+  where: ["Seymur maşın alır 1"]
+  cause: {known: "yes", text: "Klipin öz səsi yoxlanmadan montaja qoyulmuşdu, susan adamın gülüşü həmin saniyədə idi."}
+  fix: "Klipin səsi həmin yerdə kəsildi, içən adamın öz səsi qoyuldu, susanın ağzı izlənən yamaqla bağlandı (pulsuz)."
+  result: "Ləzzət səsi zamanı yalnız içən adam hərəkətdədir, o birinin ağzı bağlıdır."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Sözsüz insan səsləri də (qurtum, ah, gülüş) replika kimi bir nəfərə aiddir. Həmin anda başqasının ağzı açılmır."
+  check: "Klipin öz səsindən istifadə olunan hər parçada insan səsi axtarılır və həmin saniyədə bütün ağızlara baxılır."
+  when: [drink+silent, laugh+silent]
+
+- id: sign-text-against-canon
+  category: continuity
+  scope: series
+  problem: "Stalovanın lövhəsində yalnız ad vardı, kanondakı ikinci sətir yox idi."
+  where: ["Seymur maşın alır 1"]
+  cause: {known: "yes", text: "Lövhə şəkil modelinə həvalə olunmuşdu, yazı kanonla tutuşdurulmamışdı."}
+  fix: "Lövhə kadr-kadr izlənib yazı montajda yenidən qoyuldu (pulsuz)."
+  result: "Hər iki sətir oxunur, kamera yaxınlaşanda lövhə ilə birlikdə hərəkət edir."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Oxunan hər lövhənin yazısı canon/locations.md ilə hərf-hərf tutuşdurulur. Yazı modelə yazdırılmır, montajda qoyulur."
+  check: "Lövhə görünən ilk və ən yaxın kadr böyüdülüb oxunur."
+  when: [sign]
+
+- id: pose-breaks-in-the-last-frames
+  category: direction
+  scope: general
+  problem: "Klipin son kadrlarında personaj birdən bütün bədəni ilə çevrildi."
+  where: ["Seymur maşın alır 1"]
+  cause: {known: "likely", text: "Model son anlarda pozanı tez-tez pozur."}
+  fix: "Son yarım saniyə montajda kəsildi."
+  result: "Kəsimdən əvvəl poza sabitdir."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Klip son hərəkətdən yarım saniyə uzun planlanır və sonu kəsilir."
+  check: "Son 0,5 saniyə kadr-kadr baxılır."
+  when: [multi_shot]

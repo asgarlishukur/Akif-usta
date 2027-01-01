@@ -44,12 +44,12 @@
 - Nisyə dəftəri zarafatı (Akif ən çox borcludur) ona keçə bilər (PROPOSED).
 
 ## Əlövsət (Əli) — APPROVED (kod: ELOVSET, 2026-12-28)
-- **Rol:** təcrübəli usta ("Hər şeyi düzəldən"), Akifin sağındakı "ƏLİ USTA" emalatxanasının sahibi. 33-38 yaş.
+- **Rol:** təcrübəli usta ("Hər şeyi düzəldən"), Akifin sağındakı "ƏLİ USTA" emalatxanasının sahibi. **30 yaş** (istifadəçi 2027-01-02, daimi; əvvəl 33-38 idi, görünüşü dəyişmir).
 - **Görünüş:** qısa qara saç, sıx qara saqqal, bir az arıqlaşdırılmış möhkəm bədən; tünd boz üst, qırmızı detallı tünd boz kombinezon, qəhvəyi iş çəkmələri.
 - **Xarakter:** sərrast, zarafatçıl, mehriban, ixtiraçı; "Mümkün deyil" sözünü sevmir. Hər növ təmir, çətin işlər, improvizasiya.
 - **Akiflə münasibət:** dost, həmkar, bəzən rəqib, amma həmişə bir yerdə.
 - **Sevimli ifadələr:** "Ay Əli, bax bu da həll oldu!", "Rahat ol, düzəldərik!", "Mənim üçün problem deyil!", "İki dəqiqə, bir şey fikirləşim..."
-- **Maşını:** qara VAZ-2107 (`vehicles.md`). **Referans:** `ELOVSET_MASTER`. **Səs:** PENDING.
+- **Maşını:** qara VAZ-2107 (`vehicles.md`). **Referans:** `ELOVSET_MASTER`. **Səs:** APPROVED (2027-01-02): ElevenLabs Azərbaycan səsi "Azad", `eleven_v4`, stability 0.5, montajda 2 yarımton aşağı; enerjili, özündən əmin, bir az qalın, məzəli Bakı danışığı. Yaşlı səs olmaz.
 
 ## Qulu müəllim — PROPOSED
 - Sexin sahibi / icarə yığan (istifadəçinin fikri: "Qulu sexin sahibi də ola bilər"). Görünüşü hələ təsdiqlənməyib.

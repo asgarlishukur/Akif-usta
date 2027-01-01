@@ -17,6 +17,7 @@ criteria:
 
 # Personajlar
 - {id: identity, cat: characters, level: clip, how: auto, gates: [identity], when: [people], usual: FAIL, text: "Üz təsdiqlənmiş master şəklə oxşayır"}
+- {id: master-style, cat: characters, level: clip, how: eye, when: [people], usual: FAIL, text: "Hər plan ayrıca masterlə yan-yana baxılıb: üz master kimi stilizədir, foto kimi real deyil"}
 - {id: face-stable, cat: characters, level: clip, how: eye, when: [people], usual: FAIL, text: "Üz başda, ortada və sonda eynidir; dönəndə və danışanda dəyişmir"}
 - {id: body, cat: characters, level: clip, how: eye, when: [people], usual: FAIL, text: "Boy fərqi, bədən və baş proporsiyası referansdakı kimidir, əllər və barmaqlar normaldır"}
 - {id: clothes, cat: characters, level: clip, how: eye, when: [people], usual: FAIL, text: "Geyim, bığ, saç və ləkələr düzgündür, bir adamın əlaməti digərinə keçməyib"}
@@ -38,6 +39,7 @@ criteria:
 - {id: silent-lips, cat: dialogue, level: clip, how: auto, gates: [silent], when: [people], usual: FAIL, text: "Səs olmayan yerdə və danışmayanlarda danışıq kimi dodaq hərəkəti yoxdur"}
 - {id: listeners, cat: dialogue, level: clip, how: eye, when: [silent], usual: FAIL, text: "Danışmayanlar canlıdır: baxır, nəfəs alır, reaksiya verir"}
 - {id: acting, cat: dialogue, level: clip, how: eye, when: [speakers], usual: FAIL, text: "Bədən və üz replikanın duyğusunu oynayır, danışan başlıq təəssüratı yoxdur"}
+- {id: gaze, cat: dialogue, level: clip, how: eye, when: [people], usual: FAIL, text: "Hər planın ilk saniyəsindən hər kəsin baxışının səbəbi var, heç kim səbəbsiz yuxarı və ya boşluğa baxmır"}
 - {id: voice, cat: dialogue, level: episode, how: owner, when: [always], usual: FIX, text: "Tələffüz təmiz Azərbaycan dilidir, səs canlı və emosionaldır, Bakı danışığı təbiidir"}
 
 # Kamera və rejissorluq
@@ -45,12 +47,15 @@ criteria:
 - {id: camera-path, cat: camera, level: clip, how: eye, when: [always], usual: FAIL, text: "Kameranın yolu fiziki mümkündür, səbəblidir, üzü heç nə örtmür"}
 - {id: framing, cat: camera, level: clip, how: auto, gates: [framing], when: [speakers], usual: FAIL, text: "Danışanın üzü kifayət qədər iri və aydındır"}
 - {id: action-seen, cat: camera, level: clip, how: eye, when: [always], usual: FAIL, text: "Zarafatı və ya hadisəni daşıyan hərəkət səssiz də aydın başa düşülür"}
+- {id: touch-points, cat: camera, level: clip, how: eye, when: [vehicles], usual: FAIL, text: "Alət və əllər kartda yazılan hər ayrı hissəyə toxunur, iki ölçmə bir yerdə qalmır; cihazın ekranı oxunur"}
 - {id: place, cat: camera, level: clip, how: eye, when: [always], usual: FAIL, text: "Məkan, lövhələr, işıq və rəng təsdiqlənmiş referansla uyğundur, artıq yazı yoxdur"}
+- {id: sign-text, cat: camera, level: clip, how: eye, when: [always], usual: FIX, text: "Oxunan hər lövhənin yazısı kanonla hərf-hərf eynidir"}
 - {id: technical, cat: camera, level: clip, how: auto, gates: [technical], when: [always], usual: FAIL, text: "Ölçü, müddət, kadr sürəti düzgündür, donmuş kadr yoxdur"}
 
 # Montaj və səs (hazır video)
 - {id: length, cat: edit, level: episode, how: auto, gates: [length], when: [always], usual: FIX, text: "Hekayə planda razılaşdırılan uzunluqdadır (yeni seriyalar 120-180 s, D-92) + toxunulmamış 6 s outro, 16:9"}
 - {id: dialogue-place, cat: edit, level: episode, how: auto, gates: [dialogue], when: [always], usual: FIX, text: "Hər replika hazır faylda dodaqların yerindədir və aydın eşidilir"}
+- {id: sound-owner, cat: edit, level: episode, how: eye, when: [always], usual: FIX, text: "Hər qurtum, ah və gülüş səsi onu edən adamdandır, həmin anda başqasının ağzı tərpənmir"}
 - {id: speech-pace, cat: edit, level: episode, how: auto, gates: [pace], when: [always], usual: FIX, text: "Heç bir replika 6 %-dən çox sürətləndirilməyib"}
 - {id: shot-sizes, cat: edit, level: episode, how: auto, gates: [sizes], when: [always], usual: FIX, text: "Eyni ölçülü üç kadr ardıcıl gəlmir, ümumi, orta və yaxın planlar növbələşir"}
 - {id: last-silence, cat: edit, level: episode, how: auto, gates: [ending], when: [always], usual: FIX, text: "Son replikadan sonra, outrodan əvvəl ən azı 1 s sakit reaksiya var"}

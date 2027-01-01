@@ -68,13 +68,13 @@ permanent:
     canon_status: APPROVED
     identity:
       build: "sturdy but slightly slimmer than broad; adult proportions"
-      age: "33-38"
+      age: "30"
       look: "short black hair, dense black beard; dark grey zip-neck top, sleeves pushed up; dark grey worn overalls with red stitching and red pocket detailing; brown work boots"
       role: "experienced mechanic, owner of the unit directly right of the main garage"
       personality: "cool, humorous, kind, inventive; hates the word 'impossible'"
-      speech: "Baku colloquial, relaxed"
-    prompt_description: "a sturdy bearded mechanic in his mid thirties with short black hair, a dark grey zip-neck top and dark grey overalls with red details"
+      speech: "Baku colloquial, energetic, sure of himself, funny"
+    prompt_description: "a sturdy bearded mechanic aged 30 with short black hair, a dark grey zip-neck top and dark grey overalls with red details"
     visual_refs: {status: APPROVED, codes: ["ELOVSET_MASTER"]}
-    voice_refs: {status: PENDING, note: "No voice chosen yet."}
+    voice_refs: {status: PENDING, note: "Voice chosen 2027-01-02: Azerbaijani voice Azad, two semitones lower (owner left the choice to Claude). The reference file is not in storage yet."}
 temporary_characters:
   rule: "Customers, visitors, drivers and other background people are episode-scoped. Same face, clothes and voice for the whole episode. Promotion to permanent only with the owner's explicit approval."
