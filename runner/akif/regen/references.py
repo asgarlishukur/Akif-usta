@@ -78,6 +78,8 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
     camera_exception (code of a camera rule the owner approved for this scene instead of the series standard),
     start_frame (image key of the still the owner approved as the opening picture; always sent as @Image1, unaltered),
     model (only to state it: another model than the series' one blocks the scene, D-74),
+    brief (true = only the pictures and the scene text are sent: no notes, no standing directing rules; the card is still checked),
+    extends (request id of a finished clip: the new part continues it, the answer holds only the new seconds),
     allow_two_speakers."""
     model = refs["model"]
     if scene.get("model", model["id"]) != model["id"]:
@@ -159,6 +161,8 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
             audios.append((voice["key"], f"the voice of {people[code]['prompt_description']}. Use only its timbre, not its words"))
 
     videos: list[tuple[str, str]] = []          # (media id, what it is)
+    if scene.get("extends"):
+        videos.append((scene["extends"], "the part before this one. Continue it: same people, clothes, things, light and look"))
     if scene.get("previous_clip"):
         videos.append((scene["previous_clip"], "the previous shot. Continue from its last moment with the same positions, clothes and light"))
     if scene.get("take_reference"):          # tested 2026-12-29: the model repeats the whole take, camera and framing included
@@ -175,18 +179,21 @@ def build_request(refs: dict, characters: dict, ids: dict, scene: dict) -> dict:
     head += [f"@Image{i} shows {text}." for i, (_, text) in enumerate(images, 1)]
     head += [f"@Audio{i} is {text}." for i, (_, text) in enumerate(audios, 1)]
     head += [f"@Video{i} is {text}." for i, (_, text) in enumerate(videos, 1)]
-    if cast:
+    if scene.get("brief"):
+        head += ["Faces, body sizes and clothes stay exactly as in the references."]
+    elif cast:
         head += ["Do not redesign anyone. Faces, proportions and clothes match the references in every frame.",
                  identity_block(characters, cast, described=True)]
-    head += [f"- {n}" for n in notes]
-    head += _direction(refs, cast, scene["prompt"], scene.get("camera_exception"), bool(scene.get("camera_fixed")), scene.get("no_close", []))
+    rules = _direction(refs, cast, scene["prompt"], scene.get("camera_exception"), bool(scene.get("camera_fixed")), scene.get("no_close", []))
+    if not scene.get("brief"):
+        head += [f"- {n}" for n in notes] + rules
 
     medias = [{"role": "image_references", "value": _id(ids, "images", k)} for k, _ in images]
     medias += [{"role": "audio_references", "value": _id(ids, "audio", k)} for k, _ in audios]
     medias += [{"role": "video_references", "value": v} for v, _ in videos]
     return {
         "params": {"model": model["id"], "duration": duration, "aspect_ratio": aspect, "resolution": model["resolution"],
-                   "medias": medias, "prompt": "\n".join(head) + "\n\nSCENE\n" + scene["prompt"].strip()},
+                   **({"mode": "video_extend"} if scene.get("extends") else {}), "medias": medias, "prompt": "\n".join(head) + "\n\nSCENE\n" + scene["prompt"].strip()},
         "attached": {"images": [k for k, _ in images], "audio": [k for k, _ in audios], "video": [v for v, _ in videos]},
     }
 

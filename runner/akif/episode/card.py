@@ -699,6 +699,8 @@ def prompt(card: dict, scene: dict, lines: list[dict], place: dict) -> str:
             held.add(n)
     full = card
     card = card | {"things": {n: t for n, t in card["things"].items() if n not in away | held}, "_said": screen(card, place, card["shots"][0])}
+    if card.get("brief"):
+        return brief(card, scene, lines)
     if len(card["shots"]) == 1:
         return one_shot(card, full, scene, lines, place)
     L, T = card["light"], card["things"]
@@ -748,6 +750,30 @@ def prompt(card: dict, scene: dict, lines: list[dict], place: dict) -> str:
     else:
         p += ["", ("Nobody speaks. Everyone keeps his mouth closed, but stays alive: he breathes, blinks and follows the action with his eyes. " if cast else "") + f"No music, no voices, {no_text}, no logos added."]
     return "\n".join([*p, *[f"- {fill(card, x)}" for x in card.get("never", [])]])
+
+
+def brief(card: dict, scene: dict, lines: list[dict]) -> str:
+    """The short scene text (audit of 2027-01-01): the pictures of the shots carry looks, sizes and places, the words only say what happens.
+    `brief` = who is who and where, one or two sentences. Everything else of the card is still checked, but not sent."""
+    T = card["things"]
+    p = [f"A {scene['duration']:g}-second scene of one animated comedy film, 16:9, {card['setting']}, {card['light']['source']}. {fill(card, card['brief'])}", ""]
+    for i, s in enumerate(card["shots"], 1):
+        c = s["camera"]
+        cut = "" if i == 1 and not scene.get("extends") else "hard cut, "
+        move = "the camera rests on one spot" if c["move"] in FIXED_CAMERA else f"the camera {c['speed']} {c['move']}"
+        does = " ".join(f"{b['from']:g}-{b['to']:g} s: {cap(fill(card, b['does']).rstrip('.'))}." for b in card["beats"] if s["from"] - .05 <= b["from"] < s["to"] - .05)
+        who = ", ".join(f"{name(card, n)} on the {k.upper()}" for k in ("left", "right") for n in listed(s.get(k)) if T.get(n, {}).get("kind") == "person")
+        p.append(f"SHOT {i} ({s['from']:g}-{s['to']:g} s), {cut}{s['size']}, {move}{', ' + who if who else ''}. {does}")
+    p.append("")
+    for l in lines:
+        n = card["lines"][l["id"]]
+        p.append(f"{l['at']:g}-{n['to']} s, {name(card, l['who'])} in Azerbaijani, {n['feeling']}: \"{l['text']}\"")
+    if lines:
+        p.append("Copy the audio from @Audio1 as is. Lip movements match these words precisely and stop when each line ends. Only the speaker moves his lips, everyone else keeps his mouth closed and listens.")
+    else:
+        p.append("Nobody speaks, mouths closed.")
+    p.append("No music, no captions.")
+    return "\n".join([*p, *[fill(card, x) for x in card.get("never", [])]])
 
 
 def one_shot(card: dict, full: dict, scene: dict, lines: list[dict], place: dict) -> str:

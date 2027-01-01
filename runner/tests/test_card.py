@@ -463,3 +463,10 @@ def test_an_episode_may_bring_its_own_place(ep):
     p.d.setdefault("temporary", {})["places"] = {"yard": {"references": ["DUSK_TEMP"]}, "street": {"size": [30, 14], "metres": 2, "references": ["STREET_TEMP"], "landmarks": {"wall": {"at": [20, 8], "call": "the wall"}}}}
     m = p.places()
     assert "DUSK_TEMP" in m["yard"]["references"] and "YAGLI_DONGE_EXTERIOR" in m["yard"]["references"] and m["yard"]["landmarks"]["tree"] and m["street"]["size"] == [30, 14]
+
+
+def test_a_brief_card_sends_only_what_happens():
+    c = card(brief="@Image1 is the view of the shot.")
+    text = K.prompt(c, {"duration": 6}, LINES, PLACE) if "PLACE" in globals() else K.prompt(c, {"duration": 6}, LINES, K.places(SERIES)[c["map"]])
+    assert "@Image1 is the view of the shot." in text and "SHOT 1" in text and "AT THE START" not in text
+    assert all(l["text"] in text for l in LINES)

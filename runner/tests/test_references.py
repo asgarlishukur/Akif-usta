@@ -171,3 +171,11 @@ def test_another_model_needs_the_owner():
 def test_an_earlier_take_of_the_scene_is_never_attached():
     with pytest.raises(ReferenceBlocked, match="mistakes come back"):
         build(take_reference="outro/take")
+
+
+def test_brief_scene_sends_no_notes_and_an_extension_continues_the_clip_before():
+    long = build(characters=["AKIF_USTA"], location="YAGLI_DONGE_EXTERIOR", view="facade")["params"]
+    p = build(characters=["AKIF_USTA"], location="YAGLI_DONGE_EXTERIOR", view="facade", brief=True, extends="job-1")["params"]
+    assert "DIRECTION" in long["prompt"] and "mode" not in long
+    assert "DIRECTION" not in p["prompt"] and len(p["prompt"]) < len(long["prompt"]) / 2
+    assert p["mode"] == "video_extend" and p["medias"][-1] == {"role": "video_references", "value": "job-1"}
