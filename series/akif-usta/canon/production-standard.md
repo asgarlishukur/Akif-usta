@@ -36,6 +36,14 @@ Yoxlanan forması: `../memory/quality.yaml` (meyarlar) və `../memory/problems.y
 - İşıq, maşın, rekvizit və yerlər kadrdan kadra uyğundur. Sonra lazım olan hər şey ilk kadrdan görünür.
 
 ## 4. Ssenari (Creative Direction, Screenwriter Knowledge)
+**Yeni strategiya (istifadəçi, 2027-01-01, D-92). Aşağıdakı köhnə bəndlərlə ziddiyyət olanda bu üstündür:**
+- Yeni seriya təxminən **120-180 saniyədir**, hekayə tələb edərsə daha uzun. 16:9, tammetrajlı YouTube epizodu, Shorts deyil. Dialoq, emosiya, reaksiya və keçid müddət xatirinə kəsilmir.
+- Serial avtomobillər ətrafında Bakı məhəllə həyatıdır: küçə, qonşu ustalar, çayxana, Stalova, bazar, ailə, dostluq, pul, borc, Akifin motosikleti, Seymurun şəxsi həyatı. Hadisələr yalnız sexdə baş vermir.
+- Akif bic və fürsətcildir, xırda, yaradıcı fırıldaqlar qurur, bəzən öz oyununun qurbanı olur, amma sevilən insandır. Nə mənfi, nə ideal. Seymur eyni tip zarafatın mənbəyi deyil. Şupçelnik məcburi deyil.
+- Hook hekayənin içində yenidən qarşıya çıxır. Əsas hekayə həmin seriyada bitir, yan xətt davam edə bilər. Hər final kövrək olmur.
+- Çətin səhnə əvvəlcədən müəyyən edilir, lazım olsa ona proporsiya və kompozisiya referansı hazırlanır. Akif və Seymurun boy fərqi, maşın, mebel və alətlərin ölçüsü hər kadrda düzgündür.
+
+**Əvvəlki 90 saniyəlik standart** (təsdiqlənmiş 90 saniyəlik ssenarilər üçün qalır):
 - Seriya **90 saniyədir** (D-84): **84 saniyə hekayə** + hazır **6 saniyəlik** outro faylı. Outro kəsilmir və yenidən yaradılmır.
 - Məqsəd 90 saniyəyə daha çox söz yerləşdirmək deyil, 90 saniyəlik maraqlı komediya yaşatmaqdır. Hekayə süni dialoqla və lazımsız səhnə ilə uzadılmır; hadisə inkişaf edir, situasiyalar və gözlənilməz dönüşlər artır.
 - Mimikaya, baxışa, reaksiyaya və təbii pauzaya ayrıca vaxt verilir. Hər saniyədə danışıq olmur: bəzən Akifin baxışı replikadan gülməlidir. Dialoq tələsik oxunmur. Bələdçi: seriyada təxminən 60-105 söz.
@@ -110,7 +118,7 @@ Yoxlanan forması: `../memory/quality.yaml` (meyarlar) və `../memory/problems.y
 - [ ] Kamera nə donur, nə qaçır; danışmayanlar canlıdır.
 - [ ] Rekvizit, geyim, maşın və işıq kadrlar arasında uyğundur.
 - [ ] Zarafatı daşıyan hərəkət səssiz də başa düşülür.
-- [ ] Hekayə 84 saniyə, seriya outro ilə 90 saniyədir, sonda sakit an var, outro toxunulmayıb.
+- [ ] Hekayənin müddəti təsdiqlənmiş ssenarinin müddətidir (D-92; köhnə ssenarilərdə 84 + 6 saniyə, D-84), sonda sakit an var, outro toxunulmayıb.
 - [ ] 16:9 tam keyfiyyətdə, üstəgəl telefon üçün yüngül nüsxə (10-12 MB-dan az).
 - [ ] Qüsurlar gizlədilmir, hər meyar ayrıca qiymətləndirilir. Xərc və qalıq yazılıb.
 

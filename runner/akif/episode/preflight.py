@@ -129,7 +129,7 @@ def run(plan, clip: str, journal: M.Journal, retake: bool, seconds=spoken_second
     if clip not in cards:
         card.append("this clip has no technical card (D-87): `card` in the scene file instead of a prompt")
     else:
-        card += K.check(cards, clip, scene, plan.lines(clip), talk[2], K.places(plan.series), plan.cfg["card"], plan.d.get("objects"), plan.cuts(clip))
+        card += K.check(cards, clip, scene, plan.lines(clip), talk[2], plan.places(), plan.cfg["card"], plan.d.get("objects"), plan.cuts(clip))
     if left := [c for c in plan.without_card() if c != clip]:
         card.append(f"clips without a technical card: {', '.join(left)}. Continuity is planned for the whole episode before the first credit")
     read = [str(f.relative_to(plan.root)) for f in relevant(plan.series, scene)]

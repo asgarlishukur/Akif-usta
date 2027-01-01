@@ -34,7 +34,7 @@ Tələb ID-ləri (`R-xx`) kodda, testlərdə və acceptance yoxlamasında istina
 
 ## 4. Nəşr formatı
 
-- **R-15** Həftəlik paket: 6 gündəlik seriya, 2 eksklüziv hissə (hər biri 90 san, outro daxil, D-84), bunlardan montaj edilən bazar günü full episode (+ bonus səhnə; mid-roll üçün hədəf 8 dəq-dən çox).
+- **R-15** (D-92: yeni seriyalar təxminən 120-180 san; aşağıdakı 90 san əvvəlki paketə aiddir) Həftəlik paket: 6 gündəlik seriya, 2 eksklüziv hissə (hər biri 90 san, outro daxil, D-84), bunlardan montaj edilən bazar günü full episode (+ bonus səhnə; mid-roll üçün hədəf 8 dəq-dən çox).
 - **R-16** Bütün əsas səhnələr **16:9 master** formatında hazırlanır. Full episode 16:9 master-dən montaj edilir.
 - **R-17** (D-84 ilə dayandırılıb: format yalnız 16:9) Shorts, TikTok və Instagram Reels üçün 9:16 versiya həmin master-dən Adaptive Crop ilə hazırlanır. Eyni səhnə iki format üçün iki dəfə generasiya edilmir.
 - **R-18** Bütün platformalar üçün eyni təsdiqlənmiş master material istifadə olunur.

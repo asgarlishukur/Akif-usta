@@ -4,6 +4,7 @@ The clips' own sound is never used: the approved recordings are laid where the l
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import shutil
@@ -19,6 +20,7 @@ from .plan import Plan, PlanError
 
 SR = 48000
 FPS = P.FPS
+PICTURE = 1          # raise it when the way a picture is made changes
 WIDE, TALL = (1920, 1080), (1080, 1920)
 
 
@@ -44,6 +46,10 @@ def timeline(plan: Plan, reports: dict[str, dict]) -> dict:
     missing = [l for s in plan.d["edit"] for l in s.get("say", []) if l not in said]
     if missing:
         raise PlanError(f"lines without a place: {missing}")
+    used = {s["clip"] for s in shots if "clip" in s}          # a cut moved past the start of a line must not lose the line in silence
+    lost = [l for c in sorted(used) for l in plan.d.get("clips", {}).get(c, {}).get("lines", {}) if l not in said and l not in plan.d.get("unsaid", [])]
+    if lost:
+        raise PlanError(f"approved lines nobody says in the edit: {lost}. Add them to `say`, or to `unsaid` when the owner took them out")
     says.sort(key=lambda x: x["at"])
     for p, q in zip(says, says[1:]):
         if q["at"] < p["at"] + p["n"] - 0.12:
@@ -218,6 +224,29 @@ def flare(img: np.ndarray, i: int, n: int, light: dict | None) -> np.ndarray:
     return np.clip(x * (1 - a ** 4) + glow * a ** 4, 0, 255).astype(np.uint8)
 
 
+def picture_key(plan: Plan, tl: dict, reports: dict, kind: str) -> str:
+    """What the finished picture depends on. The same key means only the sound has changed."""
+    clips = sorted({s["clip"] for s in tl["shots"] if "clip" in s})
+    h = hashlib.sha256(json.dumps([PICTURE, kind, tl["shots"], [reports[c]["faces"] for c in clips] if kind == "9x16" else None], sort_keys=True).encode())
+    for c in clips:
+        h.update(plan.raw(c).read_bytes())
+    return h.hexdigest()
+
+
+def pictures(plan: Plan, tl: dict, reports: dict, out: Path, keep: Path, kinds: tuple) -> tuple[dict[str, Path], dict[str, str]]:
+    """The rendered picture of every format; an unchanged picture is taken from the last finished story."""
+    keys, memo = {k: picture_key(plan, tl, reports, k) for k in kinds}, keep / "picture.json"
+    was, pics = json.loads(memo.read_text()) if memo.exists() else {}, {}
+    for k in kinds:
+        old = keep / f"{plan.d['id']}-{k}-story.mp4"
+        if was.get(k) == keys[k] and old.exists():
+            pics[k] = Path(shutil.copyfile(old, out / f"picture-{k}.mp4"))
+    if todo := [k for k in kinds if k not in pics]:
+        with ThreadPoolExecutor(2) as pool:
+            pics |= {k: f for r in pool.map(lambda k: render(plan, tl, reports, out, (k,)), todo) for k, f in r.items()}
+    return pics, keys
+
+
 def render(plan: Plan, tl: dict, reports: dict, out: Path, kinds: tuple = ("16x9", "9x16")) -> dict[str, Path]:
     import cv2
     files = {k: out / f"picture-{k}.mp4" for k in kinds}
@@ -276,8 +305,7 @@ def finish(plan: Plan, out: Path) -> dict:
     if "16x9" not in kinds or set(kinds) - {"16x9", "9x16"}:
         raise PlanError(f"formats: 16x9 is the master, 9x16 is optional, not {list(kinds)}")
     loud(mix(plan, tl), out / "sound.wav", plan.cfg["edit"]["lufs"])
-    with ThreadPoolExecutor(2) as pool:
-        pics = {k: f for r in pool.map(lambda k: render(plan, tl, reports, out, (k,)), kinds) for k, f in r.items()}
+    pics, keys = pictures(plan, tl, reports, out, keep, kinds)
     name, res = plan.d["id"], {"files": {}, "checks": {}, "timeline": tl}
     outro = load(plan.series / "outro.yaml")
 
@@ -304,6 +332,7 @@ def finish(plan: Plan, out: Path) -> dict:
         shutil.copyfile(f, keep / Path(f).name)
     for k in pics:
         shutil.copyfile(out / f"{name}-{k}-story.mp4", keep / f"{name}-{k}-story.mp4")
+    (keep / "picture.json").write_text(json.dumps(keys))
     res["files"] = {k: str(keep / Path(f).name) for k, f in res["files"].items()}
     tmp.cleanup()
     (keep / "final.json").write_text(json.dumps(res, ensure_ascii=False, indent=1))

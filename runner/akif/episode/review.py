@@ -295,8 +295,9 @@ def episode_issues(plan, tl: dict, reports: dict, result: dict | None = None, ju
         for a, b, _, n in s["place"]:
             if b - a > .15 and n / (b - a) < e["rushed"]:
                 add("pace", f"{s['id']}: {a:.1f}-{b:.1f} s of the recording is sped up by {1 - n / (b - a):.0%}")
-    if abs(tl["seconds"] - e["story_seconds"]) > .05:
-        add("length", f"the story is {tl['seconds']:.2f} s, the series standard is {e['story_seconds']} s plus the outro")
+    want = plan.d.get("story_seconds", e["story_seconds"])                      # the length approved for this episode (D-92)
+    if abs(tl["seconds"] - want) > .05:
+        add("length", f"the story is {tl['seconds']:.2f} s, approved are {want} s plus the outro")
     end = max((s["at"] + s["n"] for s in tl["says"]), default=0)
     if tl["seconds"] - end < e["last_silence"]:
         add("ending", f"only {tl['seconds'] - end:.2f} s between the last word and the outro")

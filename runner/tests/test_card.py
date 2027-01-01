@@ -434,3 +434,32 @@ def test_a_writing_on_a_thing_is_not_forbidden_text():
     c["things"]["PLATE"] = {"kind": "prop", "call": "the engraved plate", "rests_on": "SUV.bonnet", "letters": "A.B. 2001"}
     t = K.prompt(c, {"duration": 6}, LINES, MAPS["yard"])
     assert "no on-screen text" not in t.lower() and "A.B. 2001" in t and "No subtitles or captions" in t
+
+
+def ride(**k):
+    c = card(**k)
+    c["things"] |= {"BIKE": {"kind": "bike", "call": "the old motorcycle", "at": [6.5, 7], "faces": [4, 7], "engine": "running"}}
+    return c
+
+
+def test_a_motorcycle_rolls_like_a_car_and_needs_no_doors():
+    c = ride()
+    assert faults(c) == []
+    c["beats"][2] = c["beats"][2] | {"set": {"BIKE.at": [6.5, 5.5]}}
+    assert any("slide sideways" in f for f in faults(c))
+
+
+def test_extras_and_hands_are_said_in_words():
+    scene = {"characters": ["AKIF_USTA", "SEYMUR"], "vehicles": [], "duration": 6}
+    one = lambda **k: (lambda c: c | {"shots": [c["shots"][1] | {"from": 0, "to": 6}]})(card(**k))
+    c = one(crowd="a long queue of waiting people")
+    text = K.prompt(c, scene, [], MAPS[c["map"]])
+    assert "only in the background, softly blurred: a long queue of waiting people" in text and "Only these two people" not in text
+    assert "Only two hands." in K.prompt(one(hands="Only two hands."), scene, [], MAPS[c["map"]])
+
+
+def test_an_episode_may_bring_its_own_place(ep):
+    p = Plan(ep)
+    p.d.setdefault("temporary", {})["places"] = {"yard": {"references": ["DUSK_TEMP"]}, "street": {"size": [30, 14], "metres": 2, "references": ["STREET_TEMP"], "landmarks": {"wall": {"at": [20, 8], "call": "the wall"}}}}
+    m = p.places()
+    assert "DUSK_TEMP" in m["yard"]["references"] and "YAGLI_DONGE_EXTERIOR" in m["yard"]["references"] and m["yard"]["landmarks"]["tree"] and m["street"]["size"] == [30, 14]

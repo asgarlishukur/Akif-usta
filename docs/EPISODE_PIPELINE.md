@@ -24,7 +24,9 @@ Code: `runner/akif/episode/`. Numbers: `config/episode.yaml`. Everything about a
 | music | the approved cues of SERIES_MUSIC_01 (D-80, private storage), as `sounds` of kind `file`: `db: 0` in a gap, about `-4` under speech; none over the strongest joke or the outro |
 | `lines.<id>.seconds` | planned length of a line whose recording does not exist yet: `board` can then check the cards before the voices are paid for; `preflight` still refuses |
 | `objects` | WORLD STATE LOCK (D-89): one unique id for every person, car and thing of the episode |
-| `story_seconds` | length without the outro (84 since D-84); the cut must match it |
+| `story_seconds` | length without the outro (120-180 or what the story needs since D-92); the cut must match it, a plan without it uses the value of the config |
+| `clips.<id>.repeats` | other clips that really say the same words again (a running line of the story); without it a repeated line counts as a second version of the same moment |
+| `unsaid` | lines of used clips the owner took out. Every other line of a used clip must stand in some `say`, else the cut is refused |
 | `formats` | optional, default `["16x9"]` |
 | `accept_flaws` | list of known faults; only when the cap is used up, and then told to the owner |
 
@@ -69,6 +71,14 @@ A thing that goes on from the clip before is written empty (`KAMIL: {}`): its st
 **Locks**, all computed: nothing changes between two clips without a reason; left and right as this camera really sees them; the camera sees who is named, nothing solid stands in front, it stays on one side of the line;
 movements keep their direction over a cut; the visible side of a car; a car rolls along its nose; suspension takes time; a prop is in one place and changes hands only through somebody; actions cover every second; one line = one speaker with a silent rest.
 The map is a sketch from the approved canon. Its `metres` scale is an estimate: good enough to find people or cars standing inside each other, never a measure of the real place.
+
+**Extras, hands, motorcycles, one-time places (D-92)**
+- `crowd`: extras of a queue or a market in one sentence. They stay blurred in the background and are never named people.
+- `hands`: a close-up of hands without a face, said in words.
+- `kind: bike` in `things`: a motorcycle, with or without a sidecar; same locks as a car.
+- `temporary.places` in the plan: a map for a place of this episode only, in the format of `memory/places.yaml`.
+- Name every big standing thing (motorcycle, boxes, bread) in the card of **every** clip of that place: what is not named may be missing or different.
+- `finish` renders the picture again only when a cut or a clip has changed; a new sound alone reuses the last picture.
 
 **World State Lock (D-89)**
 - One generation is one continuous shot; cuts belong to the edit. More shots need a reason in `several_shots`.

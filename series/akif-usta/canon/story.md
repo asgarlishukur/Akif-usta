@@ -3,7 +3,8 @@
 ## Format — APPROVED
 - Azərbaycan dilində komediya, sabit avtomobil təmiri dükanı. Referans janr: türk "Sanayi sohbetleri" formatı; o kanal kopyalanmır.
 - Əsas dinamika: kök, mehriban usta və arıq, sadəlövh şagird. Şagird həmişə ustanın planlarını pozur.
-- Seriya: **90 saniyə** = 84 saniyə hekayə + 6 saniyə hazır outro, yalnız 16:9 (D-84, `production-standard.md`).
+- Yeni seriyalar: təxminən **120-180 saniyə** + 6 saniyə outro, 16:9; avtomobillər ətrafında Bakı məhəllə serialı (istifadəçi, 2027-01-01, D-92).
+- Əvvəl təsdiqlənmiş seriyalar: **90 saniyə** = 84 saniyə hekayə + 6 saniyə hazır outro, yalnız 16:9 (D-84, `production-standard.md`).
 - Həftəlik paket: 6 gündəlik seriya + 2 eksklüziv hissə + bazar günü onlardan montaj edilən uzun video (PROJECT_SPEC R-15).
 
 ## Arxa plan — APPROVED (istifadəçi, 2026-12-15)
@@ -34,6 +35,11 @@ Tam mətnlər private storage-dədir (`epizodlar/90-saniye/`).
 - **İstehsal planından çıxarılıb (istifadəçi, 2026-12-29):** Səsli idarə (Çin krossoveri), Mənə sərindi (Prius taksi, köhnə adı "Kondisioner"), Təzə detal (Camry). Mətnlər silinmir.
 - Bu seriyaların müvəqqəti personajları daimi deyil.
 - **APPROVED (istifadəçi, 2026-12-30):** Akif 2004-cü ildə Fikrət dayının W124-ünün motorunu kapital təmir edib və içinə "A.U. Kapital remont. 2004" yazıb ("Alman Usta"). Fikrət dayı və üç qoca bu seriyanın müvəqqəti personajlarıdır.
+
+### Yeni strategiyanın ssenariləri (2027-01-01, D-92)
+Tam mətnlər private storage-dədir (`epizodlar/yeni-strategiya/`). Personajları müvəqqətidir.
+- **Axırıncı kimdi?** Hekayə APPROVED (istifadəçi, 2027-01-01), yığcam variant (təxminən 3 dəqiqə) istifadəçinin seçimidir. Video çəkilib, istifadəçinin rəyi gözlənilir. Akif yalançı növbə düzəldir və öz dükanına girmək üçün həmin növbədə durmalı olur.
+- **Mən yoxam.** PROPOSED. İki dost on iki il bir-birindən gizlənir, çünki hərəsi özünü borclu bilir.
 
 ## Universal outro (hər seriyanın sonu)
 - APPROVED konsept (istifadəçinin brifi, 2026-12-29, D-72): Akif və Seymur Akifin emalatxanasında yan-yana, kameraya baxır, Şupçelnik Akifin qucağındadır. Akif: "Kanala abunə ol!" Seymur: "Davamını qaçırma!" Kamera yavaşca Şupçelnikin üzünə yaxınlaşır, o, yuxulu gözlərini açır, kameraya baxır, bir dəfə tənbəl "Miyauu" edir və laqeyd üzlə qalır.
