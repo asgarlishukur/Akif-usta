@@ -49,7 +49,7 @@
 - **Xarakter:** sərrast, zarafatçıl, mehriban, ixtiraçı; "Mümkün deyil" sözünü sevmir. Hər növ təmir, çətin işlər, improvizasiya.
 - **Akiflə münasibət:** dost, həmkar, bəzən rəqib, amma həmişə bir yerdə.
 - **Sevimli ifadələr:** "Ay Əli, bax bu da həll oldu!", "Rahat ol, düzəldərik!", "Mənim üçün problem deyil!", "İki dəqiqə, bir şey fikirləşim..."
-- **Maşını:** qara VAZ-2107 (`vehicles.md`). **Referans:** `ELOVSET_MASTER`. **Səs:** APPROVED (2027-01-02): ElevenLabs Azərbaycan səsi "Azad", `eleven_v4`, stability 0.5, montajda 2 yarımton aşağı; enerjili, özündən əmin, bir az qalın, məzəli Bakı danışığı. Yaşlı səs olmaz.
+- **Maşını:** qara VAZ-2107 (`vehicles.md`). **Referans:** `ELOVSET_MASTER`. **Səs:** PENDING. "Azad" (2 yarımton aşağı) 2027-01-02 tarixində istifadəçi tərəfindən rədd edildi: robotik, süni, xarakterə uyğun deyil; bir daha istifadə edilmir. Tələblər (APPROVED, istifadəçi): 30 yaşlı azərbaycanlı kişi; təbii Bakı danışıq üslubu; canlı, zarafatcıl, bir az şuluq və özündənrazı; gündəlik danışıq intonasiyası; robotik, monoton və diktor üslubundan uzaq; türk aksenti yoxdur; emosiya və reaksiyalar təbii səslənir. Dialoqu olan növbəti bölümdə əvvəlcə 3 fərqli səs nümunəsi təqdim olunur, yalnız istifadəçinin seçdiyi səs kanona yazılır.
 
 ## Qulu müəllim — PROPOSED
 - Sexin sahibi / icarə yığan (istifadəçinin fikri: "Qulu sexin sahibi də ola bilər"). Görünüşü hələ təsdiqlənməyib.

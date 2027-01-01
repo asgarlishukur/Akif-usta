@@ -962,3 +962,18 @@ problems:
   rule: "Cümlənin 0,5 saniyə sonra planlanması kifayət etmədi: montajdan əvvəl hər klipin ilk sözünün klipin içində başladığı yoxlanır, başlamırsa cümlənin ilk pauzası qısaldılır."
   check: "check hesabatında ilk cümlənin başlanğıcı mənfidirsə, montajda ayrıca yer verilir."
   when: [speakers]
+
+- id: voice-processed-until-robotic
+  category: audio
+  scope: general
+  problem: "Əlövsətin səsi robotik və süni çıxdı, xarakterinə uyğun gəlmədi."
+  where: ["Vuruğu yoxdu (Seymur maşın alır 1)"]
+  cause: {known: "likely", text: "Hazır səs 2 yarımton aşağı salınmış, bir cümləsi kəsilib sürətləndirilmişdi; seçim istifadəçi dinləmədən edilmişdi."}
+  fix: null
+  result: null
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Yeni danışan personajın səsi tonu dəyişdirilməmiş səslə yazılır: təbii səslənmirsə, başqa səs seçilir, emal edilmir. Əlövsətin dialoqundan əvvəl istifadəçiyə 3 nümunə verilir."
+  check: "Cümlə qonşu personajların cümlələri ilə ardıcıl dinlənilməlidir; biz eşitmiriksə, istifadəçiyə nümunə göndərilir."
+  when: [speakers]

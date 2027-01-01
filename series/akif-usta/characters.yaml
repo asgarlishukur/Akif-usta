@@ -75,6 +75,6 @@ permanent:
       speech: "Baku colloquial, energetic, sure of himself, funny"
     prompt_description: "a sturdy bearded mechanic aged 30 with short black hair, a dark grey zip-neck top and dark grey overalls with red details"
     visual_refs: {status: APPROVED, codes: ["ELOVSET_MASTER"]}
-    voice_refs: {status: PENDING, note: "Voice chosen 2027-01-02: Azerbaijani voice Azad, two semitones lower (owner left the choice to Claude). The reference file is not in storage yet."}
+    voice_refs: {status: PENDING, note: "No approved voice. The owner rejected the first one on 2027-01-02 (robotic). Three samples go to the owner before his next dialogue; requirements are in canon/characters.md."}
 temporary_characters:
   rule: "Customers, visitors, drivers and other background people are episode-scoped. Same face, clothes and voice for the whole episode. Promotion to permanent only with the owner's explicit approval."
