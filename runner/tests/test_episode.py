@@ -257,3 +257,11 @@ def test_a_running_line_and_a_reserved_clip(plan, tmp_path):
         cap, ops = 10, [{"clip": "B", "state": "RESERVED"}]
         spent, left, takes = lambda s: 6, lambda s: 4, lambda s, c: []
     assert "B" not in C.table(p, Led(), {})["open_clips"]
+
+
+def test_short_codec_repeats_are_no_freeze_in_a_fixed_shot():
+    from akif.episode import picture as P
+    a, b = np.zeros((40, 40, 3), np.uint8), np.full((40, 40, 3), 90, np.uint8)
+    short, frozen = [a, b] + [a] * 6, [b] + [a] * 12           # five equal frames, eleven equal frames
+    assert P.repeats(short) == 5 and P.repeats(short, 6) == 0
+    assert P.repeats(frozen) == 11 and P.repeats(frozen, 6) == 11

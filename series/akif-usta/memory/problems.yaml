@@ -779,3 +779,33 @@ problems:
   rule: "Baxış şəklindən silinən hissənin yerinə orada həqiqətən olan əşya çəkilir, formasız ləkə qalmır."
   check: "Silinən yer 4 dəfə böyüdülüb baxılır."
   when: [multi_shot]
+
+- id: background-did-not-grow-in-the-closer-shot
+  category: camera
+  scope: general
+  problem: "Yaxın planda insanlar böyüyür, arxa fon isə geniş plandakı ölçüdə qalır: kəsim yaxınlaşdırma kimi yox, kəsib yapışdırma kimi görünür."
+  where: ["Tanış qiyməti, qucaqlaşma"]
+  cause: {known: "likely", text: "Yaxın planın baxış şəkli geniş planın fonu üstündə qurulmuşdu, kameranın yeri maketdən götürülməmişdi."}
+  fix: "Hər planın öz baxış şəkli maketdəki kameradan hazırlandı, fon həmin kamera ilə böyüdü."
+  result: "Qalan 22 klip ilk çəkilişdən alındı, kəsimlərdə miqyas sıçrayışı görünmür."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Hər planın baxış şəkli maketdə öz kamerası olan ayrıca şəkildir. Geniş planın fonu yaxın planda təkrar işlədilmir."
+  check: "Kəsimin iki kadrında eyni əşyanın ölçüsü maketlə tutuşdurulur."
+  when: [multi_shot]
+
+- id: written-things-are-made-in-the-edit
+  category: process
+  scope: general
+  problem: "Lövhə, dəftər, qəbz və telefon ekranındakı yazı generasiyada təhrif olunur."
+  where: ["Tanış qiyməti, lövhə, dəftər, qəbz, telefon"]
+  cause: {known: "likely", text: "Video modeli kiçik Azərbaycan hərflərini sabit saxlamır."}
+  fix: "Kartda əşya boş istənildi, yazı montajda künclərə görə çəkildi, üstündən keçən əl öndə qaldı (pulsuz)."
+  result: "Yazı bütün kadrlarda eynidir və oxunur."
+  status: PROVEN
+  good_prompt: "the sheet of cardboard is blank in the picture"
+  bad_prompt: null
+  rule: "Oxunmalı olan hər yazı kadrda boş çəkilir və montajda qoyulur. Oxunması vacibdirsə, ayrıca detal kadrı planlaşdırılır."
+  check: "Yazı kadr-kadr baxılır: əl, qol yazının önündədir."
+  when: [multi_shot]

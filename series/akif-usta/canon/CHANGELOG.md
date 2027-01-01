@@ -41,3 +41,4 @@
 | 2027-01-01 | production-standard.md, story.md, vehicles.md: yeni yaradıcılıq strategiyası (120-180 saniyə, məhəllə serialı, Akifin xarakteri), Akifin motosikleti. D-92. İki yeni ssenari PROPOSED. | İstifadəçi: "YENİ YARADICILIQ VƏ İSTEHSAL STRATEGİYASI"; ssenarilər və motosikletin görünüşü Claude-un təklifi |
 | 2027-01-01 | story.md: "Axırıncı kimdi?" hekayəsi APPROVED, dəyişikliksiz. | İstifadəçi: "Axirinci kimdi duzeldek"; dəyişiklik istəyib-istəmədiyi sualına "Yox" |
 | 2027-01-01 | vehicles.md: Akifin motosikletinin görünüşü APPROVED (köhnə, lyulkalı). story.md: "Axırıncı kimdi?" yığcam variantda çəkilib, rəy gözlənilir. Siyahıçı, stəkansatan və iki sürücü yalnız bu seriyanın müvəqqəti personajlarıdır. | İstifadəçinin 2027-01-01 kart seçimi: "Yığcam, 3 dəqiqə" |
+| 2027-01-01 | references.md: MOTOSIKLET_MASTER (lyulkalı, solğun qırmızı, dörd tərəfdən görünüş) APPROVED. | İstifadəçi: "Motosikletin görünüşü uyğundur. Mövcud səhnələri saxla." |

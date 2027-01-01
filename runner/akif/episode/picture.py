@@ -70,6 +70,10 @@ def camera(fr: list[np.ndarray], cut: list[int], boxes: dict[int, list] | None =
     return out
 
 
-def repeats(fr: list[np.ndarray]) -> int:
-    """Frames equal to the one before: judder or a frozen picture."""
-    return sum(1 for a, b in zip(fr, fr[1:]) if np.abs(a[::4, ::4].astype(np.int16) - b[::4, ::4]).mean() < 0.12)
+def repeats(fr: list[np.ndarray], run: int = 1) -> int:
+    """Frames equal to the one before: judder or a frozen picture. Only runs of at least `run` equal frames count."""
+    total = length = 0
+    for a, b in zip(fr, fr[1:]):
+        length = length + 1 if np.abs(a[::4, ::4].astype(np.int16) - b[::4, ::4]).mean() < 0.12 else 0
+        total += run if length == run else length > run
+    return total
