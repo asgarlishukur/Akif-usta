@@ -330,7 +330,7 @@ problems:
   where: ["Outro v4", "Seymur maşın alır 1, klip 1B plan 2 və 1D plan 2: kadr şəklində Akif foto kimi real idi, video onu təkrarladı"]
   cause: {known: "yes", text: "Üz referansı generasiya olunmuş klipdən götürülmüş kadr idi. 2027-01-02: eyni səhv kadr şəkli ilə də olur."}
   fix: Yalnız MASTER şəklin yuxarı-sol pozası üz referansı oldu.
-  result: Sonrakı kliplərdə üz düzgündür.
+  result: "Sonrakı kliplərdə üz düzgündür. 2027-01-02: iki kadr şəkli master üzlə yenidən çəkildi, hər iki video ilk cəhddə düzgün üz verdi."
   status: PROVEN
   good_prompt: "the only correct face: exact features, skin tone, lively eyes and sweet smile"
   bad_prompt: null
@@ -755,9 +755,9 @@ problems:
   category: vehicles
   scope: general
   problem: "Motosiklet yolda sürətlə gedir, amma təkərin şüaları kadrda cəmi 5 dərəcə fırlanır, təkər yoldan yavaş görünür."
-  where: ["Tanış qiyməti, motosiklet"]
+  where: ["Tanış qiyməti, motosiklet", "Seymur maşın alır 1, klip 1L plan 2: təkərlər heç fırlanmırdı"]
   cause: {known: "likely", text: "Model şüaları aydın çəkir və fırlanmanı yolun sürətindən ayrı verir."}
-  fix: "Kadrlar motosikletə görə sabitləndi, təkərin içi 17 kadrın ortası ilə əvəz olundu: şüalar real sürətdəki kimi bulanıq oldu (pulsuz)."
+  fix: "Kadrlar motosikletə görə sabitləndi, təkərin içi 17 kadrın ortası ilə əvəz olundu: şüalar real sürətdəki kimi bulanıq oldu (pulsuz). 1L-də görünən təkər sahəsi ellips üzrə bulanıqlaşdırıldı."
   result: "Təkər yolun sürəti ilə uyğun görünür."
   status: UNPROVEN
   good_prompt: null
@@ -947,3 +947,18 @@ problems:
   rule: "Klip son hərəkətdən yarım saniyə uzun planlanır və sonu kəsilir."
   check: "Son 0,5 saniyə kadr-kadr baxılır."
   when: [multi_shot]
+
+- id: first-word-before-the-clip
+  category: audio
+  scope: general
+  problem: "Klip elə birinci kadrdan danışan ağızla başladı, yazıdakı cümlə isə klipdən 0,4 saniyə əvvələ düşürdü."
+  where: ["Seymur maşın alır 1"]
+  cause: {known: "likely", text: "Model yazıdakı ilk boşluğu gözləmir və danışığı tez başladır."}
+  fix: "Montajda birinci sözdən sonrakı pauza qısaldıldı, söz klipin ilk kadrına oturduldu (pulsuz)."
+  result: "İlk söz dodaqla birlikdə başlayır, qalan sözlər yerindədir."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Cümlənin 0,5 saniyə sonra planlanması kifayət etmədi: montajdan əvvəl hər klipin ilk sözünün klipin içində başladığı yoxlanır, başlamırsa cümlənin ilk pauzası qısaldılır."
+  check: "check hesabatında ilk cümlənin başlanğıcı mənfidirsə, montajda ayrıca yer verilir."
+  when: [speakers]
