@@ -18,12 +18,15 @@ Yoxlanan forması: `../memory/quality.yaml` (meyarlar) və `../memory/problems.y
 - Yalnız alınmayan klip təkrarlanır: klip başına ən çox bir dəfə, sorğu dəyişdirilərək, limit daxilində. Yaxşı kliplər saxlanılır.
 - İstehsal yalnız büdcə limiti və ya kritik problem olanda dayanır. Kredit qənaətinə görə keyfiyyət qurban verilmir.
 - Aylıq 300 AZN limitinə bütün xidmətlər daxildir. Hər ödənişli addımdan sonra xərc və qalıq yazılır.
+- Xırda vizual qüsura görə lazımsız təkrar generasiya edilmir (istifadəçi, 2027-01-02, D-93): pulsuz düzəlir və ya olduğu kimi qalır və istifadəçiyə yazılır.
 - Mövcud zəncirdən istifadə olunur (`python -m akif.episode`), yenidən qurulmur. Referans, açar və məlumat istifadəçidən ikinci dəfə istənmir.
 - YouTube-da avtomatik yayım yoxdur.
 
 ## 2. Personajlar (`characters.md`, `../references.yaml`)
 - Üz, bədən, geyim yalnız təsdiqlənmiş MASTER referanslardandır. Generasiya olunmuş və ya rədd edilmiş kliplərin kadrları referans olmur.
 - **Akif:** yeganə düzgün üz MASTER şəklin yuxarı-sol pozasıdır. Şirin, isti, bic təbəssümlü. Şişmiş, yorğun, qızarmış, yaşlı və ya qaşqabaqlı üz yoxdur. Eynək, qələm, saat yoxdur; boynunda nazik köhnə pambıq dəsmal var, şərf deyil. Adi, ciddi "usta" obrazına çevrilmir.
+- **Akifin komediyası (istifadəçi, 2027-01-02, D-93):** zarafatı ciddi sifətlə deyir, gülməli olan da budur. Gülüş və təbəssüm yalnız emosional olaraq uyğun məqamda olur, kartda saniyəsi ilə yazılır. Gözləri isti qalır, qaşqabaq yoxdur.
+- MASTER üz hər klipin əvvəlində, ortasında və sonunda ayrıca yoxlanılır (istifadəçi, 2027-01-02, D-93).
 - **Seymur:** 179 sm, çox arıq, buruq saç, böyük qulaqlar. Yağ ləkəsi **yalnız sol yanağında, bir dənə**; burnunda və ya başqa yerdə əlavə ləkə olmur (birinci seriyada təkrarlanan qüsur). Futbolka təmiz ağdır.
 - **Şupçelnik:** nadir görünür, hər seriyada məcburi deyil. Görünəndə təbii pişikdir, danışmır, süni miyoldama yoxdur.
 - Başlar referansdakı kimidir, bədən normal yetkin bədəndir. Üz danışanda və dönəndə dəyişmir.
@@ -31,11 +34,20 @@ Yoxlanan forması: `../memory/quality.yaml` (meyarlar) və `../memory/problems.y
 
 ## 3. Məkan və görüntü (`locations.md`, `style.md`)
 - Qaraj, həyət və çay küncü yalnız təsdiqlənmiş referanslardandır. Bir otağın bir versiyası olur.
+- Fondakı avtomobillər müxtəlif marka, model və rəngdədir, eyni maşın süni şəkildə təkrarlanmır (istifadəçi, 2027-01-02, D-93).
 - Neytral, bir az soyuq gün işığı; canlı, təbii rənglər. Narıncı/sepiya, solğun "qocamoca" ton yoxdur.
 - Fon dolu, yaşanmış, bulanıq və bir az canlıdır; boş və ya rəsm kimi deyil. Plastik dəri, yazı, loqo, su nişanı yoxdur.
 - İşıq, maşın, rekvizit və yerlər kadrdan kadra uyğundur. Sonra lazım olan hər şey ilk kadrdan görünür.
 
 ## 4. Ssenari (Creative Direction, Screenwriter Knowledge)
+**Yeni strategiya (istifadəçi, 2027-01-01, D-92). Aşağıdakı köhnə bəndlərlə ziddiyyət olanda bu üstündür:**
+- Yeni seriya təxminən **120-180 saniyədir**, hekayə tələb edərsə daha uzun. 16:9, tammetrajlı YouTube epizodu, Shorts deyil. Dialoq, emosiya, reaksiya və keçid müddət xatirinə kəsilmir.
+- Serial avtomobillər ətrafında Bakı məhəllə həyatıdır: küçə, qonşu ustalar, çayxana, Stalova, bazar, ailə, dostluq, pul, borc, Akifin motosikleti, Seymurun şəxsi həyatı. Hadisələr yalnız sexdə baş vermir.
+- Akif bic və fürsətcildir, xırda, yaradıcı fırıldaqlar qurur, bəzən öz oyununun qurbanı olur, amma sevilən insandır. Nə mənfi, nə ideal. Seymur eyni tip zarafatın mənbəyi deyil. Şupçelnik məcburi deyil.
+- Hook hekayənin içində yenidən qarşıya çıxır. Əsas hekayə həmin seriyada bitir, yan xətt davam edə bilər. Hər final kövrək olmur.
+- Çətin səhnə əvvəlcədən müəyyən edilir, lazım olsa ona proporsiya və kompozisiya referansı hazırlanır. Akif və Seymurun boy fərqi, maşın, mebel və alətlərin ölçüsü hər kadrda düzgündür.
+
+**Əvvəlki 90 saniyəlik standart** (təsdiqlənmiş 90 saniyəlik ssenarilər üçün qalır):
 - Seriya **90 saniyədir** (D-84): **84 saniyə hekayə** + hazır **6 saniyəlik** outro faylı. Outro kəsilmir və yenidən yaradılmır.
 - Məqsəd 90 saniyəyə daha çox söz yerləşdirmək deyil, 90 saniyəlik maraqlı komediya yaşatmaqdır. Hekayə süni dialoqla və lazımsız səhnə ilə uzadılmır; hadisə inkişaf edir, situasiyalar və gözlənilməz dönüşlər artır.
 - Mimikaya, baxışa, reaksiyaya və təbii pauzaya ayrıca vaxt verilir. Hər saniyədə danışıq olmur: bəzən Akifin baxışı replikadan gülməlidir. Dialoq tələsik oxunmur. Bələdçi: seriyada təxminən 60-105 söz.
@@ -70,6 +82,7 @@ Yoxlanan forması: `../memory/quality.yaml` (meyarlar) və `../memory/problems.y
 - Danışanın üzü kameraya baxır. Vacib reaksiya montajda qalan saniyələrin içindədir.
 - Hər personaj və əşya bir ID ilə klipdən-klipə izlənir; maşının sağı-solu sürücüyə görə yazılır, ekrana görə yox.
 - "Canlandırılmış şəkil" də, uçan, fırlanan və ya sürətli kamera da yoxdur. Kəskin zoom yoxdur, yaxınlaşma rəvandır.
+- Kamera təbii və müxtəlifdir: sabit kadr, yavaş yaxınlaşma, yandan izləmə və fokus keçidi bölüm boyu balanslaşdırılır, eyni hərəkət ardıcıl təkrarlanmır (istifadəçi, 2027-01-02, D-93).
 - Ümumi, orta və yaxın planlar mənalı keçidlə növbələşir. Akifin olduğu hər səhnədə aydın yaxın planı var.
 - Replikada deyilən və ya zarafatı daşıyan hərəkət replikadan **əvvəl 1-2 saniyə aydın görünür**; lazım olsa, ona ayrıca kadr verilir.
 
@@ -106,11 +119,12 @@ Yoxlanan forması: `../memory/quality.yaml` (meyarlar) və `../memory/problems.y
 ## 10. Göstərməzdən əvvəl yoxlama
 - [ ] Hər replikada dodaqlar səslə kadr-kadr tutuşdurulub; düzgün adam danışır.
 - [ ] Üzlər MASTER ilə başda, ortada, sonda eynidir; Seymurda bir ləkə var.
+- [ ] Akif zarafatı ciddi sifətlə deyir; fonda iki eyni maşın yoxdur; kamera hərəkətləri müxtəlifdir (D-93).
 - [ ] Türk tələffüzü, artıq söz, yad səs yoxdur; lüğətdəki sözlər düzgündür.
 - [ ] Kamera nə donur, nə qaçır; danışmayanlar canlıdır.
 - [ ] Rekvizit, geyim, maşın və işıq kadrlar arasında uyğundur.
 - [ ] Zarafatı daşıyan hərəkət səssiz də başa düşülür.
-- [ ] Hekayə 84 saniyə, seriya outro ilə 90 saniyədir, sonda sakit an var, outro toxunulmayıb.
+- [ ] Hekayənin müddəti təsdiqlənmiş ssenarinin müddətidir (D-92; köhnə ssenarilərdə 84 + 6 saniyə, D-84), sonda sakit an var, outro toxunulmayıb.
 - [ ] 16:9 tam keyfiyyətdə, üstəgəl telefon üçün yüngül nüsxə (10-12 MB-dan az).
 - [ ] Qüsurlar gizlədilmir, hər meyar ayrıca qiymətləndirilir. Xərc və qalıq yazılıb.
 

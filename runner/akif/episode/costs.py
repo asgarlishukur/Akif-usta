@@ -16,7 +16,7 @@ def table(plan, led, state: dict[str, str]) -> dict:
     before, spent = float(plan.d.get("credits_before", 0)), led.spent()
     out = {"planned": planned, "estimate": sum(plan.scene(c)["duration"] for c in made), "cap": led.cap, "spent": spent + before, "left": led.left(), "clips": rows,
            "wasted": sum(r["wasted"] for r in rows), "first_take_share": round(sum(r["first_take"] for r in rows) / len(rows), 2) if rows else None}
-    out["open_clips"] = [c for c in made if not led.takes(c)]
+    out["open_clips"] = [c for c in made if not any(o["clip"] == c and o["state"] != "FAILED" for o in led.ops)]          # a reserved clip is already in `spent`
     out["to_come"] = sum(plan.scene(c)["duration"] for c in out["open_clips"])
     return out
 

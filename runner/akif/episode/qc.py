@@ -104,7 +104,8 @@ def check(clip: str | Path, lines: list[dict], masters: dict, seconds: float, cf
         add("FAIL", "technical", f"unexpected file: {i}")
     fr = P.frames(clip)
     n, cut = len(fr), P.cuts(fr)
-    if P.repeats(fr) > cfg["repeats_max"]:
+    # A calm face before a planned fixed camera: the codec itself repeats up to five frames. Longer runs are a freeze.
+    if P.repeats(fr, 6 if fixed else 1) > cfg["repeats_max"]:
         add("FAIL", "technical", "frozen or repeated frames")
 
     voice = S.pcm(clip)

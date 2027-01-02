@@ -208,3 +208,60 @@ def test_a_line_laid_by_hand_wins_over_the_measured_place():
     p = type("P", (), {"d": {"edit": [shot]}})()
     says = timeline(p, {"A": {"seconds": 4, "lines": [line]}})["says"]
     assert [(s["at"], s["n"]) for s in says] == [(1.5, .8)]
+
+
+@ff
+def test_an_approved_line_cannot_get_lost_in_the_edit(plan, tmp_path):
+    """"Axirinci kimdi": the cut moved past the start of a line, the line fell out and every check stayed green."""
+    p, rep = Plan(plan), {"A": json.loads((tmp_path / "work/A-v1.json").read_text())}
+    p.d["edit"][2]["say"] = ["2"]
+    with pytest.raises(PlanError, match="nobody says"):
+        timeline(p, rep)
+    p.d["unsaid"] = ["1"]
+    assert len(timeline(p, rep)["says"]) == 2
+
+
+@ff
+def test_a_new_sound_does_not_render_the_picture_again(plan, tmp_path, monkeypatch):
+    from akif.episode import edit as E
+    p, rep, keep, out = Plan(plan), {"A": json.loads((tmp_path / "work/A-v1.json").read_text())}, tmp_path / "keep", tmp_path / "out"
+    keep.mkdir(), out.mkdir()
+    made = []
+    monkeypatch.setattr(E, "render", lambda plan, tl, reports, o, kinds: made.append(kinds) or {k: o / k for k in kinds})
+    tl = timeline(p, rep)
+    _, keys = E.pictures(p, tl, rep, out, keep, ("16x9",))
+    (keep / "picture.json").write_text(json.dumps(keys))
+    (keep / "t-16x9-story.mp4").write_bytes(b"film")
+    pics, _ = E.pictures(p, tl, rep, out, keep, ("16x9",))
+    assert len(made) == 1 and pics["16x9"].read_bytes() == b"film"
+    tl["shots"][0]["from"] += 1
+    E.pictures(p, tl, rep, out, keep, ("16x9",))
+    assert len(made) == 2
+
+
+def test_a_running_line_and_a_reserved_clip(plan, tmp_path):
+    from akif.episode import costs as C, plan as PL
+    d = yaml.safe_load(plan.read_text())
+    d["lines"] = {k: v | {"text": "Who is last?"} for k, v in d["lines"].items()}
+    d["clips"]["B"] = {"scene": "A.json", "lines": {"2": 1}}
+    plan.write_text(yaml.safe_dump(d))
+    assert Plan(plan).twins("B") == ["A"]
+    d["clips"]["B"]["repeats"] = ["A"]
+    plan.write_text(yaml.safe_dump(d) + "\n")
+    p = Plan(plan)
+    assert p.twins("B") == []
+    p.d["id"] = "changed"
+    assert PL.read(plan)["id"] == "t"                                          # the cached copy is never handed out itself
+
+    class Led:
+        cap, ops = 10, [{"clip": "B", "state": "RESERVED"}]
+        spent, left, takes = lambda s: 6, lambda s: 4, lambda s, c: []
+    assert "B" not in C.table(p, Led(), {})["open_clips"]
+
+
+def test_short_codec_repeats_are_no_freeze_in_a_fixed_shot():
+    from akif.episode import picture as P
+    a, b = np.zeros((40, 40, 3), np.uint8), np.full((40, 40, 3), 90, np.uint8)
+    short, frozen = [a, b] + [a] * 6, [b] + [a] * 12           # five equal frames, eleven equal frames
+    assert P.repeats(short) == 5 and P.repeats(short, 6) == 0
+    assert P.repeats(frozen) == 11 and P.repeats(frozen, 6) == 11

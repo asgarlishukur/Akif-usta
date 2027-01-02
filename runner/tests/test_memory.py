@@ -499,3 +499,13 @@ def test_a_new_session_is_led_to_the_memory():
     cmds = set(re.findall(r"akif\.episode (\w+)", guide + skill + (ROOT / "docs/EPISODE_PIPELINE.md").read_text()))
     code = (ROOT / "runner/akif/episode/__main__.py").read_text()
     assert all(f'"{c}"' in code for c in cmds), cmds
+
+
+def test_a_stamp_in_the_container_does_not_make_a_film_another_film(tmp_path):
+    def box(kind, body):
+        return (len(body) + 8).to_bytes(4, "big") + kind + body
+    a, b, c = tmp_path / "a.mp4", tmp_path / "b.mp4", tmp_path / "c.mp4"
+    a.write_bytes(box(b"ftyp", b"isom") + box(b"moov", b"index") + box(b"mdat", b"picture and sound"))
+    b.write_bytes(box(b"ftyp", b"isom") + box(b"uuid", b"origin stamp") + box(b"moov", b"index") + box(b"mdat", b"picture and sound"))
+    c.write_bytes(box(b"ftyp", b"isom") + box(b"moov", b"index") + box(b"mdat", b"picture and noise"))
+    assert R.file_sha(a) == R.file_sha(b) != R.file_sha(c)

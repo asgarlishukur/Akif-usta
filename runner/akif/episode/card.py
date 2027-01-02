@@ -17,7 +17,7 @@ import yaml
 
 HALF_VIEW = {24: 37, 28: 33, 35: 27, 50: 20, 85: 12}                          # degrees to each side, by lens (16:9)
 FIXED = ("call", "short", "ref", "kind", "words", "letters", "unseen", "known")                                      # what a thing is; everything else is its state
-STATE = {"person": ("at", "faces", "pose", "left", "right", "clothes"), "car": ("at", "faces", "height", "bonnet", "doors", "windows", "engine"), "prop": ()}
+STATE = {"person": ("at", "faces", "pose", "left", "right", "clothes"), "car": ("at", "faces", "height", "bonnet", "doors", "windows", "engine"), "bike": ("at", "faces", "engine"), "prop": ()}
 PLACED = ("at", "faces", "pose", "left", "right", "in", "rests_on")                 # may change in a time jump, the rest may not
 LIGHT = ("source", "from", "weather")
 CAMERA = ("at", "height", "aims", "lens", "focus", "background", "move", "speed")
@@ -31,6 +31,8 @@ FIXED_CAMERA = ("fixed", "standing still")                                     #
 PARTS = {"right_headlight": (2.3, .62), "left_headlight": (2.3, -.62), "right_wing": (1.9, .8), "left_wing": (1.9, -.8), "engine": (1.7, 0), "bonnet": (1.5, 0), "grille": (2.37, 0),
          "driver_door": (.1, -.87), "windscreen": (.7, 0), "boot": (-1.8, 0)}
 SIDED = {"right_headlight": "headlight", "left_headlight": "headlight", "right_wing": "front wing", "left_wing": "front wing"}
+VEHICLES = ("car", "bike")                                                    # a bike (motorcycle, with or without a sidecar) rolls and is seen like a car, without doors and bonnet
+BIKE_HALF = (1.15, .75)                                                        # old motorcycle with a sidecar, about 2.4 x 1.6 m
 CAR_HALF = (2.37, .87)                                                         # half length and half width of an ordinary car, metres
 SCREEN_SIDE = r"\b(?:headlights?|headlamps?|wings?|mirrors?)\b[^.]{0,40}\b(?:LEFT|RIGHT|left|right) of the picture|(?i:\b(?:left|right) (?:front )?(?:headlight|headlamp|wing|mirror)s?\b)"
 WORN = ("head", "neck", "shoulders")
@@ -64,7 +66,7 @@ def shape(card: dict, scene: dict, maps: dict) -> list[str]:
     out += [f"card.light.{k} is missing" for k in LIGHT if not card["light"].get(k)]
     for n, t in card["things"].items():
         if t.get("kind") not in STATE:
-            out.append(f"card.things.{n}.kind: person, car or prop")
+            out.append(f"card.things.{n}.kind: person, car, bike or prop")
             continue
         out += [f"card.things.{n}.{k} is missing" for k in ("call", *STATE[t["kind"]]) if t.get(k) in (None, "")]
         if t["kind"] == "prop" and sum(k in t for k in ("at", "rests_on", "in")) != 1:
@@ -233,7 +235,7 @@ def view(shot: dict, card: dict, place: dict) -> dict:
         p = point(n, card, st, place)
         if p and math.dist(p, cam) > 1e-6:
             out["angle"][n] = turn(d, minus(p, cam))
-        nose = point(st.get(f"{n}.faces"), card, st, place) if t["kind"] == "car" else None
+        nose = point(st.get(f"{n}.faces"), card, st, place) if t["kind"] in VEHICLES else None
         if nose and p:
             nose = minus(nose, p)
             k = turn(nose, minus(cam, p))                                    # where the camera is, seen from the driver's seat
@@ -354,7 +356,7 @@ def physics_lock(card: dict, place: dict, cfg: dict) -> list[str]:
                     out.append(f"beat {span}: {n} changes its height, card.physics needs an entry of the kind suspension")
                 if b["to"] - b["from"] < cfg["rise_min"]:
                     out.append(f"beat {span}: air suspension needs at least {cfg['rise_min']} s, this is a jump")
-            if things[n]["kind"] == "car" and f == "at" and not isinstance(v, str):
+            if things[n]["kind"] in VEHICLES and f == "at" and not isinstance(v, str):
                 p, q, nose = point(n, card, was, place), point(v, card, was, place), point(was.get(f"{n}.faces"), card, was, place)
                 if nose and p and q:
                     m, d = minus(q, p), minus(nose, p)
@@ -484,20 +486,24 @@ def world_lock(cards: dict[str, dict], clip: str, objects: dict | None, place: d
                 ka, kb = card["things"][a]["kind"], card["things"][b]["kind"]
                 if a < b and ka == kb == "person" and (d := math.dist(spot[a], spot[b]) * m) < .4:
                     out.append(f"at {t:g} s {a} and {b} stand {d:.1f} m apart, inside each other")
-                if a < b and ka == kb == "car" and (d := math.dist(spot[a], spot[b]) * m) < 2 * CAR_HALF[1]:
+                if a < b and ka in VEHICLES and kb in VEHICLES and (d := math.dist(spot[a], spot[b]) * m) < half_size(card, a)[1] + half_size(card, b)[1]:
                     out.append(f"at {t:g} s the cars {a} and {b} are {d:.1f} m apart, inside each other")
-                if ka == "person" and kb == "car" and inside(spot[a], b, card, st, place, .05):
+                if ka == "person" and kb in VEHICLES and inside(spot[a], b, card, st, place, .05):
                     out.append(f"at {t:g} s {a} stands inside {b}")
     st = start(card)
     for i, s in enumerate(card["shots"], 1):
         for k in ("at", "to"):
             c = point(s["camera"].get(k), card, st, place) if s["camera"].get(k) else None
             for n, x in card["things"].items():
-                if c and x["kind"] == "car" and inside(c, n, card, st, place, .1):
+                if c and x["kind"] in VEHICLES and inside(c, n, card, st, place, .1):
                     out.append(f"shot {i}: the camera stands inside {n}")
                 if c and x["kind"] == "person" and (p := point(n, card, at_second(card, s["from"] if k == "at" else s["to"]), place)) and math.dist(c, p) * m < .35:
                     out.append(f"shot {i}: the camera stands where {n} stands")
     return list(dict.fromkeys(out))
+
+
+def half_size(card: dict, n: str) -> tuple[float, float]:
+    return BIKE_HALF if card["things"][n]["kind"] == "bike" else CAR_HALF
 
 
 def inside(p, car: str, card: dict, st: dict, place: dict, slack: float) -> bool:
@@ -506,7 +512,8 @@ def inside(p, car: str, card: dict, st: dict, place: dict, slack: float) -> bool
         return False
     d, q, m = minus(nose, c), minus(p, c), place.get("metres", 1)
     u = (d[0] / math.hypot(*d), d[1] / math.hypot(*d))
-    return abs(q[0] * u[0] + q[1] * u[1]) * m < CAR_HALF[0] - slack and abs(cross(u, q)) * m < CAR_HALF[1] - slack
+    l, w = half_size(card, car)
+    return abs(q[0] * u[0] + q[1] * u[1]) * m < l - slack and abs(cross(u, q)) * m < w - slack
 
 
 def edit_lock(card: dict, cuts: list[tuple[float, float]] | None, seconds: float) -> list[str]:
@@ -627,7 +634,7 @@ def fill(card: dict, text) -> str:
 
 def name(card: dict, x: str) -> str:
     if x in card.get("_said", {}):
-        return f"{card['_said'][x]}" + (f" of {name(card, x.split('.')[0])}" if sum(t["kind"] == "car" for t in card["things"].values()) > 1 else "")
+        return f"{card['_said'][x]}" + (f" of {name(card, x.split('.')[0])}" if sum(t["kind"] in VEHICLES for t in card["things"].values()) > 1 else "")
     n, _, part = str(x).partition(".")
     t = card["things"].get(n, {})
     c = t.get("short") or t.get("call") or str(x).replace("_", " ")
@@ -692,6 +699,8 @@ def prompt(card: dict, scene: dict, lines: list[dict], place: dict) -> str:
             held.add(n)
     full = card
     card = card | {"things": {n: t for n, t in card["things"].items() if n not in away | held}, "_said": screen(card, place, card["shots"][0])}
+    if card.get("brief"):
+        return brief(card, scene, lines)
     if len(card["shots"]) == 1:
         return one_shot(card, full, scene, lines, place)
     L, T = card["light"], card["things"]
@@ -743,6 +752,30 @@ def prompt(card: dict, scene: dict, lines: list[dict], place: dict) -> str:
     return "\n".join([*p, *[f"- {fill(card, x)}" for x in card.get("never", [])]])
 
 
+def brief(card: dict, scene: dict, lines: list[dict]) -> str:
+    """The short scene text (audit of 2027-01-01): the pictures of the shots carry looks, sizes and places, the words only say what happens.
+    `brief` = who is who and where, one or two sentences. Everything else of the card is still checked, but not sent."""
+    T = card["things"]
+    p = [f"A {scene['duration']:g}-second scene of one animated comedy film, 16:9, {card['setting']}, {card['light']['source']}. {fill(card, card['brief'])}", ""]
+    for i, s in enumerate(card["shots"], 1):
+        c = s["camera"]
+        cut = "" if i == 1 and not scene.get("extends") else "hard cut, "
+        move = "the camera rests on one spot" if c["move"] in FIXED_CAMERA else f"the camera {c['speed']} {c['move']}"
+        does = " ".join(f"{b['from']:g}-{b['to']:g} s: {cap(fill(card, b['does']).rstrip('.'))}." for b in card["beats"] if s["from"] - .05 <= b["from"] < s["to"] - .05)
+        who = ", ".join(f"{name(card, n)} on the {k.upper()}" for k in ("left", "right") for n in listed(s.get(k)) if T.get(n, {}).get("kind") == "person")
+        p.append(f"SHOT {i} ({s['from']:g}-{s['to']:g} s), {cut}{s['size']}, {move}{', ' + who if who else ''}. {does}")
+    p.append("")
+    for l in lines:
+        n = card["lines"][l["id"]]
+        p.append(f"{l['at']:g}-{n['to']} s, {name(card, l['who'])} in Azerbaijani, {n['feeling']}: \"{l['text']}\"")
+    if lines:
+        p.append("Copy the audio from @Audio1 as is. Lip movements match these words precisely and stop when each line ends. Only the speaker moves his lips, everyone else keeps his mouth closed and listens.")
+    else:
+        p.append("Nobody speaks, mouths closed.")
+    p.append("No music, no captions.")
+    return "\n".join([*p, *[fill(card, x) for x in card.get("never", [])]])
+
+
 def one_shot(card: dict, full: dict, scene: dict, lines: list[dict], place: dict) -> str:
     """The short form for one continuous shot (D-89): every fact once, in the words of this picture. The rest stays in the card."""
     T, L, s, st = card["things"], card["light"], card["shots"][0], start(card)
@@ -769,16 +802,24 @@ def one_shot(card: dict, full: dict, scene: dict, lines: list[dict], place: dict
                     bits.append("seen from the front" if g["nose"] and "towards us" in g["nose"] else f"seen from the {g['side']}" if g["nose"] is None else f"we see its {g['side']}, its nose points {g['nose']}")
             p.append(f"{'Coming in later from the ' + w.split()[-1] if n in late else w}: {T[n]['call']}" + (", " + ", ".join(bits) if bits else "") + ".")
     for n, t in T.items():                                                     # what lies on something, and a car nobody named
-        if t["kind"] == "car" and n not in [x for k in ("left", "centre", "right") for x in listed(s.get(k))] and abs(v["angle"].get(n, 180)) <= HALF_VIEW[c["lens"]] + 8:
-            p.append(f"{cap(t['call'])}: {', '.join(looks(card, st, n))}.")
+        if t["kind"] in VEHICLES and n not in [x for k in ("left", "centre", "right") for x in listed(s.get(k))] and abs(v["angle"].get(n, 180)) <= HALF_VIEW[c["lens"]] + 8:
+            p.append(f"{cap(t['call'])}: {', '.join(looks(card, st, n)) or 'standing there'}.")
         if t["kind"] == "prop" and n not in listed(s.get("centre")) and (st.get(f"{n}.rests_on") or st.get(f"{n}.at")) and not t.get("letters"):
             on = st.get(f"{n}.rests_on")
+            if on in place["landmarks"]:
+                p.append(f"{cap(t['call'])} is at {place['landmarks'][on]['call']}.")
+                continue
             p.append(f"{cap(t['call'])}{' is there' if not on else ''}{' lies on the ' + name(card, on) if on and on.split('.')[-1] not in SIDED else ' is on the ' + name(card, on) if on else ''}" + (f", {', '.join(looks(card, st, n))}" if looks(card, st, n) else "") + ".")
     if b := listed(s.get("behind")):
         p.append(f"In the background: {', '.join(place['landmarks'][x]['call'] for x in b)}.")
-    p.append({0: "No people, no hands in the picture.", 1: "He is alone, nobody else is in the picture."}.get(len(cast), f"Only these {COUNT.get(len(cast), len(cast))} people."))
+    if card.get("hands"):                                                      # a close-up of somebody's hands: said in words, without the people's names
+        p.append(card["hands"])
+    elif card.get("crowd"):                                                      # extras of a queue or a market: they belong to the place, not to the cast
+        p.append(f"{'Main people: only the ' + str(COUNT.get(len(cast), 'one')) + ' named above. ' if cast else ''}Extras, only in the background, softly blurred: {card['crowd'].rstrip('.')}. They keep their mouths closed.")
+    else:
+        p.append({0: "No people, no hands in the picture.", 1: "He is alone, nobody else is in the picture."}.get(len(cast), f"Only these {COUNT.get(len(cast), len(cast))} people."))
     moves = [f"{cap(name(card, m['thing']))} moves towards the {m['to']} of the picture." for m in v["moves"] if m["to"] and m["thing"] in T]
-    p = [fill(card, x) for x in p]
+    p, moves = [fill(card, x) for x in p], list(dict.fromkeys(moves))
     p += ["", "WHAT HAPPENS"] + [f"{b['from']:g}-{b['to']:g} s: {cap(fill(card, b['does']).rstrip('.'))}." for b in card["beats"]] + moves
     if ph := physics_words(card):
         p += ["", " ".join(ph)]
@@ -822,11 +863,13 @@ def physics_words(card: dict) -> list[str]:
         if q.get("how"):
             out.append(f"{cap(c)}: {q['how'].rstrip('.')}.")
     for n, t in T.items():
-        if t["kind"] == "car" and any(k == f"{n}.at" for b in card["beats"] for k in b.get("set", {})):
+        if t["kind"] in VEHICLES and any(k == f"{n}.at" for b in card["beats"] for k in b.get("set", {})):
             out.append(f"The wheels of {name(card, n)} stay on the ground and turn in the direction it rolls, at the same speed.")
         on = t.get("rests_on")
         if t["kind"] == "prop" and on and not t.get("letters") and not any(k.startswith(n + ".") and k.endswith((".at", ".rests_on", ".in")) for b in card["beats"] for k in b.get("set", {})):
             base, _, part = str(on).partition(".")
+            if base not in T:                                                  # it stands at a landmark, said above
+                continue
             where = card["_said"][on].split(" on the ")[0] if on in card.get("_said", {}) else part.replace("_", " ") or "surface"
             out.append(f"{cap(name(card, n))} stays on the same spot of the {where}" + (" and moves only together with it, at the same speed; it never slides or floats." if base in moved else " and does not move."))
     if any(t["kind"] != "person" for t in T.values()):                       # said once, last
@@ -851,7 +894,7 @@ def sketch(card: dict, place: dict, out: Path) -> None:
     st = start(card)
     for n, t in card["things"].items():
         if p := point(n, card, st, place):
-            col = {"person": (40, 40, 220), "car": (30, 30, 30), "prop": (0, 140, 230)}[t["kind"]]
+            col = {"person": (40, 40, 220), "car": (30, 30, 30), "bike": (90, 60, 30), "prop": (0, 140, 230)}[t["kind"]]
             cv2.circle(img, xy(p), 11 if t["kind"] == "car" else 7, col, -1)
             f = point(st.get(f"{n}.faces"), card, st, place)
             if f and math.dist(f, p) > 1e-6:

@@ -30,6 +30,7 @@ tags:
   doorway: "door frame|doorway|open door|driver's door"
   crowd: "\\bpass(?:es|ing)? (?:by|in front)|glid\\w+ past|slides past"
   laugh: "\\blaugh|\\bchuckl|\\bgiggl"
+  drink: "\\b(?:sips?|drinks?|tea)\\b"
   cat: "\\b(?:tom)?cat\\b"
   smudge: "\\bsmudge\\b"
   close: "close-up"
@@ -326,14 +327,14 @@ problems:
   category: characters
   scope: general
   problem: Akifin üzü şişmiş, qızarmış və yaşlı çıxdı.
-  where: ["Outro v4"]
-  cause: {known: "yes", text: "Üz referansı generasiya olunmuş klipdən götürülmüş kadr idi."}
+  where: ["Outro v4", "Seymur maşın alır 1, klip 1B plan 2 və 1D plan 2: kadr şəklində Akif foto kimi real idi, video onu təkrarladı"]
+  cause: {known: "yes", text: "Üz referansı generasiya olunmuş klipdən götürülmüş kadr idi. 2027-01-02: eyni səhv kadr şəkli ilə də olur."}
   fix: Yalnız MASTER şəklin yuxarı-sol pozası üz referansı oldu.
-  result: Sonrakı kliplərdə üz düzgündür.
+  result: "Sonrakı kliplərdə üz düzgündür. 2027-01-02: iki kadr şəkli master üzlə yenidən çəkildi, hər iki video ilk cəhddə düzgün üz verdi."
   status: PROVEN
   good_prompt: "the only correct face: exact features, skin tone, lively eyes and sweet smile"
   bad_prompt: null
-  rule: Üz referansı yalnız təsdiqlənmiş MASTER şəkildəndir. Generasiya olunmuş klipin kadrı üz referansı olmur.
+  rule: Üz referansı yalnız təsdiqlənmiş MASTER şəkildəndir. Generasiya olunmuş klipin kadrı üz referansı olmur. Hər kadr şəkli videodan əvvəl master üzlə yan-yana baxılır, foto kimi real üz olan şəkil göndərilmir.
   check: Reyestrdən kənar və təsdiqlənməmiş referansı sorğu qurucusu bloklayır.
   when: [always]
 
@@ -395,15 +396,15 @@ problems:
   category: characters
   scope: series
   problem: Akif adi, ciddi usta kimi çıxdı, şirinliyi itdi.
-  where: ["Çirkli pompa v1"]
-  cause: {known: "yes", text: "«Completely serious», «dry» kimi sözlər."}
+  where: ["Çirkli pompa v1", "Original yürüş (Bölüm 5) 0:53-0:56: əks tərəf, Akif öz zarafatına həddindən artıq gülümsəyirdi"]
+  cause: {known: "yes", text: "«Completely serious», «dry» kimi sözlər. 2027-01-02: əks səhvin ehtimal olunan səbəbi hər prompta özü əlavə olunan «with a small real smile» cümləsidir; cümlə dəyişdirildi, nəticəsi hələ sınanmayıb."}
   fix: Mehriban, bic, isti təbiəti yazıldı; sakit üz referansı verildi.
   result: v2-də Akif təsdiqləndi.
   status: PROVEN
   good_prompt: "warm, a little sly, like a man who has seen everything and still likes people"
   bad_prompt: "completely serious, dry"
-  rule: Akif həmişə isti və bicdir. Onu tamamilə ciddi, quru və ya qaşqabaqlı edən söz yazılmır.
-  check: Preflight bu sözləri bloklayır.
+  rule: "Akifin gözləri həmişə isti və bicdir, zarafatı isə ciddi, sakit sifətlə deyir (istifadəçi, 2027-01-02, D-93). Təbəssüm kartda yalnız duyğunun tələb etdiyi an üçün, saniyəsi ilə yazılır. Onu quru və ya qaşqabaqlı edən söz yazılmır."
+  check: "Preflight bu sözləri bloklayır. Vərəqdə `straight-face` meyarı: zarafat deyiləndə ağız sakitdir."
   when: [AKIF_USTA]
   forbid: ["the mechanic(?!'s ear)[^.\\n]{0,60}(?:completely serious|\\bdry(?:ly)?\\b(?! hands)|\\bstern\\b|\\bgrumpy\\b)"]
 
@@ -429,15 +430,15 @@ problems:
   category: characters
   scope: general
   problem: Pişik kadrda qəfil peyda oldu, miyoldaması və ağzı süni idi.
-  where: ["Outro v3"]
+  where: ["Outro v3", "Seymur maşın alır 2"]
   cause: {known: "yes", text: "Sonra lazım olan personaj ilk kadrda yox idi."}
-  fix: Pişik ilk kadrdan Akifin qucağında oldu.
+  fix: "Pişik ilk kadrdan Akifin qucağında oldu. Uzun planın ortasında arxa planda peyda olan maşın isə silinmədi (silmək ləkə saldı), planın əvvəlindən arxaya qoyuldu, pulsuz."
   result: Təsdiqlənmiş outro.
   status: PROVEN
   good_prompt: "the cat lies in his arms from the first frame"
   bad_prompt: "then the cat appears on the bench"
   rule: Sonra lazım olan hər personaj və əşya ilk kadrdan görünür və ya kadra fiziki yolla girir.
-  check: Preflight «appears» sözünü bloklayır, pişik səhnəsində sual verir.
+  check: "Preflight «appears» sözünü bloklayır, pişik səhnəsində sual verir. Hər planın ilk və son kadrında arxa plan yan-yana baxılır."
   when: [always]
   forbid: ["\\b(?:suddenly |then )?(?:the |a )?(?:cat|man|person|car|cake|phone) appears\\b"]
 
@@ -453,7 +454,7 @@ problems:
   status: PROVEN
   good_prompt: "medium close-up, the camera moving slowly in"
   bad_prompt: "the camera is completely locked, start from the exact composition of the image"
-  rule: Hər kadrda kameranın nə etdiyi və səbəbi yazılır. Sabit kamera olar (D-89), onda insanların canlı hərəkəti yazılır; hazır şəkildən başlayan donmuş kadr olmaz.
+  rule: "Hər kadrda kameranın nə etdiyi və səbəbi yazılır. Bölüm üzrə sabit kadr, yavaş yaxınlaşma, yandan izləmə və fokus keçidi balanslaşdırılır, eyni hərəkət ardıcıl təkrarlanmır (istifadəçi, 2027-01-02, D-93). Sabit kamera olar (D-89), onda insanların canlı hərəkəti yazılır; hazır şəkildən başlayan donmuş kadr olmaz."
   check: Preflight hər kadrda «camera» sözünü axtarır; `check` kameranın yolunu ölçür.
   when: [always]
   require:
@@ -629,3 +630,380 @@ problems:
   rule: Hər iş dövrü, pulsuz düzəliş də daxil, `start` ilə başlayır və `deliver` ilə bitir.
   check: Kod özü başladır.
   when: [retake]
+
+- id: too-much-speech-in-one-clip
+  category: dialogue
+  scope: general
+  problem: "10 saniyəlik klipdə iki nəfər üç replika deyirdi, model sözlərin çoxunu öz mətni ilə əvəz etdi (tanınma 14-38 %)."
+  where: ["Axırıncı kimdi?"]
+  cause: {known: "likely", text: "Bir klipdə 8 saniyə danışıq və iki danışan."}
+  fix: "Klip ikiyə bölündü: uzun tapşırıq bir üzlə, iki qısa replika ayrıca."
+  result: "Yeni kliplərdə sözlərin 93-96 %-i tanındı."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Uzun replika tək üzlə ayrıca klipdir. İki danışanlı klipdə yalnız qısa replikalar olur, danışıq klipin yarısından çoxunu tutmur."
+  check: "Maşın: speech; preflight-də danışıq uzunluğu."
+  when: [speakers]
+
+- id: driver-side-comes-from-camera
+  category: vehicles
+  scope: general
+  problem: "Avtomobil sağ sükanlı çıxdı."
+  where: ["Axırıncı kimdi?"]
+  cause: {known: "yes", text: "Kamera maşının sağ tərəfində idi, sürücünün pəncərəsi isə bizə yaxın istənmişdi."}
+  fix: "Kamera o biri tərəfə keçdi, maşının burnu kadrın sol tərəfinə baxır."
+  result: "İkinci çəkilişdə sükan solda idi."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Sürücü bizə yaxın pəncərədədirsə, maşının burnu kadrda sola baxmalıdır. Kart yazılanda kameranın hansı tərəfdə durduğu yoxlanır."
+  check: "Gözlə: side; 4 saylı klip kimi referanssız maşınlarda da."
+  when: [vehicle_interior]
+
+- id: line-lost-after-a-moved-cut
+  category: process
+  scope: general
+  problem: "Klipin başı 0,05 saniyə qısaldılanda siyahıçının təsdiqlənmiş repliyi montajdan səssizcə düşdü, bütün yoxlamalar yaşıl qaldı."
+  where: ["Axırıncı kimdi?"]
+  cause: {known: "yes", text: "Montaj siyahısı yalnız kəsimdən sonra başlayan replikaları götürürdü, yoxlama isə yalnız siyahıdakıları axtarırdı."}
+  fix: "Replika qaytarıldı, kod indi itmiş təsdiqli repliyi bloklayır."
+  result: "Hazır faylda replika tapıldı, test əlavə olundu."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Kəsim dəyişəndən sonra hər klipin bütün təsdiqli replikaları hazır videoda axtarılır."
+  check: "Kod bloklayır (`unsaid`)."
+  when: [always]
+
+- id: silent-clip-noise-as-loud-as-speech
+  category: process
+  scope: general
+  problem: "Səssiz kadrlarda klipin öz fon səsi danışıq qədər uca idi."
+  where: ["Axırıncı kimdi?"]
+  cause: {known: "yes", text: "Sakit klipin səsi 12-14 dB qaldırılmışdı, hazır faylın səviyyəsi kadr-kadr ölçülməmişdi."}
+  fix: "Fon 13-15 dB endirildi, həyət havası bir az qaldırıldı."
+  result: "Danışıq təxminən -16 dB, sakit kadrlar -28...-39 dB."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Montajdan sonra hər kadrın səs səviyyəsi yarım saniyə addımla ölçülür. Danışıqsız fon danışıqdan ən azı 10 dB zəifdir, mühərrik və musiqi istisnadır."
+  check: "Səviyyə cədvəli."
+  when: [always]
+
+- id: standing-thing-not-named
+  category: process
+  scope: general
+  problem: "Eyni yerin qonşu kadrlarında motosiklet, çörək və qutu gah var, gah yox, gah başqadır."
+  where: ["Axırıncı kimdi?"]
+  cause: {known: "likely", text: "Hər klipin kartı bütün iri əşyaları adla saymırdı."}
+  fix: "Kadrlar pulsuz yaxınlaşdırıldı: səhv əşya çərçivədən kənarda qaldı."
+  result: "Motosiklet, çörək və qutu ziddiyyəti artıq görünmür."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Bir yerdə duran bütün iri əşyalar həmin yerin hər kartında adla və yeri ilə yazılır."
+  check: "Gözlə: neighbour."
+  when: [always]
+
+- id: line-end-cut-by-service-times
+  category: audio
+  scope: general
+  problem: "Replikanın son səsi kəsilmişdi («gəlməyəcək» sözünün sonu), əvvəlinə isə əvvəlki replikanın quyruğu düşmüşdü."
+  where: ["Tanış qiyməti, pilot"]
+  cause: {known: "yes", text: "Səs xidmətinin verdiyi parça vaxtları həqiqi səsdən 0,3 saniyəyə qədər erkəndir, kəsim isə yalnız onlara əsaslanırdı."}
+  fix: "Parçaların başı və sonu spektrdən oxunub əl ilə yazıldı, replikalar yenidən kəsildi (pulsuz)."
+  result: "Hazır filmdə bütün sözlər tam oxunur, replikalar dodaqla 105 ms içindədir."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Bir neçə replikalı səs faylı kəsiləndə hər parçanın başı və sonu spektrdə və ya səs səviyyəsində yoxlanır, xidmətin vaxtlarına güvənilmir."
+  check: "Hazır replikanı hərf oxuyucusu ilə oxumaq: son söz tam olmalıdır."
+  when: [two_speakers]
+
+- id: prop-width-differs-between-views
+  category: process
+  scope: general
+  problem: "Lövhə son kadrda birinci kadrdakından təxminən beşdə bir enlidir, süpürgənin başı və rəngi də fərqli idi."
+  where: ["Tanış qiyməti, pilot"]
+  cause: {known: "likely", text: "Son kadrın baxış şəklində lövhə artıq enli idi, kart isə ölçünü yazmırdı."}
+  fix: "Süpürgə rənglənib başı 10 % yaxınlaşdırma ilə kadrdan çıxarıldı; lövhənin eni qaldı və istifadəçiyə deyildi."
+  result: "Süpürgə bütün kadrlarda eynidir, lövhənin fərqi qalır."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Bir səhnənin bütün baxış şəkillərində hər əşyanın eni, hündürlüyü, rəngi və başı birinci şəkillə ölçülüb tutuşdurulur, sonra video sifariş edilir."
+  check: "Şəkillərdə en/hündürlük nisbəti."
+  when: [multi_shot]
+
+- id: own-review-missed-height-hand-and-loose-prop
+  category: process
+  scope: general
+  problem: "Öz yoxlamamız üç qüsuru buraxdı: əldən kənarda dayanan süpürgə sapı, kəsimdə əlin yerinin sıçraması, son kadrda boy fərqinin artması."
+  where: ["Tanış qiyməti, pilot"]
+  cause: {known: "likely", text: "Vərəqi klipi düzəldən sessiya doldurdu, boy və əllər iki kadr yan-yana qoyulub ölçülmədi."}
+  fix: "Sap həmin planın başqa kadrlarında görünən divarla əvəz olundu, kəsimin arasına qısa reaksiya planı qoyuldu, Seymur otağı ilə birlikdə qapı dirəyinin arxasında aşağı salındı (pulsuz)."
+  result: "Başqa sessiyanın təkrar yoxlaması keçdi, boy fərqi təxminən 33 sm-dən 23 sm-ə endi."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Hər kəsimdə iki qonşu kadr yan-yana qoyulur: boy maketlə ölçülür, əllərin yeri və kimin nəyi tutduğu yazılır. İki nəfərlik kadrda ayaqlar görünür. Hazır parçaya onu düzəltməyən sessiya baxır."
+  check: "Kəsim şəkilləri və maket."
+  when: [two_people]
+
+- id: wheels-slower-than-road
+  category: vehicles
+  scope: general
+  problem: "Motosiklet yolda sürətlə gedir, amma təkərin şüaları kadrda cəmi 5 dərəcə fırlanır, təkər yoldan yavaş görünür."
+  where: ["Tanış qiyməti, motosiklet", "Seymur maşın alır 1, klip 1L plan 2: təkərlər heç fırlanmırdı"]
+  cause: {known: "likely", text: "Model şüaları aydın çəkir və fırlanmanı yolun sürətindən ayrı verir."}
+  fix: "Kadrlar motosikletə görə sabitləndi, təkərin içi 17 kadrın ortası ilə əvəz olundu: şüalar real sürətdəki kimi bulanıq oldu (pulsuz). 1L-də görünən təkər sahəsi ellips üzrə bulanıqlaşdırıldı."
+  result: "Təkər yolun sürəti ilə uyğun görünür."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Gedən maşının hər klipində təkərin fırlanması yolun axma sürəti ilə ölçülüb tutuşdurulur. Uyğun deyilsə, şüalar montajda bulanıqlaşdırılır, yenidən çəkilmir."
+  check: "Təkərin kadrlararası bucağı və səki daşının kadrlararası yerdəyişməsi."
+  when: [vehicle_moves]
+
+- id: retouched-patch-comes-alive
+  category: process
+  scope: general
+  problem: "Baxış şəklində artıq diz qara ləkə ilə örtülmüşdü, video modeli həmin ləkəni yarımşəffaf dizə çevirdi."
+  where: ["Tanış qiyməti, motosiklet"]
+  cause: {known: "likely", text: "Ləkənin nə olduğu bilinmirdi, model onu özü izah etdi."}
+  fix: "Həmin yerə arxa təkərin qanadı çəkildi və motosikletlə birlikdə hərəkət etdirildi (pulsuz)."
+  result: "Lyulkanın kənarından heç nə çıxmır."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Baxış şəklindən silinən hissənin yerinə orada həqiqətən olan əşya çəkilir, formasız ləkə qalmır."
+  check: "Silinən yer 4 dəfə böyüdülüb baxılır."
+  when: [multi_shot]
+
+- id: background-did-not-grow-in-the-closer-shot
+  category: camera
+  scope: general
+  problem: "Yaxın planda insanlar böyüyür, arxa fon isə geniş plandakı ölçüdə qalır: kəsim yaxınlaşdırma kimi yox, kəsib yapışdırma kimi görünür."
+  where: ["Tanış qiyməti, qucaqlaşma"]
+  cause: {known: "likely", text: "Yaxın planın baxış şəkli geniş planın fonu üstündə qurulmuşdu, kameranın yeri maketdən götürülməmişdi."}
+  fix: "Hər planın öz baxış şəkli maketdəki kameradan hazırlandı, fon həmin kamera ilə böyüdü."
+  result: "Qalan 22 klip ilk çəkilişdən alındı, kəsimlərdə miqyas sıçrayışı görünmür."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Hər planın baxış şəkli maketdə öz kamerası olan ayrıca şəkildir. Geniş planın fonu yaxın planda təkrar işlədilmir."
+  check: "Kəsimin iki kadrında eyni əşyanın ölçüsü maketlə tutuşdurulur."
+  when: [multi_shot]
+
+- id: written-things-are-made-in-the-edit
+  category: process
+  scope: general
+  problem: "Lövhə, dəftər, qəbz və telefon ekranındakı yazı generasiyada təhrif olunur."
+  where: ["Tanış qiyməti, lövhə, dəftər, qəbz, telefon"]
+  cause: {known: "likely", text: "Video modeli kiçik Azərbaycan hərflərini sabit saxlamır."}
+  fix: "Kartda əşya boş istənildi, yazı montajda künclərə görə çəkildi, üstündən keçən əl öndə qaldı (pulsuz)."
+  result: "Yazı bütün kadrlarda eynidir və oxunur."
+  status: PROVEN
+  good_prompt: "the sheet of cardboard is blank in the picture"
+  bad_prompt: null
+  rule: "Oxunmalı olan hər yazı kadrda boş çəkilir və montajda qoyulur. Oxunması vacibdirsə, ayrıca detal kadrı planlaşdırılır."
+  check: "Yazı kadr-kadr baxılır: əl, qol yazının önündədir."
+  when: [multi_shot]
+
+- id: long-dialogue-in-one-angle
+  category: story
+  scope: general
+  problem: "Mağaza dialoqu eyni iki plana qayıdırdı və monoton göründü."
+  where: ["Tanış qiyməti, mağaza"]
+  cause: {known: "likely", text: "Montajda yalnız danışan göstərilirdi, dinləyənin üzü və vacib əşya yox idi."}
+  fix: "Etiketin yaxın planı, Akifin sönən təbəssümü və bir-bir gələn mesajlar qoyuldu (pulsuz)."
+  result: "Planlar növbələşir, istifadəçi 2-ci versiyanı təsdiqlədi."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Eyni plana qayıtmazdan əvvəl sözü dinləyənin reaksiyası və ya hekayə üçün vacib əşya göstərilir."
+  check: "Dialoq səhnəsinin bütün planları bir vərəqdə yan-yana baxılır."
+  when: [two_speakers+multi_shot]
+
+- id: silent-standing-person-has-nothing-to-do
+  category: acting
+  scope: general
+  problem: "Danışmayan aşpaz ümumi planlarda əlləri yanında dayanır, yalnız başı tərpənir."
+  where: ["Tanış qiyməti, yeməkxana"]
+  cause: {known: "likely", text: "Kartda ona heç bir iş yazılmamışdı."}
+  fix: "Donuq plan çıxarıldı, replikanın əvvəli və sonu dinləyənin üzündə verildi (pulsuz)."
+  result: "Donuqluq azaldı, tam getmədi. İstifadəçi versiyanı belə təsdiqlədi."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Kadrda ayaq üstə duran hər susan personaja kartda kiçik, səbəbli iş yazılır (dəsmal, qələm, kağız)."
+  check: "Hər klipdə susanların hərəkəti yarım saniyədən bir ölçülür."
+  when: [silent+multi_shot]
+
+- id: face-insert-hides-the-walk
+  category: continuity
+  scope: general
+  problem: "Personaj bir masadan digərinə keçəndə araya üz planı salınmışdı, keçid süni göründü."
+  where: ["Tanış qiyməti, yeməkxana"]
+  cause: {known: "likely", text: "Hərəkətin ortası tamaşaçıdan gizlədilirdi."}
+  fix: "Qalxma və kadrdan çıxma saxlanıldı, ümumi plan onu eyni istiqamətdə çatanda tutdu (pulsuz)."
+  result: "Keçid bütöv görünür, kənar yoxlama PASS, istifadəçi təsdiqlədi."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Yer dəyişən personajın qalxması və çıxması göstərilir, növbəti plan onu eyni istiqamətdə çatanda tutur."
+  check: "Keçid 0,1 saniyədən bir kadrlarla baxılır."
+  when: [silent+multi_shot]
+
+- id: silent-rooms-and-swaying-inserts
+  category: audio
+  scope: general
+  problem: "Bəzi kliplərin öz səsi yox idi, yaxın planlara isə süni yırğalanma əlavə edilmişdi."
+  where: ["Tanış qiyməti, bütün video"]
+  cause: {known: "yes", text: "Klipin boş səsi yerində qalmışdı; yırğalanmanı montaj özü əlavə etmişdi."}
+  fix: "Hər məkana fasiləsiz fon, addım, stul və qab səsləri qoyuldu, yırğalanma götürüldü (pulsuz)."
+  result: "Fon fasiləsizdir, dialoqdan ən azı 10 dB aşağıdır. İstifadəçi versiyanı təsdiqlədi."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Hər məkanın fasiləsiz səs fonu və əşya səsləri olur. Yaxın planlara süni hərəkət əlavə edilmir."
+  check: "Hər planda sakit anların səsi ölçülür, kamera hərəkəti ayrıca yoxlanır."
+  when: [silent+multi_shot]
+
+# ---------- «Seymur maşın alır» 1, istifadəçinin 2027-01-02 qeydləri ----------
+
+- id: measuring-tool-stays-on-one-panel
+  category: direction
+  scope: general
+  problem: "Boya ölçən cihaz iki ölçmədə eyni qapıda qaldı, kartda isə ikinci yer arxa qanad idi."
+  where: ["Seymur maşın alır 1"]
+  cause: {known: "likely", text: "Plan qısadır və kadr dardır: model əli yalnız bir qədər sürüşdürdü."}
+  fix: "Pulsuz düzəlmir. Yeni planda hər ölçmə ayrıca yer və ayrıca kadr şəkli ilə verilir."
+  result: "Hələ çəkilməyib."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Ölçmə və yoxlama hərəkətində alət kartdakı hər ayrı hissəyə toxunur, hissələrin adı və aralarındakı sərhəd kadrda görünür."
+  check: "Hər toxunuş anı ayrıca kadrda baxılır: hansı hissədir, sərhədi keçibmi."
+  when: [vehicles]
+
+- id: listeners-look-at-the-sky
+  category: acting
+  scope: general
+  problem: "Planın əvvəlində dinləyən iki adam heç bir səbəb olmadan yuxarı baxırdı."
+  where: ["Seymur maşın alır 1"]
+  cause: {known: "likely", text: "Kartda yalnız danışanın işi yazılmışdı, dinləyənlərin baxışı ilk saniyədə boş qalmışdı."}
+  fix: "Kamera sabit idi: dinləyənlərin öz sonrakı, aşağı baxan hərəkəti həmin saniyələrə qoyuldu (pulsuz)."
+  result: "Hər ikisi planın əvvəlindən diz çökmüş ustaya baxır, birləşmədə sıçrayış yoxdur."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Kadrdakı hər adamın baxış yeri planın birinci saniyəsindən yazılır. Səbəbsiz yuxarı və ya boşluğa baxış olmur."
+  check: "Hər planın ilk saniyəsi 0,2 saniyədən bir baxılır: kim hara baxır və niyə."
+  when: [silent+multi_shot]
+
+- id: sound-of-one-lips-of-another
+  category: audio
+  scope: general
+  problem: "Çayı bir nəfər içirdi, ləzzət səsi isə klipin öz səsindən gəlib o biri adamın açıq ağzına düşürdü."
+  where: ["Seymur maşın alır 1"]
+  cause: {known: "yes", text: "Klipin öz səsi yoxlanmadan montaja qoyulmuşdu, susan adamın gülüşü həmin saniyədə idi."}
+  fix: "Klipin səsi həmin yerdə kəsildi, içən adamın öz səsi qoyuldu, susanın ağzı izlənən yamaqla bağlandı (pulsuz)."
+  result: "Ləzzət səsi zamanı yalnız içən adam hərəkətdədir, o birinin ağzı bağlıdır."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Sözsüz insan səsləri də (qurtum, ah, gülüş) replika kimi bir nəfərə aiddir. Həmin anda başqasının ağzı açılmır."
+  check: "Klipin öz səsindən istifadə olunan hər parçada insan səsi axtarılır və həmin saniyədə bütün ağızlara baxılır."
+  when: [drink+silent, laugh+silent]
+
+- id: sign-text-against-canon
+  category: continuity
+  scope: series
+  problem: "Stalovanın lövhəsində yalnız ad vardı, kanondakı ikinci sətir yox idi."
+  where: ["Seymur maşın alır 1"]
+  cause: {known: "yes", text: "Lövhə şəkil modelinə həvalə olunmuşdu, yazı kanonla tutuşdurulmamışdı."}
+  fix: "Lövhə kadr-kadr izlənib yazı montajda yenidən qoyuldu (pulsuz)."
+  result: "Hər iki sətir oxunur, kamera yaxınlaşanda lövhə ilə birlikdə hərəkət edir."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Oxunan hər lövhənin yazısı canon/locations.md ilə hərf-hərf tutuşdurulur. Yazı modelə yazdırılmır, montajda qoyulur."
+  check: "Lövhə görünən ilk və ən yaxın kadr böyüdülüb oxunur."
+  when: [sign]
+
+- id: pose-breaks-in-the-last-frames
+  category: direction
+  scope: general
+  problem: "Klipin son kadrlarında personaj birdən bütün bədəni ilə çevrildi."
+  where: ["Seymur maşın alır 1"]
+  cause: {known: "likely", text: "Model son anlarda pozanı tez-tez pozur."}
+  fix: "Son yarım saniyə montajda kəsildi."
+  result: "Kəsimdən əvvəl poza sabitdir."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Klip son hərəkətdən yarım saniyə uzun planlanır və sonu kəsilir."
+  check: "Son 0,5 saniyə kadr-kadr baxılır."
+  when: [multi_shot]
+
+- id: first-word-before-the-clip
+  category: audio
+  scope: general
+  problem: "Klip elə birinci kadrdan danışan ağızla başladı, yazıdakı cümlə isə klipdən 0,4 saniyə əvvələ düşürdü."
+  where: ["Seymur maşın alır 1"]
+  cause: {known: "likely", text: "Model yazıdakı ilk boşluğu gözləmir və danışığı tez başladır."}
+  fix: "Montajda birinci sözdən sonrakı pauza qısaldıldı, söz klipin ilk kadrına oturduldu (pulsuz)."
+  result: "İlk söz dodaqla birlikdə başlayır, qalan sözlər yerindədir."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Cümlənin 0,5 saniyə sonra planlanması kifayət etmədi: montajdan əvvəl hər klipin ilk sözünün klipin içində başladığı yoxlanır, başlamırsa cümlənin ilk pauzası qısaldılır."
+  check: "check hesabatında ilk cümlənin başlanğıcı mənfidirsə, montajda ayrıca yer verilir."
+  when: [speakers]
+
+- id: voice-processed-until-robotic
+  category: audio
+  scope: general
+  problem: "Əlövsətin səsi robotik və süni çıxdı, xarakterinə uyğun gəlmədi."
+  where: ["Vuruğu yoxdu (Seymur maşın alır 1)"]
+  cause: {known: "likely", text: "Hazır səs 2 yarımton aşağı salınmış, bir cümləsi kəsilib sürətləndirilmişdi; seçim istifadəçi dinləmədən edilmişdi."}
+  fix: "Hələ düzəldilməyib: bu bölüm belə qəbul olundu, növbəti dialoqdan əvvəl üç yeni səs nümunəsi veriləcək."
+  result: "Yeni səs hələ seçilməyib."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Yeni danışan personajın səsi tonu dəyişdirilməmiş səslə yazılır: təbii səslənmirsə, başqa səs seçilir, emal edilmir. Əlövsətin dialoqundan əvvəl istifadəçiyə 3 nümunə verilir."
+  check: "Cümlə qonşu personajların cümlələri ilə ardıcıl dinlənilməlidir; biz eşitmiriksə, istifadəçiyə nümunə göndərilir."
+  when: [speakers]
+
+- id: sitting-down-after-a-cut
+  category: characters
+  scope: general
+  problem: "Kəsikdən dərhal sonra sükan arxasına oturan adamın üzü və papağı əyildi."
+  where: ["Seymur maşın alır 2"]
+  cause: {known: "likely", text: "Model kəsikdən sonra yarımçıq qalmış hərəkəti 0,3 saniyəyə sıxır."}
+  fix: "Plan artıq oturmuş vəziyyətdən başladı, araya detallar qoyuldu (pulsuz)."
+  result: "Üz bütün planda sabitdir."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Yeni plan adam artıq yerində olanda başlayır: oturma, minmə və düşmə kəsikdə gizlədilir."
+  check: "Hər kəsikdən sonrakı ilk 0,4 saniyə kadr-kadr baxılır."
+  when: [vehicle_interior+multi_shot]
+
+- id: background-cars-cloned
+  category: vehicles
+  scope: general
+  problem: "Bazarın fonunda avtomobillər həddindən artıq eyni idi: eyni model və rəng təkrarlanırdı."
+  where: ["Original yürüş (Bölüm 5), bütün bölüm"]
+  cause: {known: "likely", text: "Fon maşınları sorğuda ümumi sözlə yazılmışdı, kadr şəkillərinin hamısında eyni köhnə sedan sırası vardı."}
+  fix: "Hələ sınanmayıb: fon maşınları model və rəng üzrə ayrıca siyahı ilə yazılır, məkan şəkli videodan əvvəl bu siyahı ilə tutuşdurulur."
+  result: "Növbəti bazar və ya küçə səhnəsində yoxlanacaq."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Fonda görünən maşınlar müxtəlif marka, model və rənglərdədir, eyni maşın süni şəkildə təkrarlanmır. Siyahı məkanın bütün kadrlarında eyni qalır ki, maşınlar kəsimdən kəsimə dəyişməsin."
+  check: "Məkan şəklində və hər planda fon maşınları sayılır: yan-yana iki eyni model və rəng olmamalıdır (`background-cars` meyarı)."
+  when: [vehicles]

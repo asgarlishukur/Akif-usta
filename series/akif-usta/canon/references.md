@@ -29,6 +29,7 @@ Texniki reyestr: `../references.yaml`. Hər video sorğusuna uyğun referanslar�
 | SUPCELNIK_MASTER | Şupçelnik sheet | APPROVED |
 | ALEKSANDR_MASTER | Aleksandr sheet | APPROVED |
 | ELOVSET_MASTER | Əlövsət (Əli) sheet | APPROVED |
+| MOTOSIKLET_MASTER | Akifin lyulkalı solğun qırmızı motosikleti, dörd tərəfdən görünüş | APPROVED (istifadəçi, 2027-01-01) |
 | ELI_VAZ_2107 | Əlinin qara VAZ-2107-si, Əli Usta fasadı | APPROVED |
 | YAGLI_DONGE_EXTERIOR | Həyətin 8 göz səviyyəsi bucağı | APPROVED (məkan üçün əsas mənbə) |
 | AKIF_GARAGE_INTERIOR | Akifin qarajı, neytral işıq, yuxarıdan plan | APPROVED |

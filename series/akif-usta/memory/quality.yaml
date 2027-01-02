@@ -17,14 +17,17 @@ criteria:
 
 # Personajlar
 - {id: identity, cat: characters, level: clip, how: auto, gates: [identity], when: [people], usual: FAIL, text: "Üz təsdiqlənmiş master şəklə oxşayır"}
-- {id: face-stable, cat: characters, level: clip, how: eye, when: [people], usual: FAIL, text: "Üz başda, ortada və sonda eynidir; dönəndə və danışanda dəyişmir"}
+- {id: master-style, cat: characters, level: clip, how: eye, when: [people], usual: FAIL, text: "Hər plan ayrıca masterlə yan-yana baxılıb: üz master kimi stilizədir, foto kimi real deyil"}
+- {id: face-stable, cat: characters, level: clip, how: eye, when: [people], usual: FAIL, text: "MASTER üz klipin əvvəli, ortası və sonu ilə ayrıca yan-yana baxılıb (hər planda): üz dəyişmir, dönəndə və danışanda da"}
 - {id: body, cat: characters, level: clip, how: eye, when: [people], usual: FAIL, text: "Boy fərqi, bədən və baş proporsiyası referansdakı kimidir, əllər və barmaqlar normaldır"}
 - {id: clothes, cat: characters, level: clip, how: eye, when: [people], usual: FAIL, text: "Geyim, bığ, saç və ləkələr düzgündür, bir adamın əlaməti digərinə keçməyib"}
-- {id: character, cat: characters, level: clip, how: eye, when: [people], usual: FAIL, text: "Mimika personajın xarakterinə uyğundur (Akif isti və bic, Seymur sadəlövh və səmimi), süni və şişirdilmiş deyil"}
+- {id: character, cat: characters, level: clip, how: eye, when: [people], usual: FAIL, text: "Mimika personajın xarakterinə uyğundur (Akifin gözləri isti və bic, Seymur sadəlövh və səmimi), süni və şişirdilmiş deyil"}
+- {id: straight-face, cat: characters, level: clip, how: eye, when: [AKIF_USTA], usual: FAIL, text: "Akif zarafatı ciddi, sakit sifətlə deyir; təbəssüm yalnız kartda duyğuya görə yazılan saniyədədir (D-93)"}
 - {id: people-count, cat: characters, level: clip, how: eye, when: [always], usual: FAIL, text: "Kadrda yalnız nəzərdə tutulan adamlar var, hər kəs öz tərəfindədir"}
 
 # Avtomobillər və fizika
 - {id: car-shape, cat: vehicles, level: clip, how: eye, when: [vehicles], usual: FAIL, text: "Maşının modeli, rəngi, diskləri və proporsiyası referansdakı kimidir, hissə itməyib"}
+- {id: background-cars, cat: vehicles, level: clip, how: eye, when: [vehicles], usual: FIX, text: "Fondakı avtomobillər müxtəlif marka, model və rəngdədir, eyni maşın təkrarlanmır (D-93)"}
 - {id: wheels, cat: vehicles, level: clip, how: eye, when: [vehicles], usual: FAIL, text: "Təkərlər yerə toxunur, hərəkətlə eyni istiqamətdə və sürətdə fırlanır"}
 - {id: suspension, cat: vehicles, level: clip, how: eye, when: [vehicle_rise], usual: FAIL, text: "Kuzov qabaqlı-arxalı bərabər, tədricən, normal hündürlüyə qədər qalxır (`track` ilə ölç)"}
 - {id: prop-place, cat: vehicles, level: clip, how: eye, when: [prop_on_vehicle], usual: FAIL, text: "Əşya üstünə qoyulan səthin eyni nöqtəsində qalır, ayrıca uçmur və sürüşmür (`track` ilə ölç)"}
@@ -38,6 +41,7 @@ criteria:
 - {id: silent-lips, cat: dialogue, level: clip, how: auto, gates: [silent], when: [people], usual: FAIL, text: "Səs olmayan yerdə və danışmayanlarda danışıq kimi dodaq hərəkəti yoxdur"}
 - {id: listeners, cat: dialogue, level: clip, how: eye, when: [silent], usual: FAIL, text: "Danışmayanlar canlıdır: baxır, nəfəs alır, reaksiya verir"}
 - {id: acting, cat: dialogue, level: clip, how: eye, when: [speakers], usual: FAIL, text: "Bədən və üz replikanın duyğusunu oynayır, danışan başlıq təəssüratı yoxdur"}
+- {id: gaze, cat: dialogue, level: clip, how: eye, when: [people], usual: FAIL, text: "Hər planın ilk saniyəsindən hər kəsin baxışının səbəbi var, heç kim səbəbsiz yuxarı və ya boşluğa baxmır"}
 - {id: voice, cat: dialogue, level: episode, how: owner, when: [always], usual: FIX, text: "Tələffüz təmiz Azərbaycan dilidir, səs canlı və emosionaldır, Bakı danışığı təbiidir"}
 
 # Kamera və rejissorluq
@@ -45,14 +49,18 @@ criteria:
 - {id: camera-path, cat: camera, level: clip, how: eye, when: [always], usual: FAIL, text: "Kameranın yolu fiziki mümkündür, səbəblidir, üzü heç nə örtmür"}
 - {id: framing, cat: camera, level: clip, how: auto, gates: [framing], when: [speakers], usual: FAIL, text: "Danışanın üzü kifayət qədər iri və aydındır"}
 - {id: action-seen, cat: camera, level: clip, how: eye, when: [always], usual: FAIL, text: "Zarafatı və ya hadisəni daşıyan hərəkət səssiz də aydın başa düşülür"}
+- {id: touch-points, cat: camera, level: clip, how: eye, when: [vehicles], usual: FAIL, text: "Alət və əllər kartda yazılan hər ayrı hissəyə toxunur, iki ölçmə bir yerdə qalmır; cihazın ekranı oxunur"}
 - {id: place, cat: camera, level: clip, how: eye, when: [always], usual: FAIL, text: "Məkan, lövhələr, işıq və rəng təsdiqlənmiş referansla uyğundur, artıq yazı yoxdur"}
+- {id: sign-text, cat: camera, level: clip, how: eye, when: [always], usual: FIX, text: "Oxunan hər lövhənin yazısı kanonla hərf-hərf eynidir"}
 - {id: technical, cat: camera, level: clip, how: auto, gates: [technical], when: [always], usual: FAIL, text: "Ölçü, müddət, kadr sürəti düzgündür, donmuş kadr yoxdur"}
 
 # Montaj və səs (hazır video)
-- {id: length, cat: edit, level: episode, how: auto, gates: [length], when: [always], usual: FIX, text: "84 s hekayə + toxunulmamış 6 s outro, 16:9"}
+- {id: length, cat: edit, level: episode, how: auto, gates: [length], when: [always], usual: FIX, text: "Hekayə planda razılaşdırılan uzunluqdadır (yeni seriyalar 120-180 s, D-92) + toxunulmamış 6 s outro, 16:9"}
 - {id: dialogue-place, cat: edit, level: episode, how: auto, gates: [dialogue], when: [always], usual: FIX, text: "Hər replika hazır faylda dodaqların yerindədir və aydın eşidilir"}
+- {id: sound-owner, cat: edit, level: episode, how: eye, when: [always], usual: FIX, text: "Hər qurtum, ah və gülüş səsi onu edən adamdandır, həmin anda başqasının ağzı tərpənmir"}
 - {id: speech-pace, cat: edit, level: episode, how: auto, gates: [pace], when: [always], usual: FIX, text: "Heç bir replika 6 %-dən çox sürətləndirilməyib"}
 - {id: shot-sizes, cat: edit, level: episode, how: auto, gates: [sizes], when: [always], usual: FIX, text: "Eyni ölçülü üç kadr ardıcıl gəlmir, ümumi, orta və yaxın planlar növbələşir"}
+- {id: camera-variety, cat: edit, level: episode, how: eye, when: [always], usual: FIX, text: "Sabit kadr, yavaş yaxınlaşma, yandan izləmə və fokus keçidi balanslıdır, eyni kamera hərəkəti ardıcıl təkrarlanmır (D-93)"}
 - {id: last-silence, cat: edit, level: episode, how: auto, gates: [ending], when: [always], usual: FIX, text: "Son replikadan sonra, outrodan əvvəl ən azı 1 s sakit reaksiya var"}
 - {id: silent-lips-final, cat: edit, level: episode, how: auto, gates: [silent], when: [always], usual: FIX, text: "Montajda qalan hissələrdə mənasız dodaq hərəkəti yoxdur"}
 - {id: continuity, cat: edit, level: episode, how: eye, planned: true, when: [always], usual: FIX, text: "Hər kəsimdə yer, tərəf, geyim, əşya, işıq və maşının vəziyyəti davam edir"}

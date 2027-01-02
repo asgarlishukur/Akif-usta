@@ -13,7 +13,7 @@
   Stil v2-də **yoxdur:** eynək, qələm, qızıl saat. Geyim sadə, tək rəng, 2-3 ləkə.
 - **Xarakter:** ürəyi təmiz və yumşaq, amma işdən gələn bir az kobud davranış; hazırcavab, incə yumor, yüngül məşənniklik (kiçik fırıldaqlar). Yumşaq tərəfini gizlədir.
 - **Danışıq:** Bakı danışıq dili, ədəbi deyil ("gələcəm", "gələcəyəm" yox), emosional nidalar ("ayə sus", "səs salma", "vay dədə"). "Seymuuur!" çağırışı.
-- **Təbəssüm (istifadəçi, 2026-12-28):** şirin, mehriban, bir az bic, sevimli. Dodaq küncü yüngül qalxır, gözlər azca qıyılır, baş təbii yana əyilir. Qaşlar çox çatılmır, şübhəli baxış, kobud mimika və süni gülüş yoxdur. Etalon: `AKIF_SMILE_01`.
+- **Təbəssüm (istifadəçi, 2026-12-28):** şirin, mehriban, bir az bic, sevimli. Dodaq küncü yüngül qalxır, gözlər azca qıyılır, baş təbii yana əyilir. Qaşlar çox çatılmır, şübhəli baxış, kobud mimika və süni gülüş yoxdur. Etalon: `AKIF_SMILE_01`. **Nə vaxt (istifadəçi, 2027-01-02, D-93):** yalnız duyğunun uyğun olduğu məqamda. Zarafatlarını ciddi sifətlə deyir.
 - **Səs:** yaşlı, mehriban, bir az istehzalı dayı səsi (ElevenLabs "Barış", 2026-12-28 təsdiqi, bax `audio.md`).
 
 ## Seymur — APPROVED (kod: SEYMUR)
@@ -44,12 +44,12 @@
 - Nisyə dəftəri zarafatı (Akif ən çox borcludur) ona keçə bilər (PROPOSED).
 
 ## Əlövsət (Əli) — APPROVED (kod: ELOVSET, 2026-12-28)
-- **Rol:** təcrübəli usta ("Hər şeyi düzəldən"), Akifin sağındakı "ƏLİ USTA" emalatxanasının sahibi. 33-38 yaş.
+- **Rol:** təcrübəli usta ("Hər şeyi düzəldən"), Akifin sağındakı "ƏLİ USTA" emalatxanasının sahibi. **30 yaş** (istifadəçi 2027-01-02, daimi; əvvəl 33-38 idi, görünüşü dəyişmir).
 - **Görünüş:** qısa qara saç, sıx qara saqqal, bir az arıqlaşdırılmış möhkəm bədən; tünd boz üst, qırmızı detallı tünd boz kombinezon, qəhvəyi iş çəkmələri.
 - **Xarakter:** sərrast, zarafatçıl, mehriban, ixtiraçı; "Mümkün deyil" sözünü sevmir. Hər növ təmir, çətin işlər, improvizasiya.
 - **Akiflə münasibət:** dost, həmkar, bəzən rəqib, amma həmişə bir yerdə.
 - **Sevimli ifadələr:** "Ay Əli, bax bu da həll oldu!", "Rahat ol, düzəldərik!", "Mənim üçün problem deyil!", "İki dəqiqə, bir şey fikirləşim..."
-- **Maşını:** qara VAZ-2107 (`vehicles.md`). **Referans:** `ELOVSET_MASTER`. **Səs:** PENDING.
+- **Maşını:** qara VAZ-2107 (`vehicles.md`). **Referans:** `ELOVSET_MASTER`. **Səs:** PENDING. "Azad" (2 yarımton aşağı) 2027-01-02 tarixində istifadəçi tərəfindən rədd edildi: robotik, süni, xarakterə uyğun deyil; bir daha istifadə edilmir. Tələblər (APPROVED, istifadəçi): 30 yaşlı azərbaycanlı kişi; təbii Bakı danışıq üslubu; canlı, zarafatcıl, bir az şuluq və özündənrazı; gündəlik danışıq intonasiyası; robotik, monoton və diktor üslubundan uzaq; türk aksenti yoxdur; emosiya və reaksiyalar təbii səslənir. Dialoqu olan növbəti bölümdə əvvəlcə 3 fərqli səs nümunəsi təqdim olunur, yalnız istifadəçinin seçdiyi səs kanona yazılır.
 
 ## Qulu müəllim — PROPOSED
 - Sexin sahibi / icarə yığan (istifadəçinin fikri: "Qulu sexin sahibi də ola bilər"). Görünüşü hələ təsdiqlənməyib.

@@ -32,7 +32,8 @@ direction:
     - "Natural, understated acting, like good actors in a quiet scene: small honest reactions, relaxed faces, normal eyes. No cartoon grimaces, no eye rolling, no exaggerated gestures."
   characters:
     AKIF_USTA:
-      - "The mechanic is warm, kind, a little sly, with a small real smile."
+      # Owner, 2027-01-02 (D-93): his comedy is the straight face. A constant smile in this line made him grin through his own jokes.
+      - "The mechanic is warm, kind, a little sly in the eyes. He says funny things with a calm, straight face and relaxed brows; he smiles only at the moment the shot names a smile."
   close:                             # added only when the shot is about this face, else it contradicts the framing
     AKIF_USTA: "The mechanic's face is clearly visible in a close shot."
   # Allowed only for a scene whose card says why the camera stands still (D-89).
