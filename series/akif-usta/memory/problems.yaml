@@ -1127,3 +1127,78 @@ problems:
   rule: "Hookdan sonra həmişə qısa fışşş geri sarma keçidi gəlir. Davamlı hekayənin yeni bölümü əvvəlki bölümlə bağlı qısa anla başlayır. Fırıldaq mərhələ-mərhələ açılır, müddət hekayəyə görə seçilir."
   check: "Tanımayan tamaşaçı hookdan sonra əvvələ qayıtdığımızı ilk saniyədə anlayırmı?"
   when: [always]
+
+- id: speaker-does-not-react
+  category: acting
+  scope: general
+  problem: "Satıcı sözünü oxuyur, qarşısındakına reaksiya vermir, mimikası və əli süni görünür."
+  where: ["Təcili satılır (Bölüm 6), ikinci versiya"]
+  cause: {known: "likely", text: "Klipdə satıcı tək idi, danışdığı adam kadrda görünmürdü; bir əl hərəkəti iki saniyə, qalxmış qaş isə bütün replika boyu davam edirdi."}
+  fix: "Çiyin üstündən plan, arada həmsöhbətin qısa şübhəli baxışı, satıcı onu görüb səsini alçaldır."
+  result: "Yeni satıcı klipində birinci çəkilişdə alındı (öz yoxlamamız), istifadəçinin təsdiqi gözlənilir."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Alver dialoqunda həmsöhbət kadrdadır: danışan deyir, onun reaksiyasını görür, növbəti sözünü ona uyğun deyir. Bir replikada bir kiçik əl hərəkəti."
+  check: "Səssiz baxanda danışanın kimə və niyə elə dediyi aydındırmı?"
+  when: [speakers]
+
+- id: leaving-is-skipped
+  category: edit
+  scope: general
+  problem: "Bazardan ayrılanda personajlar birdən-birə maşından uzaqda görünür."
+  where: ["Təcili satılır (Bölüm 6), ikinci versiya"]
+  cause: {known: "likely", text: "Getmək qərarı, dönmə və ilk addımlar çəkilməmişdi."}
+  fix: "Ayrılma sözü, dönmə və ilk addımlar bir kadrda planlaşdırılıb."
+  result: "Yekun düzəliş mərhələsində tətbiq olunur, istifadəçinin təsdiqi gözlənilir."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Ayrılma: söz, dönmə, ilk addımlar eyni kadrda, sonra arxadan səs."
+  check: "Kəsimdən əvvəl və sonra hər adam harada durur, aradakı yol görünürmü?"
+  when: [multi_shot]
+
+- id: arrival-is-skipped
+  category: vehicle
+  scope: general
+  problem: "Motosiklet birdən-birə sexin girişində peyda olur, düşmə yarımçıq qalır."
+  where: ["Təcili satılır (Bölüm 6), ikinci versiya"]
+  cause: {known: "likely", text: "Küçədən dönmə, yavaşıma və düşmənin sonu ayrıca plan kimi yazılmamışdı; arxa planın ölçüləri maketdən keçməmişdi."}
+  fix: "Küçədən dönmə, darvazadan keçmə, dayanma və tam düşmə planlaşdırılıb, ölçülər 3D maketdən götürülür."
+  result: "Yekun düzəliş mərhələsində tətbiq olunur, istifadəçinin təsdiqi gözlənilir."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Gəliş: küçədən dönmə, yavaşıma, dayanma, tam düşmə. Motor səsi kəsilmir. Ölçülər bir 3D maketdəndir."
+  check: "Təkərlər dönür və yavaşıyır, qoşqu yerdədir, adamların boyu darvaza və maşınla maketdəki kimidir."
+  when: [vehicle_moves]
+
+- id: punchline-rushed
+  category: story
+  scope: general
+  problem: "Finalın əsas zarafatı tələsik keçir, reaksiyaya yer qalmır."
+  where: ["Təcili satılır (Bölüm 6), ikinci versiya"]
+  cause: {known: "likely", text: "Səhnə ümumi uzunluğa sığışdırılmışdı."}
+  fix: "Replikadan əvvəl və sonra pauza saniyə ilə kartda yazılır, video uzadılır."
+  result: "Yekun düzəliş mərhələsində tətbiq olunur, istifadəçinin təsdiqi gözlənilir."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Vurucu replikadan əvvəl 0,7-1 s pauza, sonra qarşı tərəfin reaksiyası, son zarafatdan sonra 1-2 s. Uzunluq pauzanı kəsmir."
+  check: "Pauzalar montajda saniyə ilə ölçülür."
+  when: [always]
+
+- id: wrong-car-in-the-still
+  category: vehicle
+  scope: general
+  problem: "Açılış şəklində təsdiqlənmiş maşının yerinə başqa marka çıxır."
+  where: ["Təcili satılır (Bölüm 6), ikinci versiya"]
+  cause: {known: "likely", text: "Boz maketdəki qutu formalı maşın maşın vərəqindən güclü təsir etdi, sorğuda maşının forması sözlə yazılmamışdı."}
+  fix: "Pulsuz düzəliş: təsdiqlənmiş kadrlardakı düzgün maşın yeni şəklə köçürüldü."
+  result: "Yekun düzəliş mərhələsində tətbiq olunur, istifadəçinin təsdiqi gözlənilir."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Maketli şəkil sorğusunda maşının forması və təkər diski sözlə də yazılır, maketin maşını yalnız yer göstərir. Şəkil videodan əvvəl maşın vərəqi ilə tutuşdurulur."
+  check: "Faralar, arxa lampa, dam xətti və disklər vərəqdəki kimidirmi?"
+  when: [vehicles]

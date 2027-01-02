@@ -86,6 +86,10 @@ Yoxlanan forması: `../memory/quality.yaml` (meyarlar) və `../memory/problems.y
 - Rəqəmsal yaxınlaşdırma kamera hərəkəti sayılmır: kamera fiziki yerini dəyişir, perspektiv, fon parallaksı və fokus təbiidir, adamlar kadrın əvvəlində artıq hərəkətdədir. Komik sükut və emosional anda sabit kamera olar (istifadəçi, 2027-01-02, D-94).
 - Kamera bucağı dəyişəndə personajların boyu, baş-bədən nisbəti və maşına nisbəti dəyişmir, heç kim səbəbsiz yer dəyişmir, 180 dərəcə qaydası pozulmur, söhbət edənlər süni düzülmür (D-94).
 - Yan personajlar da canlı oynayır: bədən çəkisi, əllər, mimika; dialoq oxuyan maneken yoxdur. Gülüş qısa və təbiidir (D-94).
+- **Alver və dialoq canlı ünsiyyətdir** (istifadəçi, 2027-01-02, D-95): danışan qarşısındakının üzünə baxır, onun reaksiyasını görür və növbəti sözünü ona uyğun deyir. Həmsöhbət kadrda görünür (çiyin üstündən plan və ya qısa cavab kadrı). Bir replikada bir kiçik əl hərəkəti olur; qaş daimi qalxmış, qol havada asılı qalmır.
+- **Ayrılma tam göstərilir** (D-95): əvvəl söz («Nəysə, biz getdik»), sonra dönmə və ilk addımlar eyni kadrda, yalnız bundan sonra arxadan gələn səs. Heç kim kəsimdən sonra birdən-birə uzaqda görünmür.
+- **Gəliş tam göstərilir** (D-95): nəqliyyat küçədən dönür, yavaşıyır, darvazadan keçir, dayanır, adamlar axıra qədər düşür. Motorun səsi kəsimlərdə qırılmır və yalnız mühərrik sönəndə bitir. Arxa planda da motosiklet, qoşqu, adamlar, darvaza və maşınlar pulsuz 3D maketdəki bir miqyasdadır; qoşqunun eni, təkərlərin fırlanması və yana yatması ayrıca yoxlanılır.
+- **Kəsimdə sıçrayış yoxdur** (D-95): hər birləşmədə hər adamın yeri, duruşu, baxışı və əlindəki əşya əvvəlki kadrın son anı ilə tutuşdurulur.
 - Ümumi, orta və yaxın planlar mənalı keçidlə növbələşir. Akifin olduğu hər səhnədə aydın yaxın planı var.
 - Replikada deyilən və ya zarafatı daşıyan hərəkət replikadan **əvvəl 1-2 saniyə aydın görünür**; lazım olsa, ona ayrıca kadr verilir.
 
@@ -119,12 +123,14 @@ Yoxlanan forması: `../memory/quality.yaml` (meyarlar) və `../memory/problems.y
 - Fonda sakit, real qaraj və həyət səsi. Yad danışıq, mırıltı, süni effekt yoxdur.
 - Musiqi yalnız SERIES_MUSIC_01-dir: keçidlərdə qısa səs, danışığın altında çox zəif fon. Ən güclü zarafatda susur, outronun üstünə qoyulmur (D-80).
 - Son replikadan sonra, outrodan əvvəl ən azı **1 saniyə sakit reaksiya** qalır (birinci seriyada çatmırdı).
+- **Vurucu replikada tələsmək olmaz** (istifadəçi, 2027-01-02, D-95): replikadan əvvəl 0,7-1 saniyə təbii pauza, replikadan sonra qarşı tərəfin baxışı və reaksiyası, növbəti replikadan əvvəl komik pauza, son zarafatdan sonra 1-2 saniyə reaksiya. Yer çatmırsa, video uzadılır, pauza kəsilmir.
 - Format **yalnız horizontal 16:9**-dur (D-84). 9:16 versiya hazırlanmır.
 
 ## 10. Göstərməzdən əvvəl yoxlama
 - [ ] Hər replikada dodaqlar səslə kadr-kadr tutuşdurulub; düzgün adam danışır.
 - [ ] Üzlər MASTER ilə başda, ortada, sonda eynidir; Seymurda bir ləkə var.
 - [ ] Akif zarafatı ciddi sifətlə deyir; fonda iki eyni maşın yoxdur; kamera hərəkətləri müxtəlifdir (D-93).
+- [ ] Danışan qarşısındakına reaksiya verir; gediş, gəliş və düşmə tam görünür; vurucu replikanın pauzaları yerindədir (D-95).
 - [ ] Türk tələffüzü, artıq söz, yad səs yoxdur; lüğətdəki sözlər düzgündür.
 - [ ] Kamera nə donur, nə qaçır; danışmayanlar canlıdır.
 - [ ] Rekvizit, geyim, maşın və işıq kadrlar arasında uyğundur.
