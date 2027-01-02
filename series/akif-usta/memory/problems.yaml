@@ -396,15 +396,15 @@ problems:
   category: characters
   scope: series
   problem: Akif adi, ciddi usta kimi çıxdı, şirinliyi itdi.
-  where: ["Çirkli pompa v1"]
-  cause: {known: "yes", text: "«Completely serious», «dry» kimi sözlər."}
+  where: ["Çirkli pompa v1", "Original yürüş (Bölüm 5) 0:53-0:56: əks tərəf, Akif öz zarafatına həddindən artıq gülümsəyirdi"]
+  cause: {known: "yes", text: "«Completely serious», «dry» kimi sözlər. 2027-01-02: əks səhvin ehtimal olunan səbəbi hər prompta özü əlavə olunan «with a small real smile» cümləsidir; cümlə dəyişdirildi, nəticəsi hələ sınanmayıb."}
   fix: Mehriban, bic, isti təbiəti yazıldı; sakit üz referansı verildi.
   result: v2-də Akif təsdiqləndi.
   status: PROVEN
   good_prompt: "warm, a little sly, like a man who has seen everything and still likes people"
   bad_prompt: "completely serious, dry"
-  rule: Akif həmişə isti və bicdir. Onu tamamilə ciddi, quru və ya qaşqabaqlı edən söz yazılmır.
-  check: Preflight bu sözləri bloklayır.
+  rule: "Akifin gözləri həmişə isti və bicdir, zarafatı isə ciddi, sakit sifətlə deyir (istifadəçi, 2027-01-02, D-93). Təbəssüm kartda yalnız duyğunun tələb etdiyi an üçün, saniyəsi ilə yazılır. Onu quru və ya qaşqabaqlı edən söz yazılmır."
+  check: "Preflight bu sözləri bloklayır. Vərəqdə `straight-face` meyarı: zarafat deyiləndə ağız sakitdir."
   when: [AKIF_USTA]
   forbid: ["the mechanic(?!'s ear)[^.\\n]{0,60}(?:completely serious|\\bdry(?:ly)?\\b(?! hands)|\\bstern\\b|\\bgrumpy\\b)"]
 
@@ -454,7 +454,7 @@ problems:
   status: PROVEN
   good_prompt: "medium close-up, the camera moving slowly in"
   bad_prompt: "the camera is completely locked, start from the exact composition of the image"
-  rule: Hər kadrda kameranın nə etdiyi və səbəbi yazılır. Sabit kamera olar (D-89), onda insanların canlı hərəkəti yazılır; hazır şəkildən başlayan donmuş kadr olmaz.
+  rule: "Hər kadrda kameranın nə etdiyi və səbəbi yazılır. Bölüm üzrə sabit kadr, yavaş yaxınlaşma, yandan izləmə və fokus keçidi balanslaşdırılır, eyni hərəkət ardıcıl təkrarlanmır (istifadəçi, 2027-01-02, D-93). Sabit kamera olar (D-89), onda insanların canlı hərəkəti yazılır; hazır şəkildən başlayan donmuş kadr olmaz."
   check: Preflight hər kadrda «camera» sözünü axtarır; `check` kameranın yolunu ölçür.
   when: [always]
   require:
@@ -992,3 +992,18 @@ problems:
   rule: "Yeni plan adam artıq yerində olanda başlayır: oturma, minmə və düşmə kəsikdə gizlədilir."
   check: "Hər kəsikdən sonrakı ilk 0,4 saniyə kadr-kadr baxılır."
   when: [vehicle_interior+multi_shot]
+
+- id: background-cars-cloned
+  category: vehicles
+  scope: general
+  problem: "Bazarın fonunda avtomobillər həddindən artıq eyni idi: eyni model və rəng təkrarlanırdı."
+  where: ["Original yürüş (Bölüm 5), bütün bölüm"]
+  cause: {known: "likely", text: "Fon maşınları sorğuda ümumi sözlə yazılmışdı, kadr şəkillərinin hamısında eyni köhnə sedan sırası vardı."}
+  fix: "Hələ sınanmayıb: fon maşınları model və rəng üzrə ayrıca siyahı ilə yazılır, məkan şəkli videodan əvvəl bu siyahı ilə tutuşdurulur."
+  result: "Növbəti bazar və ya küçə səhnəsində yoxlanacaq."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Fonda görünən maşınlar müxtəlif marka, model və rənglərdədir, eyni maşın süni şəkildə təkrarlanmır. Siyahı məkanın bütün kadrlarında eyni qalır ki, maşınlar kəsimdən kəsimə dəyişməsin."
+  check: "Məkan şəklində və hər planda fon maşınları sayılır: yan-yana iki eyni model və rəng olmamalıdır (`background-cars` meyarı)."
+  when: [vehicles]
