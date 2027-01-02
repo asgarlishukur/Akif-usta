@@ -30,7 +30,7 @@ def timeline(plan: Plan, reports: dict[str, dict]) -> dict:
     for s in plan.d["edit"]:
         if "rewind" in s:
             n = round(s["rewind"] * FPS)
-            shots.append({"id": s.get("id", "rewind"), "at": t, "n": n, "rewind": True})
+            shots.append({"id": s.get("id", "rewind"), "at": t, "n": n, "rewind": True, **({"whoosh": True} if s.get("whoosh") else {})})
             t += n
             continue
         a, b = round(s["in"] * FPS), round(s["out"] * FPS)
@@ -76,6 +76,22 @@ def rewind_sound(before: np.ndarray, sr: int = SR, speed: int = 3, seconds: floa
     hiss = np.convolve(np.random.default_rng(3).normal(0, 1, n), np.ones(6) / 6, "same")
     wob = np.sin(2 * np.pi * (500 * t + 450 * t * t)) * (.5 + .5 * np.sin(2 * np.pi * 22 * t))
     return (z * .35 + (.05 * hiss + .035 * wob) * np.minimum(1, np.minimum(t / .05, (seconds - t) / .08))).astype(np.float32)
+
+
+def whoosh_sound(sr: int = SR, seconds: float = 1.0) -> np.ndarray:
+    """A clear "fshhh": air that rises, rushes past and falls away."""
+    n = int(seconds * sr)
+    t = np.arange(n) / n
+    x = np.fft.rfft(np.random.default_rng(5).normal(0, 1, n))
+    f = np.fft.rfftfreq(n, 1 / sr)
+    out = np.zeros(n)
+    for c in range(8):                              # bands that take over from each other: the pitch of the air goes up, then down
+        hz = 350 * 2 ** (c * .6)
+        band = np.fft.irfft(x * np.exp(-.5 * (np.log2(np.maximum(f, 1) / hz) / .45) ** 2), n)
+        k = 7 * np.sin(np.pi * t) ** 1.3
+        out += band / np.sqrt((band ** 2).mean()) * np.exp(-.5 * ((k - c) / .9) ** 2)
+    out *= np.minimum(1, np.minimum(t / .12, (1 - t) / .18)) * (.45 + .55 * np.sin(np.pi * t))
+    return (out / np.abs(out).max() * .6).astype(np.float32)
 
 
 def room(n: int, db: float, sr: int = SR) -> np.ndarray:
@@ -127,6 +143,8 @@ def mix(plan: Plan, tl: dict) -> np.ndarray:
         if s.get("rewind"):
             a = round(s["at"] / FPS * SR)
             r = rewind_sound(out[:a], seconds=s["n"] / FPS)
+            if s.get("whoosh"):
+                r = r + whoosh_sound(seconds=s["n"] / FPS)[:len(r)]
             out[a:a + len(r)] += r
     return out + room(n, plan.cfg["edit"]["room_tone_db"])
 
@@ -265,6 +283,9 @@ def render(plan: Plan, tl: dict, reports: dict, out: Path, kinds: tuple = ("16x9
                 seq = back[k][::-1]
                 for i in range(s["n"]):
                     img = cv2.resize(seq[min(int(i * len(seq) / s["n"]), len(seq) - 1)], WIDE if k == "16x9" else TALL, interpolation=cv2.INTER_CUBIC)
+                    if s.get("whoosh"):           # the picture rushes past: blur along the way, strongest in the middle
+                        b = 1 + int(img.shape[1] * .09 * np.sin(np.pi * (i + .5) / s["n"]))
+                        img = cv2.blur(img, (b, 1))
                     put(k, _tape(img, i), False)
                 back[k] = []
             has_rewind = False

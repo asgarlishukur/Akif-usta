@@ -265,3 +265,13 @@ def test_short_codec_repeats_are_no_freeze_in_a_fixed_shot():
     short, frozen = [a, b] + [a] * 6, [b] + [a] * 12           # five equal frames, eleven equal frames
     assert P.repeats(short) == 5 and P.repeats(short, 6) == 0
     assert P.repeats(frozen) == 11 and P.repeats(frozen, 6) == 11
+
+
+def test_whoosh_rewind_is_louder_than_a_plain_one():
+    import numpy as np
+    from akif.episode import edit as E
+    w = E.whoosh_sound(seconds=1.0)
+    assert len(w) == E.SR and .5 < np.abs(w).max() <= .61
+    assert np.abs(w[:200]).max() < .05 and np.abs(w[-200:]).max() < .05          # no click at either end
+    mid, edge = (w[20000:28000] ** 2).mean(), (w[:4000] ** 2).mean()
+    assert mid > 4 * edge

@@ -1105,7 +1105,7 @@ problems:
   where: ["Təcili satılır (Bölüm 6), birinci versiya"]
   cause: {known: "likely", text: "Motor bütün səhnədə eyni ucalıqda idi, telefon dinamikində qulaqla yoxlanmamışdı."}
   fix: "Motor dialoq altında azaldılır, son sözdən sonra tədricən qayıdır."
-  result: "Hələ yoxlanmayıb: düzəliş planı təsdiq gözləyir."
+  result: "İkinci versiyada tətbiq olundu, səs səviyyəsi ölçüldü; istifadəçinin qulağı ilə təsdiq gözləyir."
   status: UNPROVEN
   good_prompt: null
   bad_prompt: null
@@ -1119,8 +1119,8 @@ problems:
   problem: "Hook ilə hekayənin başlanğıcı ayrılmır, hekayə birdən-birə başlayır."
   where: ["Təcili satılır (Bölüm 6), birinci versiya"]
   cause: {known: "likely", text: "Hookdan sonra keçid effekti qoyulmamışdı, əvvəlki bölümlə bağ göstərilməmişdi."}
-  fix: "1 saniyəlik geri sarma keçidi və əvvəlki bölümün əşyası ilə qısa giriş planlaşdırılıb."
-  result: "Hələ yoxlanmayıb: düzəliş planı təsdiq gözləyir."
+  fix: "1,25 saniyəlik geri sarma keçidi (montajda `rewind: 1.25`, `whoosh: true`) və əvvəlki bölümün əşyası ilə qısa giriş planlaşdırılıb."
+  result: "İkinci versiyada tətbiq olundu; istifadəçinin təsdiqi gözlənilir."
   status: UNPROVEN
   good_prompt: null
   bad_prompt: null
