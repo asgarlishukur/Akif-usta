@@ -470,3 +470,11 @@ def test_a_brief_card_sends_only_what_happens():
     text = K.prompt(c, {"duration": 6}, LINES, PLACE) if "PLACE" in globals() else K.prompt(c, {"duration": 6}, LINES, K.places(SERIES)[c["map"]])
     assert "@Image1 is the view of the shot." in text and "SHOT 1" in text and "AT THE START" not in text
     assert all(l["text"] in text for l in LINES)
+
+
+def test_a_planned_wordless_reaction_may_open_a_mouth():
+    where = K.places(SERIES)[card()["map"]]
+    plain = K.prompt(card(brief="x"), {"duration": 6}, LINES, where)
+    text = K.prompt(card(brief="x", open_mouth="At 2-3 s the mechanic opens his mouth to answer but says nothing."), {"duration": 6}, LINES, where)
+    assert "Only the speaker moves his lips" in plain
+    assert "opens his mouth to answer but says nothing" in text and "Only the speaker talks" in text and "Only the speaker moves his lips" not in text

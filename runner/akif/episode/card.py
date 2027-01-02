@@ -769,7 +769,10 @@ def brief(card: dict, scene: dict, lines: list[dict]) -> str:
         n = card["lines"][l["id"]]
         p.append(f"{l['at']:g}-{n['to']} s, {name(card, l['who'])} in Azerbaijani, {n['feeling']}: \"{l['text']}\"")
     if lines:
-        p.append("Copy the audio from @Audio1 as is. Lip movements match these words precisely and stop when each line ends. Only the speaker moves his lips, everyone else keeps his mouth closed and listens.")
+        silent = "Only the speaker moves his lips, everyone else keeps his mouth closed and listens."
+        if card.get("open_mouth"):  # a planned wordless reaction: this mouth may open, but it says nothing
+            silent = f"Only the speaker talks. {fill(card, card['open_mouth'])} Everyone else keeps his mouth closed and listens."
+        p.append(f"Copy the audio from @Audio1 as is. Lip movements match these words precisely and stop when each line ends. {silent}")
     else:
         p.append("Nobody speaks, mouths closed.")
     p.append("No music, no captions.")
