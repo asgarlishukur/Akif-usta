@@ -1217,3 +1217,18 @@ problems:
   rule: "Hərəkətli kameranın açılış şəklində ön planın kənarında iri əşya saxlanmır; klipin ilk 0,6 saniyəsində dialoq və vacib hərəkət olmur."
   check: "İlk saniyənin hər kadrına baxılır: əşyaların sayı dəyişmir."
   when: [vehicles]
+
+- id: too-many-actions-getting-off
+  category: characters
+  scope: general
+  problem: "Motosikletdən düşmə süni görünür: biri o birinin arxasında itir və bir an sonra başqa tərəfdə durur, başı kadrdan çıxır."
+  where: ["Təcili satılır (Bölüm 6), yekun düzəliş"]
+  cause: {known: "likely", text: "Bir kadrda çox hərəkət: durmaq, pişiyi qoymaq, iki nəfərin düşməsi və yeriməsi 4 saniyəyə yazılmışdı."}
+  fix: "Pulsuz montaj: düşmənin özü çıxarıldı, yerinə onlara baxan qonşunun həqiqi kadrı qoyuldu, sonra hər ikisi artıq ayaq üstədir."
+  result: "Baxışda ardıcıllıq təmizdir, istifadəçinin təsdiqi gözlənilir."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Bir kadrda hər adama iki saniyədə ən çoxu bir iri bədən hərəkəti yazılır. Nəqliyyatdan düşmə: dayanma, baxan adam, sonra artıq ayaq üstə."
+  check: "Düşmə saniyədə 8-9 kadrla baxılır: heç kim itib başqa yerdə görünmür, baş kadrdan çıxmır."
+  when: [vehicle_moves]

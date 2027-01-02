@@ -33,3 +33,25 @@ The owner writes and approves stories. They are not the director, editor or qual
 - An unknown cause is written as unknown. A repair is a rule only after it has worked.
 - No credits without the owner's approval; stop at the cap and ask.
 - After an episode: `python -m akif.episode lessons PLAN`, move WORKED entries into `problems.yaml` (all nine facts), commit.
+
+## Directing rules the owner confirmed (D-95, D-96): check the plan, every card and the edit against them
+**Camera**
+- One reason per move, and a different move from shot to shot: sideways walk, going back before walkers, slow push-in, fixed wide. No digital zoom.
+- No big object at the edge of a moving opening picture, and nothing important in the first 0.6 s of a clip.
+
+**Body sizes**
+- Heights, head size, motorcycle, gate and cars come from the masters and are laid out in the free 3D layout first, also for views from behind. In the edit, compare them on both sides of every cut.
+
+**Natural acting**
+- The speaker reacts to the other person, who is in the picture or answers with a look. Small face, small hands. Jokes are said seriously.
+- At most one large body action per person and two seconds. Two people getting off a vehicle while an animal is put down is too much for one shot: show the stop, cut to someone who looks up, then show both already on their feet.
+
+**Place and movement**
+- Leaving: the line, the turn, the first steps, then the call from behind. Arriving: the turn from the street, slowing down, the stop, getting off. Nobody and nothing just appears.
+- Light goes one way through a scene (no dark, bright, dark). Write down for each shot what every person carries and where (envelope, bag, rag) and look for it in every shot of the edit.
+- The engine is one unbroken sound that slows with the wheels. The sound of the new place comes in 1 to 2 s before its picture.
+
+**Comic pause**
+- 0.8 to 1 s between the question and the punch line, measured on the sound, not on the cut. Then at least 1 s on the speaker, the listener from surprise to smile, and 3 to 4 s of the last shared look before the outro.
+- The punch line is recorded serious, sincere and everyday: never ask the voice for "joking", "proud" or "happy". Listen for this before the clip is made, because the lips follow the recording.
+- Do not shorten an episode to reach a length. Faulty pictures are replaced by a real reaction, never by frozen or slowed frames.
