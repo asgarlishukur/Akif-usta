@@ -430,15 +430,15 @@ problems:
   category: characters
   scope: general
   problem: Pişik kadrda qəfil peyda oldu, miyoldaması və ağzı süni idi.
-  where: ["Outro v3"]
+  where: ["Outro v3", "Seymur maşın alır 2"]
   cause: {known: "yes", text: "Sonra lazım olan personaj ilk kadrda yox idi."}
-  fix: Pişik ilk kadrdan Akifin qucağında oldu.
+  fix: "Pişik ilk kadrdan Akifin qucağında oldu. Uzun planın ortasında arxa planda peyda olan maşın isə silinmədi (silmək ləkə saldı), planın əvvəlindən arxaya qoyuldu, pulsuz."
   result: Təsdiqlənmiş outro.
   status: PROVEN
   good_prompt: "the cat lies in his arms from the first frame"
   bad_prompt: "then the cat appears on the bench"
   rule: Sonra lazım olan hər personaj və əşya ilk kadrdan görünür və ya kadra fiziki yolla girir.
-  check: Preflight «appears» sözünü bloklayır, pişik səhnəsində sual verir.
+  check: "Preflight «appears» sözünü bloklayır, pişik səhnəsində sual verir. Hər planın ilk və son kadrında arxa plan yan-yana baxılır."
   when: [always]
   forbid: ["\\b(?:suddenly |then )?(?:the |a )?(?:cat|man|person|car|cake|phone) appears\\b"]
 
@@ -969,11 +969,41 @@ problems:
   problem: "Əlövsətin səsi robotik və süni çıxdı, xarakterinə uyğun gəlmədi."
   where: ["Vuruğu yoxdu (Seymur maşın alır 1)"]
   cause: {known: "likely", text: "Hazır səs 2 yarımton aşağı salınmış, bir cümləsi kəsilib sürətləndirilmişdi; seçim istifadəçi dinləmədən edilmişdi."}
-  fix: null
-  result: null
+  fix: "Hələ düzəldilməyib: bu bölüm belə qəbul olundu, növbəti dialoqdan əvvəl üç yeni səs nümunəsi veriləcək."
+  result: "Yeni səs hələ seçilməyib."
   status: UNPROVEN
   good_prompt: null
   bad_prompt: null
   rule: "Yeni danışan personajın səsi tonu dəyişdirilməmiş səslə yazılır: təbii səslənmirsə, başqa səs seçilir, emal edilmir. Əlövsətin dialoqundan əvvəl istifadəçiyə 3 nümunə verilir."
   check: "Cümlə qonşu personajların cümlələri ilə ardıcıl dinlənilməlidir; biz eşitmiriksə, istifadəçiyə nümunə göndərilir."
   when: [speakers]
+
+- id: sitting-down-after-a-cut
+  category: characters
+  scope: general
+  problem: "Kəsikdən dərhal sonra sükan arxasına oturan adamın üzü və papağı əyildi."
+  where: ["Seymur maşın alır 2"]
+  cause: {known: "likely", text: "Model kəsikdən sonra yarımçıq qalmış hərəkəti 0,3 saniyəyə sıxır."}
+  fix: "Plan artıq oturmuş vəziyyətdən başladı, araya detallar qoyuldu (pulsuz)."
+  result: "Üz bütün planda sabitdir."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Yeni plan adam artıq yerində olanda başlayır: oturma, minmə və düşmə kəsikdə gizlədilir."
+  check: "Hər kəsikdən sonrakı ilk 0,4 saniyə kadr-kadr baxılır."
+  when: [vehicle_interior+multi_shot]
+
+- id: reserve-and-send-in-one-step
+  category: process
+  scope: general
+  problem: "Kredit rezervi bloklandı, generasiya isə eyni addımda artıq göndərilmişdi."
+  where: ["Seymur maşın alır 2"]
+  cause: {known: "likely", text: "Rezerv və göndərmə bir yerdə işə salınmışdı, rezervin cavabı oxunmamışdı."}
+  fix: "Sorğu yenidən yoxlandı və rezerv dərhal sonra yazıldı; xərc təsdiqlənmiş büdcənin içində qaldı."
+  result: "Sonrakı səkkiz klipdə əvvəl rezerv, sonra göndərmə edildi."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Generasiya yalnız rezervin uğurlu cavabı oxunandan sonra, ayrıca addımda göndərilir."
+  check: "Hər göndərmədən əvvəl ledger-də həmin klipin rezervi görünür."
+  when: [always]
