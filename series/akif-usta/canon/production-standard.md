@@ -83,6 +83,9 @@ Yoxlanan forması: `../memory/quality.yaml` (meyarlar) və `../memory/problems.y
 - Hər personaj və əşya bir ID ilə klipdən-klipə izlənir; maşının sağı-solu sürücüyə görə yazılır, ekrana görə yox.
 - "Canlandırılmış şəkil" də, uçan, fırlanan və ya sürətli kamera da yoxdur. Kəskin zoom yoxdur, yaxınlaşma rəvandır.
 - Kamera təbii və müxtəlifdir: sabit kadr, yavaş yaxınlaşma, yandan izləmə və fokus keçidi bölüm boyu balanslaşdırılır, eyni hərəkət ardıcıl təkrarlanmır (istifadəçi, 2027-01-02, D-93).
+- Rəqəmsal yaxınlaşdırma kamera hərəkəti sayılmır: kamera fiziki yerini dəyişir, perspektiv, fon parallaksı və fokus təbiidir, adamlar kadrın əvvəlində artıq hərəkətdədir. Komik sükut və emosional anda sabit kamera olar (istifadəçi, 2027-01-02, D-94).
+- Kamera bucağı dəyişəndə personajların boyu, baş-bədən nisbəti və maşına nisbəti dəyişmir, heç kim səbəbsiz yer dəyişmir, 180 dərəcə qaydası pozulmur, söhbət edənlər süni düzülmür (D-94).
+- Yan personajlar da canlı oynayır: bədən çəkisi, əllər, mimika; dialoq oxuyan maneken yoxdur. Gülüş qısa və təbiidir (D-94).
 - Ümumi, orta və yaxın planlar mənalı keçidlə növbələşir. Akifin olduğu hər səhnədə aydın yaxın planı var.
 - Replikada deyilən və ya zarafatı daşıyan hərəkət replikadan **əvvəl 1-2 saniyə aydın görünür**; lazım olsa, ona ayrıca kadr verilir.
 
@@ -111,6 +114,8 @@ Yoxlanan forması: `../memory/quality.yaml` (meyarlar) və `../memory/problems.y
 - Dərs ("Kirvə", 90 saniyə): köhnə klipləri təzələrlə birləşdirəndə hər iki dostun kadrın hansı tərəfində durduğu sorğuda açıq yazılır ("solda", "sağda", "yerini dəyişmir"); yoxsa qonşu kadrlarda yerlərini dəyişirlər.
 - Dərs ("Kirvə", 90 saniyə): təkrar görünən əşyanın (tort, şam) rəngi və forması hər sorğuda eyni sözlərlə və referansla verilir.
 - Dərs ("Kirvə", 90 saniyə): replikanın tempi istehsaldan əvvəl ölçülür: saniyədə 5,8 hecadan yuxarı tələsik eşidilir, 4-5 heca sakit danışıqdır. Pıçıltının altında musiqi və radio çox zəif olur.
+- Dialoq zamanı motor səsi 6-10 dB azalır, son sözdən sonra tədricən qayıdır, qəfil dəyişiklik yoxdur (istifadəçi, 2027-01-02, D-94).
+- Hook əsas hekayədən həmişə qısa "fışşş" geri sarma keçidi ilə ayrılır; davamlı hekayənin bölümləri bir-birinə məntiqlə bağlanır, hekayə birdən-birə başlamır (D-94).
 - Fonda sakit, real qaraj və həyət səsi. Yad danışıq, mırıltı, süni effekt yoxdur.
 - Musiqi yalnız SERIES_MUSIC_01-dir: keçidlərdə qısa səs, danışığın altında çox zəif fon. Ən güclü zarafatda susur, outronun üstünə qoyulmur (D-80).
 - Son replikadan sonra, outrodan əvvəl ən azı **1 saniyə sakit reaksiya** qalır (birinci seriyada çatmırdı).

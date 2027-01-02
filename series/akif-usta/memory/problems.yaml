@@ -1037,3 +1037,93 @@ problems:
   rule: "Sükut planında hər adam üçün baxışın hədəfi və başın hündürlüyü ayrıca yazılır: başı düz, gözü filan adamın üzündə."
   check: "Sükut planı saniyədə dörd kadrla baxılır, hər adamın gözü ayrıca izlənir."
   when: [silent+multi_shot]
+
+- id: stills-brought-to-life
+  category: camera
+  scope: general
+  problem: "Bucaqlar dəyişir, amma görüntü canlandırılmış şəkillər toplusuna oxşayır (istifadəçi: təkrarlanan sistemli problem)."
+  where: ["Təcili satılır (Bölüm 6), birinci versiya"]
+  cause: {known: "likely", text: "22 planın 10-da kameranın real yerdəyişməsi sıfır idi, hər qısa plan dayanmış adamların şəklindən başlayırdı."}
+  fix: "Yeni kartlarda kameranın başlanğıc və son nöqtəsi, ön plandakı yaxın əşya və ilk kadrda artıq hərəkətdə olan adamlar yazılıb."
+  result: "Hələ yoxlanmayıb: düzəliş planı təsdiq gözləyir."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Rəqəmsal yaxınlaşdırma kamera hərəkəti sayılmır. Kamera fiziki yerini dəyişir: yaxın əşya uzaqdan tez keçir, fokus təbii dəyişir, adamlar ilk kadrda artıq hərəkətdədir. Sabit kamera yalnız komik sükut, detal və emosional anda, ard-arda iki plandan çox deyil."
+  check: "Hər planda ön və arxa planın yerdəyişməsi ölçülür, sabit planların cəmi sayılır."
+  when: [always]
+
+- id: sizes-jump-between-shots
+  category: continuity
+  scope: general
+  problem: "Kamera dəyişəndə boylar, baş-bədən nisbəti və maşına nisbət dəyişir, dörd adam bir-birindən uzaqda süni düzülür."
+  where: ["Təcili satılır (Bölüm 6), birinci versiya"]
+  cause: {known: "likely", text: "Hər planın açılış şəkli ayrıca çəkilmişdi, adamlar arasındakı məsafə kartda yoxlanmırdı."}
+  fix: "Dörd adam bir ölçü sxemində, bir-birindən ən çoxu 1,2 metr aralı yerləşdirilib."
+  result: "Hələ yoxlanmayıb: düzəliş planı təsdiq gözləyir."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Bir səhnənin bütün planları eyni ölçü sxemindən çıxır. Söhbət edənlər bir-birindən bir qol məsafəsindədir, vitrin kimi düzülmür. Kamera 180 dərəcə xəttini keçmir, səbəbsiz yer dəyişmir."
+  check: "Qonşu planlarda hər adamın boyu maşının damına nisbətən ölçülür, mövqelər sxemlə tutuşdurulur."
+  when: [multi_shot]
+
+- id: side-characters-act-stiff
+  category: acting
+  scope: general
+  problem: "Satıcı və alıcı kimi yan personajlar dialoq oxuyan maneken kimi görünür."
+  where: ["Təcili satılır (Bölüm 6), birinci versiya"]
+  cause: {known: "likely", text: "Kartda yalnız söz və baxış yazılmışdı, bədən çəkisi, əl və addım yazılmamışdı."}
+  fix: "Yeni kartlarda hər yan personajın ağırlığı, əli və susarkən etdiyi iş yazılıb."
+  result: "Hələ yoxlanmayıb: düzəliş planı təsdiq gözləyir."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Müvəqqəti personajın da məqsədi, bədən çəkisi, əl işi və dinləyərkən reaksiyası kartda yazılır. Heç kim əllərini sallayıb dialoq oxumur."
+  check: "Yan personaj səssiz baxılır: nə istədiyi bədənindən başa düşülməlidir."
+  when: [speakers]
+
+- id: laugh-too-big
+  category: acting
+  scope: general
+  problem: "Gülüş həddindən artıq şişirdilib: ağız geniş açılır."
+  where: ["Təcili satılır (Bölüm 6), birinci versiya"]
+  cause: {known: "likely", text: "Gülüşün ölçüsü və uzunluğu yazılmamışdı."}
+  fix: "Geniş açılmış hissə montajda kəsilir."
+  result: "Hələ yoxlanmayıb: düzəliş planı təsdiq gözləyir."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Gülüş qısa və kiçikdir: əvvəl gözlər, sonra çiyinlər, ağız az açılır. Akif zarafatında ciddi, emosional anda səmimi və qayğıkeşdir."
+  check: "Gülüşün ən geniş kadrına ayrıca baxılır."
+  when: [laugh]
+
+- id: engine-over-dialogue
+  category: audio
+  scope: general
+  problem: "Motosikletin səsi dialoqu üstələyir."
+  where: ["Təcili satılır (Bölüm 6), birinci versiya"]
+  cause: {known: "likely", text: "Motor bütün səhnədə eyni ucalıqda idi, telefon dinamikində qulaqla yoxlanmamışdı."}
+  fix: "Motor dialoq altında azaldılır, son sözdən sonra tədricən qayıdır."
+  result: "Hələ yoxlanmayıb: düzəliş planı təsdiq gözləyir."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Dialoq zamanı motor səsi 6-10 dB azalır, son sözdən sonra tədricən təbii səviyyəyə qayıdır, qəfil dəyişmə yoxdur."
+  check: "Söz olan saniyələrdə səs və motor ayrıca ölçülür, telefonda da dinlənilir."
+  when: [vehicle_moves]
+
+- id: hook-runs-into-story
+  category: story
+  scope: general
+  problem: "Hook ilə hekayənin başlanğıcı ayrılmır, hekayə birdən-birə başlayır."
+  where: ["Təcili satılır (Bölüm 6), birinci versiya"]
+  cause: {known: "likely", text: "Hookdan sonra keçid effekti qoyulmamışdı, əvvəlki bölümlə bağ göstərilməmişdi."}
+  fix: "1 saniyəlik geri sarma keçidi və əvvəlki bölümün əşyası ilə qısa giriş planlaşdırılıb."
+  result: "Hələ yoxlanmayıb: düzəliş planı təsdiq gözləyir."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Hookdan sonra həmişə qısa fışşş geri sarma keçidi gəlir. Davamlı hekayənin yeni bölümü əvvəlki bölümlə bağlı qısa anla başlayır. Fırıldaq mərhələ-mərhələ açılır, müddət hekayəyə görə seçilir."
+  check: "Tanımayan tamaşaçı hookdan sonra əvvələ qayıtdığımızı ilk saniyədə anlayırmı?"
+  when: [always]

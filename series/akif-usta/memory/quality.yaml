@@ -19,7 +19,7 @@ criteria:
 - {id: identity, cat: characters, level: clip, how: auto, gates: [identity], when: [people], usual: FAIL, text: "Üz təsdiqlənmiş master şəklə oxşayır"}
 - {id: master-style, cat: characters, level: clip, how: eye, when: [people], usual: FAIL, text: "Hər plan ayrıca masterlə yan-yana baxılıb: üz master kimi stilizədir, foto kimi real deyil"}
 - {id: face-stable, cat: characters, level: clip, how: eye, when: [people], usual: FAIL, text: "MASTER üz klipin əvvəli, ortası və sonu ilə ayrıca yan-yana baxılıb (hər planda): üz dəyişmir, dönəndə və danışanda da"}
-- {id: body, cat: characters, level: clip, how: eye, when: [people], usual: FAIL, text: "Boy fərqi, bədən və baş proporsiyası referansdakı kimidir, əllər və barmaqlar normaldır"}
+- {id: body, cat: characters, level: clip, how: eye, when: [people], usual: FAIL, text: "Boy fərqi, bədən və baş proporsiyası referansdakı kimidir, əllər və barmaqlar normaldır; boy və maşına nisbət bütün planlarda eynidir (D-94)"}
 - {id: clothes, cat: characters, level: clip, how: eye, when: [people], usual: FAIL, text: "Geyim, bığ, saç və ləkələr düzgündür, bir adamın əlaməti digərinə keçməyib"}
 - {id: character, cat: characters, level: clip, how: eye, when: [people], usual: FAIL, text: "Mimika personajın xarakterinə uyğundur (Akifin gözləri isti və bic, Seymur sadəlövh və səmimi), süni və şişirdilmiş deyil"}
 - {id: straight-face, cat: characters, level: clip, how: eye, when: [AKIF_USTA], usual: FAIL, text: "Akif zarafatı ciddi, sakit sifətlə deyir; təbəssüm yalnız kartda duyğuya görə yazılan saniyədədir (D-93)"}
@@ -40,13 +40,13 @@ criteria:
 - {id: lips, cat: dialogue, level: clip, how: auto, gates: [lips], when: [speakers], usual: FAIL, text: "Düzgün adam danışır, dodaqlar səslə üst-üstə düşür"}
 - {id: silent-lips, cat: dialogue, level: clip, how: auto, gates: [silent], when: [people], usual: FAIL, text: "Səs olmayan yerdə və danışmayanlarda danışıq kimi dodaq hərəkəti yoxdur"}
 - {id: listeners, cat: dialogue, level: clip, how: eye, when: [silent], usual: FAIL, text: "Danışmayanlar canlıdır: baxır, nəfəs alır, reaksiya verir"}
-- {id: acting, cat: dialogue, level: clip, how: eye, when: [speakers], usual: FAIL, text: "Bədən və üz replikanın duyğusunu oynayır, danışan başlıq təəssüratı yoxdur"}
+- {id: acting, cat: dialogue, level: clip, how: eye, when: [speakers], usual: FAIL, text: "Bədən və üz replikanın duyğusunu oynayır, danışan başlıq və maneken təəssüratı yoxdur, yan personajlarda da; gülüş şişirdilmir (D-94)"}
 - {id: gaze, cat: dialogue, level: clip, how: eye, when: [people], usual: FAIL, text: "Hər planın ilk saniyəsindən hər kəsin baxışının səbəbi var, heç kim səbəbsiz yuxarı və ya boşluğa baxmır"}
 - {id: voice, cat: dialogue, level: episode, how: owner, when: [always], usual: FIX, text: "Tələffüz təmiz Azərbaycan dilidir, səs canlı və emosionaldır, Bakı danışığı təbiidir"}
 
 # Kamera və rejissorluq
 - {id: camera, cat: camera, level: clip, how: auto, gates: [camera], when: [always], usual: FAIL, text: "Kamera kartdakı kimidir: planlı sabit və ya səbəbli hərəkət, uçmur; sabit kadrda insanlar canlıdır"}
-- {id: camera-path, cat: camera, level: clip, how: eye, when: [always], usual: FAIL, text: "Kameranın yolu fiziki mümkündür, səbəblidir, üzü heç nə örtmür"}
+- {id: camera-path, cat: camera, level: clip, how: eye, when: [always], usual: FAIL, text: "Kameranın yolu fiziki mümkündür, səbəblidir, üzü heç nə örtmür; rəqəmsal yaxınlaşdırma hərəkət sayılmır, ön və arxa plan fərqli sürətlə keçir (D-94)"}
 - {id: framing, cat: camera, level: clip, how: auto, gates: [framing], when: [speakers], usual: FAIL, text: "Danışanın üzü kifayət qədər iri və aydındır"}
 - {id: action-seen, cat: camera, level: clip, how: eye, when: [always], usual: FAIL, text: "Zarafatı və ya hadisəni daşıyan hərəkət səssiz də aydın başa düşülür"}
 - {id: touch-points, cat: camera, level: clip, how: eye, when: [vehicles], usual: FAIL, text: "Alət və əllər kartda yazılan hər ayrı hissəyə toxunur, iki ölçmə bir yerdə qalmır; cihazın ekranı oxunur"}
@@ -69,6 +69,6 @@ criteria:
 - {id: colours, cat: edit, level: episode, how: auto, gates: [colour], when: [always], usual: FIX, text: "Kəsimlərdə işıq və rəng sıçramır"}
 - {id: fluency, cat: edit, level: episode, how: eye, when: [always], usual: FIX, text: "Hekayə axıcıdır: tanımayan tamaşaçı nə baş verdiyini və niyə baş verdiyini başa düşür"}
 - {id: picture-quality, cat: edit, level: episode, how: eye, when: [always], usual: FIX, text: "Görüntü bütün videoda aydındır: bulanıqlıq, piksel, titrəmə və üz əyilməsi yoxdur"}
-- {id: transitions, cat: edit, level: episode, how: eye, when: [always], usual: FIX, text: "Keçidlər təbiidir, qısa və kəskin tikə yoxdur, hook final zarafatını açmır"}
-- {id: effects, cat: edit, level: episode, how: owner, when: [always], usual: FIX, text: "Səs effektləri və musiqi hadisəyə uyğundur, dialoqu basmır"}
+- {id: transitions, cat: edit, level: episode, how: eye, when: [always], usual: FIX, text: "Keçidlər təbiidir, qısa və kəskin tikə yoxdur, hook final zarafatını açmır və əsas hekayədən geri sarma keçidi ilə ayrılır (D-94)"}
+- {id: effects, cat: edit, level: episode, how: owner, when: [always], usual: FIX, text: "Səs effektləri və musiqi hadisəyə uyğundur, dialoqu basmır; dialoqun altında motor 6-10 dB azdır, tədricən qayıdır (D-94)"}
 - {id: funny, cat: edit, level: episode, how: owner, when: [always], usual: FIX, text: "Video gülməlidir və maraqlıdır"}
