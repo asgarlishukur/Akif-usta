@@ -1202,3 +1202,18 @@ problems:
   rule: "Maketli şəkil sorğusunda maşının forması və təkər diski sözlə də yazılır, maketin maşını yalnız yer göstərir. Şəkil videodan əvvəl maşın vərəqi ilə tutuşdurulur."
   check: "Faralar, arxa lampa, dam xətti və disklər vərəqdəki kimidirmi?"
   when: [vehicles]
+
+- id: foreground-object-drawn-twice
+  category: vehicle
+  scope: general
+  problem: "Klipin ilk anında kadrın kənarındakı maşın ikiqat görünür: biri sürüşüb çıxır, altından eynisi qalır."
+  where: ["Təcili satılır (Bölüm 6), yekun düzəliş"]
+  cause: {known: "likely", text: "Açılış şəklində maşın kameraya çox yaxın, kadrın kənarında idi, kartda isə kamera hərəkət edirdi."}
+  fix: "Pulsuz düzəliş: sonrakı kadrlardakı düzgün maşın izlənib artıq maşının üstünə qoyuldu, ilk 0,6 saniyə montajda atıldı."
+  result: "Təmir olunmuş kadrlar baxışda təmizdir, istifadəçinin təsdiqi gözlənilir."
+  status: UNPROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Hərəkətli kameranın açılış şəklində ön planın kənarında iri əşya saxlanmır; klipin ilk 0,6 saniyəsində dialoq və vacib hərəkət olmur."
+  check: "İlk saniyənin hər kadrına baxılır: əşyaların sayı dəyişmir."
+  when: [vehicles]
