@@ -14,6 +14,7 @@
 ## Daimi səslər (istifadəçi təsdiqi 2026-12-28, D-61) — APPROVED
 - **Akif:** ElevenLabs səsi "Barış": yaşlı, mehriban, bir az istehzalı dayı səsi; `eleven_v4`, stability 0.5, montajda temp x1.12.
 - **Seymur:** ElevenLabs səsi "Tural": yüngül, maraqlı, sadəlövh; `eleven_v4`, stability 0.5, temp dəyişmir.
+- **Əlövsət (30 yaş):** ElevenLabs səsi "Aslan": gənc, canlı, şən, bir az şuluq; `eleven_v4`, stability 0.5, temp və tembr dəyişmir (istifadəçi seçimi 2027-01-02).
 - Hər ikisi: danışıq axıcı və iti, mətndə "..." yoxdur; aşağı tezliklər kəsilir, səs səviyyəsi bərabərləşdirilir.
 - Əvvəlki səslər ("Akif Usta" və Seymurun klonlanmış səsi) rədd edilib: qalın, yavaş, axıcı deyil. Köhnə Higgsfield səs referansları (AKIF_VOICE, SEYMUR_VOICE) yeni videolarda istifadə olunmur.
 - Səs ID-ləri və etalon yazılar yalnız private yaddaşdadır.

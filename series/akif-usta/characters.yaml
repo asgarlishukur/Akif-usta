@@ -75,6 +75,6 @@ permanent:
       speech: "Baku colloquial, energetic, sure of himself, funny"
     prompt_description: "a sturdy bearded mechanic aged 30 with short black hair, a dark grey zip-neck top and dark grey overalls with red details"
     visual_refs: {status: APPROVED, codes: ["ELOVSET_MASTER"]}
-    voice_refs: {status: PENDING, note: "No approved voice. The owner rejected the first one on 2027-01-02 (robotic). Three samples go to the owner before his next dialogue; requirements are in canon/characters.md."}
+    voice_refs: {status: APPROVED, note: "ElevenLabs voice Aslan, eleven_v4, stability 0.5, chosen by the owner 2027-01-02 from three samples. He is 30. The first voice (Azad) stays rejected."}
 temporary_characters:
   rule: "Customers, visitors, drivers and other background people are episode-scoped. Same face, clothes and voice for the whole episode. Promotion to permanent only with the owner's explicit approval."
