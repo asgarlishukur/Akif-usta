@@ -27,7 +27,7 @@ The owner writes and approves stories. They are not the director, editor or qual
 
 ## Rules that no command can enforce
 - Cards: write what the story needs, look at the map sketch, and never invent a measure. A wrong reason in `continuity` is a fault you will see on screen.
-- Do not write to the provider around `reserve`. A blocked step is a finding, not an obstacle.
+- Do not write to the provider around `reserve`. A blocked step is a finding, not an obstacle. Read the answer of `reserve` before you send: never both in one step.
 - Free edit and sound repairs first; then one clip; never the whole video when one clip is enough.
 - Write in the sheet what you really saw. Pronunciation, sound quality and humour you cannot judge: say "not checked".
 - An unknown cause is written as unknown. A repair is a rule only after it has worked.

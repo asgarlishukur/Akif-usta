@@ -992,18 +992,3 @@ problems:
   rule: "Yeni plan adam artıq yerində olanda başlayır: oturma, minmə və düşmə kəsikdə gizlədilir."
   check: "Hər kəsikdən sonrakı ilk 0,4 saniyə kadr-kadr baxılır."
   when: [vehicle_interior+multi_shot]
-
-- id: reserve-and-send-in-one-step
-  category: process
-  scope: general
-  problem: "Kredit rezervi bloklandı, generasiya isə eyni addımda artıq göndərilmişdi."
-  where: ["Seymur maşın alır 2"]
-  cause: {known: "likely", text: "Rezerv və göndərmə bir yerdə işə salınmışdı, rezervin cavabı oxunmamışdı."}
-  fix: "Sorğu yenidən yoxlandı və rezerv dərhal sonra yazıldı; xərc təsdiqlənmiş büdcənin içində qaldı."
-  result: "Sonrakı səkkiz klipdə əvvəl rezerv, sonra göndərmə edildi."
-  status: PROVEN
-  good_prompt: null
-  bad_prompt: null
-  rule: "Generasiya yalnız rezervin uğurlu cavabı oxunandan sonra, ayrıca addımda göndərilir."
-  check: "Hər göndərmədən əvvəl ledger-də həmin klipin rezervi görünür."
-  when: [always]
