@@ -999,11 +999,41 @@ problems:
   problem: "Bazarın fonunda avtomobillər həddindən artıq eyni idi: eyni model və rəng təkrarlanırdı."
   where: ["Original yürüş (Bölüm 5), bütün bölüm"]
   cause: {known: "likely", text: "Fon maşınları sorğuda ümumi sözlə yazılmışdı, kadr şəkillərinin hamısında eyni köhnə sedan sırası vardı."}
-  fix: "Hələ sınanmayıb: fon maşınları model və rəng üzrə ayrıca siyahı ilə yazılır, məkan şəkli videodan əvvəl bu siyahı ilə tutuşdurulur."
-  result: "Növbəti bazar və ya küçə səhnəsində yoxlanacaq."
-  status: UNPROVEN
+  fix: "Fon maşınları model və rəng üzrə ayrıca siyahı ilə yazılır, məkan şəkli videodan əvvəl bu siyahı ilə tutuşdurulur."
+  result: "Təcili satılır bölümündə bazarın və küçənin bütün planlarında maşınlar fərqli çıxdı, təkrar çəkiliş olmadı."
+  status: PROVEN
   good_prompt: null
   bad_prompt: null
   rule: "Fonda görünən maşınlar müxtəlif marka, model və rənglərdədir, eyni maşın süni şəkildə təkrarlanmır. Siyahı məkanın bütün kadrlarında eyni qalır ki, maşınlar kəsimdən kəsimə dəyişməsin."
   check: "Məkan şəklində və hər planda fon maşınları sayılır: yan-yana iki eyni model və rəng olmamalıdır (`background-cars` meyarı)."
   when: [vehicles]
+
+- id: hands-hold-nothing
+  category: characters
+  scope: general
+  problem: "Satıcı planın ilk yarım saniyəsində görünməyən sükanı tuturdu: iki yumruq havada idi."
+  where: ["Təcili satılır (Bölüm 6), açıq qapıdakı plan"]
+  cause: {known: "likely", text: "Açılış şəklində əllər yumruq idi, sükan isə əlin içində görünmürdü. Model şəkli olduğu kimi götürdü."}
+  fix: "Plan montajda əl sükana çatandan sonra başladı (pulsuz)."
+  result: "Əl bütün planda sükandadır."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Əl sükanı, qapını və ya dəstəyi tutmalıdırsa, həmin əşya açılış şəklində əlin içində görünür. Boş yumruq videoya verilmir."
+  check: "Açılış şəklində hər əl böyüdülüb baxılır: nəyi tutursa, o görünməlidir."
+  when: [vehicle_interior]
+
+- id: silent-look-drifts-up
+  category: acting
+  scope: general
+  problem: "Sükut planında danışmayan adam səbəbsiz səmaya baxırdı."
+  where: ["Təcili satılır (Bölüm 6), dördlü sükut planı"]
+  cause: {known: "likely", text: "Kartda yalnız kimə baxdığı yazılmışdı, başının hündürlüyü yazılmamışdı."}
+  fix: "Həmin adamın hissəsi planın düzgün baxan ilk 1,2 saniyəsi ilə irəli-geri əvəz olundu (pulsuz)."
+  result: "Baxış bütün sükut boyu adamların üzündədir."
+  status: PROVEN
+  good_prompt: null
+  bad_prompt: null
+  rule: "Sükut planında hər adam üçün baxışın hədəfi və başın hündürlüyü ayrıca yazılır: başı düz, gözü filan adamın üzündə."
+  check: "Sükut planı saniyədə dörd kadrla baxılır, hər adamın gözü ayrıca izlənir."
+  when: [silent+multi_shot]
